@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 320" fill="none">
+  <title>Load transfer through a pile group</title>
+  <desc>Axial and lateral loads act on a pile cap. Upward shaft resistance on both sides of every pile and base resistance oppose downward loading, while horizontal soil resistance opposes lateral loading.</desc>
+  <path fill="#edf0ed" d="M0 0h620v320H0z"/>
+  <path d="M30 118H590V296H30Z" fill="#e0e7e3"/>
+  <path d="M30 183C140 170 210 192 317 181S480 174 590 184V296H30Z" fill="#d0deda"/>
+  <path d="M30 242C155 224 225 247 328 236S490 232 590 244V296H30Z" fill="#bcd0cc"/>
+  <path d="M30 118H590M30 183C140 170 210 192 317 181S480 174 590 184M30 242C155 224 225 247 328 236S490 232 590 244" stroke="#8da9a7" stroke-width="1.5"/>
+  <g fill="#f3f6f4" stroke="#193442" stroke-width="2.5">
+    <path d="M239 115h24v135h-24zM319 115h24v135h-24zM399 115h24v135h-24z"/>
+    <path d="M209 91H453V118H209Z" fill="#193442"/>
+  </g>
+  <g stroke="#ad6945" stroke-width="2.5">
+    <path d="M331 34V79m-6-6 6 6 6-6M117 103H195m-6-6 6 6-6 6"/>
+  </g>
+  <g stroke="#517e8c" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M228 169V145m-4 5 4-5 4 5 M228 219V195m-4 5 4-5 4 5 M274 169V145m-4 5 4-5 4 5 M274 219V195m-4 5 4-5 4 5 M308 169V145m-4 5 4-5 4 5 M308 219V195m-4 5 4-5 4 5 M354 169V145m-4 5 4-5 4 5 M354 219V195m-4 5 4-5 4 5 M388 169V145m-4 5 4-5 4 5 M388 219V195m-4 5 4-5 4 5 M434 169V145m-4 5 4-5 4 5 M434 219V195m-4 5 4-5 4 5"/>
+    <path d="M251 290v-28m-5 6 5-6 5 6M331 290v-28m-5 6 5-6 5 6M411 290v-28m-5 6 5-6 5 6"/>
+    <path d="M502 143H454m6-5-6 5 6 5M502 183H454m6-5-6 5 6 5M502 223H454m6-5-6 5 6 5"/>
+  </g>
+  <g font-family="Segoe UI,Arial,sans-serif" font-size="23" fill="#193442">
+    <text x="353" y="51">Axial load</text><text x="37" y="76">Lateral load</text>
+    <text x="37" y="274" fill="#284d5b">Soil resistance</text>
+  </g>
+</svg>

@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 320" fill="none">
+  <title>Seismic testing over layered ground</title>
+  <desc>A surface source sends waves through layered ground to a line of seismic receivers.</desc>
+  <defs>
+    <clipPath id="ground"><path d="M30 118H590V280H30Z"/></clipPath>
+  </defs>
+  <path fill="#e8f0f2" d="M0 0h620v320H0z"/>
+  <g clip-path="url(#ground)">
+    <path fill="#d9e7e9" d="M30 118H590V280H30z"/>
+    <path d="M30 173C130 157 200 185 294 171S461 161 590 179V280H30Z" fill="#c4d9dd"/>
+    <path d="M30 235C140 211 210 243 319 224S476 220 590 234V280H30Z" fill="#a9c6cd"/>
+    <path d="M30 173C130 157 200 185 294 171S461 161 590 179M30 235C140 211 210 243 319 224S476 220 590 234" stroke="#749da8" stroke-width="1.5"/>
+    <g stroke="#517e8c" stroke-width="2" opacity=".8">
+      <circle cx="90" cy="118" r="48"/><circle cx="90" cy="118" r="92"/><circle cx="90" cy="118" r="140"/><circle cx="90" cy="118" r="194"/>
+    </g>
+  </g>
+  <path d="M30 118H590" stroke="#193442" stroke-width="2"/>
+  <g stroke="#193442" stroke-width="2" stroke-linejoin="round">
+    <path d="M82 88H27" stroke-width="5" stroke-linecap="round"/><rect x="80" y="72" width="20" height="32" rx="2" fill="#193442"/>
+    <path d="M76 115H106" stroke="#ad6945" stroke-width="5"/>
+    <path d="M181 104H539" stroke="#6c919d" stroke-width="1.5"/>
+    <g fill="#193442">
+      <path d="M178 97h10v13h-10zM248 97h10v13h-10zM318 97h10v13h-10zM388 97h10v13h-10zM458 97h10v13h-10zM528 97h10v13h-10z"/>
+      <path d="M183 110v8M253 110v8M323 110v8M393 110v8M463 110v8M533 110v8"/>
+    </g>
+  </g>
+  <path d="M205 143H431m-6-6 6 6-6 6" stroke="#517e8c" stroke-width="2"/>
+  <g font-family="Segoe UI,Arial,sans-serif" font-size="23" fill="#193442">
+    <text x="41" y="41">Source</text><text x="280" y="65">Receiver array</text>
+    <text x="372" y="265" fill="#284d5b">Layered ground</text>
+  </g>
+</svg>

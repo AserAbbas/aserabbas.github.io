@@ -1,0 +1,175 @@
+/* Gallery frames follow each image's proportions. Tall images fit within the
+   viewport; photographs, screenshots, and diagrams always remain fully visible. */
+.about-photo img.formal-portrait{height:auto;aspect-ratio:auto;object-fit:contain}
+.about-photo{display:flex;flex-direction:column;align-items:center;gap:0}
+.about-photo .portrait-caption{width:100%;max-width:none;padding-top:15px;text-align:center}
+.image-gallery .gallery-main{
+  display:grid;place-items:center;width:100%;height:auto;min-height:0;
+  aspect-ratio:var(--gallery-ratio, 3/2);max-height:min(640px,72svh);
+  padding:0;border:1px solid #dbe4e7;background:#f5f7f8;overflow:hidden;
+}
+.image-gallery .gallery-main img,
+.research-detail .image-gallery .gallery-main img,
+.software-detail-section .image-gallery .gallery-main img,
+.news-entry-image .image-gallery .gallery-main img{
+  display:block;width:100%;height:100%;min-width:0;min-height:0;
+  max-width:100%;max-height:100%;object-fit:contain;object-position:center;
+  aspect-ratio:auto;background:transparent;
+}
+.image-gallery .gallery-controls{align-items:flex-start;gap:12px;flex-wrap:wrap}
+.image-gallery .gallery-controls>span{flex:1 1 220px;max-width:none;font-size:.82rem}
+.image-gallery .gallery-controls>div{display:flex;flex:0 1 auto;flex-wrap:wrap;gap:8px 15px;align-items:center;white-space:normal}
+.image-gallery .gallery-controls button{font-size:.82rem;min-height:32px;cursor:pointer}
+.image-gallery [data-gallery-enlarge]{border-bottom:1px solid var(--copper);color:var(--ink)}
+.image-gallery .gallery-thumbs{padding-top:2px;padding-bottom:7px}
+.image-gallery .gallery-thumbs button{display:grid;place-items:center;flex:0 0 76px;height:62px;opacity:.72;background:#fff;border:2px solid transparent}
+.image-gallery .gallery-thumbs button[aria-pressed=true]{border-color:var(--copper);opacity:1}
+.image-gallery .gallery-thumbs img{display:block;width:100%;height:100%;max-width:100%;max-height:100%;object-fit:contain;object-position:center;aspect-ratio:auto;background:#fff}
+.image-gallery .gallery-main:focus-visible,.image-gallery .gallery-thumbs button:focus-visible{outline:3px solid var(--copper);outline-offset:3px}
+.news-entry-image .image-gallery .gallery-main{max-height:280px}
+.news-entry-image .image-gallery .gallery-controls{display:flex}
+.news-entry-image .image-gallery .gallery-controls>span{display:none}
+.news-entry-image .image-gallery [data-gallery-count]{display:none}
+.news-entry-image .image-gallery .gallery-thumbs{display:none}
+.student-projects img{height:auto;aspect-ratio:auto;max-height:none;object-fit:contain}
+
+/* Logos identify the section or news item; they are not gallery slides. */
+.title-lockup{display:flex;justify-content:space-between;align-items:center;gap:30px;margin-bottom:32px;min-width:0}
+.title-lockup>h2,.title-lockup>h3{margin:0;min-width:0;flex:1}
+.title-logos{display:flex;align-items:center;justify-content:flex-end;flex:0 1 220px;gap:20px;min-width:90px}
+.title-lockup .title-logo{display:block;width:auto;height:auto;max-width:220px;max-height:85px;object-fit:contain;object-position:center;aspect-ratio:auto;flex-shrink:1}
+.news-entry-copy .title-lockup{align-items:flex-start;gap:24px;margin-bottom:20px}
+.news-entry-copy .title-logos{flex-basis:150px;min-width:90px}
+.news-entry-copy .title-logo{max-width:150px;max-height:72px}
+.title-logos .logo-frame{display:block;position:relative;overflow:hidden;height:auto;max-width:100%;flex-shrink:1;background:transparent;mix-blend-mode:multiply}
+.title-lockup .logo-frame .title-logo,.news-entry-copy .logo-frame .title-logo{
+  position:absolute;display:block;max-width:none;max-height:none;
+  width:var(--logo-image-width);height:var(--logo-image-height);
+  left:var(--logo-image-left);top:var(--logo-image-top);object-fit:contain;
+}
+
+/* Both dimensions stay automatic in the enlarged view. Neither edge is cut. */
+.lightbox{width:min(1280px,calc(100vw - 40px));height:auto;max-height:calc(100dvh - 40px);padding:18px 22px;overflow:auto}
+.lightbox[open]{display:flex;flex-direction:column}
+.lightbox-toolbar{flex:0 0 auto;min-height:38px;margin-bottom:16px}
+#lightbox-image{display:block;flex:0 1 auto;min-width:0;min-height:0;width:auto;height:auto;max-width:100%;max-height:calc(100dvh - 200px);margin:0 auto;object-fit:contain;aspect-ratio:auto}
+.lightbox-navigation{flex:0 0 auto;flex-wrap:wrap;margin-top:16px;gap:12px 25px}
+@media(max-width:800px){
+  .title-lockup{gap:22px}.title-logos{flex-basis:170px}.title-lockup .title-logo{max-width:170px;max-height:72px}
+}
+@media(max-width:600px){
+  .image-gallery .gallery-main{max-height:min(540px,68svh)}
+  .image-gallery .gallery-controls{gap:8px;margin-top:10px;align-items:flex-start;flex-direction:column}
+  .image-gallery .gallery-controls>span{flex:0 1 auto;font-size:.78rem}
+  .image-gallery .gallery-controls>div{flex:0 1 auto;gap:6px 15px}
+  .image-gallery .gallery-controls button{font-size:.8rem;min-height:34px}
+  .image-gallery .gallery-thumbs button{flex-basis:64px;height:54px}
+  .title-lockup{align-items:flex-start;flex-direction:column-reverse;gap:18px;margin-bottom:25px}
+  .title-lockup>h2{font-size:2.1rem}
+  .title-logos,.news-entry-copy .title-logos{flex:0 1 auto;justify-content:flex-start;min-width:0}
+  .title-lockup .title-logo{max-width:170px;max-height:65px}
+  .news-entry-copy .title-lockup{gap:15px}
+  .news-entry-copy .title-lockup>h2{font-size:1.65rem}
+  .news-entry-copy .title-logo{max-width:145px;max-height:58px}
+  .lightbox{width:calc(100vw - 20px);max-width:calc(100vw - 20px);max-height:calc(100dvh - 20px);padding:12px}
+  .lightbox-toolbar{align-items:flex-start;gap:12px;margin-bottom:12px}
+  .lightbox-toolbar span{font-size:.75rem;line-height:1.5}
+  .lightbox-toolbar button{white-space:nowrap}
+  #lightbox-image{max-height:calc(100dvh - 205px);max-width:100%;width:auto;height:auto}
+  .lightbox-navigation{gap:10px 15px;margin-top:12px}
+}
+
+/* Keep the entire technical schematic visible at every screen size. */
+.research-art.schematic-art{height:auto;aspect-ratio:auto}
+.research-art.schematic-art img{display:block;width:100%;height:auto;object-fit:contain}
+
+/* Personal identity uses the same formal portrait as the introduction. */
+.brand{gap:12px}
+.brand-portrait{display:block;width:52px;height:52px;flex:0 0 52px;object-fit:contain;border-radius:50%}
+@media(max-width:600px){.brand-portrait{width:44px;height:44px;flex-basis:44px}.header-inner{gap:20px}}
+
+/* Keep the seismic testing video above the existing image gallery. */
+.research-media-stack{display:grid;gap:30px;min-width:0}
+
+/* Place each institution's supporting media below its pictures. */
+.institution-media{display:grid;gap:30px;align-content:start;min-width:0}
+
+/* Balance the seismic text and media without changing image proportions. */
+@media(min-width:801px){
+  #seismic .research-detail{grid-template-columns:minmax(0,.9fr) minmax(0,1fr);align-items:stretch}
+  #seismic .research-detail>.prose{display:flex;flex-direction:column;max-width:26.25rem}
+  #seismic .prose .inline-links{margin-top:auto;padding-top:28px}
+  #seismic .research-media-stack{display:grid;grid-template-rows:auto minmax(0,1fr);gap:24px}
+  #seismic .video-card{flex:0 0 auto}
+  #seismic .video-card figcaption{padding-top:12px}
+  #seismic .video-card figcaption p{margin-top:0;line-height:1.6}
+  #seismic .image-gallery{display:grid;grid-template-rows:minmax(180px,1fr) auto auto;min-height:0}
+  #seismic .gallery-main{position:relative;contain:size;height:auto;min-height:180px;aspect-ratio:auto;max-height:none}
+  #seismic .gallery-main img{position:absolute;inset:0}
+}
+
+#seismic .gallery-thumbs{overflow-y:hidden}
+
+#seismic .gallery-controls>span{flex:0 1 auto}
+
+/* The homepage owns the biography, career background, and recognition. */
+.about-links{flex-wrap:wrap}
+.home-background,.home-honors,#about{scroll-margin-top:110px}
+.home-background .dual-timelines{gap:64px}
+.home-background .timeline li{font-size:.95rem;line-height:1.75}
+.home-detail{margin-top:38px}
+.home-detail>summary{font-size:.95rem;line-height:1.6}
+.home-detail-content{padding-top:24px}
+.home-detail-content>.image-gallery{max-width:800px;margin:32px auto 0}
+.home-detail-content .training-list{margin-top:0}
+.home-honor-highlights{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+.home-honor-highlights article{border-top:2px solid var(--copper);padding:24px 0 0;font-family:var(--serif);font-size:1.55rem;line-height:1.4}
+.home-honors .honors-list{margin-top:0;margin-bottom:30px}
+@media(max-width:800px){.home-background .dual-timelines{gap:36px}.home-honor-highlights{gap:30px}}
+@media(max-width:600px){
+ .home-background,.home-honors,#about{scroll-margin-top:90px}
+ .home-background .dual-timelines{gap:40px}
+ .home-honor-highlights{grid-template-columns:1fr;gap:28px}
+ .home-honor-highlights article{font-size:1.35rem;padding-top:18px}
+ .home-detail{margin-top:30px}
+}
+
+/* Honor photographs stay visible while the longer award list is optional. */
+.home-honors>.image-gallery{max-width:850px;margin:40px auto 0}
+.home-background+.research-section{border-top:1px solid var(--line)}
+.home-honors+.news{border-top:1px solid var(--line)}
+@media(max-width:600px){.home-honors>.image-gallery{margin-top:30px}}
+
+.home-featured-project{scroll-margin-top:110px}
+@media(max-width:600px){.home-featured-project{scroll-margin-top:90px}}
+
+/* Keep the service summary concise and consistent with the page typography. */
+.service-grid{display:grid;grid-template-columns:1fr 1fr;gap:32px 55px;margin-top:38px}
+.service-grid article{min-width:0;border-top:1px solid var(--line);padding-top:22px}
+.service-grid h3{font-family:var(--serif);font-size:1.4rem;line-height:1.35;margin-bottom:14px}
+.service-grid p{font-size:1rem;line-height:1.8}
+.service-journals-heading{font-family:var(--serif);font-size:1.5rem;margin-top:40px}
+.service-section .service-list{margin-top:18px}
+@media(max-width:600px){
+ .service-grid{grid-template-columns:1fr;gap:26px;margin-top:30px}
+ .service-grid h3{font-size:1.3rem}
+ .service-grid p{font-size:.95rem}
+ .service-journals-heading{font-size:1.35rem;margin-top:32px}
+}
+
+/* Introduce the person, role, and work beside the field photograph. */
+.hero-profile .hero-content{padding-top:60px;padding-bottom:60px}
+.hero-profile h1{font-size:clamp(2rem,4.5vw,4.5rem);margin-bottom:28px;white-space:nowrap}
+.hero-profile .hero-credentials{display:inline;font-family:var(--serif);font-size:clamp(1rem,1.5vw,1.5rem);line-height:1.35;letter-spacing:0;color:var(--copper-light);margin-left:.15em}
+.hero-profile .hero-role{font-family:var(--serif);font-size:1.9rem;line-height:1.5;color:#fff;margin:0 0 28px;font-weight:500}
+.hero-profile .hero-role span{color:#c6d6de;font-weight:400}
+.hero-profile .hero-description{max-width:33rem;margin-bottom:18px}
+.hero-profile .hero-actions{margin-top:28px}
+@media(max-width:850px){.hero-profile .hero-content{padding-top:45px;padding-bottom:45px}.hero-profile .hero-role{font-size:1.65rem}}
+@media(max-width:600px){.hero-profile .hero-content{padding-top:40px;padding-bottom:38px}.hero-profile h1{font-size:clamp(2rem,8.6vw,3rem)}.hero-profile .hero-credentials{font-size:clamp(1rem,4vw,1.2rem)}.hero-profile .hero-role{font-size:1.65rem;margin-bottom:24px}.hero-profile .hero-actions{flex-wrap:wrap;gap:20px 25px}}
+
+
+.hero-profile .hero-tagline{font-family:var(--serif);font-size:clamp(2rem,3.5vw,3.4rem);line-height:1.15;letter-spacing:-.035em;color:#fff;margin:0 0 28px}
+
+.hero-profile .hero-tagline em{font-weight:400;color:var(--copper-light)}
+@media(max-width:600px){.hero-profile .hero-tagline{font-size:clamp(2rem,8.7vw,2.5rem)}}
