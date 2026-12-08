@@ -1,0 +1,41 @@
+name: Import website files
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - aser-abbas-github-pages.zip
+      - .github/workflows/import-website.yml
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - name: Verify and unpack approved website
+        shell: python
+        run: |
+          from pathlib import Path, PurePosixPath
+          import hashlib, zipfile
+          archive = Path("aser-abbas-github-pages.zip")
+          assert hashlib.sha256(archive.read_bytes()).hexdigest() == "d68501e5813441a6d37cae86c537682fa116a1ff3ac1c69799986702e6907a06"
+          with zipfile.ZipFile(archive) as bundle:
+              entries = bundle.infolist()
+              assert len(entries) == 170
+              for entry in entries:
+                  path = PurePosixPath(entry.filename)
+                  assert not path.is_absolute() and ".." not in path.parts
+                  assert path.parts[0] not in (".git", ".github")
+              bundle.extractall(".")
+          archive.unlink()
+      - name: Save website files
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add --all
+          git commit -m "Publish approved website pages and media"
+          git push
