@@ -22,11 +22,14 @@ jobs:
             --header "X-GitHub-Api-Version: 2022-11-28" \
             https://api.github.com/repos/AserAbbas/aserabbas.github.io/pages/deployments/9c5f9ce625d1f35b978e19a9ac25a356050741f2/cancel)
           echo "Stale deployment cancellation HTTP status: $response"
-          if [ "$response" != 204 ] && [ "$response" != 404 ]; then
+          if [ "$response" = 400 ] && jq -e '.message | contains("finished")' "$RUNNER_TEMP/pages-cancel.json" >/dev/null; then
+            echo "The stale deployment has already finished."
+          elif [ "$response" != 204 ] && [ "$response" != 404 ]; then
             cat "$RUNNER_TEMP/pages-cancel.json"
             exit 1
           fi
       - name: Report Pages and certificate status
+        if: always()
         env:
           GH_TOKEN: ${{ github.token }}
         shell: bash
@@ -37,3 +40,11 @@ jobs:
             --header "X-GitHub-Api-Version: 2022-11-28" \
             https://api.github.com/repos/AserAbbas/aserabbas.github.io/pages \
             | jq '{status, cname, https_enforced, https_certificate}'
+          for deployment in 9c5f9ce625d1f35b978e19a9ac25a356050741f2 8c91b499c5c408c476d96e89cf73ae763903e0bb; do
+            echo "Deployment $deployment"
+            curl --fail --silent --show-error \
+              --header "Accept: application/vnd.github+json" \
+              --header "Authorization: Bearer $GH_TOKEN" \
+              --header "X-GitHub-Api-Version: 2022-11-28" \
+              "https://api.github.com/repos/AserAbbas/aserabbas.github.io/pages/deployments/$deployment"
+          done
