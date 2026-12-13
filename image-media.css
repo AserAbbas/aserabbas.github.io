@@ -173,3 +173,20 @@
 
 .hero-profile .hero-tagline em{font-weight:400;color:var(--copper-light)}
 @media(max-width:600px){.hero-profile .hero-tagline{font-size:clamp(2rem,8.7vw,2.5rem)}}
+
+/* Keep restored narrative and contributions readable within the existing layout. */
+.practice-narrative{max-width:960px;margin:0 0 38px;font-size:1rem;line-height:1.85}
+.practice-narrative p+p{margin-top:20px}
+.career-story h2{margin-bottom:30px}
+.career-story .prose{max-width:960px}
+.research-questions{border-top:1px solid var(--line);margin-top:40px;padding-top:28px}
+.research-questions h3{font-family:var(--serif);font-size:1.65rem;margin-bottom:20px;line-height:1.35}
+.research-questions ul{display:grid;grid-template-columns:1fr 1fr;gap:16px 48px;padding-left:22px;font-size:1rem;line-height:1.8;color:var(--muted)}
+.research-questions li{padding-left:4px}
+.contribution-block{border-top:1px solid var(--line);margin-top:28px;padding-top:2px}
+.contribution-block ul{padding-left:22px;font-size:1rem;line-height:1.8;color:var(--muted)}
+.contribution-block li{padding:6px 0 6px 4px}
+.contribution-block p{font-size:1rem;line-height:1.85}
+.teaching-copy>p+p,.software-inner>div>p+p{margin-top:20px}
+.inner-page .prose,.inner-page .project-bullets{font-size:1rem}
+@media(max-width:700px){.research-questions ul{grid-template-columns:1fr;gap:14px}.research-questions h3{font-size:1.5rem}.practice-narrative{margin-bottom:30px}}
