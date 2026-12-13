@@ -1,0 +1,39 @@
+name: Clear stale Pages deployment
+on:
+  push:
+    branches: [maintenance/clear-stale-pages-deployment]
+    paths: [.github/workflows/clear-stale-pages.yml]
+permissions:
+  pages: write
+jobs:
+  cancel-stale:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Cancel only the stale cancelled-workflow deployment
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          response=$(curl --silent --show-error --output "$RUNNER_TEMP/pages-cancel.json" --write-out '%{http_code}' \
+            --request POST \
+            --header "Accept: application/vnd.github+json" \
+            --header "Authorization: Bearer $GH_TOKEN" \
+            --header "X-GitHub-Api-Version: 2022-11-28" \
+            https://api.github.com/repos/AserAbbas/aserabbas.github.io/pages/deployments/9c5f9ce625d1f35b978e19a9ac25a356050741f2/cancel)
+          echo "Stale deployment cancellation HTTP status: $response"
+          if [ "$response" != 204 ] && [ "$response" != 404 ]; then
+            cat "$RUNNER_TEMP/pages-cancel.json"
+            exit 1
+          fi
+      - name: Report Pages and certificate status
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          curl --fail --silent --show-error \
+            --header "Accept: application/vnd.github+json" \
+            --header "Authorization: Bearer $GH_TOKEN" \
+            --header "X-GitHub-Api-Version: 2022-11-28" \
+            https://api.github.com/repos/AserAbbas/aserabbas.github.io/pages \
+            | jq '{status, cname, https_enforced, https_certificate}'
