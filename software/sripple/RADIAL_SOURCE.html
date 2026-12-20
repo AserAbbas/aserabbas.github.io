@@ -86,7 +86,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#inline-horizontal-excitation-in-sripple-050" class="md-skip">
+        <a href="#inline-horizontal-excitation-in-sripple-052" class="md-skip">
           Skip to content
         </a>
       
@@ -771,7 +771,7 @@
 
 
 
-<h1 id="inline-horizontal-excitation-in-sripple-050">Inline horizontal excitation in SRipple 0.5.0<a class="headerlink" href="#inline-horizontal-excitation-in-sripple-050" title="Permanent link">&para;</a></h1>
+<h1 id="inline-horizontal-excitation-in-sripple-052">Inline horizontal excitation in SRipple 0.5.2<a class="headerlink" href="#inline-horizontal-excitation-in-sripple-052" title="Permanent link">&para;</a></h1>
 <p>In <a href="examples/synthetic_simulation.ipynb">Synthetic Simulation</a>, set <code>SOURCE_DIRECTION = "radial"</code> and enable the radial displacement row. Run the notebook from the beginning after a source change. Vertical excitation remains the default.</p>
 <p>The positive force direction is <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow data-search-exclude=""><mo>&#x0002B;</mo><mi>x</mi></mrow><annotation encoding="text/plain">+x</annotation></semantics></math> along the array. Receiver <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow data-search-exclude=""><mi>x</mi></mrow><annotation encoding="text/plain">x</annotation></semantics></math> coordinates can lie on either side. A radial receiver measures displacement away from the source, so it uses opposite axes to the left and right. A vertical receiver measures motion in the depth direction. Positive pressure is compression. The synthetic solver preserves the polarity of each receiver. The unsigned-distance dispersion image first aligns the two sides and uses one channel per distinct distance. A transverse force is perpendicular to the array (<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow data-search-exclude=""><mo>&#x0002B;</mo><mi>y</mi></mrow><annotation encoding="text/plain">+y</annotation></semantics></math>).</p>
 <h2 id="python-example">Python example<a class="headerlink" href="#python-example" title="Permanent link">&para;</a></h2>
@@ -825,7 +825,7 @@
 <p>The numerical integration removes and restores the homogeneous SH response, static terms and leading large-wavenumber corrections. The solver checks spacing and range convergence separately. In the hydrophone response the pressure is evaluated immediately above the solid surface. The model assumes horizontal isotropic solid layers, optional inviscid water, nonzero source distance and positive material damping for full records. The point force and receivers must be on the solid surface.</p>
 <h2 id="attribution-and-checks">Attribution and checks<a class="headerlink" href="#attribution-and-checks" title="Permanent link">&para;</a></h2>
 <p><strong>Rayleigh waves on land</strong> · Cite <a href="https://arxiv.org/abs/2611.19591">Bhaumik and Cox (2026), Eqs. 7–8</a> for selecting the predominant Rayleigh mode from vertical surface motion under a vertical force.</p>
-<p><strong>Scholte waves under water</strong> · Cite <a href="https://doi.org/10.5281/zenodo.25410573"><strong>Abbas (2026), SRipple v0.5.0</strong></a>, for the coupled water–solid calculation and the choice of predominant mode for each sensor. This applies to both vertical and inline forces.</p>
+<p><strong>Scholte waves under water</strong> · Cite <a href="https://doi.org/10.5281/zenodo.25410572"><strong>Abbas (2026), SRipple v0.5.2</strong></a>, for the coupled water–solid calculation and the choice of predominant mode for each sensor. This applies to both vertical and inline forces.</p>
 <p><strong>Other sensors and forces</strong> · Cite SRipple for the extensions to radial motion, strain, pressure and inline excitation. <a href="https://doi.org/10.1029/2023GL105885">Lellouch et al. (2024), Eq. 1</a> describe directional factors for Rayleigh waves on land.</p>
 <p>The complete distribution includes <code>tests/test_radial.py</code>. It checks the dry and water-loaded half-space against the scalar Lamb solution, evaluates layered modal residues by state-space integration, and checks polarity, reciprocity, pressure, strain, gauge averaging, cache separation and archive reloads. These are numerical checks for the specified geometries. They do not establish the accuracy of an arbitrary field acquisition.</p>
 

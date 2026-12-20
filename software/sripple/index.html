@@ -737,17 +737,18 @@
 
 <h1 id="_1"><img alt="SRipple" src="docs/brand/sripple.svg" width="320" /><a class="headerlink" href="#_1" title="Permanent link">&para;</a></h1>
 <p>SRipple models seismic waves in horizontally layered elastic and viscoelastic media. Use the <strong>Synthetic Simulation</strong> notebook to define a soil profile, set the source and receiver positions, simulate waveforms, and inspect a dispersion image.</p>
+<p>Step 6 uses cylindrical steering by default. Set <code>IMAGE_STEERING = "plane"</code> to reproduce the earlier image. Choose <code>IMAGE_WEIGHTING = "sqrt"</code> to multiply each receiver by the square root of its horizontal distance from the source. The default <code>"none"</code> gives equal weights.</p>
 <p><a href="docs/Preview.html">Preview the simulation</a> · <a href="docs/index.html">Set up a model</a> · <a href="METHODS.html">Methods and references</a></p>
 <h2 id="install-and-run-the-notebook">Install and run the notebook<a class="headerlink" href="#install-and-run-the-notebook" title="Permanent link">&para;</a></h2>
-<p>Use an activated Python environment. Install the notebook dependencies along with SRipple.</p>
-<div class="highlight"><pre><span></span><code>python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span><span class="s2">"sripple[notebook]==0.5.0"</span>
+<p>Open a terminal in the folder where you want to work. Run these commands in the same Python environment.</p>
+<div class="highlight"><pre><span></span><code>pip<span class="w"> </span>install<span class="w"> </span>sripple
+sripple<span class="w"> </span>notebook
 </code></pre></div>
-<p><a href="examples/synthetic_simulation.ipynb" download>Download the example notebook</a> and save it in a writable folder. In that folder, start JupyterLab.</p>
-<div class="highlight"><pre><span></span><code>python<span class="w"> </span>-m<span class="w"> </span>jupyterlab<span class="w"> </span>synthetic_simulation.ipynb
-</code></pre></div>
-<p>Select the kernel for the environment where you installed SRipple. Choose <strong>Restart Kernel and Run All Cells</strong>. Check the soil profile, receiver geometry, and source spectrum before interpreting the records. To model a site on land, set <code>WATER_DEPTH_M = None</code> and leave the pressure receivers disabled.</p>
+<p>The first command installs SRipple, JupyterLab and the dependencies for plotting, theoretical modes and waveform export. The second saves a fresh copy of <code>synthetic_simulation.ipynb</code> in your folder and opens it in JupyterLab. If the name is taken, SRipple adds a number to the new copy. To resume your work, reopen the file you edited.</p>
+<p><strong>Upgrading from an earlier version?</strong> Run <code>pip install --upgrade sripple</code> first. Your saved notebooks keep their original settings and code. Run <code>sripple notebook</code> to get the matching example.</p>
+<p>To save a copy without launching JupyterLab, run <code>sripple notebook --copy-only</code>. To choose an existing folder, use <code>sripple notebook --directory "My project"</code>. If the command is unavailable, use <code>python -m pip install --upgrade sripple</code> and <code>python -m sripple notebook</code> with the same Python interpreter.</p>
+<p><a href="examples/synthetic_simulation.ipynb" download>Download the example notebook</a> if you prefer to open it manually. Select the kernel for the environment where you installed SRipple. Choose <strong>Restart Kernel and Run All Cells</strong>. Check the soil profile, receiver geometry, and source spectrum before interpreting the records. To model a site on land, set <code>WATER_DEPTH_M = None</code> and leave the pressure receivers disabled.</p>
 <h2 id="python-library">Python library<a class="headerlink" href="#python-library" title="Permanent link">&para;</a></h2>
-<p>For calculations without the notebook, install the base package with <code>python -m pip install sripple</code>. To add the optional waveform export dependencies, install <code>sripple[waveforms]</code>.</p>
 <ul>
 <li>Calculate phase velocity, spatial attenuation, and modal coefficients for Rayleigh, Scholte, and Love waves.</li>
 <li>Simulate vertical, radial, and transverse point forces on land or at the seabed.</li>
@@ -756,7 +757,7 @@
 </ul>
 <h2 id="citation-and-license">Citation and license<a class="headerlink" href="#citation-and-license" title="Permanent link">&para;</a></h2>
 <p>If you use SRipple in your research, teaching, or professional consulting, please cite the version you used.</p>
-<p>Abbas, A. (2026). <em>SRipple</em> (Version 0.5.0) [Computer software]. Zenodo. <a href="https://doi.org/10.5281/zenodo.25410573">https://doi.org/10.5281/zenodo.25410573</a></p>
+<p>Abbas, A. (2026). <em>SRipple</em> (Version 0.5.2) [Computer software]. Zenodo (all versions). <a href="https://doi.org/10.5281/zenodo.25410572">https://doi.org/10.5281/zenodo.25410572</a></p>
 <p>The first notebook cell lists technical references for each calculation. SRipple is distributed under the <a href="https://www.gnu.org/licenses/gpl-3.0.html">GNU General Public License, version 3 or later</a>.</p>
 <p><a href="https://github.com/AserAbbas/sripple">Source repository</a> · <a href="https://www.aserabbas.com/">Aser Abbas</a></p>
 
