@@ -59,7 +59,17 @@
 
     
     
-  </head>
+  <style>
+.md-typeset math{font-family:"Cambria Math","STIX Two Math","Latin Modern Math",math;font-size:1.1em}
+.md-typeset .sr-equation{display:flex;align-items:center;justify-content:safe center;
+  flex-wrap:wrap;gap:.9em .5em;overflow-x:auto;margin:1.25em 0;padding:.25em 0}
+.md-typeset .sr-equation math{flex:none;margin:0;font-size:1.17em}
+.md-typeset td math,.md-typeset td code{white-space:nowrap}
+.md-typeset math[display=inline]{vertical-align:baseline}
+@media(max-width:540px){.md-typeset .sr-equation math{font-size:1.02em}}
+@media(max-width:365px){.md-typeset .sr-equation math{font-size:.87em}}
+</style>
+</head>
   
   
     
@@ -453,6 +463,24 @@
         
       
       
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Source and receiver conventions
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
       <a href="SIMULATION_NOTES.html" class="md-nav__link md-nav__link--active">
         
   
@@ -469,6 +497,86 @@
   
 
       </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#vertical-point-force" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Vertical point force
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Vertical point force">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#motion-strain-and-pressure" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Motion, strain and pressure
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#near-field-terms" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Near-field terms
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#convergence-and-finite-gauges" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Convergence and finite gauges
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#source-spectrum-and-time-records" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Source spectrum and time records
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
       
     </li>
   
@@ -613,6 +721,75 @@
     
   
   
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#vertical-point-force" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Vertical point force
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Vertical point force">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#motion-strain-and-pressure" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Motion, strain and pressure
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#near-field-terms" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Near-field terms
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#convergence-and-finite-gauges" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Convergence and finite gauges
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#source-spectrum-and-time-records" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Source spectrum and time records
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
 </nav>
                   </div>
                 </div>
@@ -629,54 +806,59 @@
 
 
 <h1 id="surface-synthetic-records-conventions-and-checks">Surface synthetic records: conventions and checks<a class="headerlink" href="#surface-synthetic-records-conventions-and-checks" title="Permanent link">&para;</a></h1>
-<p>Choose a vertical force, a radial force along the line (+x), or a transverse force perpendicular to it (+y). An outward radial receiver is positive away from the source. See the <a href="../RADIAL_SOURCE.html">inline force example</a>. See <a href="LOVE_AND_TRANSVERSE.html">transverse records</a> for the +y convention.</p>
+<p>Choose a vertical force, a radial force along the array (<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow data-search-exclude=""><mo>&#x0002B;</mo><mi>x</mi></mrow><annotation encoding="text/plain">+x</annotation></semantics></math>), or a transverse force perpendicular to it (<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow data-search-exclude=""><mo>&#x0002B;</mo><mi>y</mi></mrow><annotation encoding="text/plain">+y</annotation></semantics></math>). A radial receiver measures positive motion away from the source. See the <a href="../RADIAL_SOURCE.html">inline force example</a> and <a href="LOVE_AND_TRANSVERSE.html">transverse records</a>.</p>
 <p>For the physical difference between an inline receiver and an inline force, see <a href="https://doi.org/10.1029/2023GL105885">Lellouch et al. (2024), Eq. 1</a>. Their modal expression concerns Rayleigh waves on land. Applying it alone would omit parts of the full point-force response.</p>
-<p>This section describes the retained vertical-point-force calculation.
-The source is a unit vertical point force at the seabed/free surface. The
-horizontal Fourier response solves displacement/traction continuity through
-isotropic solid layers with outgoing/decaying P and SV half-space waves. A
-bounded reflection recursion prevents growing exponentials in thick layers.
-Water loading is the same pressure-free, homogeneous inviscid-water boundary
-condition as the existing exact solver. A stable rationalization removes the
-high-wavenumber subtraction in the half-space impedance.</p>
-<p>With time dependence exp(-i omega t), surface Fourier responses are Gxz, Gzz
-and pressure Kw Gzz. Angular integration of an axisymmetric vertical force gives</p>
-<ul>
-<li>uz(r) = integral k Gzz(k) J0(kr) dk / (2 pi).</li>
-<li>ur(r) = integral i k Gxz(k) J1(kr) dk / (2 pi), positive outward.</li>
-<li>err(r) = d ur / dr, using J1'(x) = J0(x) - J1(x)/x.</li>
-<li>p(r) = integral k Kw(k) Gzz(k) J0(kr) dk / (2 pi).</li>
-</ul>
-<p>These are point-force Green responses; no source waveform or time derivative
-has been applied yet. Analytic near-field terms are subtracted and added back:
-Az=1/[2 mu (1-beta)], Ar=-beta Az, beta=(vs/vp)^2, with complex material speeds.
-The corresponding static radial/vertical transforms are Ar/(2 pi r) and
-Az/(2 pi r). Radial strain has static term -Ar/(2 pi r^2). A second radial
-high-k term is regularized with 1/(k^2+a^2) and transformed using K0/K1.
-Pressure's 1/k tail uses the exact transform pi/2 [H0(z)-Y0(z)] and a stable
-large-z expansion. Layer effects decay in the high-k limit; shallow/thin layers
-may still need long integration ranges and are subject to the work limit.</p>
-<p>Pole-region spacing, tail range and tail spacing are refined separately. Every
-requested component/observable must stabilize; units are never pooled into one
-scale. Each observable uses a small floor of 1e-6 times its own maximum to avoid
-division by exact nodes. A finite gauge is [ur(r+L/2)-ur(r-L/2)]/L, checked as
-that difference during refinement. Passing endpoint checks alone is insufficient
-near cancellation. The tolerance is a refinement criterion, not a rigorous
-absolute error bound. Selected tighter repeats are optional additional evidence.</p>
-<p>The sampled real force uses S(f)=integral F(t) exp(+i 2 pi f t) dt. DC and
-Nyquist are zero. Active positive bins are integrated; inactive bins remain
-zero. Velocity/acceleration multiply by (-i 2 pi f) or its square; strain rate
-uses the first derivative. Inverse FFT includes the continuous-transform 1/dt
-normalization. Source timing is already present in the complex spectrum and
-is not applied again. Force is normalized to the requested sampled peak in N
-following bandlimiting; the dashed requested curve can differ from the used
-curve. Exact used samples, not a callable name alone, define custom sources.</p>
-<p>Records are periodic in T. Hysteretic material damping, finite-band filtering
-and source truncation can produce pre-arrival/tail content. Increasing T and
-bandwidth, inspecting the actual source, and checking record stability remain
-necessary for a particular experiment. Version 0.1.15 adds transverse horizontal point forces and SH/Love modes as
-described in LOVE_AND_TRANSVERSE.md. Arbitrary buried sources and general
-source/receiver azimuths remain outside this release.</p>
+<h2 id="vertical-point-force">Vertical point force<a class="headerlink" href="#vertical-point-force" title="Permanent link">&para;</a></h2>
+<p>The source is a unit vertical point force at the ground surface or seabed. SRipple matches displacement and traction across horizontal interfaces. It admits outgoing or decaying P and SV waves in the half-space. The <a href="../METHODS.html#recursive-surface-impedance">reflection recursion</a> avoids growing exponentials in thick layers. A stable form of the half-space impedance avoids subtracting nearly equal terms at large wavenumbers. A water column adds the pressure response of a homogeneous inviscid fluid with a pressure-free upper surface.</p>
+<p>At angular frequency <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow data-search-exclude=""><mi>&#x003C9;</mi></mrow><annotation encoding="text/plain">ω</annotation></semantics></math>, the time factor is <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow data-search-exclude=""><msup><mi>e</mi><mrow><mo>&#x02212;</mo><mi>i</mi><mi>&#x003C9;</mi><mi>t</mi></mrow></msup></mrow><annotation encoding="text/plain">exp(−iωt)</annotation></semantics></math>. Let <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow data-search-exclude=""><mi>k</mi></mrow><annotation encoding="text/plain">k</annotation></semantics></math> denote horizontal wavenumber and <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow data-search-exclude=""><mi>r</mi></mrow><annotation encoding="text/plain">r</annotation></semantics></math> denote receiver offset. The horizontal and vertical Fourier responses are <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow data-search-exclude=""><msub><mi>G</mi><mrow><mi>x</mi><mi>z</mi></mrow></msub></mrow><annotation encoding="text/plain">G[xz]</annotation></semantics></math> and <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow data-search-exclude=""><msub><mi>G</mi><mrow><mi>z</mi><mi>z</mi></mrow></msub></mrow><annotation encoding="text/plain">G[zz]</annotation></semantics></math>. The water stiffness <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow data-search-exclude=""><msub><mi>K</mi><mi>w</mi></msub></mrow><annotation encoding="text/plain">K[w]</annotation></semantics></math> converts vertical motion to pressure. The formulas below omit the frequency argument for clarity.</p>
+<h3 id="motion-strain-and-pressure">Motion, strain and pressure<a class="headerlink" href="#motion-strain-and-pressure" title="Permanent link">&para;</a></h3>
+<p>For a vertical point force, integration over azimuth gives Bessel functions of the first kind, <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow data-search-exclude=""><msub><mi>J</mi><mn>0</mn></msub></mrow><annotation encoding="text/plain">J[0]</annotation></semantics></math> and <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow data-search-exclude=""><msub><mi>J</mi><mn>1</mn></msub></mrow><annotation encoding="text/plain">J[1]</annotation></semantics></math>. The vertical and outward radial displacement responses per unit force are</p>
+<div class="sr-equation" data-search-exclude><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>u</mi><mi>z</mi></msub><mo stretchy="false">&#x00028;</mo><mi>r</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn><mi>&#x003C0;</mi></mrow></mfrac><msubsup><mo>&#x0222B;</mo><mn>0</mn><mo>&#x0221E;</mo></msubsup><mi>k</mi><msub><mi>G</mi><mrow><mi>z</mi><mi>z</mi></mrow></msub><mo stretchy="false">&#x00028;</mo><mi>k</mi><mo stretchy="false">&#x00029;</mo><msub><mi>J</mi><mn>0</mn></msub><mo stretchy="false">&#x00028;</mo><mi>k</mi><mi>r</mi><mo stretchy="false">&#x00029;</mo><mspace width="0.167em" /><mi>d</mi><mi>k</mi><mo>&#x0002C;</mo></mrow></math></div>
+<div class="sr-equation" data-search-exclude><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>u</mi><mi>r</mi></msub><mo stretchy="false">&#x00028;</mo><mi>r</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mfrac><mrow><mi>i</mi></mrow><mrow><mn>2</mn><mi>&#x003C0;</mi></mrow></mfrac><msubsup><mo>&#x0222B;</mo><mn>0</mn><mo>&#x0221E;</mo></msubsup><mi>k</mi><msub><mi>G</mi><mrow><mi>x</mi><mi>z</mi></mrow></msub><mo stretchy="false">&#x00028;</mo><mi>k</mi><mo stretchy="false">&#x00029;</mo><msub><mi>J</mi><mn>1</mn></msub><mo stretchy="false">&#x00028;</mo><mi>k</mi><mi>r</mi><mo stretchy="false">&#x00029;</mo><mspace width="0.167em" /><mi>d</mi><mi>k</mi><mo>&#x0002E;</mo></mrow></math></div>
+<p>Point strain follows by differentiating the radial displacement. The derivative of the Bessel function is taken with respect to its argument <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow data-search-exclude=""><mi>x</mi></mrow><annotation encoding="text/plain">x</annotation></semantics></math>.</p>
+<div class="sr-equation" data-search-exclude><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>&#x003B5;</mi><mrow><mi>r</mi><mi>r</mi></mrow></msub><mo stretchy="false">&#x00028;</mo><mi>r</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mfrac><mrow><mi>d</mi><msub><mi>u</mi><mi>r</mi></msub></mrow><mrow><mi>d</mi><mi>r</mi></mrow></mfrac><mo>&#x0002C;</mo></mrow></math><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msubsup><mi>J</mi><mn>1</mn><mi>&#x02032;</mi></msubsup><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><msub><mi>J</mi><mn>0</mn></msub><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo stretchy="false">&#x00029;</mo><mo>&#x02212;</mo><mfrac><mrow><msub><mi>J</mi><mn>1</mn></msub><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo stretchy="false">&#x00029;</mo></mrow><mrow><mi>x</mi></mrow></mfrac><mo>&#x0002E;</mo></mrow></math></div>
+<p>For a hydrophone at the seabed, define <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow data-search-exclude=""><msub><mi>G</mi><mrow><mi>p</mi><mi>z</mi></mrow></msub><mo stretchy="false">&#x00028;</mo><mi>k</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><msub><mi>K</mi><mi>w</mi></msub><mo stretchy="false">&#x00028;</mo><mi>k</mi><mo stretchy="false">&#x00029;</mo><msub><mi>G</mi><mrow><mi>z</mi><mi>z</mi></mrow></msub><mo stretchy="false">&#x00028;</mo><mi>k</mi><mo stretchy="false">&#x00029;</mo></mrow><annotation encoding="text/plain">G[pz](k)=K[w](k)G[zz](k)</annotation></semantics></math>. The pressure response is</p>
+<div class="sr-equation" data-search-exclude><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>p</mi><mo stretchy="false">&#x00028;</mo><mi>r</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn><mi>&#x003C0;</mi></mrow></mfrac><msubsup><mo>&#x0222B;</mo><mn>0</mn><mo>&#x0221E;</mo></msubsup><mi>k</mi><msub><mi>G</mi><mrow><mi>p</mi><mi>z</mi></mrow></msub><mo stretchy="false">&#x00028;</mo><mi>k</mi><mo stretchy="false">&#x00029;</mo><msub><mi>J</mi><mn>0</mn></msub><mo stretchy="false">&#x00028;</mo><mi>k</mi><mi>r</mi><mo stretchy="false">&#x00029;</mo><mspace width="0.167em" /><mi>d</mi><mi>k</mi><mo>&#x0002E;</mo></mrow></math></div>
+<p>These are responses to unit loading. Source weighting and time derivatives enter later.</p>
+<h3 id="near-field-terms">Near-field terms<a class="headerlink" href="#near-field-terms" title="Permanent link">&para;</a></h3>
+<p>The solver subtracts known terms from the numerical integrand and adds their analytical transforms back to the record. For the top solid, let <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow data-search-exclude=""><msub><mi>V</mi><mi>S</mi></msub></mrow><annotation encoding="text/plain">V[S]</annotation></semantics></math> and <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow data-search-exclude=""><msub><mi>V</mi><mi>P</mi></msub></mrow><annotation encoding="text/plain">V[P]</annotation></semantics></math> be the complex wave speeds and <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow data-search-exclude=""><mi>&#x003BC;</mi></mrow><annotation encoding="text/plain">μ</annotation></semantics></math> the complex shear modulus. Define</p>
+<div class="sr-equation" data-search-exclude><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>&#x003B2;</mi><mo>&#x0003D;</mo><msup><mrow><mo stretchy="true" fence="true" form="prefix">&#x00028;</mo><mfrac><mrow><msub><mi>V</mi><mi>S</mi></msub></mrow><mrow><msub><mi>V</mi><mi>P</mi></msub></mrow></mfrac><mo stretchy="true" fence="true" form="postfix">&#x00029;</mo></mrow><mn>2</mn></msup><mo>&#x0002C;</mo></mrow></math><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>A</mi><mi>z</mi></msub><mo>&#x0003D;</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn><mi>&#x003BC;</mi><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x02212;</mo><mi>&#x003B2;</mi><mo stretchy="false">&#x00029;</mo></mrow></mfrac><mo>&#x0002C;</mo></mrow></math><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>A</mi><mi>r</mi></msub><mo>&#x0003D;</mo><mo>&#x02212;</mo><mi>&#x003B2;</mi><msub><mi>A</mi><mi>z</mi></msub><mo>&#x0002E;</mo></mrow></math></div>
+<table>
+<thead>
+<tr>
+<th>Response</th>
+<th>Static contribution</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Vertical displacement</td>
+<td><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow data-search-exclude=""><msub><mi>A</mi><mi>z</mi></msub><mo>&#x0002F;</mo><mo stretchy="false">&#x00028;</mo><mn>2</mn><mi>&#x003C0;</mi><mi>r</mi><mo stretchy="false">&#x00029;</mo></mrow><annotation encoding="text/plain">A[z]/(2πr)</annotation></semantics></math></td>
+</tr>
+<tr>
+<td>Radial displacement</td>
+<td><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow data-search-exclude=""><msub><mi>A</mi><mi>r</mi></msub><mo>&#x0002F;</mo><mo stretchy="false">&#x00028;</mo><mn>2</mn><mi>&#x003C0;</mi><mi>r</mi><mo stretchy="false">&#x00029;</mo></mrow><annotation encoding="text/plain">A[r]/(2πr)</annotation></semantics></math></td>
+</tr>
+<tr>
+<td>Radial strain</td>
+<td><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow data-search-exclude=""><mo>&#x02212;</mo><msub><mi>A</mi><mi>r</mi></msub><mo>&#x0002F;</mo><mo stretchy="false">&#x00028;</mo><mn>2</mn><mi>&#x003C0;</mi><msup><mi>r</mi><mn>2</mn></msup><mo stretchy="false">&#x00029;</mo></mrow><annotation encoding="text/plain">−A[r]/(2πr²)</annotation></semantics></math></td>
+</tr>
+</tbody>
+</table>
+<p>A second radial term uses the factor <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow data-search-exclude=""><mn>1</mn><mo>&#x0002F;</mo><mo stretchy="false">&#x00028;</mo><msup><mi>k</mi><mn>2</mn></msup><mo>&#x0002B;</mo><msup><mi>a</mi><mn>2</mn></msup><mo stretchy="false">&#x00029;</mo></mrow><annotation encoding="text/plain">1/(k²+a²)</annotation></semantics></math>, where <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow data-search-exclude=""><mi>a</mi></mrow><annotation encoding="text/plain">a</annotation></semantics></math> sets the wavenumber scale for the subtraction. Its transform uses the modified Bessel functions <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow data-search-exclude=""><msub><mi>K</mi><mn>0</mn></msub></mrow><annotation encoding="text/plain">K[0]</annotation></semantics></math> and <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow data-search-exclude=""><msub><mi>K</mi><mn>1</mn></msub></mrow><annotation encoding="text/plain">K[1]</annotation></semantics></math>. The pressure response has a <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow data-search-exclude=""><mn>1</mn><mo>&#x0002F;</mo><mi>k</mi></mrow><annotation encoding="text/plain">1/k</annotation></semantics></math> tail. For <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow data-search-exclude=""><mi>z</mi><mo>&#x0003D;</mo><mi>a</mi><mi>r</mi></mrow><annotation encoding="text/plain">z=ar</annotation></semantics></math>, the corresponding transform is</p>
+<div class="sr-equation" data-search-exclude><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msubsup><mo>&#x0222B;</mo><mn>0</mn><mo>&#x0221E;</mo></msubsup><mfrac><mrow><msub><mi>J</mi><mn>0</mn></msub><mo stretchy="false">&#x00028;</mo><mi>u</mi><mo stretchy="false">&#x00029;</mo></mrow><mrow><mi>u</mi><mo>&#x0002B;</mo><mi>z</mi></mrow></mfrac><mspace width="0.167em" /><mi>d</mi><mi>u</mi></mrow></math><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mo>&#x0003D;</mo><mfrac><mrow><mi>&#x003C0;</mi></mrow><mrow><mn>2</mn></mrow></mfrac><mrow><mo stretchy="true" fence="true" form="prefix">[</mo><msub><mi>&#x1D407;</mi><mn>0</mn></msub><mo stretchy="false">&#x00028;</mo><mi>z</mi><mo stretchy="false">&#x00029;</mo><mo>&#x02212;</mo><msub><mi>Y</mi><mn>0</mn></msub><mo stretchy="false">&#x00028;</mo><mi>z</mi><mo stretchy="false">&#x00029;</mo><mo stretchy="true" fence="true" form="postfix">]</mo></mrow><mo>&#x0002E;</mo></mrow></math></div>
+<p>Here <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow data-search-exclude=""><msub><mi>&#x1D407;</mi><mn>0</mn></msub></mrow><annotation encoding="text/plain">𝐇[0]</annotation></semantics></math> is the Struve function and <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow data-search-exclude=""><msub><mi>Y</mi><mn>0</mn></msub></mrow><annotation encoding="text/plain">Y[0]</annotation></semantics></math> is the Bessel function of the second kind. The calculation uses a stable expansion for large <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow data-search-exclude=""><mi>z</mi></mrow><annotation encoding="text/plain">z</annotation></semantics></math>. Thin or shallow layers may require a long integration range even after these corrections.</p>
+<h2 id="convergence-and-finite-gauges">Convergence and finite gauges<a class="headerlink" href="#convergence-and-finite-gauges" title="Permanent link">&para;</a></h2>
+<p>The solver refines the spacing near poles, the upper integration limit and the spacing in the tail separately. Every requested component or measurement must stabilize. Each uses its own scale. The default floor is <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow data-search-exclude=""><msup><mn>10</mn><mrow><mo>&#x02212;</mo><mn>6</mn></mrow></msup></mrow><annotation encoding="text/plain">10⁻⁶</annotation></semantics></math> times the largest magnitude of that measurement, which prevents division by zero at a node.</p>
+<p>For a gauge of length <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow data-search-exclude=""><mi>L</mi></mrow><annotation encoding="text/plain">L</annotation></semantics></math> centred at <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow data-search-exclude=""><mi>r</mi><mo>&#x0003E;</mo><mi>L</mi><mo>&#x0002F;</mo><mn>2</mn></mrow><annotation encoding="text/plain">r&gt;L/2</annotation></semantics></math>, the average strain is</p>
+<div class="sr-equation" data-search-exclude><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mover><mrow><mi>&#x003B5;</mi></mrow><mo stretchy="true">&#x000AF;</mo></mover><mrow><mi>r</mi><mi>r</mi></mrow></msub><mo stretchy="false">&#x00028;</mo><mi>r</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mfrac><mrow><msub><mi>u</mi><mi>r</mi></msub><mo stretchy="false">&#x00028;</mo><mi>r</mi><mo>&#x0002B;</mo><mi>L</mi><mo>&#x0002F;</mo><mn>2</mn><mo stretchy="false">&#x00029;</mo><mo>&#x02212;</mo><msub><mi>u</mi><mi>r</mi></msub><mo stretchy="false">&#x00028;</mo><mi>r</mi><mo>&#x02212;</mo><mi>L</mi><mo>&#x0002F;</mo><mn>2</mn><mo stretchy="false">&#x00029;</mo></mrow><mrow><mi>L</mi></mrow></mfrac><mo>&#x0002E;</mo></mrow></math></div>
+<p>SRipple checks the difference during refinement. When the two endpoint motions nearly cancel, each can appear converged while their difference is still inaccurate. The tolerance measures the change under refinement. A tighter repeat provides an additional check on accuracy.</p>
+<h2 id="source-spectrum-and-time-records">Source spectrum and time records<a class="headerlink" href="#source-spectrum-and-time-records" title="Permanent link">&para;</a></h2>
+<p>For the real force <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow data-search-exclude=""><mi>F</mi><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo></mrow><annotation encoding="text/plain">F(t)</annotation></semantics></math>, SRipple uses the Fourier convention</p>
+<div class="sr-equation" data-search-exclude><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>S</mi><mo stretchy="false">&#x00028;</mo><mi>f</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><msubsup><mo>&#x0222B;</mo><mrow><mo>&#x02212;</mo><mo>&#x0221E;</mo></mrow><mrow><mo>&#x0221E;</mo></mrow></msubsup><mi>F</mi><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo><msup><mi>e</mi><mrow><mi>i</mi><mn>2</mn><mi>&#x003C0;</mi><mi>f</mi><mi>t</mi></mrow></msup><mspace width="0.167em" /><mi>d</mi><mi>t</mi><mo>&#x0002E;</mo></mrow></math></div>
+<p>The zero-frequency and Nyquist bins are zero. SRipple integrates the active positive frequencies and leaves inactive bins at zero. With <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow data-search-exclude=""><mi>&#x003C9;</mi><mo>&#x0003D;</mo><mn>2</mn><mi>&#x003C0;</mi><mi>f</mi></mrow><annotation encoding="text/plain">ω=2πf</annotation></semantics></math>, the multiplier is <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow data-search-exclude=""><mo>&#x02212;</mo><mi>i</mi><mi>&#x003C9;</mi></mrow><annotation encoding="text/plain">−iω</annotation></semantics></math> for velocity or strain rate and <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow data-search-exclude=""><mo stretchy="false">&#x00028;</mo><mo>&#x02212;</mo><mi>i</mi><mi>&#x003C9;</mi><msup><mo stretchy="false">&#x00029;</mo><mn>2</mn></msup></mrow><annotation encoding="text/plain">(−iω)²</annotation></semantics></math> for acceleration. The inverse FFT includes the continuous-transform normalization <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow data-search-exclude=""><mn>1</mn><mo>&#x0002F;</mo><mi>&#x00394;</mi><mi>t</mi></mrow><annotation encoding="text/plain">1/Δt</annotation></semantics></math>, where <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow data-search-exclude=""><mi>&#x00394;</mi><mi>t</mi></mrow><annotation encoding="text/plain">Δt</annotation></semantics></math> is the sample interval.</p>
+<p>The complex spectrum already includes source timing. After band limiting, the sampled force is normalized to the requested peak in newtons. Compare the dashed requested pulse with the pulse used in the calculation. For custom sources, retain the actual samples for reproducibility.</p>
+<p>The record repeats after its duration <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow data-search-exclude=""><mi>T</mi></mrow><annotation encoding="text/plain">T</annotation></semantics></math>. Hysteretic damping, finite bandwidth and source truncation can introduce motion before the expected arrival or near the end of the record. Increase <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow data-search-exclude=""><mi>T</mi></mrow><annotation encoding="text/plain">T</annotation></semantics></math> and the bandwidth separately, inspect the source and check whether the arrivals remain stable. These checks also apply to <a href="LOVE_AND_TRANSVERSE.html">transverse sources</a>. SRipple 0.5.0 supports surface acquisition with the force directions described above.</p>
 
 
 

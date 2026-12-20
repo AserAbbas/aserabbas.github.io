@@ -59,7 +59,17 @@
 
     
     
-  </head>
+  <style>
+.md-typeset math{font-family:"Cambria Math","STIX Two Math","Latin Modern Math",math;font-size:1.1em}
+.md-typeset .sr-equation{display:flex;align-items:center;justify-content:safe center;
+  flex-wrap:wrap;gap:.9em .5em;overflow-x:auto;margin:1.25em 0;padding:.25em 0}
+.md-typeset .sr-equation math{flex:none;margin:0;font-size:1.17em}
+.md-typeset td math,.md-typeset td code{white-space:nowrap}
+.md-typeset math[display=inline]{vertical-align:baseline}
+@media(max-width:540px){.md-typeset .sr-equation math{font-size:1.02em}}
+@media(max-width:365px){.md-typeset .sr-equation math{font-size:.87em}}
+</style>
+</head>
   
   
     
@@ -860,53 +870,48 @@ to add layers; <code>LAYERS=[]</code> means a homogeneous half-space.</p>
 </thead>
 <tbody>
 <tr>
-<td>thickness</td>
-<td>Finite layer thickness; omit for half-space</td>
+<td><code>thickness</code></td>
+<td>Finite layer thickness. Omit for a half-space.</td>
 <td>m, positive</td>
 </tr>
 <tr>
-<td>vs, vp</td>
-<td>S/P wave speeds</td>
-<td>m/s; positive, Vp &gt; sqrt(4/3) Vs</td>
+<td><code>vs</code>, <code>vp</code></td>
+<td>S- and P-wave speeds</td>
+<td>m/s, <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow data-search-exclude=""><msub><mi>V</mi><mi>P</mi></msub><mo>&#x0003E;</mo><msqrt><mrow><mn>4</mn><mo>&#x0002F;</mo><mn>3</mn></mrow></msqrt><mspace width="0.167em" /><msub><mi>V</mi><mi>S</mi></msub><mo>&#x0003E;</mo><mn>0</mn></mrow><annotation encoding="text/plain">V[P]&gt;√(4/3)V[S]&gt;0</annotation></semantics></math></td>
 </tr>
 <tr>
-<td>density</td>
-<td>Mass density rho</td>
-<td>kg/m^3, positive</td>
+<td><code>density</code></td>
+<td>Mass density <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow data-search-exclude=""><mi>&#x003C1;</mi></mrow><annotation encoding="text/plain">ρ</annotation></semantics></math></td>
+<td>kg/m³, positive</td>
 </tr>
 <tr>
-<td>ds, dp</td>
-<td>S/P material damping ratios</td>
-<td>Dimensionless; .02 = 2%</td>
+<td><code>ds</code>, <code>dp</code></td>
+<td>S- and P-wave damping ratios</td>
+<td>Dimensionless. Enter 0.02 for 2%.</td>
 </tr>
 <tr>
-<td>water_depth_m</td>
-<td>Water depth above seabed</td>
-<td>m, positive; None removes water</td>
+<td><code>water_depth_m</code></td>
+<td>Water depth above the seabed</td>
+<td>m, positive. <code>None</code> removes water.</td>
 </tr>
 <tr>
-<td>damping_mode</td>
+<td><code>damping_mode</code></td>
 <td>Damping selection</td>
-<td>per_material, uniform, elastic</td>
+<td><code>per_material</code>, <code>uniform</code>, <code>elastic</code></td>
 </tr>
 <tr>
-<td>uniform_damping</td>
-<td>Dp = Ds in uniform mode</td>
+<td><code>uniform_damping</code></td>
+<td>Common ratio <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow data-search-exclude=""><msub><mi>D</mi><mi>P</mi></msub><mo>&#x0003D;</mo><msub><mi>D</mi><mi>S</mi></msub></mrow><annotation encoding="text/plain">D[P]=D[S]</annotation></semantics></math> in uniform mode</td>
 <td>Dimensionless</td>
 </tr>
 </tbody>
 </table>
-<p>Explicit dp/ds must lie in [0, .5) and satisfy
-Dp &gt;= (4/3)<em>(Vs/Vp)^2</em>Ds for nonnegative bulk-modulus loss. Incompatible inputs
-raise a clear error. Material constructors use a single supplied ratio for both wave types.
-Synthetic simulation requires positive damping in every solid.
-Use uniform damping to override the layer values. Elastic materials are unsuitable for synthetic integration.
-The four/five-panel preview shows damping in percent, while inputs are ratios.
-Depth z=0 is seabed/free surface, positive downward; water lies above it.</p>
+<p>Enter each damping ratio in the range <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow data-search-exclude=""><mn>0</mn><mo>&#x02264;</mo><mi>D</mi><mo>&#x0003C;</mo><mn>0.5</mn></mrow><annotation encoding="text/plain">0≤D&lt;0.5</annotation></semantics></math>. For hysteretic and Kelvin–Voigt damping, nonnegative bulk-modulus loss requires</p>
+<div class="sr-equation" data-search-exclude><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>D</mi><mi>P</mi></msub><mo>&#x02265;</mo><mfrac><mrow><mn>4</mn></mrow><mrow><mn>3</mn></mrow></mfrac><msup><mrow><mo stretchy="true" fence="true" form="prefix">&#x00028;</mo><mfrac><mrow><msub><mi>V</mi><mi>S</mi></msub></mrow><mrow><msub><mi>V</mi><mi>P</mi></msub></mrow></mfrac><mo stretchy="true" fence="true" form="postfix">&#x00029;</mo></mrow><mn>2</mn></msup><msub><mi>D</mi><mi>S</mi></msub><mo>&#x0002E;</mo></mrow></math></div>
+<p>For Kjartansson damping, the program checks the complex moduli at each frequency. See <a href="../DAMPING_MODELS.html#physical-checks">material damping</a>. A single supplied material ratio applies to both wave types. Uniform damping overrides layer values. Synthetic time records require positive damping in every solid.</p>
+<p>The profile preview shows damping as a percentage. Depth <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow data-search-exclude=""><mi>z</mi><mo>&#x0003D;</mo><mn>0</mn></mrow><annotation encoding="text/plain">z=0</annotation></semantics></math> is the seabed or ground surface. Depth increases downward, with any water above the solid.</p>
 <h2 id="sensors-and-geometry">Sensors and geometry<a class="headerlink" href="#sensors-and-geometry" title="Permanent link">&para;</a></h2>
-<p>P-SV modal keys: <code>uz</code> vertical displacement, <code>ux</code> radial horizontal displacement,
-<code>p</code> seabed water pressure, <code>exx</code> inline strain dux/dx (DAS). Pressure needs water.
-Love uses <code>ut</code>, transverse displacement.</p>
+<p>For P–SV motion, <code>uz</code> gives vertical displacement, <code>ux</code> radial displacement, <code>p</code> seabed pressure and <code>exx</code> inline strain. Pressure requires water. Along a fixed horizontal axis, point strain is <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow data-search-exclude=""><msub><mi>&#x003B5;</mi><mrow><mi>x</mi><mi>x</mi></mrow></msub><mo>&#x0003D;</mo><mo>&#x02202;</mo><msub><mi>u</mi><mi>x</mi></msub><mo>&#x0002F;</mo><mo>&#x02202;</mo><mi>x</mi></mrow><annotation encoding="text/plain">ε[xx]=∂u[x]/∂x</annotation></semantics></math>. For Love waves, <code>ut</code> gives transverse displacement.</p>
 <p>Simulation groups contain <code>label</code>, <code>type</code>, <code>x_m</code> and optional <code>gauge_length_m</code>.
 Add dictionaries for more groups/types.</p>
 <table>
@@ -918,39 +923,37 @@ Add dictionaries for more groups/types.</p>
 </thead>
 <tbody>
 <tr>
-<td>vertical_displacement, radial_displacement, transverse_displacement</td>
+<td><code>vertical_displacement</code>, <code>radial_displacement</code>, <code>transverse_displacement</code></td>
 <td>m</td>
 </tr>
 <tr>
-<td>vertical_velocity, radial_velocity, transverse_velocity</td>
+<td><code>vertical_velocity</code>, <code>radial_velocity</code>, <code>transverse_velocity</code></td>
 <td>m/s</td>
 </tr>
 <tr>
-<td>vertical_acceleration, radial_acceleration, transverse_acceleration</td>
-<td>m/s^2</td>
+<td><code>vertical_acceleration</code>, <code>radial_acceleration</code>, <code>transverse_acceleration</code></td>
+<td>m/s²</td>
 </tr>
 <tr>
-<td>inline_strain</td>
+<td><code>inline_strain</code></td>
 <td>dimensionless</td>
 </tr>
 <tr>
-<td>strain_rate</td>
-<td>1/s</td>
+<td><code>strain_rate</code></td>
+<td>s⁻¹</td>
 </tr>
 <tr>
-<td>pressure</td>
+<td><code>pressure</code></td>
 <td>Pa</td>
 </tr>
 </tbody>
 </table>
-<p>All sources/receivers lie at the seabed/free surface. A transverse force acts in
-+y, perpendicular to the x line, and uses transverse sensors with +y positive
-on both sides. Both vertical and radial (+x) forces use the other sensor types. A radial receiver is positive outward
-on either side. Arbitrary azimuths and buried sources/receivers are not supported.</p>
-<p><code>x_m</code> is signed position, with r=abs(x_m-source_x_m). Receivers/gauges cannot
-touch the point source. None means point strain. A modal gauge applies
-abs(sin(kL/2)/(kL/2)); a synthetic gauge uses
-[ux(r+L/2)-ux(r-L/2)]/L and checks convergence of that difference directly.</p>
+<p>All sources and receivers are at the seabed or ground surface. A transverse force acts in the <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow data-search-exclude=""><mo>&#x0002B;</mo><mi>y</mi></mrow><annotation encoding="text/plain">+y</annotation></semantics></math> direction, perpendicular to the array. Its sensors measure positive motion along <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow data-search-exclude=""><mo>&#x0002B;</mo><mi>y</mi></mrow><annotation encoding="text/plain">+y</annotation></semantics></math> on both sides. A vertical force or inline force along <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow data-search-exclude=""><mo>&#x0002B;</mo><mi>x</mi></mrow><annotation encoding="text/plain">+x</annotation></semantics></math> uses the other sensor types. Radial motion is positive away from the source.</p>
+<p>Let <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow data-search-exclude=""><mi>x</mi></mrow><annotation encoding="text/plain">x</annotation></semantics></math> be the signed position in <code>x_m</code> and <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow data-search-exclude=""><msub><mi>x</mi><mi>s</mi></msub></mrow><annotation encoding="text/plain">x[s]</annotation></semantics></math> the source position. The receiver offset is <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow data-search-exclude=""><mi>r</mi><mo>&#x0003D;</mo><mo>&#x0007C;</mo><mi>x</mi><mo>&#x02212;</mo><msub><mi>x</mi><mi>s</mi></msub><mo>&#x0007C;</mo></mrow><annotation encoding="text/plain">r=|x−x[s]|</annotation></semantics></math>. A receiver or gauge must stay clear of the source. Set <code>gauge_length_m</code> to <code>None</code> for point strain.</p>
+<p>For a gauge of length <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow data-search-exclude=""><mi>L</mi></mrow><annotation encoding="text/plain">L</annotation></semantics></math> and a mode with wavenumber <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow data-search-exclude=""><mi>k</mi></mrow><annotation encoding="text/plain">k</annotation></semantics></math>, the modal strain coefficient is multiplied by</p>
+<div class="sr-equation" data-search-exclude><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mo stretchy="true" fence="true" form="prefix">&#x0007C;</mo><mfrac><mrow><mi>sin</mi><mo stretchy="false">&#x00028;</mo><mi>k</mi><mi>L</mi><mo>&#x0002F;</mo><mn>2</mn><mo stretchy="false">&#x00029;</mo></mrow><mrow><mi>k</mi><mi>L</mi><mo>&#x0002F;</mo><mn>2</mn></mrow></mfrac><mo stretchy="true" fence="true" form="postfix">&#x0007C;</mo></mrow><mo>&#x0002E;</mo></mrow></math></div>
+<p>For a synthetic record, SRipple evaluates the outward displacement <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow data-search-exclude=""><msub><mi>u</mi><mi>r</mi></msub></mrow><annotation encoding="text/plain">u[r]</annotation></semantics></math> at both ends and checks convergence of the average strain directly.</p>
+<div class="sr-equation" data-search-exclude><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mover><mrow><mi>&#x003B5;</mi></mrow><mo stretchy="true">&#x000AF;</mo></mover><mrow><mi>r</mi><mi>r</mi></mrow></msub><mo stretchy="false">&#x00028;</mo><mi>r</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mfrac><mrow><msub><mi>u</mi><mi>r</mi></msub><mo stretchy="false">&#x00028;</mo><mi>r</mi><mo>&#x0002B;</mo><mi>L</mi><mo>&#x0002F;</mo><mn>2</mn><mo stretchy="false">&#x00029;</mo><mo>&#x02212;</mo><msub><mi>u</mi><mi>r</mi></msub><mo stretchy="false">&#x00028;</mo><mi>r</mi><mo>&#x02212;</mo><mi>L</mi><mo>&#x0002F;</mo><mn>2</mn><mo stretchy="false">&#x00029;</mo></mrow><mrow><mi>L</mi></mrow></mfrac></mrow></math></div>
 <h2 id="source-functions-and-time-records">Source functions and time records<a class="headerlink" href="#source-functions-and-time-records" title="Permanent link">&para;</a></h2>
 <p><code>pm.prepare_source</code> offers Ricker, Hann-windowed sine burst, periodic sinusoid,
 first derivative Gaussian, Hann-windowed linear chirp, Ormsby and custom.
@@ -958,15 +961,8 @@ Its help explains which parameters each waveform uses.</p>
 <p>A custom callable receives a 1D seconds array and returns one finite real,
 dimensionless value per sample. <code>peak_force</code> sets the amplitude after DC removal,
 bandlimiting and weak-bin removal. Inspect both requested and used previews.</p>
-<p>T/dt must be an even integer. Nyquist=1/(2 dt); the simulation band must lie below
-it. A sinusoid must fit an integer number of cycles in T. Every Fourier record
-repeats after T, even for a pulse. Increase T and inspect late arrivals to assess
-wraparound; do not add a second time delay during synthesis.</p>
-<p><code>sim.run_simulation</code> solves only excited frequencies and shares responses across
-groups. Velocity/strain rate and acceleration multiply spectra by (-i omega)
-and (-i omega)^2. Compatible source shapes, amplitudes and derivatives can reuse
-<code>sim.ResponseCache</code>. Returned <code>transfer</code> is a unit-force base component;
-<code>spectra</code> and <code>traces</code> include the source and chosen derivative.</p>
+<p>For record length <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow data-search-exclude=""><mi>T</mi></mrow><annotation encoding="text/plain">T</annotation></semantics></math> and sample interval <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow data-search-exclude=""><mi>&#x00394;</mi><mi>t</mi></mrow><annotation encoding="text/plain">Δt</annotation></semantics></math>, the sample count <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow data-search-exclude=""><mi>N</mi><mo>&#x0003D;</mo><mi>T</mi><mo>&#x0002F;</mo><mi>&#x00394;</mi><mi>t</mi></mrow><annotation encoding="text/plain">N=T/Δt</annotation></semantics></math> must be an even integer. Keep the simulation band below the Nyquist frequency <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow data-search-exclude=""><msub><mi>f</mi><mi>N</mi></msub><mo>&#x0003D;</mo><mn>1</mn><mo>&#x0002F;</mo><mo stretchy="false">&#x00028;</mo><mn>2</mn><mi>&#x00394;</mi><mi>t</mi><mo stretchy="false">&#x00029;</mo></mrow><annotation encoding="text/plain">f[N]=1/(2Δt)</annotation></semantics></math>. A sinusoid must complete an integer number of cycles in <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow data-search-exclude=""><mi>T</mi></mrow><annotation encoding="text/plain">T</annotation></semantics></math>. Even a pulse repeats after <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow data-search-exclude=""><mi>T</mi></mrow><annotation encoding="text/plain">T</annotation></semantics></math> in the Fourier record. Increase <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow data-search-exclude=""><mi>T</mi></mrow><annotation encoding="text/plain">T</annotation></semantics></math> and inspect late arrivals to check for wraparound. Source timing is already included in the spectrum.</p>
+<p><code>sim.run_simulation</code> solves only excited frequencies and shares responses across groups. At angular frequency <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow data-search-exclude=""><mi>&#x003C9;</mi></mrow><annotation encoding="text/plain">ω</annotation></semantics></math>, the spectral multiplier is <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow data-search-exclude=""><mo>&#x02212;</mo><mi>i</mi><mi>&#x003C9;</mi></mrow><annotation encoding="text/plain">−iω</annotation></semantics></math> for velocity and strain rate and <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow data-search-exclude=""><mo stretchy="false">&#x00028;</mo><mo>&#x02212;</mo><mi>i</mi><mi>&#x003C9;</mi><msup><mo stretchy="false">&#x00029;</mo><mn>2</mn></msup></mrow><annotation encoding="text/plain">(−iω)²</annotation></semantics></math> for acceleration. Compatible source shapes, amplitudes and derivatives can reuse <code>sim.ResponseCache</code>. The returned <code>transfer</code> is the unit-force response. Both <code>spectra</code> and <code>traces</code> include the source and chosen derivative.</p>
 <p>Synthetic integration requires positive P-wave and S-wave damping in every solid. Specify the ratios for each material or set one uniform ratio in Step 1.</p>
 <h2 id="display-and-exports">Display and exports<a class="headerlink" href="#display-and-exports" title="Permanent link">&para;</a></h2>
 <p>Use Steps 5 and 6 to change the record and dispersion displays after the response is calculated.</p>
@@ -977,14 +973,12 @@ spacing limits the displayed frequency band. <code>min_aperture_wavelengths=1.0<
 picks with less than one wavelength across the array; trial-grid boundary maxima
 are also hidden. Zero disables just the aperture screen. This heuristic is not
 a confidence interval. Raw power/picks, screened picks and the mask are saved.
-With one to two wavelengths across the aperture, the array wavenumber resolution
-(about 2*pi/L) is comparable to the wavenumber itself, so displayed maxima can
-still be biased; use 2 or more when markers will be read as dispersion picks.</p>
+For an array of length <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow data-search-exclude=""><mi>A</mi></mrow><annotation encoding="text/plain">A</annotation></semantics></math>, the approximate wavenumber resolution is <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow data-search-exclude=""><mi>&#x00394;</mi><mi>k</mi><mo>&#x02248;</mo><mn>2</mn><mi>&#x003C0;</mi><mo>&#x0002F;</mo><mi>A</mi></mrow><annotation encoding="text/plain">Δk≈2π/A</annotation></semantics></math>. When the array spans only one or two wavelengths, this is comparable to the wavenumber itself. Peaks can be biased. Use at least two wavelengths across the array when reading markers as dispersion picks.</p>
 <p>Exports include executed model/source/sensor settings, units and numerical
 diagnostics. Open NPZ files with <code>np.load(path, allow_pickle=False)</code>. Numeric
 archives are reloaded and checked. Hiding tables changes no calculations/exports.</p>
 <h2 id="waveform-files">Waveform files<a class="headerlink" href="#waveform-files" title="Permanent link">&para;</a></h2>
-<p>Section 7 of synthetic_simulation.ipynb accepts WAVEFORM_FORMATS and WAVEFORM_GROUPS. See <a href="../WAVEFORM_EXPORT.html">waveform export</a> or use help(pm.export_waveforms) for existing simulations.</p>
+<p>Section 7 of <code>synthetic_simulation.ipynb</code> accepts <code>WAVEFORM_FORMATS</code> and <code>WAVEFORM_GROUPS</code>. See <a href="../WAVEFORM_EXPORT.html">waveform export</a> or use <code>help(pm.export_waveforms)</code> for existing simulations.</p>
 
 
 
