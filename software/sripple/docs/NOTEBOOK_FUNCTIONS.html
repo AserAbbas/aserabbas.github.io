@@ -1,0 +1,1050 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Simulate seismic wave propagation on land and at the seabed.">
+      
+      
+        <meta name="author" content="Aser Abbas">
+      
+      
+      
+        <link rel="prev" href="index.html">
+      
+      
+        <link rel="next" href="../WAVEFORM_EXPORT.html">
+      
+      
+        
+      
+      
+      <link rel="icon" href="brand/sripple-icon.svg">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>Notebook controls - SRipple</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="blue-grey" data-md-color-accent="teal">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#synthetic-simulation-controls" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../index.html" title="SRipple" class="md-header__button md-logo" aria-label="SRipple" data-md-component="logo">
+      
+  <img src="brand/sripple-icon.svg" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            SRipple
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Notebook controls
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/AserAbbas/SRipple" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../index.html" title="SRipple" class="md-nav__button md-logo" aria-label="SRipple" data-md-component="logo">
+      
+  <img src="brand/sripple-icon.svg" alt="logo">
+
+    </a>
+    SRipple
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/AserAbbas/SRipple" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting started
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Synthetic Simulation
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Synthetic Simulation
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Set up a model
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Notebook controls
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="NOTEBOOK_FUNCTIONS.html" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Notebook controls
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#receiver-layout-in-step-2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Receiver layout in Step 2
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#output-location" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Output location
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#profile-inputs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Profile inputs
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#sensors-and-geometry" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sensors and geometry
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#source-functions-and-time-records" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Source functions and time records
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#display-and-exports" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Display and exports
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#waveform-files" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Waveform files
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../WAVEFORM_EXPORT.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Export waveforms
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Wave propagation
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Wave propagation
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="SIMULATION_NOTES.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Source and receiver conventions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../DAMPING_MODELS.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Material damping
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../RADIAL_SOURCE.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Radial forces
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="LOVE_AND_TRANSVERSE.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Transverse forces
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../METHODS.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Methods and citations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#receiver-layout-in-step-2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Receiver layout in Step 2
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#output-location" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Output location
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#profile-inputs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Profile inputs
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#sensors-and-geometry" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sensors and geometry
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#source-functions-and-time-records" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Source functions and time records
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#display-and-exports" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Display and exports
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#waveform-files" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Waveform files
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="synthetic-simulation-controls">Synthetic Simulation controls<a class="headerlink" href="#synthetic-simulation-controls" title="Permanent link">&para;</a></h1>
+<p>Change the visible settings and run the edited cell before continuing. After changing the model or source, restart the kernel and run all cells. To change figures alone, start at Step 5.</p>
+<h2 id="receiver-layout-in-step-2">Receiver layout in Step 2<a class="headerlink" href="#receiver-layout-in-step-2" title="Permanent link">&para;</a></h2>
+<p>The cross-section shows each signed horizontal position once. The legend gives the receiver count for a single group. For multiple groups it gives the number of unique positions. If any group has different positions, the second panel lists every group with its own count in parentheses. Reading from top to bottom follows the group order in the input cell. All groups are at the same physical surface.</p>
+<p>For identical positions, set <code>SHOW_IDENTICAL_RECEIVER_ROWS = True</code> to see each group separately. This switch affects the figure only. Reordering a set of positions leaves the comparison unchanged. Receivers on opposite sides of the source have different positions even if the distances are equal.</p>
+<h2 id="output-location">Output location<a class="headerlink" href="#output-location" title="Permanent link">&para;</a></h2>
+<p>Set <code>OUTPUT_FOLDER</code> near the top of the notebook.</p>
+<div class="highlight"><pre><span></span><code>OUTPUT_FOLDER = "my_results"
+</code></pre></div>
+<p>By default, SRipple creates <code>outputs</code> in the current working directory. From the source <code>examples</code> folder it uses the project root instead. You can override the default with the environment variable
+<code>SRIPPLE_NOTEBOOK_OUTPUT_PARENT</code>. An explicit setting takes priority over
+that variable. Absolute paths are recommended; relative paths use the kernel's
+working directory. The saved path is displayed after export.</p>
+<p>Missing directories are created. Each saved run gets a separate child directory
+with its workflow name, UTC timestamp and random suffix. Existing runs are
+preserved. Changing the path does not move earlier runs. Saving a figure again
+within a run can replace that figure; numeric archives reject an existing file.</p>
+<p><code>ui.resolve_output_folder(output_parent=None)</code> resolves the parent;
+<code>ui.new_run_folder(name, output_parent=...)</code> creates one new child.</p>
+<h2 id="profile-inputs">Profile inputs<a class="headerlink" href="#profile-inputs" title="Permanent link">&para;</a></h2>
+<p><code>ui.make_profile(layers, halfspace, ...)</code> takes finite-layer dictionaries ordered
+from the seabed downward and one infinite half-space dictionary. Add dictionaries
+to add layers; <code>LAYERS=[]</code> means a homogeneous half-space.</p>
+<table>
+<thead>
+<tr>
+<th>Input</th>
+<th>Meaning</th>
+<th>Units / choices</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>thickness</td>
+<td>Finite layer thickness; omit for half-space</td>
+<td>m, positive</td>
+</tr>
+<tr>
+<td>vs, vp</td>
+<td>S/P wave speeds</td>
+<td>m/s; positive, Vp &gt; sqrt(4/3) Vs</td>
+</tr>
+<tr>
+<td>density</td>
+<td>Mass density rho</td>
+<td>kg/m^3, positive</td>
+</tr>
+<tr>
+<td>ds, dp</td>
+<td>S/P material damping ratios</td>
+<td>Dimensionless; .02 = 2%</td>
+</tr>
+<tr>
+<td>water_depth_m</td>
+<td>Water depth above seabed</td>
+<td>m, positive; None removes water</td>
+</tr>
+<tr>
+<td>damping_mode</td>
+<td>Damping selection</td>
+<td>per_material, uniform, elastic</td>
+</tr>
+<tr>
+<td>uniform_damping</td>
+<td>Dp = Ds in uniform mode</td>
+<td>Dimensionless</td>
+</tr>
+</tbody>
+</table>
+<p>Explicit dp/ds must lie in [0, .5) and satisfy
+Dp &gt;= (4/3)<em>(Vs/Vp)^2</em>Ds for nonnegative bulk-modulus loss. Incompatible inputs
+raise a clear error. Material constructors use a single supplied ratio for both wave types.
+Synthetic simulation requires positive damping in every solid.
+Use uniform damping to override the layer values. Elastic materials are unsuitable for synthetic integration.
+The four/five-panel preview shows damping in percent, while inputs are ratios.
+Depth z=0 is seabed/free surface, positive downward; water lies above it.</p>
+<h2 id="sensors-and-geometry">Sensors and geometry<a class="headerlink" href="#sensors-and-geometry" title="Permanent link">&para;</a></h2>
+<p>P-SV modal keys: <code>uz</code> vertical displacement, <code>ux</code> radial horizontal displacement,
+<code>p</code> seabed water pressure, <code>exx</code> inline strain dux/dx (DAS). Pressure needs water.
+Love uses <code>ut</code>, transverse displacement.</p>
+<p>Simulation groups contain <code>label</code>, <code>type</code>, <code>x_m</code> and optional <code>gauge_length_m</code>.
+Add dictionaries for more groups/types.</p>
+<table>
+<thead>
+<tr>
+<th>Simulation types</th>
+<th>Physical unit</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>vertical_displacement, radial_displacement, transverse_displacement</td>
+<td>m</td>
+</tr>
+<tr>
+<td>vertical_velocity, radial_velocity, transverse_velocity</td>
+<td>m/s</td>
+</tr>
+<tr>
+<td>vertical_acceleration, radial_acceleration, transverse_acceleration</td>
+<td>m/s^2</td>
+</tr>
+<tr>
+<td>inline_strain</td>
+<td>dimensionless</td>
+</tr>
+<tr>
+<td>strain_rate</td>
+<td>1/s</td>
+</tr>
+<tr>
+<td>pressure</td>
+<td>Pa</td>
+</tr>
+</tbody>
+</table>
+<p>All sources/receivers lie at the seabed/free surface. A transverse force acts in
++y, perpendicular to the x line, and uses transverse sensors with +y positive
+on both sides. Both vertical and radial (+x) forces use the other sensor types. A radial receiver is positive outward
+on either side. Arbitrary azimuths and buried sources/receivers are not supported.</p>
+<p><code>x_m</code> is signed position, with r=abs(x_m-source_x_m). Receivers/gauges cannot
+touch the point source. None means point strain. A modal gauge applies
+abs(sin(kL/2)/(kL/2)); a synthetic gauge uses
+[ux(r+L/2)-ux(r-L/2)]/L and checks convergence of that difference directly.</p>
+<h2 id="source-functions-and-time-records">Source functions and time records<a class="headerlink" href="#source-functions-and-time-records" title="Permanent link">&para;</a></h2>
+<p><code>pm.prepare_source</code> offers Ricker, Hann-windowed sine burst, periodic sinusoid,
+first derivative Gaussian, Hann-windowed linear chirp, Ormsby and custom.
+Its help explains which parameters each waveform uses.</p>
+<p>A custom callable receives a 1D seconds array and returns one finite real,
+dimensionless value per sample. <code>peak_force</code> sets the amplitude after DC removal,
+bandlimiting and weak-bin removal. Inspect both requested and used previews.</p>
+<p>T/dt must be an even integer. Nyquist=1/(2 dt); the simulation band must lie below
+it. A sinusoid must fit an integer number of cycles in T. Every Fourier record
+repeats after T, even for a pulse. Increase T and inspect late arrivals to assess
+wraparound; do not add a second time delay during synthesis.</p>
+<p><code>sim.run_simulation</code> solves only excited frequencies and shares responses across
+groups. Velocity/strain rate and acceleration multiply spectra by (-i omega)
+and (-i omega)^2. Compatible source shapes, amplitudes and derivatives can reuse
+<code>sim.ResponseCache</code>. Returned <code>transfer</code> is a unit-force base component;
+<code>spectra</code> and <code>traces</code> include the source and chosen derivative.</p>
+<p>Synthetic integration requires positive P-wave and S-wave damping in every solid. Specify the ratios for each material or set one uniform ratio in Step 1.</p>
+<h2 id="display-and-exports">Display and exports<a class="headerlink" href="#display-and-exports" title="Permanent link">&para;</a></h2>
+<p>Use Steps 5 and 6 to change the record and dispersion displays after the response is calculated.</p>
+<p><code>sim.plot_waterfall</code> accepts time/position limits, trace/global normalization
+and a displayed trace limit. Maps/exports retain physical units and all receivers.</p>
+<p><code>sim.plot_dispersion</code> uses trial speeds; it does not measure attenuation. Receiver
+spacing limits the displayed frequency band. <code>min_aperture_wavelengths=1.0</code> hides
+picks with less than one wavelength across the array; trial-grid boundary maxima
+are also hidden. Zero disables just the aperture screen. This heuristic is not
+a confidence interval. Raw power/picks, screened picks and the mask are saved.
+With one to two wavelengths across the aperture, the array wavenumber resolution
+(about 2*pi/L) is comparable to the wavenumber itself, so displayed maxima can
+still be biased; use 2 or more when markers will be read as dispersion picks.</p>
+<p>Exports include executed model/source/sensor settings, units and numerical
+diagnostics. Open NPZ files with <code>np.load(path, allow_pickle=False)</code>. Numeric
+archives are reloaded and checked. Hiding tables changes no calculations/exports.</p>
+<h2 id="waveform-files">Waveform files<a class="headerlink" href="#waveform-files" title="Permanent link">&para;</a></h2>
+<p>Section 7 of synthetic_simulation.ipynb accepts WAVEFORM_FORMATS and WAVEFORM_GROUPS. See <a href="../WAVEFORM_EXPORT.html">waveform export</a> or use help(pm.export_waveforms) for existing simulations.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["content.code.copy", "navigation.top"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

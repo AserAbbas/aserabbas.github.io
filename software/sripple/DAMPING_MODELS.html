@@ -1,0 +1,1090 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Simulate seismic wave propagation on land and at the seabed.">
+      
+      
+        <meta name="author" content="Aser Abbas">
+      
+      
+      
+        <link rel="prev" href="docs/SIMULATION_NOTES.html">
+      
+      
+        <link rel="next" href="RADIAL_SOURCE.html">
+      
+      
+        
+      
+      
+      <link rel="icon" href="docs/brand/sripple-icon.svg">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>Material damping - SRipple</title>
+      
+    
+    
+      <link rel="stylesheet" href="assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL(".",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="blue-grey" data-md-color-accent="teal">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#choosing-a-material-damping-model" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="index.html" title="SRipple" class="md-header__button md-logo" aria-label="SRipple" data-md-component="logo">
+      
+  <img src="docs/brand/sripple-icon.svg" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            SRipple
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Material damping
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/AserAbbas/SRipple" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="index.html" title="SRipple" class="md-nav__button md-logo" aria-label="SRipple" data-md-component="logo">
+      
+  <img src="docs/brand/sripple-icon.svg" alt="logo">
+
+    </a>
+    SRipple
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/AserAbbas/SRipple" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting started
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Synthetic Simulation
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Synthetic Simulation
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="docs/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Set up a model
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="docs/NOTEBOOK_FUNCTIONS.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Notebook controls
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="WAVEFORM_EXPORT.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Export waveforms
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Wave propagation
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Wave propagation
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="docs/SIMULATION_NOTES.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Source and receiver conventions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Material damping
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="DAMPING_MODELS.html" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Material damping
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#what-happens-to-2-damping" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What happens to 2% damping?
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#setting-values" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Setting values
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#compare-models-at-one-frequency" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Compare models at one frequency
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#hysteretic-damping" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Hysteretic damping
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#kelvinvoigt-viscous-damping" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Kelvin–Voigt viscous damping
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#kjartansson-constant-q" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Kjartansson constant Q
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Kjartansson constant Q">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#causality-and-kramerskronig-relations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Causality and Kramers–Kronig relations
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#low-frequency-simulations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Low-frequency simulations
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#physical-checks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Physical checks
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="RADIAL_SOURCE.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Radial forces
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="docs/LOVE_AND_TRANSVERSE.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Transverse forces
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="METHODS.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Methods and citations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#what-happens-to-2-damping" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What happens to 2% damping?
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#setting-values" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Setting values
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#compare-models-at-one-frequency" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Compare models at one frequency
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#hysteretic-damping" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Hysteretic damping
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#kelvinvoigt-viscous-damping" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Kelvin–Voigt viscous damping
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#kjartansson-constant-q" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Kjartansson constant Q
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Kjartansson constant Q">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#causality-and-kramerskronig-relations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Causality and Kramers–Kronig relations
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#low-frequency-simulations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Low-frequency simulations
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#physical-checks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Physical checks
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="choosing-a-material-damping-model">Choosing a material damping model<a class="headerlink" href="#choosing-a-material-damping-model" title="Permanent link">&para;</a></h1>
+<p>Set <code>DAMPING_MODEL</code> in the notebook or <code>damping_model=</code> in Python. The Python API defaults to <code>hysteretic</code>. Synthetic Simulation defaults to <code>kjartansson</code> at 20 Hz. The input list is available as <code>sripple.DAMPING_MODELS</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th>What stays constant</th>
+<th>Meaning of Vp and Vs</th>
+<th>Role of the reference frequency</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>hysteretic</code></td>
+<td>Storage and loss moduli</td>
+<td>Storage speeds</td>
+<td>None, unless matching models</td>
+</tr>
+<tr>
+<td><code>kjartansson</code></td>
+<td>Material Q</td>
+<td>Phase speeds at the reference frequency</td>
+<td>Fixes the phase speeds</td>
+</tr>
+<tr>
+<td><code>kelvin_voigt</code></td>
+<td>Elastic stiffness and viscosity</td>
+<td>Storage speeds</td>
+<td>Fixes the damping ratios</td>
+</tr>
+</tbody>
+</table>
+<p>Storage speed means the square root of the real part of the modulus divided by density. It differs slightly from phase speed in a lossy material. For P waves use the constrained modulus M. For S waves use the shear modulus G. All three models leave water lossless.</p>
+<h2 id="what-happens-to-2-damping">What happens to 2% damping?<a class="headerlink" href="#what-happens-to-2-damping" title="Permanent link">&para;</a></h2>
+<p>For each material, D is half the ratio of the loss modulus to the storage modulus. The modulus quality factor is Q = 1/(2D). The table shows a material given 2% damping at 20 Hz.</p>
+<table>
+<thead>
+<tr>
+<th>Model</th>
+<th style="text-align: right;">10 Hz</th>
+<th style="text-align: right;">20 Hz</th>
+<th style="text-align: right;">40 Hz</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Hysteretic</td>
+<td style="text-align: right;">2%</td>
+<td style="text-align: right;">2%</td>
+<td style="text-align: right;">2%</td>
+</tr>
+<tr>
+<td>Kjartansson</td>
+<td style="text-align: right;">2%</td>
+<td style="text-align: right;">2%</td>
+<td style="text-align: right;">2%</td>
+</tr>
+<tr>
+<td>Kelvin–Voigt</td>
+<td style="text-align: right;">1%</td>
+<td style="text-align: right;">2%</td>
+<td style="text-align: right;">4%</td>
+</tr>
+</tbody>
+</table>
+<p>The first two rows have the same loss ratio. The Kjartansson model also changes the storage modulus with frequency to satisfy causality. Hysteretic damping omits that change and may produce motion before an arrival in time records. Kelvin–Voigt is causal and gives increasing loss with frequency. Choose the model supported by the measured frequency dependence. An increase in attenuation per metre by itself does not establish that D increases.</p>
+<p><img alt="Material model comparison for a matched homogeneous solid" src="verification/damping_models.png" /></p>
+<p>The figure shows a plane shear wave. <a href="verification/compare_material_laws.py">Reproduce the figure</a> or inspect <a href="verification/damping_models.csv">its values</a>. The three models have identical complex moduli at 20 Hz. Layering and the receiver response can further change which surface mode is measured. Calculate the complex modal wavenumber to obtain the attenuation of a particular surface wave.</p>
+<h2 id="setting-values">Setting values<a class="headerlink" href="#setting-values" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Enter dimensionless <code>dp</code> and <code>ds</code> in Python and Synthetic Simulation. Use 0.02 for 2%.</li>
+<li><code>DAMPING_MODE = "per_material"</code> reads individual rows. <code>"uniform"</code> assigns <code>UNIFORM_DAMPING</code> to P and S in every solid, including the half-space. <code>"elastic"</code> sets both to zero. These options control the values, while <code>DAMPING_MODEL</code> controls their frequency dependence.</li>
+<li>A single supplied ratio applies to both P and S. An explicit zero overrides scalar damping. Where both are missing, the Python solver argument <code>damping=</code> supplies both ratios under the selected law. Scalar and row inputs use identical equations.</li>
+<li>The input range is 0 ≤ D &lt; 0.5. Time-record integration requires positive damping in every solid. For Kelvin–Voigt, the reference ratio is subject to the input bound. The evaluated ratio at a higher frequency can exceed it. No clipping is applied.</li>
+<li>Specify a positive <code>reference_frequency_hz</code> for Kjartansson and Kelvin–Voigt. In the notebook use <code>REFERENCE_FREQUENCY_HZ</code>. This setting is independent of the source frequency and the mesh design frequency.</li>
+<li>When rerunning older inputs, change <code>frequency_independent</code> or <code>current</code> to <code>hysteretic</code>. Change the old <code>kramers_kronig</code> alias to <code>kjartansson</code>. Only the three names in the table are accepted. Earlier scalar-only calculations used a different complex speed convention. Recompute those results before comparing them with this version.</li>
+</ul>
+<h2 id="compare-models-at-one-frequency">Compare models at one frequency<a class="headerlink" href="#compare-models-at-one-frequency" title="Permanent link">&para;</a></h2>
+<div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">sripple</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">sr</span>
+
+<span class="n">base</span> <span class="o">=</span> <span class="n">sr</span><span class="o">.</span><span class="n">SeabedProfile</span><span class="o">.</span><span class="n">from_arrays</span><span class="p">(</span>
+    <span class="p">[],</span> <span class="p">[</span><span class="mf">200.0</span><span class="p">],</span> <span class="p">[</span><span class="mf">400.0</span><span class="p">],</span> <span class="p">[</span><span class="mf">1800.0</span><span class="p">],</span> <span class="n">dp</span><span class="o">=</span><span class="p">[</span><span class="mf">0.02</span><span class="p">],</span> <span class="n">ds</span><span class="o">=</span><span class="p">[</span><span class="mf">0.02</span><span class="p">],</span>
+    <span class="n">damping_model</span><span class="o">=</span><span class="s2">"hysteretic"</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="k">for</span> <span class="n">law</span> <span class="ow">in</span> <span class="n">sr</span><span class="o">.</span><span class="n">DAMPING_MODELS</span><span class="p">:</span>
+    <span class="n">profile</span> <span class="o">=</span> <span class="n">base</span><span class="o">.</span><span class="n">convert_damping_model</span><span class="p">(</span><span class="n">law</span><span class="p">,</span> <span class="mf">20.0</span><span class="p">)</span>
+    <span class="n">modes</span> <span class="o">=</span> <span class="n">sr</span><span class="o">.</span><span class="n">compute_modes</span><span class="p">(</span><span class="n">profile</span><span class="p">,</span> <span class="p">[</span><span class="mf">10.0</span><span class="p">,</span> <span class="mf">20.0</span><span class="p">,</span> <span class="mf">40.0</span><span class="p">])</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">law</span><span class="p">,</span> <span class="n">modes</span><span class="o">.</span><span class="n">attenuation</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">])</span>
+</code></pre></div>
+<p>In Synthetic Simulation, set <code>DAMPING_MODEL</code> to the law used for the input values and <code>CONVERT_TO_MODEL</code> to the target law. Leave <code>CONVERT_TO_MODEL = None</code> to use the inputs directly. When converting, SRipple preserves both complex moduli at the chosen frequency. For example, it changes the input speed when going from a storage-speed model to a phase-speed model. Repeating a calculation with the same numeric speeds and simply switching the name can change the reference modulus.</p>
+<h2 id="hysteretic-damping">Hysteretic damping<a class="headerlink" href="#hysteretic-damping" title="Permanent link">&para;</a></h2>
+<p>For positive angular frequency ω and the convention exp(−iωt), let C₀ = ρV² denote the storage modulus for P or S. Hysteretic damping uses</p>
+<p>[
+C^*(\omega)=C_0(1-2iD).
+]</p>
+<p>The frequency-independent material law is useful for frequency-domain comparisons. It is noncausal when extended over the entire spectrum.</p>
+<h2 id="kelvinvoigt-viscous-damping">Kelvin–Voigt viscous damping<a class="headerlink" href="#kelvinvoigt-viscous-damping" title="Permanent link">&para;</a></h2>
+<p>The spring and dashpot in parallel have the same strain. Stress is the sum of the elastic stress and the stress proportional to strain rate. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4503392/">Langdon, Elegbe and McAleavey (2015), Eq. 1</a> give the shear form. SRipple uses the opposite Fourier sign and applies this law to the P and S moduli. For each modulus,</p>
+<p>[
+\eta=\frac{2 D_{\rm ref} C_0}{2\pi f_{\rm ref}},\qquad
+C^*(\omega)=C_0-i\omega\eta
+=C_0\left(1-2iD_{\rm ref}\frac{f}{f_{\rm ref}}\right).
+]</p>
+<p>Viscosity η has units Pa·s. For Vs = 200 m/s, density 1800 kg/m³ and Ds = 0.02 at 20 Hz, G₀ = 72 MPa and shear viscosity is about 22,918 Pa·s. Keep the reference frequency with these ratios. Doubling it while retaining the same D halves the inferred viscosity. To change the reference while preserving viscosity, use <code>convert_damping_model("kelvin_voigt", new_frequency)</code>.</p>
+<h2 id="kjartansson-constant-q">Kjartansson constant Q<a class="headerlink" href="#kjartansson-constant-q" title="Permanent link">&para;</a></h2>
+<p><a href="https://doi.org/10.1029/JB084iB09p04737">Kjartansson (1979), Eqs. 18 and 21–26</a> gives the constant-Q power law. The following formulas apply to this model.</p>
+<p>All frequencies f and f_ref are positive and in Hz. The angular frequency is ω = 2πf. Density ρ is in kg/m³. For either P or S, let c_ref be the input phase speed in m/s and D be the dimensionless input damping ratio (<code>dp</code> or <code>ds</code>; 0.02 means 2%). Define</p>
+<p>[
+Q=\frac{1}{2D},\qquad \gamma=\frac{\tan^{-1}(2D)}{\pi}.
+]</p>
+<p>At D = 0, use γ = 0 and the elastic limit Q = ∞. Q here is the <strong>modulus storage-to-loss ratio</strong>, not a fitted modal attenuation parameter. The complex P-wave modulus M* = λ* + 2μ* and shear modulus μ* are</p>
+<p>[
+M_P^<em>(f)=\rho V_{P,\mathrm{ref}}^2\cos^2(\pi\gamma_P/2)
+\left(\frac{f}{f_\mathrm{ref}}\right)^{2\gamma_P}e^{-i\pi\gamma_P},
+]
+[
+\mu^</em>(f)=\rho V_{S,\mathrm{ref}}^2\cos^2(\pi\gamma_S/2)
+\left(\frac{f}{f_\mathrm{ref}}\right)^{2\gamma_S}e^{-i\pi\gamma_S}.
+]</p>
+<p>The bulk modulus is <em><em>K</em> = M_P</em> − (4/3)μ**<em>; M_P</em> is not the bulk modulus. The corresponding homogeneous P or S body wave has</p>
+<p>[
+c(f)=c_\mathrm{ref}(f/f_\mathrm{ref})^\gamma,
+\qquad
+\alpha(f)=\frac{2\pi f}{c(f)}\tan(\pi\gamma/2),
+]</p>
+<p>where α is in Np/m and a travelling amplitude decays as exp(−αr). For a layered surface wave, its phase speed and attenuation must still be solved from the full layered boundary-value problem. They are not obtained by inserting a material Vs into this body-wave equation.</p>
+<p>The cosine normalization ensures that <strong>phase speed at f_ref is exactly c_ref</strong>, including finite damping. Hysteretic and Kelvin–Voigt damping treat ρv² as the storage modulus. Keeping the same numerical speeds when switching to Kjartansson therefore introduces differences of order D² at the reference frequency.</p>
+<h3 id="causality-and-kramerskronig-relations">Causality and Kramers–Kronig relations<a class="headerlink" href="#causality-and-kramerskronig-relations" title="Permanent link">&para;</a></h3>
+<p>Loss and phase dispersion are linked by a causal power-law constitutive response, rather than adding attenuation to an otherwise fixed real wave speed. The negative-frequency response is the complex conjugate of the positive-frequency response. For the homogeneous compliance J = 1/M*, the real and imaginary parts obey</p>
+<p>[
+\Re J(\omega)=\frac{2}{\pi}\operatorname{PV}
+\int_0^\infty \frac{\Omega\,\Im J(\Omega)}{\Omega^2-\omega^2}\,d\Omega.
+]</p>
+<p>The tests evaluate this relation with an independent quadrature after pairing the two sides of the principal-value pole and mapping the infinite interval to (0,1). They also check the published phase-speed and attenuation equations, Rayleigh and SH analytic solutions, frequency-dependent assembly, caches, mode shapes, waveforms and archive round trips.</p>
+<p>The Kramers–Kronig relations express the link between loss and dispersion in causal response functions. Both Kjartansson and Kelvin–Voigt satisfy causality. They predict different frequency dependences.</p>
+<h2 id="low-frequency-simulations">Low-frequency simulations<a class="headerlink" href="#low-frequency-simulations" title="Permanent link">&para;</a></h2>
+<p>For a fixed viscosity, halving the frequency halves the material damping ratio. Weak loss produces narrow peaks in the wavenumber integral. SRipple uses finer spacing around these peaks and can integrate the smooth remainder separately to stay within the sample budget.</p>
+<p>In the 31-receiver example, selecting Kelvin–Voigt at 20 Hz gives a minimum material ratio of 0.0075% at 0.5 Hz. The split integral used 1,618,328 samples. Repeating the calculation with a larger budget used 2,220,006 samples. The largest relative difference in complex vertical displacement across the array was 0.0019%. This checks numerical convergence for this example. It does not establish that a soil has constant viscosity.</p>
+<p>If a different profile still reaches the sample limit, inspect the frequency, damping units and reference frequency first. Increasing <code>MAX_WAVENUMBER_SAMPLES</code> allows further refinement at additional computational cost.</p>
+<h2 id="physical-checks">Physical checks<a class="headerlink" href="#physical-checks" title="Permanent link">&para;</a></h2>
+<p>SRipple checks the storage and loss of the bulk modulus K* = M* − 4G*/3. Storage must be positive and dissipation nonnegative. For hysteretic or Kelvin–Voigt inputs, this requires Dp ≥ (4/3)(Vs/Vp)² Ds. The Kjartansson check uses resolved moduli at the evaluation frequency. A pair of ratios can be valid over one band and inadmissible over another.</p>
+<p>Use <code>profile.at_frequency(f)</code> before inspecting a frequency-dependent material with <code>sripple.profile.complex_moduli</code>. The returned profile is a single-frequency equivalent. Keep the original profile for all multi-frequency calculations. Check accuracy where high loss, a new mode or closely spaced modes make a branch difficult to resolve. Causality of the constitutive law alone cannot eliminate finite-band or finite-record effects.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": ".", "features": ["content.code.copy", "navigation.top"], "search": "assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

@@ -1,0 +1,958 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Simulate seismic wave propagation on land and at the seabed.">
+      
+      
+        <meta name="author" content="Aser Abbas">
+      
+      
+      
+        <link rel="prev" href="docs/NOTEBOOK_FUNCTIONS.html">
+      
+      
+        <link rel="next" href="docs/SIMULATION_NOTES.html">
+      
+      
+        
+      
+      
+      <link rel="icon" href="docs/brand/sripple-icon.svg">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>Export waveforms - SRipple</title>
+      
+    
+    
+      <link rel="stylesheet" href="assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL(".",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="blue-grey" data-md-color-accent="teal">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#saving-synthetic-waveforms" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="index.html" title="SRipple" class="md-header__button md-logo" aria-label="SRipple" data-md-component="logo">
+      
+  <img src="docs/brand/sripple-icon.svg" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            SRipple
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Export waveforms
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/AserAbbas/SRipple" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="index.html" title="SRipple" class="md-nav__button md-logo" aria-label="SRipple" data-md-component="logo">
+      
+  <img src="docs/brand/sripple-icon.svg" alt="logo">
+
+    </a>
+    SRipple
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/AserAbbas/SRipple" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting started
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Synthetic Simulation
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Synthetic Simulation
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="docs/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Set up a model
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="docs/NOTEBOOK_FUNCTIONS.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Notebook controls
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Export waveforms
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="WAVEFORM_EXPORT.html" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Export waveforms
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#from-the-simulation-notebook" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        From the simulation notebook
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#reading-the-csv" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Reading the CSV
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#from-a-saved-run" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        From a saved run
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#choosing-a-format" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Choosing a format
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#troubleshooting" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Troubleshooting
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#format-references" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Format references
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Wave propagation
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Wave propagation
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="docs/SIMULATION_NOTES.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Source and receiver conventions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="DAMPING_MODELS.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Material damping
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="RADIAL_SOURCE.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Radial forces
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="docs/LOVE_AND_TRANSVERSE.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Transverse forces
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="METHODS.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Methods and citations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#from-the-simulation-notebook" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        From the simulation notebook
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#reading-the-csv" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Reading the CSV
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#from-a-saved-run" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        From a saved run
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#choosing-a-format" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Choosing a format
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#troubleshooting" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Troubleshooting
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#format-references" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Format references
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="saving-synthetic-waveforms">Saving synthetic waveforms<a class="headerlink" href="#saving-synthetic-waveforms" title="Permanent link">&para;</a></h1>
+<p>Open the <a href="verification/waveform_examples/group_00_vertical_displacement.csv">sample CSV</a> or compare <a href="https://github.com/AserAbbas/SRipple/tree/main/verification/waveform_examples">all four formats</a>. The example uses a 31-receiver simulation from version 0.5.0 with Kjartansson damping and a reference frequency of 20 Hz. Each trace has 400 samples at a 5 ms interval. The original NPZ and settings are included for comparison.</p>
+<h2 id="from-the-simulation-notebook">From the simulation notebook<a class="headerlink" href="#from-the-simulation-notebook" title="Permanent link">&para;</a></h2>
+<p>Open <a href="examples/synthetic_simulation.ipynb">synthetic_simulation.ipynb</a>. After a successful simulation, go to Section 7. Change the two assignments in the export settings and run the remaining cells.</p>
+<div class="highlight"><pre><span></span><code><span class="n">WAVEFORM_FORMATS</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"csv"</span><span class="p">]</span>
+<span class="n">WAVEFORM_GROUPS</span> <span class="o">=</span> <span class="kc">None</span>
+</code></pre></div>
+<p>For all four formats, set <code>WAVEFORM_FORMATS = ["csv", "dat", "miniseed", "su"]</code>. For a single SEG-2 file, set the first option to <code>["dat"]</code> and the second to <code>[0]</code>. Group indices start at zero. The default empty format list saves only the original SRipple outputs. Each save creates a new run folder. If the optional dry comparison ran, it exports the corresponding selected groups that exist in that simulation.</p>
+<p>SRipple writes and checks the native simulation first. Extra files appear in the <strong>waveforms</strong> folder. Each file holds all receivers in one group. Keep <strong>waveforms.json</strong> alongside the files. It gives the sensor quantity, SI unit, source location, sample interval, receiver order, coordinates, offsets, gauge length and MiniSEED IDs. The receiver order is the same as the executed simulation. Each trace contains the full physical time history, including the simulated source. Plot normalization has no effect on the export.</p>
+<h2 id="reading-the-csv">Reading the CSV<a class="headerlink" href="#reading-the-csv" title="Permanent link">&para;</a></h2>
+<p>Open <code>waveforms/group_00_vertical_displacement.csv</code> in a spreadsheet or read it as a comma-separated table. The file has one header row and one row per time sample. <code>time_s</code> gives time in seconds. <code>R0001_x=20.0m [m]</code> is the first receiver at x = 20 m and its column contains displacement in metres. For velocity, column units are <code>[m/s]</code>. The receiver number starts at one within each group. The position is the signed x coordinate. The source location and absolute offsets are in <code>waveforms.json</code>.</p>
+<p>The following reads the example without rescaling or rounding its samples.</p>
+<div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+
+<span class="n">data</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">loadtxt</span><span class="p">(</span><span class="s2">"verification/waveform_examples/group_00_vertical_displacement.csv"</span><span class="p">,</span>
+                  <span class="n">delimiter</span><span class="o">=</span><span class="s2">","</span><span class="p">,</span> <span class="n">skiprows</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+<span class="n">time_s</span> <span class="o">=</span> <span class="n">data</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">]</span>
+<span class="n">traces</span> <span class="o">=</span> <span class="n">data</span><span class="p">[:,</span> <span class="mi">1</span><span class="p">:]</span>  <span class="c1"># rows are samples, columns are receivers</span>
+</code></pre></div>
+<p>The text contains enough digits to reconstruct the float64 samples. Some spreadsheets round long numbers on import or resave. Keep the original CSV or native files for calculations. If all values appear in one column, import the file with a comma delimiter and a decimal point. CSV export requires no additional packages.</p>
+<h2 id="from-a-saved-run">From a saved run<a class="headerlink" href="#from-a-saved-run" title="Permanent link">&para;</a></h2>
+<p>A completed run from version 0.4.0 with simulation_records.npz and simulation_settings.json can be converted without solving again. Use the new package in a fresh kernel.</p>
+<div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">sripple</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">sr</span>
+
+<span class="n">report</span> <span class="o">=</span> <span class="n">sr</span><span class="o">.</span><span class="n">export_waveforms</span><span class="p">(</span>
+    <span class="sa">r</span><span class="s2">"D:/runs/shot_01"</span><span class="p">,</span>
+    <span class="n">formats</span><span class="o">=</span><span class="s2">"csv"</span><span class="p">,</span>
+    <span class="n">groups</span><span class="o">=</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span>
+    <span class="n">strict</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">report</span><span class="p">[</span><span class="s2">"folder"</span><span class="p">])</span>
+<span class="k">for</span> <span class="n">message</span> <span class="ow">in</span> <span class="n">report</span><span class="p">[</span><span class="s2">"errors"</span><span class="p">]:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">message</span><span class="p">)</span>
+</code></pre></div>
+<p>You can also pass the in-memory result of sripple.notebook.simulation.run_simulation. Specify <code>formats="csv"</code> explicitly. Omitting <code>formats</code> in Python keeps the previous selection of DAT, MiniSEED and SU.</p>
+<div class="highlight"><pre><span></span><code><span class="n">report</span> <span class="o">=</span> <span class="n">sr</span><span class="o">.</span><span class="n">export_waveforms</span><span class="p">(</span><span class="n">simulation_result</span><span class="p">,</span> <span class="sa">r</span><span class="s2">"D:/runs/shot_02"</span><span class="p">,</span> <span class="n">formats</span><span class="o">=</span><span class="s2">"csv"</span><span class="p">)</span>
+</code></pre></div>
+<p>With strict=True (the Python default), an incompatible request raises WaveformExportError and publishes no partial set. With strict=False, as used in the notebook, the report lists each failure and keeps the successful files. Invalid paths, malformed global inputs and unknown format names raise an error in either mode. Every export uses a new subfolder, such as waveforms_001 on a repeat. Existing files remain intact.</p>
+<h2 id="choosing-a-format">Choosing a format<a class="headerlink" href="#choosing-a-format" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Format</th>
+<th>Samples</th>
+<th>Geometry and timing</th>
+<th>Common limitations</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>.csv</td>
+<td>UTF-8 decimal text, float64 precision</td>
+<td>Time in seconds, one column per receiver with x in metres and sensor unit</td>
+<td>Large tables can exceed spreadsheet limits. Read them with a numerical tool.</td>
+</tr>
+<tr>
+<td>.dat</td>
+<td>Little-endian SEG-2 revision 1, float32</td>
+<td>Source and receiver x in metres, sampling period in seconds, zero delay and unity calibration</td>
+<td>16,383 receiver pointers per file and 32-bit file offsets. Split large groups.</td>
+</tr>
+<tr>
+<td>.miniseed</td>
+<td>MiniSEED 2, float64 through ObsPy</td>
+<td>One trace per receiver, with synthetic UTC origin 2000-01-01 00:00:00. The JSON table maps trace IDs to position and units.</td>
+<td>Requires ObsPy. An unrepresentable sample rate or split trace fails verification.</td>
+</tr>
+<tr>
+<td>.su</td>
+<td>Little-endian Seismic Unix, float32</td>
+<td>Signed source and receiver coordinates with scalco, ns samples and dt in microseconds</td>
+<td>1–65,535 whole microseconds and at most 65,535 samples per trace. Some readers use signed 16-bit fields and work only up to 32,767.</td>
+</tr>
+</tbody>
+</table>
+<p>The exporter uses the actual sample count. For example, a 16 s run at 0.001 s gives 16,000 samples. A 16 s run at 0.0002 s gives 80,000 samples and exceeds the SU limit. Choose another format to keep all samples. If dt is 0.0000625 s, the SU header cannot express 62.5 microseconds. The exporter does not round dt, decimate or truncate the data.</p>
+<p>SEG-2 and SU convert to float32. Extremely large values or nonzero samples that would become zero are rejected. Use native NPZ or MiniSEED to retain double precision. In SU, recover x by dividing sx and gx by the absolute value of a negative scalco. Positions must fit signed 32-bit integers with a common scale down to 0.0001 m. If the separate integer offset field cannot express an exact distance it is left zero. The manifest flags this case. Compute the offset from the scaled coordinates.</p>
+<p>MiniSEED exports use local synthetic identifiers. XX is the network, R0001 is the first receiver, and the location code is the two-digit group index. The channel reflects nominal sampling rate and component. The JSON file is authoritative for physical quantity and direction. For example, vertical displacement and vertical velocity may have the same channel suffix. The time origin serves only to anchor relative time. SRipple generates no surveyed geographic coordinates, instrument response or actual acquisition timestamp.</p>
+<p>The records can contain vertical, radial and transverse displacement, velocity or acceleration, pressure, inline strain or strain rate. The file format alone cannot guarantee that a downstream method supports the simulated observable. In particular, use the MASW Toolkit Rayleigh notebooks with a <strong>vertical displacement or velocity</strong> group and specify its record type. A zero-delay synthetic record has no measured pretrigger noise. Use the native SRipple input for workflows requiring synthetic noise assumptions or theoretical overlays. For field-format imports, select the correct .dat file when several groups share a folder.</p>
+<h2 id="troubleshooting">Troubleshooting<a class="headerlink" href="#troubleshooting" title="Permanent link">&para;</a></h2>
+<ul>
+<li>If MiniSEED is unavailable, install ObsPy in the active kernel with <code>%pip install obspy</code>, restart and rerun the notebook. SEG-2 and SU use NumPy and the standard library. Installing <code>python -m pip install ".[notebook]"</code> from the release root includes ObsPy.</li>
+<li>If the selections are invalid, use an exact format name and a list of valid group indices. The word dat means SEG-2 binary here.</li>
+<li>If a native checksum fails, restore the matching NPZ and JSON from the same run.</li>
+<li>If a group has invalid time sampling, missing observations or nonfinite amplitudes, check the simulation output. Modal results and dispersion images alone contain no receiver time histories.</li>
+</ul>
+<h2 id="format-references">Format references<a class="headerlink" href="#format-references" title="Permanent link">&para;</a></h2>
+<p>The SEG-2 blocks and trace pointers follow the <a href="https://seg.org/wp-content/uploads/2025/11/seg_2.pdf">SEG engineering seismograph format</a>. For SU see the <a href="https://docs.obspy.org/packages/obspy.io.segy.html">ObsPy SU reader documentation</a>. For the waveform identifiers see the <a href="https://docs.fdsn.org/projects/source-identifiers/en/latest/channel-codes.html">FDSN channel codes</a>.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": ".", "features": ["content.code.copy", "navigation.top"], "search": "assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>
