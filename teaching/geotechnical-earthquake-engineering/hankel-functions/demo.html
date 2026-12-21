@@ -1,0 +1,387 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><title>Hankel functions | Aser Abbas</title><style>
+:root{--ink:#173746;--muted:#526d7a;--line:#d2dfe3;--copper:#ad5d34;--blue:#28648b;--green:#317765;--paper:#fff;--soft:#f0f5f5;font:16px/1.5 system-ui,sans-serif;color:var(--ink);background:var(--paper)}*{box-sizing:border-box}body{margin:0}button,input,select{font:inherit}button,select,input{accent-color:var(--copper)}button{cursor:pointer}button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #c98559;outline-offset:3px}button{border:1px solid #becfd5;background:white;color:var(--ink);border-radius:3px;padding:.55rem .85rem}button:hover{background:var(--soft)}button[aria-pressed=true]{background:var(--ink);color:white;border-color:var(--ink)}[hidden]{display:none!important}.app{max-width:1600px;margin:auto;padding:1.5rem}.app:fullscreen{overflow:auto;background:white;max-width:none}.top{display:flex;gap:1.5rem;justify-content:space-between;align-items:flex-start;margin-bottom:1.5rem}.eyebrow{font-size:.8rem;letter-spacing:.13em;text-transform:uppercase;color:var(--copper);margin:0 0 .4rem}h1{font-family:Georgia,serif;font-size:clamp(1.65rem,3vw,2.25rem);font-weight:400;line-height:1.15;margin:0}h2{font-size:1rem;margin:0 0 1rem}h3{font-size:.95rem;margin:0 0 .75rem}.top p:last-child{color:var(--muted);max-width:70ch;margin:.8rem 0 0}.tabs{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:1.5rem}.layout{display:grid;grid-template-columns:300px minmax(0,1fr);gap:2rem}.controls{border-top:2px solid var(--copper);padding-top:1rem}.options{display:grid;grid-template-columns:1fr 1fr;gap:.75rem;margin-bottom:1.5rem}.options label{font-size:.875rem;color:var(--muted)}select{display:block;max-width:100%;width:100%;border:1px solid #becfd5;background:white;color:var(--ink);padding:.5rem;margin-top:.35rem}fieldset{border:0;border-top:1px solid var(--line);padding:1rem 0 0;margin:0 0 1.5rem;min-width:0}legend{font-weight:650;font-size:1rem;padding-right:.7rem}.control{margin-bottom:1rem}.control-head{display:flex;gap:.5rem;align-items:center;justify-content:space-between;margin-bottom:.3rem}.control label{font-size:.9rem}.control input[type=number]{width:5.5rem;padding:.28rem .35rem;border:1px solid #becfd5;border-radius:2px;text-align:right}input[type=range]{display:block;width:100%;min-height:30px;margin:0}.check{display:flex;gap:.5rem;align-items:center;font-size:.9rem;margin:.75rem 0}.check input{width:1rem;height:1rem}.graph-wrap{min-width:0}.plot{display:block;width:100%;height:auto;border:1px solid var(--line);background:#fff;touch-action:pan-y}.legend{display:flex;gap:1.2rem;flex-wrap:wrap;font-size:.875rem;margin:0 0 .7rem}.legend span{display:inline-flex;align-items:center;gap:.5rem}.swatch{display:inline-block;width:25px;border-top:3px solid}.swatch.dash{border-top-style:dashed}.swatch.dotted{border-top-style:dotted}.equations{background:var(--soft);padding:1rem 1.2rem;margin-top:1rem;font-family:Georgia,serif;font-size:1.08rem;line-height:1.75;overflow-wrap:anywhere}.equations p{margin:.2rem 0}.plot-tools{display:flex;gap:1rem;align-items:center;flex-wrap:wrap;margin-top:1rem}.plot-tools label{font-size:.875rem;display:flex;align-items:center;gap:.4rem}.plot-tools input[type=number]{width:5rem;padding:.3rem;border:1px solid #becfd5}.plot-tools .check{margin:0}.metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.25rem;margin-top:1.5rem}.metric{border-top:1px solid var(--line);padding-top:.8rem}.metric span{display:block;color:var(--muted);font-size:.85rem}.metric strong{font-weight:550;font-size:1.08rem;display:block;margin-top:.3rem;overflow-wrap:anywhere}.hint{font-size:.875rem;color:var(--muted);margin:1rem 0 0}.footer{border-top:1px solid var(--line);margin-top:2rem;padding-top:1rem;color:var(--muted);font-size:.85rem}.footer a{color:var(--copper)}.animation-controls{display:flex;gap:.75rem;align-items:center;margin-top:1rem;flex-wrap:wrap}.animation-controls label{font-size:.875rem}.warning{color:#8d431e;font-size:.875rem}.readout{font-size:.875rem;color:var(--muted);min-height:1.5em;margin-top:.65rem}.control-summary{font-size:.875rem;color:var(--muted);margin:0 0 1rem}.small-actions{display:flex;gap:.5rem;flex-wrap:wrap}.small-actions button{font-size:.875rem}
+@media(max-width:1000px){.layout{grid-template-columns:255px minmax(0,1fr);gap:1.2rem}.app{padding:1rem}.metrics{gap:.75rem}}@media(max-width:740px){.layout{display:flex;flex-direction:column}.graph-wrap{order:0}.controls{order:1}.fields{display:grid;grid-template-columns:1fr 1fr;gap:1.25rem}.controls{margin-top:.5rem}.options{max-width:400px}.metrics{grid-template-columns:1fr 1fr}.top{flex-direction:column;gap:1rem}.tabs button{font-size:.9rem}.plot-tools{gap:.75rem}.equations{font-size:1rem}.animation-controls{margin-bottom:1rem}}@media(max-width:450px){.fields{grid-template-columns:1fr}.metrics{grid-template-columns:1fr 1fr}.app{padding:.8rem}.tabs{gap:.35rem}.tabs button{padding:.5rem .65rem}}
+
+.plots{display:grid;grid-template-columns:1fr;gap:1.5rem}.complex-plane{max-width:430px}.complex-plane h2{margin:0 0 .75rem}.plot-heading{font-size:1rem;margin-bottom:.65rem}.numerical-notes{margin-top:1rem}.numerical-notes summary{cursor:pointer}.numerical-notes p{margin:.7rem 0}.plane-caption{font-size:.875rem;color:var(--muted)}
+</style></head><body><main class="app" id="app"><header class="top"><div><p class="eyebrow">CVE 687 · Interactive teaching tool</p><h1>Hankel functions</h1><p>Combine Bessel functions into complex solutions and animate incoming and outgoing cylindrical waves.</p></div><div class="small-actions"><button id="reset" type="button">Reset</button><button id="fullscreen" type="button">Full screen</button></div></header><div class="tabs" role="group" aria-label="Choose a view"><button type="button" data-mode="functions" aria-pressed="true">Real & imaginary parts</button><button type="button" data-mode="wave" aria-pressed="false">Cylindrical wave</button></div><div class="layout"><aside class="controls" aria-label="Function parameters"><h2>Parameters</h2><div id="fields"></div><div id="visibility"></div><p class="control-summary">The axes stay fixed when parameters change. Fit axes is a manual view adjustment.</p></aside><section class="graph-wrap" aria-label="Plots and equations"><div class="plots"><div><h2 class="plot-heading">Function values versus x</h2><div id="legend" class="legend"></div><svg id="plot" class="plot" role="img" aria-label="Interactive function plot"></svg><div class="plot-tools"><label for="span">Right bound x<input id="span" type="number" min="1" max="60" step=".5" value="25"></label><label for="ylim">Vertical limit<input id="ylim" type="number" min=".05" max="1000000000000000" step="any" value="2"></label><button id="fit" type="button">Fit axes</button></div><p id="clipped" class="warning" hidden>A curve extends beyond the fixed vertical range. Adjust the vertical limit or choose Fit axes.</p><div class="animation-controls"><button id="animate" type="button" aria-pressed="false">Animate probe</button><label for="speed">Animation speed<input id="speed" type="range" min=".1" max="3" step=".1" value="1" aria-label="Animation speed"></label></div></div><div class="complex-plane"><h2>Complex plane at the probe</h2><svg id="plane" class="plot" role="img" aria-label="Complex-plane path and current probe value"></svg><p class="plane-caption">The dot marks the selected value. Move the probe or play the animation to follow the path.</p></div></div><div id="equations" class="equations" aria-label="Equations"></div><div id="metrics" class="metrics"></div><p id="hint" class="hint"></p></section></div><footer class="footer"><details class="numerical-notes"><summary>Definitions &amp; numerical notes</summary><p>Hankel functions combine J and Y as J ± iY. For positive real arguments they are complex conjugates. In the animated wave view, exp(−iωt) is the time convention: H¹ is outward and H² inward.</p><p><a href="https://dlmf.nist.gov/10.4#E3" target="_blank" rel="noopener">NIST definitions</a></p><p>Bessel values use SheetJS bessel 1.0.2, licensed under Apache 2.0. Integer orders 0–5 and positive real arguments are supported.</p><p><a href="https://dlmf.nist.gov/10.17" target="_blank" rel="noopener">NIST large-argument expansions</a></p></details></footer></main><script>/*
+Copyright (C) 2013-present  SheetJS
+
+   Licensed under the Apache License, Version 2.0 (the "License");
+   you may not use this file except in compliance with the License.
+   You may obtain a copy of the License at
+
+       http://www.apache.org/licenses/LICENSE-2.0
+
+   Unless required by applicable law or agreed to in writing, software
+   distributed under the License is distributed on an "AS IS" BASIS,
+   WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+   See the License for the specific language governing permissions and
+   limitations under the License.
+
+
+*/
+/* bessel.js (C) 2013-present SheetJS -- http://sheetjs.com */
+/* vim: set ts=2: */
+/*exported BESSEL */
+var BESSEL;
+(function (factory) {
+  /*jshint ignore:start */
+  if(typeof DO_NOT_EXPORT_BESSEL === 'undefined') {
+    if('object' === typeof exports) {
+      factory(exports);
+    } else if ('function' === typeof define && define.amd) {
+      define(function () {
+        var module = {};
+        factory(module);
+        return module;
+      });
+    } else {
+      factory(BESSEL = {});
+    }
+  } else {
+    factory(BESSEL = {});
+  }
+  /*jshint ignore:end */
+}(function(BESSEL) {
+BESSEL.version = '1.0.2';
+var M = Math;
+
+function _horner(arr, v) { for(var i = 0, z = 0; i < arr.length; ++i) z = v * z + arr[i]; return z; }
+function _bessel_iter(x, n, f0, f1, sign) {
+  if(n === 0) return f0;
+  if(n === 1) return f1;
+  var tdx = 2 / x, f2 = f1;
+  for(var o = 1; o < n; ++o) {
+    f2 = f1 * o * tdx + sign * f0;
+    f0 = f1; f1 = f2;
+  }
+  return f2;
+}
+function _bessel_wrap(bessel0, bessel1, name, nonzero, sign) {
+  return function bessel(x,n) {
+    if(nonzero) {
+      if(x === 0) return (nonzero == 1 ? -Infinity : Infinity);
+      else if(x < 0) return NaN;
+    }
+    if(n === 0) return bessel0(x);
+    if(n === 1) return bessel1(x);
+    if(n < 0) return NaN;
+    n|=0;
+    var b0 = bessel0(x), b1 = bessel1(x);
+    return _bessel_iter(x, n, b0, b1, sign);
+  };
+}
+var besselj = (function() {
+  var W = 0.636619772; // 2 / Math.PI
+
+  var b0_a1a = [57568490574.0, -13362590354.0, 651619640.7, -11214424.18, 77392.33017, -184.9052456].reverse();
+  var b0_a2a = [57568490411.0, 1029532985.0, 9494680.718, 59272.64853, 267.8532712, 1.0].reverse();
+  var b0_a1b = [1.0, -0.1098628627e-2, 0.2734510407e-4, -0.2073370639e-5, 0.2093887211e-6].reverse();
+  var b0_a2b = [-0.1562499995e-1, 0.1430488765e-3, -0.6911147651e-5, 0.7621095161e-6, -0.934935152e-7].reverse();
+
+  function bessel0(x) {
+    var a=0, a1=0, a2=0, y = x * x;
+    if(x < 8) {
+      a1 = _horner(b0_a1a, y);
+      a2 = _horner(b0_a2a, y);
+      a = a1 / a2;
+    } else {
+      var xx = x - 0.785398164;
+      y = 64 / y;
+      a1 = _horner(b0_a1b, y);
+      a2 = _horner(b0_a2b, y);
+      a = M.sqrt(W/x)*(M.cos(xx)*a1-M.sin(xx)*a2*8/x);
+    }
+    return a;
+  }
+
+  var b1_a1a = [72362614232.0, -7895059235.0, 242396853.1, -2972611.439, 15704.48260, -30.16036606].reverse();
+  var b1_a2a = [144725228442.0, 2300535178.0, 18583304.74, 99447.43394, 376.9991397, 1.0].reverse();
+  var b1_a1b = [1.0, 0.183105e-2, -0.3516396496e-4, 0.2457520174e-5, -0.240337019e-6].reverse();
+  var b1_a2b = [0.04687499995, -0.2002690873e-3, 0.8449199096e-5, -0.88228987e-6, 0.105787412e-6].reverse();
+
+  function bessel1(x) {
+    var a=0, a1=0, a2=0, y = x*x, xx = M.abs(x) - 2.356194491;
+    if(Math.abs(x)< 8) {
+      a1 = x*_horner(b1_a1a, y);
+      a2 = _horner(b1_a2a, y);
+      a = a1 / a2;
+    } else {
+      y = 64 / y;
+      a1=_horner(b1_a1b, y);
+      a2=_horner(b1_a2b, y);
+      a=M.sqrt(W/M.abs(x))*(M.cos(xx)*a1-M.sin(xx)*a2*8/M.abs(x));
+      if(x < 0) a = -a;
+    }
+    return a;
+  }
+
+  return function besselj(x, n) {
+    n = Math.round(n);
+    if(!isFinite(x)) return isNaN(x) ? x : 0;
+    if(n < 0) return ((n%2)?-1:1)*besselj(x, -n);
+    if(x < 0) return ((n%2)?-1:1)*besselj(-x, n);
+    if(n === 0) return bessel0(x);
+    if(n === 1) return bessel1(x);
+    if(x === 0) return 0;
+
+    var ret=0.0;
+    if(x > n) {
+      ret = _bessel_iter(x, n, bessel0(x), bessel1(x),-1);
+    } else {
+      var m=2*M.floor((n+M.floor(M.sqrt(40*n)))/2);
+      var jsum=false;
+      var bjp=0.0, sum=0.0;
+      var bj=1.0, bjm = 0.0;
+      var tox = 2 / x;
+      for (var j=m;j>0;j--) {
+        bjm=j*tox*bj-bjp;
+        bjp=bj;
+        bj=bjm;
+        if (M.abs(bj) > 1E10) {
+          bj *= 1E-10;
+          bjp *= 1E-10;
+          ret *= 1E-10;
+          sum *= 1E-10;
+        }
+        if (jsum) sum += bj;
+        jsum=!jsum;
+        if (j == n) ret=bjp;
+      }
+      sum=2.0*sum-bj;
+      ret /= sum;
+    }
+    return ret;
+  };
+})();
+var bessely = (function() {
+  var W = 0.636619772;
+
+  var b0_a1a = [-2957821389.0, 7062834065.0, -512359803.6, 10879881.29, -86327.92757, 228.4622733].reverse();
+  var b0_a2a = [40076544269.0, 745249964.8, 7189466.438, 47447.26470, 226.1030244, 1.0].reverse();
+  var b0_a1b = [1.0, -0.1098628627e-2, 0.2734510407e-4, -0.2073370639e-5, 0.2093887211e-6].reverse();
+  var b0_a2b = [-0.1562499995e-1, 0.1430488765e-3, -0.6911147651e-5, 0.7621095161e-6, -0.934945152e-7].reverse();
+
+  function bessel0(x) {
+    var a=0, a1=0, a2=0, y = x * x, xx = x - 0.785398164;
+    if(x < 8) {
+      a1 = _horner(b0_a1a, y);
+      a2 = _horner(b0_a2a, y);
+      a = a1/a2 + W * besselj(x,0) * M.log(x);
+    } else {
+      y = 64 / y;
+      a1 = _horner(b0_a1b, y);
+      a2 = _horner(b0_a2b, y);
+      a = M.sqrt(W/x)*(M.sin(xx)*a1+M.cos(xx)*a2*8/x);
+    }
+    return a;
+  }
+
+  var b1_a1a = [-0.4900604943e13, 0.1275274390e13, -0.5153438139e11, 0.7349264551e9, -0.4237922726e7, 0.8511937935e4].reverse();
+  var b1_a2a = [0.2499580570e14, 0.4244419664e12, 0.3733650367e10, 0.2245904002e8, 0.1020426050e6, 0.3549632885e3, 1].reverse();
+  var b1_a1b = [1.0, 0.183105e-2, -0.3516396496e-4, 0.2457520174e-5, -0.240337019e-6].reverse();
+  var b1_a2b = [0.04687499995, -0.2002690873e-3, 0.8449199096e-5, -0.88228987e-6, 0.105787412e-6].reverse();
+
+  function bessel1(x) {
+    var a=0, a1=0, a2=0, y = x*x, xx = x - 2.356194491;
+    if(x < 8) {
+      a1 = x*_horner(b1_a1a, y);
+      a2 = _horner(b1_a2a, y);
+      a = a1/a2 + W * (besselj(x,1) * M.log(x) - 1 / x);
+    } else {
+      y = 64 / y;
+      a1=_horner(b1_a1b, y);
+      a2=_horner(b1_a2b, y);
+      a=M.sqrt(W/x)*(M.sin(xx)*a1+M.cos(xx)*a2*8/x);
+    }
+    return a;
+  }
+
+  return _bessel_wrap(bessel0, bessel1, 'BESSELY', 1, -1);
+})();
+var besseli = (function() {
+  var b0_a = [1.0, 3.5156229, 3.0899424, 1.2067492, 0.2659732, 0.360768e-1, 0.45813e-2].reverse();
+  var b0_b = [0.39894228, 0.1328592e-1, 0.225319e-2, -0.157565e-2, 0.916281e-2, -0.2057706e-1, 0.2635537e-1, -0.1647633e-1, 0.392377e-2].reverse();
+
+  function bessel0(x) {
+    if(x <= 3.75) return _horner(b0_a, x*x/(3.75*3.75));
+    return M.exp(M.abs(x))/M.sqrt(M.abs(x))*_horner(b0_b, 3.75/M.abs(x));
+  }
+
+  var b1_a = [0.5, 0.87890594, 0.51498869, 0.15084934, 0.2658733e-1, 0.301532e-2, 0.32411e-3].reverse();
+  var b1_b = [0.39894228, -0.3988024e-1, -0.362018e-2, 0.163801e-2, -0.1031555e-1, 0.2282967e-1, -0.2895312e-1, 0.1787654e-1, -0.420059e-2].reverse();
+
+  function bessel1(x) {
+    if(x < 3.75) return x * _horner(b1_a, x*x/(3.75*3.75));
+    return (x < 0 ? -1 : 1) * M.exp(M.abs(x))/M.sqrt(M.abs(x))*_horner(b1_b, 3.75/M.abs(x));
+  }
+
+  return function besseli(x, n) {
+    n = Math.round(n);
+    if(n === 0) return bessel0(x);
+    if(n === 1) return bessel1(x);
+    if(n < 0) return NaN;
+    if(M.abs(x) === 0) return 0;
+    if(x == Infinity) return Infinity;
+
+    var ret = 0.0, j, tox = 2 / M.abs(x), bip = 0.0, bi=1.0, bim=0.0;
+    var m=2*M.round((n+M.round(M.sqrt(40*n)))/2);
+    for (j=m;j>0;j--) {
+      bim=j*tox*bi + bip;
+      bip=bi; bi=bim;
+      if (M.abs(bi) > 1E10) {
+        bi *= 1E-10;
+        bip *= 1E-10;
+        ret *= 1E-10;
+      }
+      if(j == n) ret = bip;
+    }
+    ret *= besseli(x, 0) / bi;
+    return x < 0 && (n%2) ? -ret : ret;
+  };
+
+})();
+
+var besselk = (function() {
+  var b0_a = [-0.57721566, 0.42278420, 0.23069756, 0.3488590e-1, 0.262698e-2, 0.10750e-3, 0.74e-5].reverse();
+  var b0_b = [1.25331414, -0.7832358e-1, 0.2189568e-1, -0.1062446e-1, 0.587872e-2, -0.251540e-2, 0.53208e-3].reverse();
+
+  function bessel0(x) {
+    if(x <= 2) return -M.log(x/2) * besseli(x,0) + _horner(b0_a, x*x/4);
+    return M.exp(-x) / M.sqrt(x) * _horner(b0_b, 2/x);
+  }
+
+  var b1_a = [1.0, 0.15443144, -0.67278579, -0.18156897, -0.1919402e-1, -0.110404e-2, -0.4686e-4].reverse();
+  var b1_b = [1.25331414, 0.23498619, -0.3655620e-1, 0.1504268e-1, -0.780353e-2, 0.325614e-2, -0.68245e-3].reverse();
+
+  function bessel1(x) {
+    if(x <= 2) return M.log(x/2) * besseli(x,1) + (1/x) * _horner(b1_a, x*x/4);
+    return M.exp(-x)/M.sqrt(x)*_horner(b1_b, 2/x);
+  }
+
+  return _bessel_wrap(bessel0, bessel1, 'BESSELK', 2, 1);
+})();
+BESSEL.besselj = besselj;
+BESSEL.bessely = bessely;
+BESSEL.besseli = besseli;
+BESSEL.besselk = besselk;
+}));
+
+const TOOL="hankel";
+const ROOTS={"0": [2.404825557695773, 5.520078110286311, 8.653727912911013], "1": [3.8317059702075125, 7.015586669815619, 10.173468135062722], "2": [5.135622301840683, 8.417244140399864, 11.61984117214906], "3": [6.380161895923984, 9.76102312998167, 13.015200721698434], "4": [7.5883424345038035, 11.064709488501185, 14.37253667161759], "5": [8.771483815959954, 12.338604197466944, 15.70017407971167]};
+'use strict';
+const SpecialMath=Object.freeze({
+ phasor(t,a,f,phase,alpha=0){const r=a*Math.exp(-alpha*t),q=2*Math.PI*f*t+phase;return {re:r*Math.cos(q),im:r*Math.sin(q)}},
+ complexSine(t,a,f,phase,eta){const q=2*Math.PI*f*t+phase;return {re:a*Math.sin(q)*Math.cosh(eta),im:a*Math.cos(q)*Math.sinh(eta)}},
+ jy(x,n){if(x<0)return {j:NaN,y:NaN};return {j:BESSEL.besselj(x,n),y:x>0?BESSEL.bessely(x,n):NaN}},
+ hankel(x,n,kind=1){const q=this.jy(x,n);return {re:q.j,im:(kind===1?1:-1)*q.y}},
+ radial(x,n,kind,a,k,tau){const z=this.hankel(k*x,n,kind);return a*(z.re*Math.cos(tau)+z.im*Math.sin(tau))}
+});
+const initial={mode:TOOL==='complex'?'phasor':TOOL==='bessel'?'functions':'functions',a:1,f:1,phase:0,alpha:0,eta:.5,n:0,k:1,kind:1,tau:0,probe:TOOL==='complex'?.5:5,span:TOOL==='complex'?4:25,ylim:TOOL==='complex'?4:2,showReal:true,showImag:true,showMagnitude:true,showJ:true,showY:true,showZeros:false,showEnvelope:true,showAsymptotic:false};
+const state={...initial,playing:false,speed:1},$=id=>document.getElementById(id),NS='http://www.w3.org/2000/svg';
+let animation=0,last=0,geometry={};
+const num=(x,d=3)=>Number.isFinite(x)?Number(x.toFixed(d)).toString():'undefined';
+const rotate=z=>{const t=state.mode==='wave'?state.tau*Math.PI:0;return {re:z.re*Math.cos(t)+z.im*Math.sin(t),im:z.im*Math.cos(t)-z.re*Math.sin(t)}};
+const point=()=>TOOL==='complex'?(state.mode==='phasor'?SpecialMath.phasor(state.probe,state.a,state.f,state.phase*Math.PI,state.alpha):SpecialMath.complexSine(state.probe,state.a,state.f,state.phase*Math.PI,state.eta)):rotate(SpecialMath.hankel(state.k*state.probe,state.n,state.kind));
+function field(key,label,min,max,step,unit=''){
+ return '<div class="control"><div class="control-head"><label for="'+key+'-slider">'+label+(unit?' ('+unit+')':'')+'</label><input type="number" id="'+key+'-number" aria-label="'+label+' '+unit+'" min="'+min+'" max="'+max+'" step="'+step+'" value="'+state[key]+'" data-key="'+key+'"></div><input type="range" id="'+key+'-slider" aria-label="'+label+' slider" min="'+min+'" max="'+max+'" step="'+step+'" value="'+state[key]+'" data-key="'+key+'"></div>';
+}
+const check=(key,text)=>'<label class="check"><input type="checkbox" data-toggle="'+key+'"'+(state[key]?' checked':'')+'>'+text+'</label>';
+const group=(name,html)=>'<fieldset><legend>'+name+'</legend>'+html+'</fieldset>';
+function controls(){
+ let html='';
+ if(TOOL==='complex')html=group('Signal',field('a','Amplitude',0,3,.01)+field('f','Frequency',.1,3,.01,'Hz')+field('phase','Phase',-2,2,.01,'×π rad')+(state.mode==='phasor'?field('alpha','Decay rate',0,1,.01,'s⁻¹'):field('eta','Imaginary argument η',-2,2,.01)))+group('Probe',field('probe','Time',0,state.span,.01,'s'));
+ else{
+  html=group('Function parameters','<label for="order">Integer order n<select id="order">'+Array.from({length:6},(_,i)=>'<option value="'+i+'"'+(state.n===i?' selected':'')+'>'+i+'</option>').join('')+'</select></label>'+field('a','Amplitude scale A',0,3,.01)+field('k','Argument scale k',.25,3,.01));
+  if(TOOL==='hankel')html+=group('Hankel kind','<label for="kind">Choose a solution<select id="kind"><option value="1"'+(state.kind===1?' selected':'')+'>Hₙ⁽¹⁾ = Jₙ + iYₙ</option><option value="2"'+(state.kind===2?' selected':'')+'>Hₙ⁽²⁾ = Jₙ − iYₙ</option></select></label>'+(state.mode==='wave'?field('tau','Time phase ωt',0,2,.01,'×π rad'):''));
+  html+=group('Probe',field('probe','Position x',.05,state.span,.01));
+ }
+ $('fields').innerHTML=html;
+ if(TOOL==='complex')$('visibility').innerHTML=check('showReal','Show real component')+check('showImag','Show imaginary component')+check('showMagnitude','Show magnitude');
+ if(TOOL==='bessel')$('visibility').innerHTML=check('showJ','Show Jₙ')+check('showY','Show Yₙ')+check('showZeros','Mark first three positive Jₙ zeros');
+ if(TOOL==='hankel')$('visibility').innerHTML=state.mode==='wave'?check('showEnvelope','Show ± magnitude envelope')+check('showAsymptotic','Show large-argument envelope'):check('showReal','Show real component')+check('showImag','Show imaginary component')+check('showMagnitude','Show magnitude');
+ $('fields').querySelectorAll('[data-key]').forEach(e=>e.addEventListener('input',()=>{if(!Number.isFinite(e.valueAsNumber))return;state[e.dataset.key]=Math.min(+e.max,Math.max(+e.min,e.valueAsNumber));$(e.dataset.key+(e.type==='range'?'-number':'-slider')).value=num(state[e.dataset.key],4);render()}));
+ $('visibility').querySelectorAll('[data-toggle]').forEach(e=>e.addEventListener('change',()=>{state[e.dataset.toggle]=e.checked;render()}));
+ if($('order'))$('order').addEventListener('change',()=>{state.n=+$('order').value;render()});
+ if($('kind'))$('kind').addEventListener('change',()=>{state.kind=+$('kind').value;render()});
+ $('animate').textContent=state.playing?'Pause':TOOL==='hankel'&&state.mode==='wave'?'Animate wave':'Animate probe';
+}
+function lines(){
+ const copper='#ad5d34',blue='#28648b',green='#317765';
+ if(TOOL==='complex'){
+  const z=x=>state.mode==='phasor'?SpecialMath.phasor(x,state.a,state.f,state.phase*Math.PI,state.alpha):SpecialMath.complexSine(x,state.a,state.f,state.phase*Math.PI,state.eta);
+  return [state.showReal?{label:'Real',color:blue,fn:x=>z(x).re}:null,state.showImag?{label:'Imaginary',color:copper,fn:x=>z(x).im}:null,state.showMagnitude?{label:'Magnitude',color:green,dash:'6 5',fn:x=>Math.hypot(z(x).re,z(x).im)}:null].filter(Boolean);
+ }
+ const z=x=>SpecialMath.jy(state.k*x,state.n);
+ if(TOOL==='bessel')return [state.showJ?{label:'A Jₙ(kx)',color:blue,fn:x=>state.a*z(x).j}:null,state.showY?{label:'A Yₙ(kx)',color:copper,fn:x=>state.a*z(x).y}:null].filter(Boolean);
+ const h=x=>SpecialMath.hankel(state.k*x,state.n,state.kind),mag=x=>state.a*Math.hypot(h(x).re,h(x).im);
+ if(state.mode==='functions')return [state.showReal?{label:'Real: A Jₙ(kx)',color:blue,fn:x=>state.a*h(x).re}:null,state.showImag?{label:'Imaginary: ±A Yₙ(kx)',color:copper,fn:x=>state.a*h(x).im}:null,state.showMagnitude?{label:'Magnitude: A|Hₙ|',color:green,dash:'6 5',fn:mag}:null].filter(Boolean);
+ return [{label:'Real displacement',color:copper,fn:x=>SpecialMath.radial(x,state.n,state.kind,state.a,state.k,state.tau*Math.PI)},...(state.showEnvelope?[{label:'Magnitude envelope',color:green,dash:'6 5',fn:mag},{label:'Lower envelope',color:green,dash:'6 5',hide:true,fn:x=>-mag(x)}]:[]),...(state.showAsymptotic?[{label:'Large-argument √(2/πkx)',color:blue,dash:'2 5',fn:x=>state.a*Math.sqrt(2/(Math.PI*state.k*x))}]:[])];
+}
+function svgEl(parent,tag,attrs={},text){const e=document.createElementNS(NS,tag);Object.entries(attrs).forEach(([k,v])=>e.setAttribute(k,v));if(text!==undefined)e.textContent=text;parent.appendChild(e);return e}
+function axis(svg,w,h,lo,hi,limit,xlabel,ylabel){
+ svg.replaceChildren();svg.setAttribute('viewBox','0 0 '+w+' '+h);svgEl(svg,'title',{},xlabel+' and '+ylabel);const pad={l:60,r:18,t:25,b:50},pw=w-pad.l-pad.r,ph=h-pad.t-pad.b;
+ const X=x=>pad.l+(x-lo)/(hi-lo)*pw,Y=y=>pad.t+(limit-y)/(2*limit)*ph;
+ const target=(hi-lo)/(w<500?4:5),power=10**Math.floor(Math.log10(target)),ratio=target/power,step=(ratio<=1?1:ratio<=2?2:ratio<=5?5:10)*power;
+ for(let x=Math.ceil(lo/step)*step;x<=hi+step*1e-9;x+=step){svgEl(svg,'line',{x1:X(x),x2:X(x),y1:pad.t,y2:h-pad.b,stroke:'#e5edef'});svgEl(svg,'text',{x:X(x),y:h-pad.b+22,fill:'#526d7a','font-size':13,'text-anchor':'middle'},num(x,2))}
+ for(let i=0;i<=4;i++){let y=-limit+limit*i/2;svgEl(svg,'line',{x1:pad.l,x2:w-pad.r,y1:Y(y),y2:Y(y),stroke:i===2?'#a4bbc4':'#e5edef'});svgEl(svg,'text',{x:pad.l-9,y:Y(y)+4,fill:'#526d7a','font-size':13,'text-anchor':'end'},num(y,2))}
+ svgEl(svg,'text',{x:pad.l+pw/2,y:h-6,fill:'#173746','font-size':14,'text-anchor':'middle'},xlabel);svgEl(svg,'text',{x:17,y:pad.t+ph/2,transform:'rotate(-90 17 '+(pad.t+ph/2)+')',fill:'#173746','font-size':14,'text-anchor':'middle'},ylabel);
+ const defs=svgEl(svg,'defs'),clipId=svg.id+'-clip',clip=svgEl(defs,'clipPath',{id:clipId});svgEl(clip,'rect',{x:pad.l,y:pad.t,width:pw,height:ph});
+ return {X,Y,pad,pw,ph,w,h,clip:'url(#'+clipId+')'};
+}
+function draw(){
+ const svg=$('plot'),w=Math.max(290,svg.getBoundingClientRect().width),h=w<500?350:410,lo=TOOL==='complex'?0:.05,g=axis(svg,w,h,lo,state.span,state.ylim,TOOL==='complex'?'Time t (s)':'x (dimensionless)',TOOL==='complex'?'Component value':'Function value');geometry={...g,lo,hi:state.span};
+ let clipped=false;
+ for(const l of lines()){
+  let d='',pen=false;const count=Math.max(700,Math.ceil(state.span*(TOOL==='complex'?state.f:state.k)*45));
+  for(let i=0;i<=count;i++){let x=lo+(state.span-lo)*i/count,y=l.fn(x);if(!Number.isFinite(y)){pen=false;continue}if(Math.abs(y)>state.ylim)clipped=true;y=Math.max(-10*state.ylim,Math.min(10*state.ylim,y));d+=(pen?'L':'M')+g.X(x).toFixed(2)+' '+g.Y(y).toFixed(2)+' ';pen=true}
+  svgEl(svg,'path',{d,fill:'none',stroke:l.color,'stroke-width':l.dash?1.7:2.4,'stroke-dasharray':l.dash||'','clip-path':g.clip});
+ }
+ if(TOOL==='bessel'&&state.showZeros)for(const q of ROOTS[state.n]){let x=q/state.k;if(x<=state.span){svgEl(svg,'line',{x1:g.X(x),x2:g.X(x),y1:g.pad.t,y2:h-g.pad.b,stroke:'#92aeb8','stroke-dasharray':'3 5'});svgEl(svg,'circle',{cx:g.X(x),cy:g.Y(0),r:4,fill:'#28648b'})}}
+ const p=Math.max(lo,Math.min(state.span,state.probe));svgEl(svg,'line',{x1:g.X(p),x2:g.X(p),y1:g.pad.t,y2:h-g.pad.b,stroke:'#91aab4','stroke-dasharray':'3 4'});
+ for(const l of lines()){let y=l.fn(p);if(Number.isFinite(y)&&Math.abs(y)<=state.ylim)svgEl(svg,'circle',{cx:g.X(p),cy:g.Y(y),r:4,fill:l.color})}
+ $('legend').innerHTML=lines().filter(x=>!x.hide).map(l=>'<span><i class="swatch '+(l.dash?'dash':'')+'" style="border-color:'+l.color+'"></i>'+l.label+'</span>').join('');
+ $('clipped').hidden=!clipped;
+ if(TOOL!=='bessel')drawPlane();
+}
+function drawPlane(){
+ const svg=$('plane'),w=Math.max(280,svg.getBoundingClientRect().width),h=w-3,g=axis(svg,w,h,-state.ylim,state.ylim,state.ylim,'Real','Imaginary');
+ let d='',pen=false;for(let i=0;i<=600;i++){let x=(TOOL==='complex'?0:.05)+(state.span-(TOOL==='complex'?0:.05))*i/600,z=TOOL==='complex'?(state.mode==='phasor'?SpecialMath.phasor(x,state.a,state.f,state.phase*Math.PI,state.alpha):SpecialMath.complexSine(x,state.a,state.f,state.phase*Math.PI,state.eta)):rotate(SpecialMath.hankel(state.k*x,state.n,state.kind));if(TOOL==='hankel'){z.re*=state.a;z.im*=state.a}if(!Number.isFinite(z.re)||!Number.isFinite(z.im)||Math.abs(z.re)>10*state.ylim||Math.abs(z.im)>10*state.ylim){pen=false;continue}d+=(pen?'L':'M')+g.X(z.re).toFixed(2)+' '+g.Y(z.im).toFixed(2)+' ';pen=true}
+ svgEl(svg,'path',{d,fill:'none',stroke:'#b5c9d0','stroke-width':1.7,'clip-path':g.clip});let z=point();if(TOOL==='hankel'){z.re*=state.a;z.im*=state.a}
+ if(Number.isFinite(z.re)&&Number.isFinite(z.im)&&Math.abs(z.re)<=state.ylim&&Math.abs(z.im)<=state.ylim){svgEl(svg,'line',{x1:g.X(0),y1:g.Y(0),x2:g.X(z.re),y2:g.Y(z.im),stroke:'#173746','stroke-width':2});svgEl(svg,'line',{x1:g.X(z.re),x2:g.X(z.re),y1:g.Y(0),y2:g.Y(z.im),stroke:'#ad5d34','stroke-dasharray':'4 4'});svgEl(svg,'circle',{cx:g.X(z.re),cy:g.Y(z.im),r:5,fill:'#ad5d34'})}
+}
+const metric=(name,value)=>'<div class="metric"><span>'+name+'</span><strong>'+value+'</strong></div>';
+function text(){
+ if(TOOL==='complex'){
+  const z=point(),mag=Math.hypot(z.re,z.im),phase=mag>1e-12?num(Math.atan2(z.im,z.re)*180/Math.PI,1)+'°':'undefined';
+  $('equations').innerHTML=state.mode==='phasor'?'<p>Z(t) = A exp(−αt) exp[i(2πft + φ)]</p><p>Re Z = A exp(−αt) cos(2πft + φ)</p><p>Im Z = A exp(−αt) sin(2πft + φ)</p>':'<p>Z(t) = A sin(2πft + φ + iη)</p><p>Re Z = A sin(2πft + φ) cosh η</p><p>Im Z = A cos(2πft + φ) sinh η</p>';
+  $('metrics').innerHTML=metric('Probe time',num(state.probe)+' s')+metric('Real part',num(z.re))+metric('Imaginary part',num(z.im))+metric('Magnitude |Z|',num(mag))+metric('Argument at probe',phase)+metric('Period',num(1/state.f)+' s');
+  $('hint').textContent=state.mode==='phasor'?'The phasor rotates counterclockwise as time increases. Its real and imaginary projections are a cosine and sine. Positive α makes the path spiral inward.':'η is the imaginary part of the sine’s argument. At η = 0, this reduces to an ordinary real sine. A nonzero η produces an elliptical path in the complex plane.';
+ }else if(TOOL==='bessel'){
+  const q=SpecialMath.jy(state.k*state.probe,state.n);
+  $('equations').innerHTML='<p>F(x) = A Jₙ(kx), or A Yₙ(kx)</p><p>For B(z) = Jₙ(z) or Yₙ(z): z²B″ + zB′ + (z² − n²)B = 0.</p>';
+  $('metrics').innerHTML=metric('Order n',state.n)+metric('Argument kx at probe',num(state.k*state.probe))+metric('A Jₙ(kx)',num(state.a*q.j))+metric('A Yₙ(kx)',num(state.a*q.y))+metric('First positive Jₙ zero in x',num(ROOTS[state.n][0]/state.k));
+  $('hint').textContent='Increasing k packs more oscillations into the same horizontal range. Jₙ is finite at zero for the integer orders shown; Yₙ is singular there. The plot starts at x = 0.05.';
+ }else{
+  const z=point(),mag=Math.hypot(z.re,z.im),sign=state.kind===1?'+':'−';
+  $('equations').innerHTML='<p>Hₙ⁽'+(state.kind===1?'¹':'²')+'⁾(z) = Jₙ(z) '+sign+' iYₙ(z)</p>'+(state.mode==='wave'?'<p>u(x,t) = Re{A Hₙ⁽'+(state.kind===1?'¹':'²')+'⁾(kx) exp(−iωt)}</p><p>= A[Jₙ(kx) cos(ωt) '+sign+' Yₙ(kx) sin(ωt)]</p>':'<p>|Hₙ| = √(Jₙ² + Yₙ²) for positive real z</p>');
+  $('metrics').innerHTML=metric('Kind',state.kind===1?'Hₙ⁽¹⁾':'Hₙ⁽²⁾')+metric('Argument kx at probe',num(state.k*state.probe))+metric('Real part (scaled)',num(state.a*z.re))+metric('Imaginary part (scaled)',num(state.a*z.im))+metric('Magnitude (scaled)',num(state.a*mag))+metric('Argument at probe',state.a>0?num(Math.atan2(z.im,z.re)*180/Math.PI,1)+'°':'undefined');
+  $('hint').textContent=state.mode==='wave'?'With exp(−iωt), Hₙ⁽¹⁾ represents outward phase propagation and Hₙ⁽²⁾ inward propagation. The decreasing far-field envelope is cylindrical geometric spreading, not material damping.':'For positive real arguments, Hₙ⁽¹⁾ and Hₙ⁽²⁾ are complex conjugates: their real parts and magnitudes agree, while their imaginary parts have opposite signs. The complex-plane trace shows the scaled Hₙ value at each x.';
+ }
+}
+function render(){draw();text()}
+function stop(){state.playing=false;cancelAnimationFrame(animation);last=0;$('animate').setAttribute('aria-pressed','false');$('animate').textContent=TOOL==='hankel'&&state.mode==='wave'?'Animate wave':'Animate probe'}
+function tick(now){if(!state.playing)return;const dt=last?Math.min(.1,(now-last)/1000):0;last=now;if(TOOL==='hankel'&&state.mode==='wave'){state.tau=(state.tau+dt*state.speed)%2;$('tau-slider').value=state.tau;$('tau-number').value=num(state.tau)}else{const lo=TOOL==='complex'?0:.05;state.probe=lo+((state.probe-lo+dt*state.speed)%(state.span-lo));$('probe-slider').value=state.probe;$('probe-number').value=num(state.probe)}render();animation=requestAnimationFrame(tick)}
+document.querySelectorAll('[data-mode]').forEach(b=>b.addEventListener('click',()=>{stop();state.mode=b.dataset.mode;document.querySelectorAll('[data-mode]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));controls();render()}));
+$('reset').addEventListener('click',()=>{stop();const mode=state.mode;Object.assign(state,initial,{mode});$('span').value=state.span;$('ylim').value=state.ylim;controls();render()});
+$('animate').addEventListener('click',()=>{if(state.playing){stop();return}state.playing=true;last=0;$('animate').textContent='Pause';$('animate').setAttribute('aria-pressed','true');animation=requestAnimationFrame(tick)});
+$('speed').addEventListener('input',()=>{state.speed=$('speed').valueAsNumber});
+$('span').addEventListener('input',()=>{const x=$('span').valueAsNumber;if(Number.isFinite(x)&&x>=(TOOL==='complex'?.5:1)&&x<=60){state.span=x;state.probe=Math.min(state.probe,x);controls();render()}});
+$('ylim').addEventListener('input',()=>{const y=$('ylim').valueAsNumber;if(Number.isFinite(y)&&y>=.05&&y<=1e15){state.ylim=y;render()}});
+$('fit').addEventListener('click',()=>{let max=0,lo=TOOL==='complex'?0:.05;for(const l of lines())for(let i=0;i<=1600;i++){const y=l.fn(lo+(state.span-lo)*i/1600);if(Number.isFinite(y))max=Math.max(max,Math.abs(y))}state.ylim=Math.max(.1,Math.ceil(max*1.15*10)/10);$('ylim').value=state.ylim;render()});
+$('fullscreen').addEventListener('click',async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await $('app').requestFullscreen()}catch{$('fullscreen').textContent='Use browser full screen'}});
+document.addEventListener('fullscreenchange',()=>{$('fullscreen').textContent=document.fullscreenElement?'Exit full screen':'Full screen';render()});document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()});
+$('plot').addEventListener('pointermove',e=>{if(state.playing)return;const r=$('plot').getBoundingClientRect(),g=geometry,x=(e.clientX-r.left)*g.w/r.width;if(x<g.pad.l||x>g.w-g.pad.r)return;state.probe=g.lo+(x-g.pad.l)/g.pw*(g.hi-g.lo);$('probe-slider').value=state.probe;$('probe-number').value=num(state.probe);render()});
+new ResizeObserver(draw).observe($('plot'));controls();render();
+if(window.parent!==window){const send=()=>parent.postMessage({type:'wave-demo-height',height:Math.ceil($('app').getBoundingClientRect().height)},'*');new ResizeObserver(send).observe($('app'));send()}
+</script></body></html>
