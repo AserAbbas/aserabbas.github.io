@@ -1,0 +1,1171 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Simulate seismic wave propagation on land and at the seabed.">
+      
+      
+        <meta name="author" content="Aser Abbas">
+      
+      
+      
+        <link rel="prev" href="../verification/WAVEFORMS.html">
+      
+      
+        <link rel="next" href="../CHANGELOG.html">
+      
+      
+        
+      
+      
+      <link rel="icon" href="brand/sripple-icon.svg">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>Wavefield Decomposition - SRipple 0.6.0</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="blue-grey" data-md-color-accent="teal">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#wavefield-decomposition" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../index.html" title="SRipple 0.6.0" class="md-header__button md-logo" aria-label="SRipple 0.6.0" data-md-component="logo">
+      
+  <img src="brand/sripple-icon.svg" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            SRipple 0.6.0
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Wavefield Decomposition
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/AserAbbas/SRipple" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../index.html" title="SRipple 0.6.0" class="md-nav__button md-logo" aria-label="SRipple 0.6.0" data-md-component="logo">
+      
+  <img src="brand/sripple-icon.svg" alt="logo">
+
+    </a>
+    SRipple 0.6.0
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/AserAbbas/SRipple" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting started
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Synthetic Simulation
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Synthetic Simulation
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Set up a model
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="NOTEBOOK_FUNCTIONS.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Notebook controls
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../WAVEFORM_EXPORT.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Export waveforms
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../DEPTH.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Source and receiver depths
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Verification
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Verification
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../verification/DEPTH_CHECKS.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Buried waveforms
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../verification/WAVEFORMS.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    EDT and SPECFEM2D
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Wavefield Decomposition
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="DECOMPOSITION.html" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Wavefield Decomposition
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#how-to-read-the-plots" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        How to read the plots
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#comparing-the-two-notebooks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Comparing the two notebooks
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#compare-land-and-seabed-motion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Compare land and seabed motion
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Compare land and seabed motion">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#why-the-notebook-uses-one-integration-path" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Why the notebook uses one integration path
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#python-example" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Python example
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#comparison-with-dong-et-al-2021" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Comparison with Dong et al. (2021)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#short-offsets-and-unequal-damping" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Short offsets and unequal damping
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#scope" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Scope
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../CHANGELOG.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Development history
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Wave propagation
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Wave propagation
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="SIMULATION_NOTES.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Source and receiver conventions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../DAMPING_MODELS.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Material damping
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../RADIAL_SOURCE.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Radial forces
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="LOVE_AND_TRANSVERSE.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Transverse forces
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../METHODS.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Methods and citations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#how-to-read-the-plots" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        How to read the plots
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#comparing-the-two-notebooks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Comparing the two notebooks
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#compare-land-and-seabed-motion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Compare land and seabed motion
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Compare land and seabed motion">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#why-the-notebook-uses-one-integration-path" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Why the notebook uses one integration path
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#python-example" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Python example
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#comparison-with-dong-et-al-2021" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Comparison with Dong et al. (2021)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#short-offsets-and-unequal-damping" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Short offsets and unequal damping
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#scope" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Scope
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="wavefield-decomposition">Wavefield Decomposition<a class="headerlink" href="#wavefield-decomposition" title="Permanent link">&para;</a></h1>
+<p><a href="Decomposition-preview.html">Preview the three figures and input settings</a> · <a href="../examples/wavefield_decomposition.ipynb">Open the notebook</a></p>
+<p>Run <code>sripple notebook decomposition</code> after installing SRipple. The notebook calls <code>sripple.decompose_wavefield</code> directly. It reads no data from a previous simulation.</p>
+<ol>
+<li><strong>Check the soil and water.</strong> Copy Step 1 from Synthetic Simulation or edit the same inputs here. Start with <code>LAYERS = []</code> for a homogeneous half-space. Add one dictionary per finite layer above <code>HALFSPACE</code>. Both notebooks take damping ratios as fractions. Enter <code>0.0125</code> for 1.25%. Keep <code>WATER_DEPTH_M = None</code> on land or specify a positive water depth in metres.</li>
+<li><strong>Check the source and receivers.</strong> Enter <code>SOURCE_X_M</code> and the <code>x_m</code> coordinates in <code>RECEIVER_GROUPS</code>. Keep the vertical source and vertical displacement receivers at zero depth. The plot shows positions. The calculation uses each distinct absolute source–receiver distance once.</li>
+<li><strong>Check the sum.</strong> Choose increasing, positive frequencies. The notebook keeps the calculation fixed and checks the sum of the complex contributions against a direct integration. Read the residual and the change on refinement. Gaps are excluded samples.</li>
+<li><strong>Explore a receiver.</strong> Select a distance and frequency. The notebook uses the closest computed pair. Use <code>BODY_WAVES = "separate"</code> for P and SV or <code>"combined"</code> for their complex sum. Both choices preserve damping and the full response. Other poles remain separate.</li>
+<li><strong>Save a run.</strong> Set <code>EXPORT = True</code>. Each run gets a separate folder with the settings, figures and CSV. Real and imaginary displacement per unit force use m/N. The plotted amplitude uses nm/N. The CSV follows the selected P and SV grouping. The <code>Direct</code> rows are the full response.</li>
+</ol>
+<h2 id="how-to-read-the-plots">How to read the plots<a class="headerlink" href="#how-to-read-the-plots" title="Permanent link">&para;</a></h2>
+<p><img alt="Amplitude along the array and across frequencies for a land profile" src="brand/wavefield.png" /></p>
+<p>The open circles mark the same full amplitude in both plots. The title gives the selected frequency and offset.</p>
+<ul>
+<li><strong>a · Distance.</strong> Follow the dashed line across receivers at one frequency.</li>
+<li><strong>b · Frequency.</strong> Follow the dashed line across frequencies at one receiver.</li>
+</ul>
+<p>Set <code>SHOW_DETAILS = True</code> in Step 4 and rerun the two view cells to add a second row. The first two plots stay in place.</p>
+<ul>
+<li><strong>c · Leave one term out.</strong> Compare each <strong>Without</strong> bar with <strong>All terms</strong>. A shorter bar means removing the term decreases the amplitude. A longer bar means removing it increases the amplitude. With <code>REMOVAL_VIEW = "distance"</code>, the curve shows this change along the array. Positive means more motion after removal.</li>
+<li><strong>d · Signed contributions.</strong> Positive bars reinforce the motion. Negative bars oppose it. Select <code>DETAIL_PANEL = "modes"</code> to see the individual guided modes instead.</li>
+</ul>
+<p><strong>Why can c and d differ?</strong> Waves can reach their peaks at different times. Panel c removes the whole contribution and measures the amplitude left. Panel d measures the part in step with the total. Only the signed contributions in d add to about 100%. Neither plot measures energy.</p>
+<p><a href="../examples/wavefield_decomposition.ipynb">Open the notebook</a></p>
+<h2 id="comparing-the-two-notebooks">Comparing the two notebooks<a class="headerlink" href="#comparing-the-two-notebooks" title="Permanent link">&para;</a></h2>
+<p>Synthetic Simulation starts with Kjartansson damping and a layered seabed. Wavefield Decomposition starts with hysteretic damping and a uniform half-space on land. To compare them, copy all of Step 1, including the reference frequency. Use a vertical point force and vertical receivers at zero depth with matching offsets. Select a frequency present in both runs. Decomposition gives displacement per unit force. Multiply the complex response by the corresponding force spectrum before comparing it with the simulated displacement spectrum.</p>
+<p>In this notebook both body-wave displays use the same inclined contour. Choosing <code>"combined"</code> adds the P and SV terms after the calculation. The separate Python option <code>contour="elastic"</code> uses a different integration path for undamped profiles.</p>
+<h2 id="compare-land-and-seabed-motion">Compare land and seabed motion<a class="headerlink" href="#compare-land-and-seabed-motion" title="Permanent link">&para;</a></h2>
+<p>To isolate the effect of water, keep the solids, frequencies and receiver positions fixed. Run once with <code>WATER_DEPTH_M = None</code> and again with the water depth, sound speed and density for your site. Rerun from Step 1 each time.</p>
+<p>The seabed example below has <code>SHOW_DETAILS = True</code>. Both layouts work on land and under water.</p>
+<p><img alt="Seabed amplitude plots with the optional removal and signed contribution panels" src="brand/seabed-components.png" /></p>
+<p>Under water the force and receivers lie on the seabed. Compare the same frequency and offset in both runs. The full amplitude can change very little even when individual contributions change substantially.</p>
+<p><strong>Other poles</strong> is a signed sum. The guided modes are always reported on the physical sheet. An integration path can move past a guided pole, in which case the branch integral already includes its contribution. SRipple subtracts that residue here to count it once. At frequency index i, <code>out.crossed_guided_indices[i]</code> identifies these modes by zero-based index. The path stays fixed. This term also includes other poles exposed by the chosen path. These belong to the coupled system. Do not interpret them as a measured water-only wave. The P and SV terms come from the solid half-space cuts with the water load included. On the elastic path they remain combined. Use the same contour when comparing two profiles.</p>
+<h3 id="why-the-notebook-uses-one-integration-path">Why the notebook uses one integration path<a class="headerlink" href="#why-the-notebook-uses-one-integration-path" title="Permanent link">&para;</a></h3>
+<p>The notebook always computes the separate terms using the inclined branch cuts. The combined view adds P and SV as complex displacements. Their phases can reinforce or cancel. The combined amplitude can therefore be smaller than the sum of the two individual amplitudes.</p>
+<p>For numerical comparisons the Python function <code>decompose_wavefield</code> still accepts <code>contour="vertical"</code> and <code>contour="elastic"</code>. Switching paths can redistribute contributions between the branch integrals and other poles. The elastic formulation requires zero damping and returns combined body integrals. Comparing two paths requires including other poles and checking the full response. See <a href="../METHODS.html">Methods</a> for the formulation and references.</p>
+<h2 id="python-example">Python example<a class="headerlink" href="#python-example" title="Permanent link">&para;</a></h2>
+<div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">sripple</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">sr</span>
+
+<span class="n">profile</span> <span class="o">=</span> <span class="n">sr</span><span class="o">.</span><span class="n">SeabedProfile</span><span class="p">(</span>
+    <span class="p">(),</span> <span class="n">sr</span><span class="o">.</span><span class="n">HalfSpace</span><span class="p">(</span><span class="mf">200.</span><span class="p">,</span> <span class="mf">400.</span><span class="p">,</span> <span class="mf">1800.</span><span class="p">,</span> <span class="mf">.0125</span><span class="p">,</span> <span class="mf">.0125</span><span class="p">),</span> <span class="n">sr</span><span class="o">.</span><span class="n">Water</span><span class="p">(</span><span class="mf">10.</span><span class="p">)</span>
+<span class="p">)</span>
+<span class="n">out</span> <span class="o">=</span> <span class="n">sr</span><span class="o">.</span><span class="n">decompose_wavefield</span><span class="p">(</span><span class="n">profile</span><span class="p">,</span> <span class="p">[</span><span class="mf">10.</span><span class="p">,</span> <span class="mf">20.</span><span class="p">],</span> <span class="p">[</span><span class="mf">5.</span><span class="p">,</span> <span class="mf">20.</span><span class="p">,</span> <span class="mf">40.</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">out</span><span class="o">.</span><span class="n">receiver_accepted</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">out</span><span class="o">.</span><span class="n">scholte</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">out</span><span class="o">.</span><span class="n">additional_poles</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">out</span><span class="o">.</span><span class="n">reconstructed</span> <span class="o">-</span> <span class="n">out</span><span class="o">.</span><span class="n">total</span><span class="p">)</span>
+</code></pre></div>
+<p>Use <code>out.guided</code> and <code>out.guided_modes</code> in code that handles land and seabed surveys. The named sums <code>out.rayleigh</code> and <code>out.scholte</code> are only populated in their respective settings. The direct solution uses an independent integration path. If a sample fails the numerical checks, inspect the diagnostics. The notebook suppresses unaccepted component values.</p>
+<h2 id="comparison-with-dong-et-al-2021">Comparison with Dong et al. (2021)<a class="headerlink" href="#comparison-with-dong-et-al-2021" title="Permanent link">&para;</a></h2>
+<p><img alt="Published marker estimates and independent phase velocity checks" src="brand/scholte-check.png" /></p>
+<p><a href="https://doi.org/10.3390/jmse9080840">Dong et al. (2021), Tables 1 and 2 and Figures 3–4</a> describe two elastic seabeds under 100 and 20 m of water. Densities were converted from g/cm³ to kg/m³. Panel (a) pairs the Figure 3 markers and computed speeds by rank. At each frequency the two sets have been displaced vertically for clarity. Horizontal separation represents a speed difference. Panel (b) compares speeds from the two codes for both models in millimetres per second.</p>
+<p>The fundamental speeds agree closely with Figure 3. The 50 Hz calculation for Model 1 gives 432.85 m/s offshore and 475.01 m/s on land. The paper reports about 432 and 475 m/s at high frequency. Some higher modes differ from the published markers. At 20 Hz the seventh marker is near 1048 m/s while the two codes both give 969.07 m/s. Changing only the thickness of the 800 m/s layer from the tabulated 50 m to 40 m gives 1048.25 m/s and reduces the largest difference across all 16 markers from 79.09 to 0.59 m/s. The plotted roots are consistent with the 40 m trial. The authors’ original inputs are unknown. Use 50 m to reproduce Table 1.</p>
+<p><img alt="Sensitivity to the thickness of the second solid layer" src="brand/dong-thickness.png" /></p>
+<p>The comparison above uses approximate marker centers. In a separate test, the first five phase velocities at 10 Hz agree with the KRAKENC values in <a href="https://doi.org/10.3390/s22145344">Liang et al. (2022), Tables 1 and 2</a> to within 0.0021 m/s. These values describe 3000 m of water over 100 m of basalt and a peridotite half-space. Run <code>python verification/publication_checks.py</code> in an empty working directory using the full path to the script. It writes Dong.csv, Liang.csv and interfaces.csv.</p>
+<p>SRipple and the independent disba Dunkin solver agree within 0.001 m/s for all 25 paired speeds at 5, 10 and 20 Hz using the tabulated models. That checks dispersion. The paper does not validate the amplitudes of each separated term.</p>
+<p>Run <code>python verification/marine_validate.py marine-results</code> from an installed source checkout to reproduce the comparison tables and reconstruction checks. The script uses the recorded marker coordinates. It does not require the PDF.</p>
+<h2 id="short-offsets-and-unequal-damping">Short offsets and unequal damping<a class="headerlink" href="#short-offsets-and-unequal-damping" title="Permanent link">&para;</a></h2>
+<p>A contribution that decays rapidly with distance can matter at the nearest receiver even when it is negligible farther away. A nearby zero can also conceal a pole in the initial search. If the reconstructed displacement still fails the checks, SRipple tries additional starting points inside the same contour. The search uses the thickness of the finite layers and the nearest offset to limit its extent. Candidate poles still have to pass the existing refinement and residue checks. Always check <code>receiver_accepted</code> before interpreting a split.</p>
+<p>For a short-offset test, use the geometry of Dong Model 2 with <strong>added</strong> P and S damping of 2% in the layers and 1% in the half-space. The paper gives an elastic model. At 20 Hz, 5 m offset and 20 m water depth, the relative reconstruction error fell from 0.03934% to 0.000153% with the same inclined cuts. The acceptance limit is 0.01%. Agreement of the sum checks the total displacement. It cannot establish the uniqueness of the separate terms.</p>
+<h2 id="scope">Scope<a class="headerlink" href="#scope" title="Permanent link">&para;</a></h2>
+<p>This calculation covers vertical displacement at the ground surface or seabed from a vertical point force there. Use Synthetic Simulation for the complete response of submerged or buried instruments. This notebook does not split those records, radial motion, pressure or strain. See <a href="../METHODS.html#wavefield-decomposition">methods and citations</a>.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["content.code.copy", "navigation.top"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

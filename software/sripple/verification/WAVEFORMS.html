@@ -13,10 +13,10 @@
       
       
       
-        <link rel="prev" href="../WAVEFORM_EXPORT.html">
+        <link rel="prev" href="DEPTH_CHECKS.html">
       
       
-        <link rel="next" href="../docs/SIMULATION_NOTES.html">
+        <link rel="next" href="../docs/DECOMPOSITION.html">
       
       
         
@@ -27,7 +27,7 @@
     
     
       
-        <title>Waveform Verification - SRipple</title>
+        <title>EDT and SPECFEM2D - SRipple 0.6.0</title>
       
     
     
@@ -45,12 +45,6 @@
     
     
       
-        
-        
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
-        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
-      
     
     
     <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
@@ -59,38 +53,6 @@
 
     
     
-  <style>
-@media screen and (max-width: 38em) {
-  .md-typeset #wave-summary, #wave-summary tbody, #wave-summary tr {
-    display: block;
-    width: 100%;
-    min-width: 0;
-  }
-  #wave-summary thead {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip-path: inset(50%);
-  }
-  .md-typeset #wave-summary td {
-    display: flex;
-    justify-content: space-between;
-    gap: .5rem;
-    padding: .25rem .65rem;
-    border: 0;
-    font-variant-numeric: tabular-nums;
-  }
-  #wave-summary td[data-label]::before { content: attr(data-label); text-align: left; }
-  .md-typeset #wave-summary td:first-child {
-    padding-block: .5rem;
-    background: #e4f3f2;
-    color: #164e52;
-    font-weight: 700;
-  }
-  .md-typeset #wave-summary td:last-child { padding-bottom: .5rem; }
-}
-</style>
   </head>
   
   
@@ -108,7 +70,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#waveform-verification" class="md-skip">
+        <a href="#waveform-comparisons" class="md-skip">
           Skip to content
         </a>
       
@@ -124,7 +86,7 @@
 
 <header class="md-header md-header--shadow" data-md-component="header">
   <nav class="md-header__inner md-grid" aria-label="Header">
-    <a href="../index.html" title="SRipple" class="md-header__button md-logo" aria-label="SRipple" data-md-component="logo">
+    <a href="../index.html" title="SRipple 0.6.0" class="md-header__button md-logo" aria-label="SRipple 0.6.0" data-md-component="logo">
       
   <img src="../docs/brand/sripple-icon.svg" alt="logo">
 
@@ -137,13 +99,13 @@
       <div class="md-header__ellipsis">
         <div class="md-header__topic">
           <span class="md-ellipsis">
-            SRipple
+            SRipple 0.6.0
           </span>
         </div>
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Waveform Verification
+              EDT and SPECFEM2D
             
           </span>
         </div>
@@ -233,12 +195,12 @@
 
 <nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
   <label class="md-nav__title" for="__drawer">
-    <a href="../index.html" title="SRipple" class="md-nav__button md-logo" aria-label="SRipple" data-md-component="logo">
+    <a href="../index.html" title="SRipple 0.6.0" class="md-nav__button md-logo" aria-label="SRipple 0.6.0" data-md-component="logo">
       
   <img src="../docs/brand/sripple-icon.svg" alt="logo">
 
     </a>
-    SRipple
+    SRipple 0.6.0
   </label>
   
     <div class="md-nav__source">
@@ -424,6 +386,110 @@
       
   
   
+  
+  
+    <li class="md-nav__item">
+      <a href="../DEPTH.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Source and receiver depths
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Verification
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Verification
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="DEPTH_CHECKS.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Buried waveforms
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
     
   
   
@@ -443,7 +509,7 @@
   <span class="md-ellipsis">
     
   
-    Waveform Verification
+    EDT and SPECFEM2D
   
 
     
@@ -461,7 +527,7 @@
   <span class="md-ellipsis">
     
   
-    Waveform Verification
+    EDT and SPECFEM2D
   
 
     
@@ -526,6 +592,68 @@
     </li>
   
 
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../docs/DECOMPOSITION.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Wavefield Decomposition
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../CHANGELOG.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Development history
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
     
       
       
@@ -542,10 +670,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
         
           
-          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="0">
             
   
   
@@ -563,8 +691,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_4">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -796,10 +924,10 @@
 
 
 
-<h1 id="waveform-verification">Waveform Verification<a class="headerlink" href="#waveform-verification" title="Permanent link">&para;</a></h1>
-<p><a href="SRipple-waveforms.pdf">Download the five-page PDF</a></p>
-<p>Compare <strong>SRipple 0.5.2</strong> with EDT on land and SPECFEM2D at the seabed. Each figure shows the same three offsets, 8, 20 and 32 m. No trace was shifted or rescaled to fit.</p>
-<table id="wave-summary">
+<h1 id="waveform-comparisons">Waveform comparisons<a class="headerlink" href="#waveform-comparisons" title="Permanent link">&para;</a></h1>
+<p><a href="SRipple-waveforms.pdf">Download all five figures (PDF)</a> · <a href="waveform-differences.csv">Results for all 114 traces (CSV)</a></p>
+<p>We compared <strong>SRipple 0.6.0</strong> with EDT on land and SPECFEM2D at the seabed. For all three seabed profiles, both codes use <strong>zero material damping</strong>. For each land profile, SRipple and EDT use matching damping ratios layer by layer.</p>
+<table>
 <thead>
 <tr>
 <th>Reference</th>
@@ -812,37 +940,39 @@
 <tbody>
 <tr>
 <td>EDT on land</td>
-<td data-label="Profiles" style="text-align: right;">2</td>
-<td data-label="Traces" style="text-align: right;">96</td>
-<td data-label="Median difference" style="text-align: right;">0.000115%</td>
-<td data-label="Largest difference" style="text-align: right;">0.000962%</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">96</td>
+<td style="text-align: right;">0.0000392%</td>
+<td style="text-align: right;">0.000326%</td>
 </tr>
 <tr>
-<td>SPECFEM2D at the seabed, nearly elastic</td>
-<td data-label="Profiles" style="text-align: right;">3</td>
-<td data-label="Traces" style="text-align: right;">18</td>
-<td data-label="Median difference" style="text-align: right;">0.193%</td>
-<td data-label="Largest difference" style="text-align: right;">0.541%</td>
+<td>SPECFEM2D at the seabed</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">18</td>
+<td style="text-align: right;">0.0261%</td>
+<td style="text-align: right;">0.119%</td>
 </tr>
 </tbody>
 </table>
-<p>The percentages compare the full records. Smaller values mean closer agreement.</p>
+<p>Each figure shows the soil profile, the source and the receivers. The traces show vertical and radial displacement at offsets of 8, 20 and 32 m. The solid and dashed lines overlap where the two solutions agree.</p>
+<p>We divided the root mean square (RMS) of the difference between each pair of records by the RMS of the EDT or SPECFEM2D record and expressed the result as a percentage. We used the full records without fitting a time shift or an amplitude scale.</p>
 <h2 id="land-edt">Land · EDT<a class="headerlink" href="#land-edt" title="Permanent link">&para;</a></h2>
-<p>SRipple and <a href="https://bwk.kuleuven.be/bwm/edt">EDT</a> use the same damping ratios.</p>
+<p>A 2 kN vertical force acts at the ground surface. The Ricker pulse peaks at 33.3 Hz. The summary includes both components at all 24 receivers, spaced 2 m apart from 2 to 48 m. Each record lasts 8 s.</p>
 <p><a href="land-nd.png"><img alt="Normally dispersive soil. Surface receivers R04, R10 and R16 at 8, 20 and 32 m." src="land-nd.png" /></a></p>
-<p><a href="land-id.png"><img alt="Inversely dispersive soil. The slower middle layer produces a longer wave train at receiver R16." src="land-id.png" /></a></p>
+<p><a href="land-id.png"><img alt="Inversely dispersive soil. A slower middle layer produces a longer wave train." src="land-id.png" /></a></p>
 <h2 id="seabed-specfem2d">Seabed · SPECFEM2D<a class="headerlink" href="#seabed-specfem2d" title="Permanent link">&para;</a></h2>
-<p>The source and receivers sit on the seabed. SPECFEM2D uses an axisymmetric mesh and elastic soil. SRipple requires positive damping for waveforms and uses <strong>0.02%</strong> here. The differences include this mismatch.</p>
-<p><a href="seabed-soft.png"><img alt="Soft sediments under 8 m of water. Seabed receivers R01, R02 and R03 at 8, 20 and 32 m." src="seabed-soft.png" /></a></p>
-<p><a href="seabed-stiff.png"><img alt="Stiff sediments under 16 m of water. Vertical and radial displacement at all three receivers." src="seabed-stiff.png" /></a></p>
-<p><a href="seabed-id.png"><img alt="Inversely dispersive seabed under 12 m of water. A slower middle layer separates two faster materials." src="seabed-id.png" /></a></p>
-<p><strong>Limit of the comparison.</strong> The nearly elastic test checks wave propagation and water–soil coupling. A separate soft-seabed test with a nominal quality factor of 50 gave differences of <strong>17.9–70.9%</strong> across six traces. SRipple used Kjartansson damping and stock SPECFEM2D used three relaxation mechanisms. The damping comparison remains unresolved.</p>
+<p>The 10 kN vertical point force and all three receivers sit on the seabed. The Ricker pulse peaks at 20 Hz. The water depths are 8, 16 and 12 m. Each record lasts 0.36 s.</p>
+<p>SRipple uses its elastic solution for both P and S waves. SPECFEM2D uses an axisymmetric mesh with attenuation disabled in the water and solids. We sampled both solutions at the same times and used the same displacement directions. Geometric spreading, reflections and interference still change the amplitude with distance.</p>
+<p><a href="seabed-soft.png"><img alt="Soft sediments under 8 m of water. Receivers R01, R02 and R03 sit on the seabed." src="seabed-soft.png" /></a></p>
+<p><a href="seabed-stiff.png"><img alt="Stiff sediments under 16 m of water. Vertical and radial displacement at three offsets." src="seabed-stiff.png" /></a></p>
+<p><a href="seabed-id.png"><img alt="Inversely dispersive seabed under 12 m of water. A slow layer lies between two faster materials." src="seabed-id.png" /></a></p>
+<p>These comparisons check elastic wave propagation and coupling between water and soil. They do not test material damping at the seabed. A <a href="DEPTH_CHECKS.html">separate comparison</a> checks a buried vertical force.</p>
 <h2 id="code-citations">Code citations<a class="headerlink" href="#code-citations" title="Permanent link">&para;</a></h2>
 <ul>
-<li><strong>SRipple 0.5.2</strong> — <a href="https://doi.org/10.5281/zenodo.25410572">Abbas (2026), SRipple</a> · <a href="https://github.com/AserAbbas/SRipple/tree/v0.5.2">Source code</a></li>
-<li><strong>EDT</strong> — <a href="https://doi.org/10.1016/j.cageo.2008.10.012">Schevenels, François &amp; Degrande (2009), <em>EDT: An ElastoDynamics Toolbox for MATLAB</em></a></li>
-<li><strong>SPECFEM2D 8.1.0</strong> — <a href="https://doi.org/10.5281/zenodo.10415228">Komatitsch et al. (2023), SPECFEM2D</a> · <a href="https://github.com/SPECFEM/specfem2d/tree/abf3196e3192af3343f2b402c82f34205577e672">Source revision</a></li>
-<li><strong>SPECFEM2D methods</strong> — <a href="https://doi.org/10.1046/j.1365-246x.1999.00967.x">Komatitsch &amp; Tromp (1999), spectral elements</a> · <a href="https://doi.org/10.1121/1.4965964">Bottero et al. (2016), axisymmetry</a> · <a href="https://doi.org/10.1093/gji/ggu219">Xie et al. (2014), absorbing boundaries</a></li>
+<li><strong>SRipple 0.6.0</strong> · <a href="https://doi.org/10.5281/zenodo.25410572">Abbas (2026), SRipple</a> · <a href="https://github.com/AserAbbas/SRipple/tree/v0.6.0">Source code</a></li>
+<li><strong>EDT</strong> · <a href="https://doi.org/10.1016/j.cageo.2008.10.012">Schevenels, François &amp; Degrande (2009), <em>EDT: An ElastoDynamics Toolbox for MATLAB</em></a></li>
+<li><strong>SPECFEM2D 8.1.0</strong> · <a href="https://doi.org/10.5281/zenodo.10415228">Komatitsch et al. (2023), SPECFEM2D</a> · <a href="https://github.com/SPECFEM/specfem2d/tree/abf3196e3192af3343f2b402c82f34205577e672">Source revision</a></li>
+<li><strong>SPECFEM2D methods</strong> · <a href="https://doi.org/10.1046/j.1365-246x.1999.00967.x">Komatitsch &amp; Tromp (1999), spectral elements</a> · <a href="https://doi.org/10.1121/1.4965964">Bottero et al. (2016), axisymmetry</a> · <a href="https://doi.org/10.1093/gji/ggu219">Xie et al. (2014), absorbing boundaries</a></li>
 </ul>
 
 
