@@ -103,13 +103,14 @@ const publicationItems = [...document.querySelectorAll('.publication-item')];
 if (publicationItems.length) {
   const search = document.getElementById('publication-search');
   const yearSelect = document.getElementById('publication-year');
+  search.value = new URLSearchParams(location.search).get('q') || '';
   const categoryButtons = [...document.querySelectorAll('[data-publication-filter]')];
   let category = new URLSearchParams(location.search).get('category') || 'all';
   if (!categoryButtons.some(button => button.dataset.publicationFilter === category)) category = 'all';
   const filter = () => {
     const query = search.value.trim().toLocaleLowerCase(); let count = 0;
     publicationItems.forEach(item => {
-      const matches = (category === 'all' || item.dataset.kind === category) && (yearSelect.value === 'all' || item.dataset.year === yearSelect.value) && item.textContent.toLocaleLowerCase().includes(query);
+      const matches = (category === 'all' || item.dataset.kind === category) && (yearSelect.value === 'all' || item.dataset.year === yearSelect.value) && (item.dataset.search || item.textContent).toLocaleLowerCase().includes(query);
       item.hidden = !matches; if (matches) count++;
     });
     document.querySelectorAll('[data-publication-group]').forEach(group => {
