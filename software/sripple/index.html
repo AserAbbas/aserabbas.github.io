@@ -290,7 +290,18 @@
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="Install and run the notebook">
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#explore-the-examples" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Explore the examples
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Explore the examples">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
@@ -336,6 +347,17 @@
     <span class="md-ellipsis">
       
         Methods and examples
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#help-opening-a-notebook" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Help opening a notebook
       
     </span>
   </a>
@@ -929,7 +951,18 @@
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="Install and run the notebook">
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#explore-the-examples" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Explore the examples
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Explore the examples">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
@@ -982,6 +1015,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#help-opening-a-notebook" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Help opening a notebook
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#verification" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1022,36 +1066,21 @@
 
 <h1 id="_1"><img alt="SRipple" src="docs/brand/sripple.svg" width="320" /><a class="headerlink" href="#_1" title="Permanent link">&para;</a></h1>
 <p><strong>SRipple 0.6.0</strong></p>
-<p>Use <strong>Synthetic Simulation</strong> to predict what a sensor records on land, in water or below the ground or seabed. Use <strong>Wavefield Decomposition</strong> to see how guided waves and body waves combine in vertical motion at the ground surface or seabed. Both notebooks use the same installation.</p>
+<p>SRipple simulates seismic waveforms on land and offshore. Two interactive notebooks let you model what a sensor records and explore which waves contribute to the motion.</p>
 <p><a href="docs/Preview.html">Simulation preview</a> · <a href="docs/Decomposition-preview.html">Decomposition preview</a> · <a href="docs/index.html">Set up a model</a> · <a href="METHODS.html">Methods and references</a></p>
 <h2 id="install-and-run-the-notebook">Install and run the notebook<a class="headerlink" href="#install-and-run-the-notebook" title="Permanent link">&para;</a></h2>
-<p>The standard installation includes both notebooks, JupyterLab, IPython, ipykernel, NumPy, SciPy, Matplotlib, disba and ObsPy. These dependencies also install for solver-only use.</p>
-<p>Open a terminal in your working folder and run both commands in the same Python environment.</p>
-<div class="highlight"><pre><span></span><code>python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>--upgrade<span class="w"> </span>sripple
-sripple<span class="w"> </span>notebook
+<p><strong>1. Install SRipple.</strong> You need Python 3.9 or later. Open a terminal or Anaconda Prompt in your project folder and run</p>
+<div class="highlight"><pre><span></span><code>python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>sripple
 </code></pre></div>
-<p>For the second notebook, run <code>sripple notebook decomposition</code>. Each command creates a new copy. Reopen your edited copy to continue working. After an upgrade, make fresh copies for the new version.</p>
-<table>
-<thead>
-<tr>
-<th>What you want to do</th>
-<th>Terminal command</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Simulate records on land or at the seabed, at depth, or in water</td>
-<td><code>sripple notebook</code></td>
-</tr>
-<tr>
-<td>Separate vertical motion on land or at the seabed</td>
-<td><code>sripple notebook decomposition</code></td>
-</tr>
-</tbody>
-</table>
-<p>Each launch creates a new editable notebook in your current folder and opens it in JupyterLab. SRipple numbers the copy if the name is already taken. Reopen an existing notebook to resume your work. To save a copy without opening JupyterLab, append <code>--copy-only</code>. Choose an existing folder with <code>--directory "My project"</code>. If the terminal cannot find the command, use <code>python -m sripple notebook decomposition</code> or <code>python -m sripple notebook</code>.</p>
-<p>Check that <code>python -m sripple --version</code> prints <strong>SRipple 0.6.0</strong>. In JupyterLab, select the kernel for that environment and choose <strong>Restart Kernel and Run All Cells</strong>. If JupyterLab opens the file browser, select the file whose full path the command printed.</p>
-<p><strong>If the notebook cannot find SRipple</strong>, check the selected kernel first. In a temporary cell, run <code>import sys; print(sys.executable)</code> to see which Python it uses. Select the environment where you installed this build and restart the kernel before running the remaining cells.</p>
+<p><strong>2. Open a notebook.</strong> Start with <strong>Synthetic Simulation</strong> to generate waveforms for an example soil profile. In the same terminal, run</p>
+<div class="highlight"><pre><span></span><code>sripple<span class="w"> </span>notebook
+</code></pre></div>
+<p>For <strong>Wavefield Decomposition</strong>, use the following command instead. This notebook shows how surface waves and body waves combine at the ground surface or seabed.</p>
+<div class="highlight"><pre><span></span><code>sripple<span class="w"> </span>notebook<span class="w"> </span>decomposition
+</code></pre></div>
+<p><strong>3. Run the example.</strong> The notebook opens in JupyterLab in your browser. Select <strong>Run → Run All Cells</strong> to see the example plots. Then change the soil layers or water depth and run all cells again.</p>
+<p>SRipple saves a new notebook in your project folder each time you launch an example. To continue working later, reopen your saved notebook in JupyterLab.</p>
+<h2 id="explore-the-examples">Explore the examples<a class="headerlink" href="#explore-the-examples" title="Permanent link">&para;</a></h2>
 <h3 id="elastic-waveforms">Elastic waveforms<a class="headerlink" href="#elastic-waveforms" title="Permanent link">&para;</a></h3>
 <p>In <strong>Synthetic Simulation</strong>, set <code>DAMPING_MODE = "elastic"</code> and rerun from Step 1. This sets P and S damping to zero throughout the solids. Waves still spread, reflect and interfere. Check for late arrivals by repeating the run with a longer record.</p>
 <p>In Python, use <code>profile.elastic()</code> together with <code>damping=0</code> to remove all loss. By itself, <code>damping=0</code> only fills missing values. Explicit material ratios take priority.</p>
@@ -1063,6 +1092,13 @@ sripple<span class="w"> </span>notebook
 <p>Theoretical P–SV modes use automatic solver selection based on matrix conditioning, modal coupling and the spacing between modes. The waveform calculation stays unchanged.</p>
 <h2 id="methods-and-examples">Methods and examples<a class="headerlink" href="#methods-and-examples" title="Permanent link">&para;</a></h2>
 <p>The source folder includes <a href="DEPTH.html">DEPTH.md</a>, <a href="docs/DECOMPOSITION.html">decomposition guide</a> and <a href="METHODS.html">METHODS.md</a> for the depth calculations, decomposition and scientific references. Report the software version with your results.</p>
+<h2 id="help-opening-a-notebook">Help opening a notebook<a class="headerlink" href="#help-opening-a-notebook" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Terminal cannot find <code>sripple</code></strong>. Run <code>python -m sripple notebook</code> or <code>python -m sripple notebook decomposition</code>.</li>
+<li><strong>JupyterLab shows a file list</strong>. Open the notebook named in the terminal.</li>
+<li><strong>Notebook cannot import SRipple</strong>. Select the Python environment where you installed SRipple under <strong>Kernel → Change Kernel</strong>, then run all cells again.</li>
+</ul>
+<p>To check your installation, run <code>python -m sripple --version</code>. For this release it prints <strong>SRipple 0.6.0</strong>.</p>
 <h2 id="verification">Verification<a class="headerlink" href="#verification" title="Permanent link">&para;</a></h2>
 <p><a href="verification/DEPTH_CHECKS.html">Buried waveform checks</a> compare vertical displacement on land and offshore with an independent finite-difference calculation. <a href="verification/WAVEFORMS.html">Waveform comparisons</a> show how SRipple 0.6.0 agrees with EDT on land and SPECFEM2D at the seabed. Both codes use zero material damping in all three seabed models.</p>
 <h2 id="license-and-citation">License and citation<a class="headerlink" href="#license-and-citation" title="Permanent link">&para;</a></h2>
