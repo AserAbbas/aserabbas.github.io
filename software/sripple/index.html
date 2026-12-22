@@ -25,7 +25,7 @@
     
     
       
-        <title>SRipple 0.6.0</title>
+        <title>SRipple 0.6.1</title>
       
     
     
@@ -39,6 +39,8 @@
 
     
     
+      
+        <script src="https://unpkg.com/iframe-worker/shim"></script>
       
     
     
@@ -84,7 +86,7 @@
 
 <header class="md-header md-header--shadow" data-md-component="header">
   <nav class="md-header__inner md-grid" aria-label="Header">
-    <a href="index.html" title="SRipple 0.6.0" class="md-header__button md-logo" aria-label="SRipple 0.6.0" data-md-component="logo">
+    <a href="index.html" title="SRipple 0.6.1" class="md-header__button md-logo" aria-label="SRipple 0.6.1" data-md-component="logo">
       
   <img src="docs/brand/sripple-icon.svg" alt="logo">
 
@@ -97,7 +99,7 @@
       <div class="md-header__ellipsis">
         <div class="md-header__topic">
           <span class="md-ellipsis">
-            SRipple 0.6.0
+            SRipple 0.6.1
           </span>
         </div>
         <div class="md-header__topic" data-md-component="header-topic">
@@ -193,12 +195,12 @@
 
 <nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
   <label class="md-nav__title" for="__drawer">
-    <a href="index.html" title="SRipple 0.6.0" class="md-nav__button md-logo" aria-label="SRipple 0.6.0" data-md-component="logo">
+    <a href="index.html" title="SRipple 0.6.1" class="md-nav__button md-logo" aria-label="SRipple 0.6.1" data-md-component="logo">
       
   <img src="docs/brand/sripple-icon.svg" alt="logo">
 
     </a>
-    SRipple 0.6.0
+    SRipple 0.6.1
   </label>
   
     <div class="md-nav__source">
@@ -358,17 +360,6 @@
     <span class="md-ellipsis">
       
         Help opening a notebook
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#verification" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Verification
       
     </span>
   </a>
@@ -613,14 +604,14 @@
   
   
     <li class="md-nav__item">
-      <a href="verification/DEPTH_CHECKS.html" class="md-nav__link">
+      <a href="verification/WAVEFORMS.html" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    Buried waveforms
+    EDT and SPECFEM2D
   
 
     
@@ -641,14 +632,14 @@
   
   
     <li class="md-nav__item">
-      <a href="verification/WAVEFORMS.html" class="md-nav__link">
+      <a href="verification/DEPTH_CHECKS.html" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    EDT and SPECFEM2D
+    Buried waveforms
   
 
     
@@ -1026,17 +1017,6 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#verification" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Verification
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
   <a href="#license-and-citation" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1065,7 +1045,7 @@
 
 
 <h1 id="_1"><img alt="SRipple" src="docs/brand/sripple.svg" width="320" /><a class="headerlink" href="#_1" title="Permanent link">&para;</a></h1>
-<p><strong>SRipple 0.6.0</strong></p>
+<p><strong>SRipple 0.6.1</strong></p>
 <p>SRipple simulates seismic waveforms on land and offshore. Two interactive notebooks let you model what a sensor records and explore which waves contribute to the motion.</p>
 <p><a href="docs/Preview.html">Simulation preview</a> · <a href="docs/Decomposition-preview.html">Decomposition preview</a> · <a href="docs/index.html">Set up a model</a> · <a href="METHODS.html">Methods and references</a></p>
 <h2 id="install-and-run-the-notebook">Install and run the notebook<a class="headerlink" href="#install-and-run-the-notebook" title="Permanent link">&para;</a></h2>
@@ -1091,6 +1071,7 @@
 <p>In Step 2 set <code>SOURCE_DEPTH_M</code> and each receiver group's <code>depth_m</code>. Zero is the ground or seabed, positive values are below it, and negative values are in the water. Use pressure for suspended receivers. The volume source is available from the Python API. Keep theoretical mode overlays off for depth runs. See the depth examples in <a href="DEPTH.html">DEPTH.md</a> in the source folder.</p>
 <p>Theoretical P–SV modes use automatic solver selection based on matrix conditioning, modal coupling and the spacing between modes. The waveform calculation stays unchanged.</p>
 <h2 id="methods-and-examples">Methods and examples<a class="headerlink" href="#methods-and-examples" title="Permanent link">&para;</a></h2>
+<p><a href="verification/WAVEFORMS.html">Compare SRipple with EDT and SPECFEM2D</a>. The 0.6.0 benchmarks use matching damping ratios on land and zero material damping at the seabed. The comparison includes five figures and the results for all 114 traces.</p>
 <p>The source folder includes <a href="DEPTH.html">DEPTH.md</a>, <a href="docs/DECOMPOSITION.html">decomposition guide</a> and <a href="METHODS.html">METHODS.md</a> for the depth calculations, decomposition and scientific references. Report the software version with your results.</p>
 <h2 id="help-opening-a-notebook">Help opening a notebook<a class="headerlink" href="#help-opening-a-notebook" title="Permanent link">&para;</a></h2>
 <ul>
@@ -1098,14 +1079,10 @@
 <li><strong>JupyterLab shows a file list</strong>. Open the notebook named in the terminal.</li>
 <li><strong>Notebook cannot import SRipple</strong>. Select the Python environment where you installed SRipple under <strong>Kernel → Change Kernel</strong>, then run all cells again.</li>
 </ul>
-<p>To check your installation, run <code>python -m sripple --version</code>. For this release it prints <strong>SRipple 0.6.0</strong>.</p>
-<h2 id="verification">Verification<a class="headerlink" href="#verification" title="Permanent link">&para;</a></h2>
-<p><a href="verification/DEPTH_CHECKS.html">Buried waveform checks</a> compare vertical displacement on land and offshore with an independent finite-difference calculation. <a href="verification/WAVEFORMS.html">Waveform comparisons</a> show how SRipple 0.6.0 agrees with EDT on land and SPECFEM2D at the seabed. Both codes use zero material damping in all three seabed models.</p>
+<p>To check your installation, run <code>python -m sripple --version</code>. For this release it prints <strong>SRipple 0.6.1</strong>.</p>
 <h2 id="license-and-citation">License and citation<a class="headerlink" href="#license-and-citation" title="Permanent link">&para;</a></h2>
-<p>Aser Abbas, PhD, PE · University of Rhode Island · GPL-3.0-or-later. Please cite SRipple and the methods you use. </p>
-<p>Abbas, A. (2026). <em>SRipple</em> (Version 0.6.0) [Computer software]. Zenodo. <a href="https://doi.org/10.5281/zenodo.25410572">DOI for all versions</a>.</p>
+<p>Aser Abbas, PhD, PE · University of Rhode Island · GPL-3.0-or-later. Please cite SRipple and the methods you use. The <a href="https://doi.org/10.5281/zenodo.25410572">software DOI</a> covers the published versions.</p>
 <p><a href="examples/synthetic_simulation.ipynb">Simulation notebook</a> · <a href="examples/wavefield_decomposition.ipynb">Decomposition notebook</a></p>
-<p><a href="https://pypi.org/project/sripple/0.6.0/">PyPI</a> · <a href="https://github.com/AserAbbas/SRipple/tree/v0.6.0">Source code</a> · <a href="https://www.aserabbas.com/software/#seismic-wave-propagation">Aser Abbas</a></p>
 
 
 

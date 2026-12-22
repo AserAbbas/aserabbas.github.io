@@ -13,7 +13,7 @@
       
       
       
-        <link rel="prev" href="../verification/WAVEFORMS.html">
+        <link rel="prev" href="../verification/DEPTH_CHECKS.html">
       
       
         <link rel="next" href="../CHANGELOG.html">
@@ -27,7 +27,7 @@
     
     
       
-        <title>Wavefield Decomposition - SRipple 0.6.0</title>
+        <title>Wavefield Decomposition - SRipple 0.6.1</title>
       
     
     
@@ -41,6 +41,8 @@
 
     
     
+      
+        <script src="https://unpkg.com/iframe-worker/shim"></script>
       
     
     
@@ -86,7 +88,7 @@
 
 <header class="md-header md-header--shadow" data-md-component="header">
   <nav class="md-header__inner md-grid" aria-label="Header">
-    <a href="../index.html" title="SRipple 0.6.0" class="md-header__button md-logo" aria-label="SRipple 0.6.0" data-md-component="logo">
+    <a href="../index.html" title="SRipple 0.6.1" class="md-header__button md-logo" aria-label="SRipple 0.6.1" data-md-component="logo">
       
   <img src="brand/sripple-icon.svg" alt="logo">
 
@@ -99,7 +101,7 @@
       <div class="md-header__ellipsis">
         <div class="md-header__topic">
           <span class="md-ellipsis">
-            SRipple 0.6.0
+            SRipple 0.6.1
           </span>
         </div>
         <div class="md-header__topic" data-md-component="header-topic">
@@ -195,12 +197,12 @@
 
 <nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
   <label class="md-nav__title" for="__drawer">
-    <a href="../index.html" title="SRipple 0.6.0" class="md-nav__button md-logo" aria-label="SRipple 0.6.0" data-md-component="logo">
+    <a href="../index.html" title="SRipple 0.6.1" class="md-nav__button md-logo" aria-label="SRipple 0.6.1" data-md-component="logo">
       
   <img src="brand/sripple-icon.svg" alt="logo">
 
     </a>
-    SRipple 0.6.0
+    SRipple 0.6.1
   </label>
   
     <div class="md-nav__source">
@@ -463,14 +465,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../verification/DEPTH_CHECKS.html" class="md-nav__link">
+      <a href="../verification/WAVEFORMS.html" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    Buried waveforms
+    EDT and SPECFEM2D
   
 
     
@@ -491,14 +493,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../verification/WAVEFORMS.html" class="md-nav__link">
+      <a href="../verification/DEPTH_CHECKS.html" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    EDT and SPECFEM2D
+    Buried waveforms
   
 
     
@@ -676,6 +678,23 @@
       
     </span>
   </a>
+  
+    <nav class="md-nav" aria-label="Scope">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#thin-layers-at-long-wavelengths" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Thin layers at long wavelengths
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -1025,6 +1044,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Scope">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#thin-layers-at-long-wavelengths" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Thin layers at long wavelengths
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
     </ul>
@@ -1106,6 +1142,9 @@
 <p>For a short-offset test, use the geometry of Dong Model 2 with <strong>added</strong> P and S damping of 2% in the layers and 1% in the half-space. The paper gives an elastic model. At 20 Hz, 5 m offset and 20 m water depth, the relative reconstruction error fell from 0.03934% to 0.000153% with the same inclined cuts. The acceptance limit is 0.01%. Agreement of the sum checks the total displacement. It cannot establish the uniqueness of the separate terms.</p>
 <h2 id="scope">Scope<a class="headerlink" href="#scope" title="Permanent link">&para;</a></h2>
 <p>This calculation covers vertical displacement at the ground surface or seabed from a vertical point force there. Use Synthetic Simulation for the complete response of submerged or buried instruments. This notebook does not split those records, radial motion, pressure or strain. See <a href="../METHODS.html#wavefield-decomposition">methods and citations</a>.</p>
+<h3 id="thin-layers-at-long-wavelengths">Thin layers at long wavelengths<a class="headerlink" href="#thin-layers-at-long-wavelengths" title="Permanent link">&para;</a></h3>
+<p>When a layer is very thin compared with the wavelength, two numerical solutions inside the layer can become nearly identical. SRipple evaluates their difference in a more stable form and changes the propagation calculation consistently. It searches for additional poles at scales set by both wavelength and layer thickness. Each candidate must pass the residue checks before it contributes to the reconstruction.</p>
+<p>For two 5 cm layers over a half-space, the regression test checks 1, 5 and 20 m offsets at 0.05, 0.2 and 1 Hz. It compares each reconstruction with the direct response. The test uses both integration paths. Continue to check <code>receiver_accepted</code> for your own model. A small residual measures agreement of the sum, and cannot by itself validate every contribution separately.</p>
 
 
 

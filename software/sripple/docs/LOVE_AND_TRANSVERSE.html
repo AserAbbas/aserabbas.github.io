@@ -27,7 +27,7 @@
     
     
       
-        <title>Transverse forces - SRipple 0.6.0</title>
+        <title>Transverse forces - SRipple 0.6.1</title>
       
     
     
@@ -41,6 +41,8 @@
 
     
     
+      
+        <script src="https://unpkg.com/iframe-worker/shim"></script>
       
     
     
@@ -96,7 +98,7 @@
 
 <header class="md-header md-header--shadow" data-md-component="header">
   <nav class="md-header__inner md-grid" aria-label="Header">
-    <a href="../index.html" title="SRipple 0.6.0" class="md-header__button md-logo" aria-label="SRipple 0.6.0" data-md-component="logo">
+    <a href="../index.html" title="SRipple 0.6.1" class="md-header__button md-logo" aria-label="SRipple 0.6.1" data-md-component="logo">
       
   <img src="brand/sripple-icon.svg" alt="logo">
 
@@ -109,7 +111,7 @@
       <div class="md-header__ellipsis">
         <div class="md-header__topic">
           <span class="md-ellipsis">
-            SRipple 0.6.0
+            SRipple 0.6.1
           </span>
         </div>
         <div class="md-header__topic" data-md-component="header-topic">
@@ -205,12 +207,12 @@
 
 <nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
   <label class="md-nav__title" for="__drawer">
-    <a href="../index.html" title="SRipple 0.6.0" class="md-nav__button md-logo" aria-label="SRipple 0.6.0" data-md-component="logo">
+    <a href="../index.html" title="SRipple 0.6.1" class="md-nav__button md-logo" aria-label="SRipple 0.6.1" data-md-component="logo">
       
   <img src="brand/sripple-icon.svg" alt="logo">
 
     </a>
-    SRipple 0.6.0
+    SRipple 0.6.1
   </label>
   
     <div class="md-nav__source">
@@ -473,14 +475,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../verification/DEPTH_CHECKS.html" class="md-nav__link">
+      <a href="../verification/WAVEFORMS.html" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    Buried waveforms
+    EDT and SPECFEM2D
   
 
     
@@ -501,14 +503,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../verification/WAVEFORMS.html" class="md-nav__link">
+      <a href="../verification/DEPTH_CHECKS.html" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    EDT and SPECFEM2D
+    Buried waveforms
   
 
     
@@ -816,10 +818,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#complete-transverse-point-force-response" class="md-nav__link">
+  <a href="#transverse-point-force-response-at-the-surface" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Complete transverse point-force response
+        Transverse point-force response at the surface
       
     </span>
   </a>
@@ -940,10 +942,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#complete-transverse-point-force-response" class="md-nav__link">
+  <a href="#transverse-point-force-response-at-the-surface" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Complete transverse point-force response
+        Transverse point-force response at the surface
       
     </span>
   </a>
@@ -981,7 +983,8 @@
 <h1 id="sh-love-waves-and-transverse-point-force-records">SH / Love waves and transverse point-force records<a class="headerlink" href="#sh-love-waves-and-transverse-point-force-records" title="Permanent link">&para;</a></h1>
 <h2 id="geometry-and-conventions">Geometry and conventions<a class="headerlink" href="#geometry-and-conventions" title="Permanent link">&para;</a></h2>
 <p>Depth <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow data-search-exclude=""><mi>z</mi></mrow><annotation encoding="text/plain">z</annotation></semantics></math> increases downward from the ground surface or seabed. With the time factor <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow data-search-exclude=""><msup><mi>e</mi><mrow><mo>&#x02212;</mo><mi>i</mi><mi>&#x003C9;</mi><mi>t</mi></mrow></msup></mrow><annotation encoding="text/plain">exp(−iωt)</annotation></semantics></math> and the spatial factor <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow data-search-exclude=""><msup><mi>e</mi><mrow><mi>i</mi><mi>k</mi><mi>x</mi></mrow></msup></mrow><annotation encoding="text/plain">exp(ikx)</annotation></semantics></math>, a wave travelling in the positive <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow data-search-exclude=""><mi>x</mi></mrow><annotation encoding="text/plain">x</annotation></semantics></math> direction decays when <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow data-search-exclude=""><mrow><mi mathvariant="normal">I</mi><mi mathvariant="normal">m</mi></mrow><mo stretchy="false">&#x00028;</mo><mi>k</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003E;</mo><mn>0</mn></mrow><annotation encoding="text/plain">Im(k)&gt;0</annotation></semantics></math>. The attenuation coefficient is <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow data-search-exclude=""><mrow><mi mathvariant="normal">I</mi><mi mathvariant="normal">m</mi></mrow><mo stretchy="false">&#x00028;</mo><mi>k</mi><mo stretchy="false">&#x00029;</mo></mrow><annotation encoding="text/plain">Im(k)</annotation></semantics></math> in Np/m.</p>
-<p>The horizontal point force acts in the <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow data-search-exclude=""><mo>&#x0002B;</mo><mi>y</mi></mrow><annotation encoding="text/plain">+y</annotation></semantics></math> direction at <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow data-search-exclude=""><mo stretchy="false">&#x00028;</mo><msub><mi>x</mi><mi>s</mi></msub><mo>&#x0002C;</mo><mn>0</mn><mo>&#x0002C;</mo><mn>0</mn><mo stretchy="false">&#x00029;</mo></mrow><annotation encoding="text/plain">(x[s],0,0)</annotation></semantics></math>, where <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow data-search-exclude=""><msub><mi>x</mi><mi>s</mi></msub></mrow><annotation encoding="text/plain">x[s]</annotation></semantics></math> is the source position. Receivers lie along the <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow data-search-exclude=""><mi>x</mi></mrow><annotation encoding="text/plain">x</annotation></semantics></math> axis. They measure displacement, velocity or acceleration along <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow data-search-exclude=""><mo>&#x0002B;</mo><mi>y</mi></mrow><annotation encoding="text/plain">+y</annotation></semantics></math> on both sides of the source. Radial receivers instead point away from the source. Version 0.6.0 supports surface sources and receivers with the array orientations described here.</p>
+<p>The transverse point force acts along <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow data-search-exclude=""><mo>&#x0002B;</mo><mi>y</mi></mrow><annotation encoding="text/plain">+y</annotation></semantics></math>, perpendicular to the vertical plane through the receiver line. Transverse receivers measure displacement, velocity or acceleration along <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow data-search-exclude=""><mo>&#x0002B;</mo><mi>y</mi></mrow><annotation encoding="text/plain">+y</annotation></semantics></math> on both sides of the source. Radial receivers point away from the source.</p>
+<p>For transverse waveforms, place the force and receivers at the ground surface, at the seabed or within the solid. In <strong>Synthetic Simulation</strong>, set <code>SOURCE_DIRECTION = "transverse"</code> and use transverse sensors. Set <code>SOURCE_DEPTH_M</code> and each group’s <code>depth_m</code> to zero at the interface or to positive depths in metres. A source and receiver can share a horizontal position if their depths differ. A transverse force in water is unsupported. See <a href="../DEPTH.html">sources and receivers at depth</a>.</p>
 <p>A vertical force produces zero transverse motion along this line. For a transverse force, radial motion, vertical motion and pressure vanish on the line by symmetry. The notebook offers the sensor groups that can record a response.</p>
 <h2 id="sh-layers-and-love-roots">SH layers and Love roots<a class="headerlink" href="#sh-layers-and-love-roots" title="Permanent link">&para;</a></h2>
 <p>A horizontally polarized shear (SH) wave moves the solid in the <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow data-search-exclude=""><mi>y</mi></mrow><annotation encoding="text/plain">y</annotation></semantics></math> direction. At each depth, SRipple tracks transverse displacement <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow data-search-exclude=""><msub><mi>u</mi><mi>y</mi></msub></mrow><annotation encoding="text/plain">u[y]</annotation></semantics></math> and shear traction <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow data-search-exclude=""><msub><mi>t</mi><mrow><mi>y</mi><mi>z</mi></mrow></msub></mrow><annotation encoding="text/plain">t[yz]</annotation></semantics></math>. For density <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow data-search-exclude=""><mi>&#x003C1;</mi></mrow><annotation encoding="text/plain">ρ</annotation></semantics></math>, complex shear modulus <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow data-search-exclude=""><mi>&#x003BC;</mi></mrow><annotation encoding="text/plain">μ</annotation></semantics></math>, angular frequency <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow data-search-exclude=""><mi>&#x003C9;</mi></mrow><annotation encoding="text/plain">ω</annotation></semantics></math> and horizontal wavenumber <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow data-search-exclude=""><mi>k</mi></mrow><annotation encoding="text/plain">k</annotation></semantics></math>, the two depth equations are</p>
@@ -1012,7 +1015,7 @@ within phase/interface work limits; explicit integer mode caps remain optional.<
 <p>The largest coefficient identifies the strongest Love contribution before propagation to a particular receiver. At one frequency, each time derivative multiplies every mode by the same factor <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow data-search-exclude=""><mo>&#x02212;</mo><mi>i</mi><mi>&#x003C9;</mi></mrow><annotation encoding="text/plain">−iω</annotation></semantics></math>, so the ranking stays the same. The phase velocity and attenuation plots highlight the same mode.</p>
 <p>The labels <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow data-search-exclude=""><msub><mi>L</mi><mn>0</mn></msub><mo>&#x0002C;</mo><msub><mi>L</mi><mn>1</mn></msub><mo>&#x0002C;</mo><mi>&#x02026;</mi></mrow><annotation encoding="text/plain">L[0],L[1],…</annotation></semantics></math> give the elastic rank at each frequency. A rank can change branch as frequency changes. Numerical checks describe convergence and branch resolution. They do not quantify uncertainty in the material properties.</p>
 <p>Depth shapes show transverse displacement normalized by its maximum magnitude over the selected depth grid. They preserve continuity of displacement and traction across interfaces and include the decaying half-space tail. Recovering absolute displacement also requires the source and propagation response.</p>
-<h2 id="complete-transverse-point-force-response">Complete transverse point-force response<a class="headerlink" href="#complete-transverse-point-force-response" title="Permanent link">&para;</a></h2>
+<h2 id="transverse-point-force-response-at-the-surface">Transverse point-force response at the surface<a class="headerlink" href="#transverse-point-force-response-at-the-surface" title="Permanent link">&para;</a></h2>
 <p>A horizontal point force excites both the SH and the coupled P–SV systems. Let <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow data-search-exclude=""><mi>r</mi></mrow><annotation encoding="text/plain">r</annotation></semantics></math> be the receiver offset, <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow data-search-exclude=""><msub><mi>G</mi><mi>L</mi></msub><mo stretchy="false">&#x00028;</mo><mi>k</mi><mo stretchy="false">&#x00029;</mo></mrow><annotation encoding="text/plain">G[L](k)</annotation></semantics></math> the longitudinal surface compliance including any water loading, and <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow data-search-exclude=""><msub><mi>G</mi><mrow><mrow><mi mathvariant="normal">S</mi><mi mathvariant="normal">H</mi></mrow></mrow></msub><mo stretchy="false">&#x00028;</mo><mi>k</mi><mo stretchy="false">&#x00029;</mo></mrow><annotation encoding="text/plain">G[SH](k)</annotation></semantics></math> the SH compliance. At a fixed frequency, the angular weights for the transverse component are</p>
 <div class="sr-equation" data-search-exclude><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>W</mi><mi>L</mi></msub><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mfrac><mrow><msub><mi>J</mi><mn>1</mn></msub><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo stretchy="false">&#x00029;</mo></mrow><mrow><mi>x</mi></mrow></mfrac><mo>&#x0002C;</mo></mrow></math><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>W</mi><mrow><mrow><mi mathvariant="normal">S</mi><mi mathvariant="normal">H</mi></mrow></mrow></msub><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><msub><mi>J</mi><mn>0</mn></msub><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo stretchy="false">&#x00029;</mo><mo>&#x02212;</mo><mfrac><mrow><msub><mi>J</mi><mn>1</mn></msub><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo stretchy="false">&#x00029;</mo></mrow><mrow><mi>x</mi></mrow></mfrac><mo>&#x0002C;</mo></mrow></math></div>
 <p>where <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow data-search-exclude=""><mi>x</mi><mo>&#x0003D;</mo><mi>k</mi><mi>r</mi></mrow><annotation encoding="text/plain">x=kr</annotation></semantics></math> and <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow data-search-exclude=""><msub><mi>J</mi><mn>0</mn></msub></mrow><annotation encoding="text/plain">J[0]</annotation></semantics></math> and <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow data-search-exclude=""><msub><mi>J</mi><mn>1</mn></msub></mrow><annotation encoding="text/plain">J[1]</annotation></semantics></math> are Bessel functions of the first kind. The weighted response is</p>
@@ -1022,7 +1025,7 @@ within phase/interface work limits; explicit integer mode caps remain optional.<
 <p>Independent numerical integration over azimuth checks the weights. The static large-wavenumber correction restores the transverse Cerruti term <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow data-search-exclude=""><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x02212;</mo><mi>&#x003BD;</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0002F;</mo><mo stretchy="false">&#x00028;</mo><mn>2</mn><mi>&#x003C0;</mi><mi>&#x003BC;</mi><mi>r</mi><mo stretchy="false">&#x00029;</mo></mrow><annotation encoding="text/plain">(1−ν)/(2πμr)</annotation></semantics></math>, where <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow data-search-exclude=""><mi>&#x003BD;</mi></mrow><annotation encoding="text/plain">ν</annotation></semantics></math> is Poisson’s ratio. SRipple uses the complex material equivalents for a damped solid.</p>
 <p>The solver also removes the homogeneous SH response of the top material from the numerical integrand. With <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow data-search-exclude=""><msub><mi>k</mi><mi>S</mi></msub></mrow><annotation encoding="text/plain">k[S]</annotation></semantics></math> the shear wavenumber of that material and <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow data-search-exclude=""><mi>&#x003BE;</mi><mo>&#x0003D;</mo><mi>i</mi><msub><mi>k</mi><mi>S</mi></msub><mi>r</mi></mrow><annotation encoding="text/plain">ξ=ik[S]r</annotation></semantics></math>, it restores the following contribution analytically.</p>
 <div class="sr-equation" data-search-exclude><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn><mi>&#x003C0;</mi><mi>&#x003BC;</mi><mi>r</mi></mrow></mfrac><mrow><mo stretchy="true" fence="true" form="prefix">&#x00028;</mo><msup><mi>e</mi><mi>&#x003BE;</mi></msup><mo>&#x02212;</mo><mfrac><mrow><msup><mi>e</mi><mi>&#x003BE;</mi></msup><mo>&#x02212;</mo><mn>1</mn></mrow><mrow><mi>&#x003BE;</mi></mrow></mfrac><mo stretchy="true" fence="true" form="postfix">&#x00029;</mo></mrow></mrow></math></div>
-<p>A series avoids cancellation for small <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow data-search-exclude=""><mo>&#x0007C;</mo><mi>&#x003BE;</mi><mo>&#x0007C;</mo></mrow><annotation encoding="text/plain">|ξ|</annotation></semantics></math>. The remaining SH contrast decays exponentially at large <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow data-search-exclude=""><mi>k</mi></mrow><annotation encoding="text/plain">k</annotation></semantics></math>. SRipple checks pole spacing, tail spacing and tail range separately and respects the sample and time limits. It computes only the requested components and excited frequencies.</p>
+<p>A series avoids cancellation for small <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow data-search-exclude=""><mo>&#x0007C;</mo><mi>&#x003BE;</mi><mo>&#x0007C;</mo></mrow><annotation encoding="text/plain">|ξ|</annotation></semantics></math>. The remaining SH contrast decays exponentially at large <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow data-search-exclude=""><mi>k</mi></mrow><annotation encoding="text/plain">k</annotation></semantics></math>. For the split real-axis calculation, SRipple checks pole spacing, tail spacing and tail range separately. Nonzero source or receiver depth, or any zero P- or S-wave damping ratio, selects the adaptive contour. It computes only the requested components and excited frequencies.</p>
 <p>Water can change <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow data-search-exclude=""><msub><mi>G</mi><mi>L</mi></msub></mrow><annotation encoding="text/plain">G[L]</annotation></semantics></math> even though it leaves the Love roots unchanged. A finite-offset record also includes body waves, near-field terms, interference and geometric spreading. A model with no trapped Love modes can therefore produce a transverse record. The <a href="SIMULATION_NOTES.html">source and time-record checks</a> apply here as well.</p>
 <h2 id="primary-references">Primary references<a class="headerlink" href="#primary-references" title="Permanent link">&para;</a></h2>
 <ul>

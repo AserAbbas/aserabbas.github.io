@@ -13,10 +13,10 @@
       
       
       
-        <link rel="prev" href="../DEPTH.html">
+        <link rel="prev" href="WAVEFORMS.html">
       
       
-        <link rel="next" href="WAVEFORMS.html">
+        <link rel="next" href="../docs/DECOMPOSITION.html">
       
       
         
@@ -27,7 +27,7 @@
     
     
       
-        <title>Buried waveforms - SRipple 0.6.0</title>
+        <title>Buried waveforms - SRipple 0.6.1</title>
       
     
     
@@ -41,6 +41,8 @@
 
     
     
+      
+        <script src="https://unpkg.com/iframe-worker/shim"></script>
       
     
     
@@ -86,7 +88,7 @@
 
 <header class="md-header md-header--shadow" data-md-component="header">
   <nav class="md-header__inner md-grid" aria-label="Header">
-    <a href="../index.html" title="SRipple 0.6.0" class="md-header__button md-logo" aria-label="SRipple 0.6.0" data-md-component="logo">
+    <a href="../index.html" title="SRipple 0.6.1" class="md-header__button md-logo" aria-label="SRipple 0.6.1" data-md-component="logo">
       
   <img src="../docs/brand/sripple-icon.svg" alt="logo">
 
@@ -99,7 +101,7 @@
       <div class="md-header__ellipsis">
         <div class="md-header__topic">
           <span class="md-ellipsis">
-            SRipple 0.6.0
+            SRipple 0.6.1
           </span>
         </div>
         <div class="md-header__topic" data-md-component="header-topic">
@@ -195,12 +197,12 @@
 
 <nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
   <label class="md-nav__title" for="__drawer">
-    <a href="../index.html" title="SRipple 0.6.0" class="md-nav__button md-logo" aria-label="SRipple 0.6.0" data-md-component="logo">
+    <a href="../index.html" title="SRipple 0.6.1" class="md-nav__button md-logo" aria-label="SRipple 0.6.1" data-md-component="logo">
       
   <img src="../docs/brand/sripple-icon.svg" alt="logo">
 
     </a>
-    SRipple 0.6.0
+    SRipple 0.6.1
   </label>
   
     <div class="md-nav__source">
@@ -462,6 +464,34 @@
                 
   
   
+  
+  
+    <li class="md-nav__item">
+      <a href="WAVEFORMS.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    EDT and SPECFEM2D
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
     
   
   
@@ -558,10 +588,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#compatibility-and-historical-checks" class="md-nav__link">
+  <a href="#regression-checks" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Compatibility and historical checks
+        Regression checks
       
     </span>
   </a>
@@ -572,34 +602,6 @@
   
 </nav>
       
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="WAVEFORMS.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    EDT and SPECFEM2D
-  
-
-    
-  </span>
-  
-  
-
-      </a>
     </li>
   
 
@@ -919,10 +921,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#compatibility-and-historical-checks" class="md-nav__link">
+  <a href="#regression-checks" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Compatibility and historical checks
+        Regression checks
       
     </span>
   </a>
@@ -1021,9 +1023,9 @@
 <h2 id="reproduce-the-check">Reproduce the check<a class="headerlink" href="#reproduce-the-check" title="Permanent link">&para;</a></h2>
 <p>From the extracted source, with SRipple installed, install NumPy, Numba and Matplotlib in the same environment. Run <code>python verification/compare_depth_fd.py comparison</code> with a new output directory. The program writes a PDF, PNG, CSV and NPZ. The arrays store time in seconds, distances in metres and displacements in metres. Keys ending in sr2 and sr4 identify the SRipple record lengths in seconds. The fd suffix gives the grid spacing in millimetres. Rows are time samples and columns are receivers.</p>
 <p>The finite-difference calculation uses a staggered cylindrical grid and a vertical load over the central disk of radius half a cell. Normal motion is shared at the water–solid interface, with zero shear traction and a zero-traction top boundary. The radial extent is 75 m on land and 150 m with water. The bottom is 75 m below ground. The earliest side and bottom returns estimated from the fastest wave speeds lie beyond the comparison window. Internal substeps divide each sample interval so that Vp(max) times the time step divided by spacing is at most 0.35. The implementation in this folder is a limited test problem, with fixed geometry and mesh choices.</p>
-<h2 id="compatibility-and-historical-checks">Compatibility and historical checks<a class="headerlink" href="#compatibility-and-historical-checks" title="Permanent link">&para;</a></h2>
+<h2 id="regression-checks">Regression checks<a class="headerlink" href="#regression-checks" title="Permanent link">&para;</a></h2>
 <p>Run <code>python -m pytest tests/test_depth.py</code> with the test extras installed. The same-depth regression compares a line of receivers at 1, 5, 30 and 80 m offset against four separate calculations. The integration tests exercise both signs of the imaginary argument. The scaling follows SciPy's definitions of <a href="https://docs.scipy.org/doc/scipy/reference/generated/scipy.special.hankel1e.html">hankel1e</a> and <a href="https://docs.scipy.org/doc/scipy/reference/generated/scipy.special.hankel2e.html">hankel2e</a>.</p>
-<p>The archived 0.4.13 verification folder includes REVIEW_0410.md, REVIEW_049.md, DECOMPOSITION_CHECKS.md, PYTHON_COMPATIBILITY.md, verify_release.py and the Tokimatsu comparisons. The <a href="../CHANGELOG.html">changelog</a> identifies the archive. Current surface references are in python_reference beside this file.</p>
+<p>The <a href="https://github.com/AserAbbas/SRipple/blob/main/verification/check_notebooks.py">notebook checks</a> compare both installed examples with the <a href="https://github.com/AserAbbas/SRipple/tree/main/verification/python_reference">reference arrays</a>. For independent surface and seabed comparisons, see <a href="WAVEFORMS.html">EDT and SPECFEM2D</a>.</p>
 
 
 

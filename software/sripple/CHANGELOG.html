@@ -27,7 +27,7 @@
     
     
       
-        <title>Development history - SRipple 0.6.0</title>
+        <title>Development history - SRipple 0.6.1</title>
       
     
     
@@ -41,6 +41,8 @@
 
     
     
+      
+        <script src="https://unpkg.com/iframe-worker/shim"></script>
       
     
     
@@ -86,7 +88,7 @@
 
 <header class="md-header md-header--shadow" data-md-component="header">
   <nav class="md-header__inner md-grid" aria-label="Header">
-    <a href="index.html" title="SRipple 0.6.0" class="md-header__button md-logo" aria-label="SRipple 0.6.0" data-md-component="logo">
+    <a href="index.html" title="SRipple 0.6.1" class="md-header__button md-logo" aria-label="SRipple 0.6.1" data-md-component="logo">
       
   <img src="docs/brand/sripple-icon.svg" alt="logo">
 
@@ -99,7 +101,7 @@
       <div class="md-header__ellipsis">
         <div class="md-header__topic">
           <span class="md-ellipsis">
-            SRipple 0.6.0
+            SRipple 0.6.1
           </span>
         </div>
         <div class="md-header__topic" data-md-component="header-topic">
@@ -195,12 +197,12 @@
 
 <nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
   <label class="md-nav__title" for="__drawer">
-    <a href="index.html" title="SRipple 0.6.0" class="md-nav__button md-logo" aria-label="SRipple 0.6.0" data-md-component="logo">
+    <a href="index.html" title="SRipple 0.6.1" class="md-nav__button md-logo" aria-label="SRipple 0.6.1" data-md-component="logo">
       
   <img src="docs/brand/sripple-icon.svg" alt="logo">
 
     </a>
-    SRipple 0.6.0
+    SRipple 0.6.1
   </label>
   
     <div class="md-nav__source">
@@ -463,14 +465,14 @@
   
   
     <li class="md-nav__item">
-      <a href="verification/DEPTH_CHECKS.html" class="md-nav__link">
+      <a href="verification/WAVEFORMS.html" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    Buried waveforms
+    EDT and SPECFEM2D
   
 
     
@@ -491,14 +493,14 @@
   
   
     <li class="md-nav__item">
-      <a href="verification/WAVEFORMS.html" class="md-nav__link">
+      <a href="verification/DEPTH_CHECKS.html" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    EDT and SPECFEM2D
+    Buried waveforms
   
 
     
@@ -611,6 +613,17 @@
       Table of contents
     </label>
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#061" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        0.6.1
+      
+    </span>
+  </a>
+  
+</li>
       
         <li class="md-nav__item">
   <a href="#060" class="md-nav__link">
@@ -862,6 +875,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#061" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        0.6.1
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#060" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -901,6 +925,15 @@
 
 
 <h1 id="sripple-changes">SRipple changes<a class="headerlink" href="#sripple-changes" title="Permanent link">&para;</a></h1>
+<h2 id="061">0.6.1<a class="headerlink" href="#061" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Check the actual resolution of finite layers and water during adaptive modal calculations. Very coarse inputs that exhausted the refinement budget now report unverified results. Recheck earlier modal calculations that used a coarse user-defined mesh.</li>
+<li>Follow tracked branches in the optional dispersion overlay. Preserve mode identities when sorting, plotting and comparing with continuum roots. Reject mismatched reference seeds or damping. Report an unresolved pick for tied maxima at different velocities.</li>
+<li>Stabilize the decomposition of thin layers at long wavelengths. Check additional poles on both the wavelength and layer-thickness scales. Keep the original reconstruction and quadrature tolerances.</li>
+<li>Verify the reduced modal calculation against the original eigenproblem and fall back to a dense solve when necessary. Check critical wavenumbers and Love-wave cutoffs. Preserve missing modes in plots.</li>
+<li>Keep the executed source and acquisition settings with the records. Check current native files for inconsistent metadata, dimensions, sample types and changed samples. Reject incomplete damped modal archives. Preserve resolved Kelvin–Voigt loss ratios on reload and require a Boolean overwrite flag.</li>
+<li>Account for exact upper Fourier bins, full-scale signed integer sources, edited cache entries, repeated frequencies and mixed receiver groups. Require ObsPy 1.5.2 or newer for the tested waveform export environment.</li>
+</ul>
 <h2 id="060">0.6.0<a class="headerlink" href="#060" title="Permanent link">&para;</a></h2>
 <ul>
 <li>Simulate sources and receivers below the ground or seabed and in water. Save the depths with the waveforms. See <a href="DEPTH.html">Depth conventions</a>.</li>

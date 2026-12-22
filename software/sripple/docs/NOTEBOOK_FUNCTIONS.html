@@ -27,7 +27,7 @@
     
     
       
-        <title>Notebook controls - SRipple 0.6.0</title>
+        <title>Notebook controls - SRipple 0.6.1</title>
       
     
     
@@ -41,6 +41,8 @@
 
     
     
+      
+        <script src="https://unpkg.com/iframe-worker/shim"></script>
       
     
     
@@ -96,7 +98,7 @@
 
 <header class="md-header md-header--shadow" data-md-component="header">
   <nav class="md-header__inner md-grid" aria-label="Header">
-    <a href="../index.html" title="SRipple 0.6.0" class="md-header__button md-logo" aria-label="SRipple 0.6.0" data-md-component="logo">
+    <a href="../index.html" title="SRipple 0.6.1" class="md-header__button md-logo" aria-label="SRipple 0.6.1" data-md-component="logo">
       
   <img src="brand/sripple-icon.svg" alt="logo">
 
@@ -109,7 +111,7 @@
       <div class="md-header__ellipsis">
         <div class="md-header__topic">
           <span class="md-ellipsis">
-            SRipple 0.6.0
+            SRipple 0.6.1
           </span>
         </div>
         <div class="md-header__topic" data-md-component="header-topic">
@@ -205,12 +207,12 @@
 
 <nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
   <label class="md-nav__title" for="__drawer">
-    <a href="../index.html" title="SRipple 0.6.0" class="md-nav__button md-logo" aria-label="SRipple 0.6.0" data-md-component="logo">
+    <a href="../index.html" title="SRipple 0.6.1" class="md-nav__button md-logo" aria-label="SRipple 0.6.1" data-md-component="logo">
       
   <img src="brand/sripple-icon.svg" alt="logo">
 
     </a>
-    SRipple 0.6.0
+    SRipple 0.6.1
   </label>
   
     <div class="md-nav__source">
@@ -472,6 +474,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Waveform files">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#interpreting-a-mode-overlay" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Interpreting a mode overlay
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
     </ul>
@@ -599,14 +618,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../verification/DEPTH_CHECKS.html" class="md-nav__link">
+      <a href="../verification/WAVEFORMS.html" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    Buried waveforms
+    EDT and SPECFEM2D
   
 
     
@@ -627,14 +646,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../verification/WAVEFORMS.html" class="md-nav__link">
+      <a href="../verification/DEPTH_CHECKS.html" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    EDT and SPECFEM2D
+    Buried waveforms
   
 
     
@@ -1003,6 +1022,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Waveform files">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#interpreting-a-mode-overlay" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Interpreting a mode overlay
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
     </ul>
@@ -1024,11 +1060,11 @@
 
 <h1 id="synthetic-simulation-controls">Synthetic Simulation controls<a class="headerlink" href="#synthetic-simulation-controls" title="Permanent link">&para;</a></h1>
 <p>Change the visible settings and run the edited cell before continuing. After changing the model or source, restart the kernel and run all cells. To change figures alone, start at Step 5.</p>
-<p>The optional theoretical P–SV curves use automatic solver selection. SRipple checks matrix conditioning and the interaction of neighboring modes at each frequency. If a check fails, it repeats that frequency with dense QZ. Automatic mesh refinement uses dense QZ for final confirmation.</p>
+<p>The dispersion image is enabled by default. The theoretical overlay is off until you select <code>RUN_MODAL_REFERENCE = True</code>. When enabled, the P–SV lines follow the same tracked branches in Steps 4 and 6, including intermediate samples used to resolve close modes. The optional theoretical P–SV curves use automatic solver selection. SRipple checks matrix conditioning and the interaction of neighboring modes at each frequency. If a check fails, it repeats that frequency with dense QZ. Automatic mesh refinement uses dense QZ for final confirmation.</p>
 <p>Step 6 uses cylindrical steering by default. Set <code>IMAGE_STEERING = "plane"</code> to reproduce the earlier image. Choose <code>IMAGE_WEIGHTING = "sqrt"</code> to multiply each receiver by the square root of its horizontal distance from the source. The default <code>"none"</code> gives equal weights.</p>
 <p>With <code>IMAGE_NORMALIZE_TRACES = True</code>, each nonzero spectrum has unit magnitude before weighting. In this case square-root weighting emphasizes distant receivers, including any noise they contain. To compensate approximately for cylindrical spreading in recorded amplitudes, use <code>False</code> with <code>"sqrt"</code>. This cannot correct material loss or separate interfering waves. Rerun Step 6 to update the image, then rerun the save step to export the new result. The waveform solver does not need to run again.</p>
 <h2 id="receiver-layout-in-step-2">Receiver layout in Step 2<a class="headerlink" href="#receiver-layout-in-step-2" title="Permanent link">&para;</a></h2>
-<p>The cross-section shows each signed horizontal position once. The legend gives the receiver count for a single group. For multiple groups it gives the number of unique positions. If any group has different positions, the second panel lists every group with its own count in parentheses. Reading from top to bottom follows the group order in the input cell. For surface layouts, the rows distinguish groups. For depth layouts, inspect the actual receiver depths in the cross-section.</p>
+<p>Check horizontal positions and depths in the cross-section. For one group, the legend gives the receiver count. For identical groups, it gives the number of shared positions. Different layouts add a panel with one row per group in input order. For surveys at depth with up to three groups, the cross-section alone shows the groups by default. Set <code>SHOW_IDENTICAL_RECEIVER_ROWS = True</code> to add the rows.</p>
 <p>For identical positions, set <code>SHOW_IDENTICAL_RECEIVER_ROWS = True</code> to see each group separately. This switch affects the figure only. Reordering a set of positions leaves the comparison unchanged. Receivers on opposite sides of the source have different positions even if the distances are equal.</p>
 <h2 id="output-location">Output location<a class="headerlink" href="#output-location" title="Permanent link">&para;</a></h2>
 <p>Set <code>OUTPUT_FOLDER</code> near the top of the notebook.</p>
@@ -1099,9 +1135,8 @@ to add layers; <code>LAYERS=[]</code> means a homogeneous half-space.</p>
 <p>For Kjartansson damping, the program checks the complex moduli at each frequency. See <a href="../DAMPING_MODELS.html#physical-checks">material damping</a>. A single supplied material ratio applies to both wave types. Uniform damping overrides layer values. Select elastic to set every P and S damping ratio to zero for synthetic time records.</p>
 <p>The profile preview shows damping as a percentage. Depth <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow data-search-exclude=""><mi>z</mi><mo>&#x0003D;</mo><mn>0</mn></mrow><annotation encoding="text/plain">z=0</annotation></semantics></math> is the seabed or ground surface. Depth increases downward, with any water above the solid.</p>
 <h2 id="sensors-and-geometry">Sensors and geometry<a class="headerlink" href="#sensors-and-geometry" title="Permanent link">&para;</a></h2>
-<p>For P–SV motion, <code>uz</code> gives vertical displacement, <code>ux</code> radial displacement, <code>p</code> seabed pressure and <code>exx</code> inline strain. Pressure requires water. Along a fixed horizontal axis, point strain is <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow data-search-exclude=""><msub><mi>&#x003B5;</mi><mrow><mi>x</mi><mi>x</mi></mrow></msub><mo>&#x0003D;</mo><mo>&#x02202;</mo><msub><mi>u</mi><mi>x</mi></msub><mo>&#x0002F;</mo><mo>&#x02202;</mo><mi>x</mi></mrow><annotation encoding="text/plain">ε[xx]=∂u[x]/∂x</annotation></semantics></math>. For Love waves, <code>ut</code> gives transverse displacement.</p>
-<p>Simulation groups contain <code>label</code>, <code>type</code>, <code>x_m</code> and optional <code>gauge_length_m</code>.
-Add dictionaries for more groups/types.</p>
+<p>For P–SV motion, <code>uz</code> gives vertical displacement, <code>ux</code> radial displacement, <code>p</code> acoustic pressure and <code>exx</code> inline strain. With water present, a pressure receiver can sit at the seabed (<code>depth_m = 0</code>) or in the water (<code>-WATER_DEPTH_M &lt; depth_m &lt; 0</code>). Suspended receivers measure pressure only. Along a fixed horizontal axis, point strain is <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow data-search-exclude=""><msub><mi>&#x003B5;</mi><mrow><mi>x</mi><mi>x</mi></mrow></msub><mo>&#x0003D;</mo><mo>&#x02202;</mo><msub><mi>u</mi><mi>x</mi></msub><mo>&#x0002F;</mo><mo>&#x02202;</mo><mi>x</mi></mrow><annotation encoding="text/plain">ε[xx]=∂u[x]/∂x</annotation></semantics></math>. For Love waves, <code>ut</code> gives transverse displacement.</p>
+<p>Each receiver group requires <code>type</code> and <code>x_m</code>. Use <code>label</code> to name the group. Set <code>depth_m</code> to one depth for the group or one value per position. Use <code>gauge_length_m</code> only for strain and strain rate.</p>
 <table>
 <thead>
 <tr>
@@ -1150,7 +1185,7 @@ Its help explains which parameters each waveform uses.</p>
 dimensionless value per sample. <code>peak_force</code> sets the amplitude after DC removal,
 bandlimiting and weak-bin removal. Inspect both requested and used previews.</p>
 <p>For record length <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow data-search-exclude=""><mi>T</mi></mrow><annotation encoding="text/plain">T</annotation></semantics></math> and sample interval <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow data-search-exclude=""><mi>&#x00394;</mi><mi>t</mi></mrow><annotation encoding="text/plain">Δt</annotation></semantics></math>, the sample count <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow data-search-exclude=""><mi>N</mi><mo>&#x0003D;</mo><mi>T</mi><mo>&#x0002F;</mo><mi>&#x00394;</mi><mi>t</mi></mrow><annotation encoding="text/plain">N=T/Δt</annotation></semantics></math> must be an even integer. Keep the simulation band below the Nyquist frequency <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow data-search-exclude=""><msub><mi>f</mi><mi>N</mi></msub><mo>&#x0003D;</mo><mn>1</mn><mo>&#x0002F;</mo><mo stretchy="false">&#x00028;</mo><mn>2</mn><mi>&#x00394;</mi><mi>t</mi><mo stretchy="false">&#x00029;</mo></mrow><annotation encoding="text/plain">f[N]=1/(2Δt)</annotation></semantics></math>. A sinusoid must complete an integer number of cycles in <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow data-search-exclude=""><mi>T</mi></mrow><annotation encoding="text/plain">T</annotation></semantics></math>. Even a pulse repeats after <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow data-search-exclude=""><mi>T</mi></mrow><annotation encoding="text/plain">T</annotation></semantics></math> in the Fourier record. Increase <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow data-search-exclude=""><mi>T</mi></mrow><annotation encoding="text/plain">T</annotation></semantics></math> and inspect late arrivals to check for wraparound. Source timing is already included in the spectrum.</p>
-<p><code>sim.run_simulation</code> solves only excited frequencies and shares responses across groups. At angular frequency <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow data-search-exclude=""><mi>&#x003C9;</mi></mrow><annotation encoding="text/plain">ω</annotation></semantics></math>, the spectral multiplier is <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow data-search-exclude=""><mo>&#x02212;</mo><mi>i</mi><mi>&#x003C9;</mi></mrow><annotation encoding="text/plain">−iω</annotation></semantics></math> for velocity and strain rate and <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow data-search-exclude=""><mo stretchy="false">&#x00028;</mo><mo>&#x02212;</mo><mi>i</mi><mi>&#x003C9;</mi><msup><mo stretchy="false">&#x00029;</mo><mn>2</mn></msup></mrow><annotation encoding="text/plain">(−iω)²</annotation></semantics></math> for acceleration. Compatible source shapes, amplitudes and derivatives can reuse <code>sim.ResponseCache</code>. The returned <code>transfer</code> is the unit-force response. Both <code>spectra</code> and <code>traces</code> include the source and chosen derivative.</p>
+<p><code>sim.run_simulation</code> solves only excited frequencies and shares responses across groups. At angular frequency <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow data-search-exclude=""><mi>&#x003C9;</mi></mrow><annotation encoding="text/plain">ω</annotation></semantics></math>, the spectral multiplier is <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow data-search-exclude=""><mo>&#x02212;</mo><mi>i</mi><mi>&#x003C9;</mi></mrow><annotation encoding="text/plain">−iω</annotation></semantics></math> for velocity and strain rate and <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow data-search-exclude=""><mo stretchy="false">&#x00028;</mo><mo>&#x02212;</mo><mi>i</mi><mi>&#x003C9;</mi><msup><mo stretchy="false">&#x00029;</mo><mn>2</mn></msup></mrow><annotation encoding="text/plain">(−iω)²</annotation></semantics></math> for acceleration. Compatible source shapes, amplitudes and derivatives can reuse <code>sim.ResponseCache</code>. With mixed hydrophones and solid sensors at depth, the same frequency can require two integrations. The summary separates distinct frequencies from the number of integrations and cache hits. The returned <code>transfer</code> is the unit-force response. Both <code>spectra</code> and <code>traces</code> include the source and chosen derivative.</p>
 <p>In Step 1, supply each material’s ratios, choose a uniform ratio, or select <strong>elastic</strong> to remove material damping throughout.</p>
 <h2 id="display-and-exports">Display and exports<a class="headerlink" href="#display-and-exports" title="Permanent link">&para;</a></h2>
 <p>Use Steps 5 and 6 to change the record and dispersion displays after the response is calculated.</p>
@@ -1163,10 +1198,12 @@ are also hidden. Zero disables just the aperture screen. This heuristic is not
 a confidence interval. Raw power/picks, screened picks and the mask are saved.
 For an array of length <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow data-search-exclude=""><mi>A</mi></mrow><annotation encoding="text/plain">A</annotation></semantics></math>, the approximate wavenumber resolution is <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow data-search-exclude=""><mi>&#x00394;</mi><mi>k</mi><mo>&#x02248;</mo><mn>2</mn><mi>&#x003C0;</mi><mo>&#x0002F;</mo><mi>A</mi></mrow><annotation encoding="text/plain">Δk≈2π/A</annotation></semantics></math>. When the array spans only one or two wavelengths, this is comparable to the wavenumber itself. Peaks can be biased. Use at least two wavelengths across the array when reading markers as dispersion picks.</p>
 <p>Exports include executed model/source/sensor settings, units and numerical
-diagnostics. Open NPZ files with <code>np.load(path, allow_pickle=False)</code>. Numeric
-archives are reloaded and checked. Hiding tables changes no calculations/exports.</p>
+diagnostics. Open NPZ files with <code>np.load(path, allow_pickle=False)</code>. SRipple checks the original run settings and receiver arrays before saving. If you changed a completed result, rerun the simulation before saving. Numeric archives are reloaded and checked. Hiding tables changes no calculations/exports.</p>
 <h2 id="waveform-files">Waveform files<a class="headerlink" href="#waveform-files" title="Permanent link">&para;</a></h2>
 <p>Section 7 of <code>synthetic_simulation.ipynb</code> accepts <code>WAVEFORM_FORMATS</code> and <code>WAVEFORM_GROUPS</code>. See <a href="../WAVEFORM_EXPORT.html">waveform export</a> or use <code>help(pm.export_waveforms)</code> for existing simulations.</p>
+<h3 id="interpreting-a-mode-overlay">Interpreting a mode overlay<a class="headerlink" href="#interpreting-a-mode-overlay" title="Permanent link">&para;</a></h3>
+<p>When the optional modal reference is enabled, Step 6 follows the tracked branches from Step 4. The order of the columns may change with frequency. A gap can mean that tracking was unresolved. The color image and the picked velocities come from the receiver spectra. If different trial velocities tie for the maximum, the automatic pick is left blank. Check the receiver spacing and velocity range before interpreting such a row.</p>
+<p>For a custom low-order mesh, compare the actual layer subdivisions as well as phase speed, attenuation and coefficients. If the accuracy check stops, try the automatic mesh first. Saving or plotting a preview does not verify its numerical accuracy.</p>
 
 
 

@@ -16,7 +16,7 @@
         <link rel="prev" href="WAVEFORM_EXPORT.html">
       
       
-        <link rel="next" href="verification/DEPTH_CHECKS.html">
+        <link rel="next" href="verification/WAVEFORMS.html">
       
       
         
@@ -27,7 +27,7 @@
     
     
       
-        <title>Source and receiver depths - SRipple 0.6.0</title>
+        <title>Source and receiver depths - SRipple 0.6.1</title>
       
     
     
@@ -41,6 +41,8 @@
 
     
     
+      
+        <script src="https://unpkg.com/iframe-worker/shim"></script>
       
     
     
@@ -96,7 +98,7 @@
 
 <header class="md-header md-header--shadow" data-md-component="header">
   <nav class="md-header__inner md-grid" aria-label="Header">
-    <a href="index.html" title="SRipple 0.6.0" class="md-header__button md-logo" aria-label="SRipple 0.6.0" data-md-component="logo">
+    <a href="index.html" title="SRipple 0.6.1" class="md-header__button md-logo" aria-label="SRipple 0.6.1" data-md-component="logo">
       
   <img src="docs/brand/sripple-icon.svg" alt="logo">
 
@@ -109,7 +111,7 @@
       <div class="md-header__ellipsis">
         <div class="md-header__topic">
           <span class="md-ellipsis">
-            SRipple 0.6.0
+            SRipple 0.6.1
           </span>
         </div>
         <div class="md-header__topic" data-md-component="header-topic">
@@ -205,12 +207,12 @@
 
 <nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
   <label class="md-nav__title" for="__drawer">
-    <a href="index.html" title="SRipple 0.6.0" class="md-nav__button md-logo" aria-label="SRipple 0.6.0" data-md-component="logo">
+    <a href="index.html" title="SRipple 0.6.1" class="md-nav__button md-logo" aria-label="SRipple 0.6.1" data-md-component="logo">
       
   <img src="docs/brand/sripple-icon.svg" alt="logo">
 
     </a>
-    SRipple 0.6.0
+    SRipple 0.6.1
   </label>
   
     <div class="md-nav__source">
@@ -586,14 +588,14 @@
   
   
     <li class="md-nav__item">
-      <a href="verification/DEPTH_CHECKS.html" class="md-nav__link">
+      <a href="verification/WAVEFORMS.html" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    Buried waveforms
+    EDT and SPECFEM2D
   
 
     
@@ -614,14 +616,14 @@
   
   
     <li class="md-nav__item">
-      <a href="verification/WAVEFORMS.html" class="md-nav__link">
+      <a href="verification/DEPTH_CHECKS.html" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    EDT and SPECFEM2D
+    Buried waveforms
   
 
     
@@ -999,7 +1001,7 @@
 
 
 <h1 id="sources-and-receivers-at-depth">Sources and receivers at depth<a class="headerlink" href="#sources-and-receivers-at-depth" title="Permanent link">&para;</a></h1>
-<p>SRipple 0.6.0 supports point sources and receivers in horizontally layered media. Run the surface example first to confirm installation. In Step 2, edit the two depth settings and rerun the notebook. The program checks for the correct version before solving.</p>
+<p>SRipple supports point sources and receivers in horizontally layered media. Run the surface example first to confirm installation. In Step 2, edit the two depth settings and rerun the notebook. The program checks for the correct version before solving.</p>
 <h2 id="elastic-waveforms">Elastic waveforms<a class="headerlink" href="#elastic-waveforms" title="Permanent link">&para;</a></h2>
 <p>With zero loss, guided waves can produce poles on the real wavenumber axis. SRipple follows the outgoing contour below those poles and checks both quadrature refinement and tail extension. It adds no damping. This applies at the surface, at the seabed and at depth. A single zero P or S ratio is sufficient to select this integration path. For damped surface models, automatic selection compares the estimated grid work with the smaller of the user limit and two million samples. Very low loss, close receivers, large array extent and rapidly oscillating pressure integrals can also lead to contour integration. The choice affects the integration path only. Explicit material damping remains in the equations.</p>
 <p>For a cross-check, request <code>integration="contour"</code> in <code>synthetic_sensor_records</code>. For positive damping at the surface, <code>integration="split"</code> requests separate real grids for the poles and the tail. Both paths check convergence and respect the sample limit. Read the returned <code>method</code> for each frequency.</p>
@@ -1099,7 +1101,7 @@
 <div class="sr-equation" data-search-exclude><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>G</mi><mo>&#x0003D;</mo><mo>&#x02212;</mo><mfrac><mrow><mi>sinh</mi><mo stretchy="false">&#x00028;</mo><mi>&#x003BD;</mi><msub><mi>y</mi><mrow><mi>m</mi><mi>i</mi><mi>n</mi></mrow></msub><mo stretchy="false">&#x00029;</mo><mi>cosh</mi><mo stretchy="false">&#x00028;</mo><mi>&#x003BD;</mi><mo stretchy="false">&#x00028;</mo><mi>H</mi><mo>&#x02212;</mo><msub><mi>y</mi><mrow><mi>m</mi><mi>a</mi><mi>x</mi></mrow></msub><mo stretchy="false">&#x00029;</mo><mo stretchy="false">&#x00029;</mo></mrow><mrow><mi>&#x003BD;</mi><mi>cosh</mi><mo stretchy="false">&#x00028;</mo><mi>&#x003BD;</mi><mi>H</mi><mo stretchy="false">&#x00029;</mo></mrow></mfrac><mo>&#x0002E;</mo></mrow></math></div>
 <p>Here min and max refer to the source and receiver y coordinates. The pressure kernels for a vertical force, a longitudinal force and a volume rate are <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow data-search-exclude=""><mo>&#x02212;</mo><mo>&#x02202;</mo><mi>G</mi><mo>&#x0002F;</mo><mo>&#x02202;</mo><msub><mi>y</mi><mi>s</mi></msub></mrow><annotation encoding="text/plain">−∂G/∂y[s]</annotation></semantics></math>, <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow data-search-exclude=""><mi>i</mi><mi>k</mi><mi>G</mi></mrow><annotation encoding="text/plain">ikG</annotation></semantics></math> and <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow data-search-exclude=""><mi>i</mi><mi>&#x003C9;</mi><mi>&#x003C1;</mi><mi>G</mi></mrow><annotation encoding="text/plain">iωρG</annotation></semantics></math>. These expressions follow by substituting the force or volume source into linear acoustic momentum and continuity. The code uses bounded exponentials. At equal depth a dipole uses the mean of its two limits away from the singular source point.</p>
 <p><strong>From wavenumbers to a trace.</strong> Ordinary damped surface runs use real-axis grids. At depth and in the contour cases described above, SRipple integrates along a smooth contour below the outgoing poles. Beyond 2.4 times the largest nominal bulk wavenumber it either keeps a real, vertically decaying tail or decomposes each Bessel function into two Hankel functions and rotates the two tails in opposite directions. This helps at equal depth where vertical separation gives no decay. The quadrature and contour parameters are implementation choices. It checks spacing and range changes separately. Read <code>step_change</code>, <code>range_change</code> and <code>n_k</code> in the diagnostics. The latter counts evaluated wavenumber nodes, including refinements. Checks estimate numerical convergence, without establishing a universal error bound. A stricter tolerance and a longer record are useful independent checks.</p>
-<p><strong>Background.</strong> <a href="https://doi.org/10.1111/j.1365-246X.1979.tb06779.x">Kennett and Kerry (1979)</a> treat reflection and transmission above and below a buried source. <a href="https://doi.org/10.1111/j.1365-246X.1980.tb04299.x">Kennett (1980)</a> describes Fourier–Bessel synthesis of seismograms. <a href="https://doi.org/10.1186/s40623-025-02164-2">Jiang et al. (2025), Eqs. 5–7</a> describe half-space impedance and an upward recursion. <a href="https://oalib-acoustics.org/website_resources/xxeducation/Dahl_Applied_Acoustics_2022/Lectures%2026-27-28.pdf">Dahl, Lecture 28</a> discusses the depth-dependent acoustic Green function. See <a href="https://dlmf.nist.gov/10.4">DLMF 10.4</a> for Bessel and Hankel relations. The two-sided implementation, fluid source normalization, quadrature and tests are specific to this development build.</p>
+<p><strong>Background.</strong> <a href="https://doi.org/10.1111/j.1365-246X.1979.tb06779.x">Kennett and Kerry (1979)</a> treat reflection and transmission above and below a buried source. <a href="https://doi.org/10.1111/j.1365-246X.1980.tb04299.x">Kennett (1980)</a> describes Fourier–Bessel synthesis of seismograms. <a href="https://doi.org/10.1186/s40623-025-02164-2">Jiang et al. (2025), Eqs. 5–7</a> describe half-space impedance and an upward recursion. <a href="https://oalib-acoustics.org/website_resources/xxeducation/Dahl_Applied_Acoustics_2022/Lectures%2026-27-28.pdf">Dahl, Lecture 28</a> discusses the depth-dependent acoustic Green function. See <a href="https://dlmf.nist.gov/10.4">DLMF 10.4</a> for Bessel and Hankel relations. The two-sided implementation, fluid source normalization, quadrature and tests are specific to this release.</p>
 <h2 id="scope-and-checks">Scope and checks<a class="headerlink" href="#scope-and-checks" title="Permanent link">&para;</a></h2>
 <ul>
 <li>This is a model of ideal points in horizontally layered, isotropic ground with elastic or damped solids. There is no casing, borehole fluid, instrument coupling, lateral heterogeneity or general source azimuth. Water is one lossless acoustic layer.</li>

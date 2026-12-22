@@ -27,7 +27,7 @@
     
     
       
-        <title>Source and receiver conventions - SRipple 0.6.0</title>
+        <title>Source and receiver conventions - SRipple 0.6.1</title>
       
     
     
@@ -41,6 +41,8 @@
 
     
     
+      
+        <script src="https://unpkg.com/iframe-worker/shim"></script>
       
     
     
@@ -96,7 +98,7 @@
 
 <header class="md-header md-header--shadow" data-md-component="header">
   <nav class="md-header__inner md-grid" aria-label="Header">
-    <a href="../index.html" title="SRipple 0.6.0" class="md-header__button md-logo" aria-label="SRipple 0.6.0" data-md-component="logo">
+    <a href="../index.html" title="SRipple 0.6.1" class="md-header__button md-logo" aria-label="SRipple 0.6.1" data-md-component="logo">
       
   <img src="brand/sripple-icon.svg" alt="logo">
 
@@ -109,7 +111,7 @@
       <div class="md-header__ellipsis">
         <div class="md-header__topic">
           <span class="md-ellipsis">
-            SRipple 0.6.0
+            SRipple 0.6.1
           </span>
         </div>
         <div class="md-header__topic" data-md-component="header-topic">
@@ -205,12 +207,12 @@
 
 <nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
   <label class="md-nav__title" for="__drawer">
-    <a href="../index.html" title="SRipple 0.6.0" class="md-nav__button md-logo" aria-label="SRipple 0.6.0" data-md-component="logo">
+    <a href="../index.html" title="SRipple 0.6.1" class="md-nav__button md-logo" aria-label="SRipple 0.6.1" data-md-component="logo">
       
   <img src="brand/sripple-icon.svg" alt="logo">
 
     </a>
-    SRipple 0.6.0
+    SRipple 0.6.1
   </label>
   
     <div class="md-nav__source">
@@ -473,14 +475,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../verification/DEPTH_CHECKS.html" class="md-nav__link">
+      <a href="../verification/WAVEFORMS.html" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    Buried waveforms
+    EDT and SPECFEM2D
   
 
     
@@ -501,14 +503,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../verification/WAVEFORMS.html" class="md-nav__link">
+      <a href="../verification/DEPTH_CHECKS.html" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    EDT and SPECFEM2D
+    Buried waveforms
   
 
     
@@ -1051,7 +1053,8 @@
 <span class="nb">print</span><span class="p">(</span><span class="n">checks</span><span class="p">[</span><span class="mi">0</span><span class="p">][</span><span class="s2">"checked_observables"</span><span class="p">])</span>  <span class="c1"># ['ux', 'gauge']</span>
 </code></pre></div>
 <p>The response still contains displacement. Calculate strain from <code>np.diff(response["ux"], axis=1) / 2.0</code>. If the callback returns only <code>gauge</code>, the convergence flags apply only to that strain. They give no assurance for an individual displacement. The tolerance measures change under refinement. Repeat with a tighter tolerance to check sensitivity.</p>
-<p>For a vertical response with <code>synthetic_vertical_records</code>, leave <code>v_floor</code> and <code>n_k</code> unset for automatic checks. Setting a positive <code>v_floor</code> fixes the upper wavenumber and disables range checks. An integer <code>n_k</code> of at least 16 sets the initial grid and disables spacing checks. A disabled check has a flag of <code>None</code>.</p>
+<p>For <code>synthetic_vertical_records</code>, leave <code>v_floor</code> and <code>n_k</code> unset for automatic convergence checks. <strong>If any P- or S-wave damping ratio is zero</strong>, SRipple uses an adaptive contour and rejects both fixed-grid options. This includes fully elastic and partly damped profiles. The contour avoids poles without adding material damping. See <a href="../DEPTH.html#elastic-waveforms">elastic waveforms</a>.</p>
+<p>When all P- and S-wave damping ratios are positive, <code>v_floor</code> fixes the upper wavenumber and disables range checks. An integer <code>n_k</code> of at least 16 sets the initial grid and disables spacing checks. A disabled check has a flag of <code>None</code>.</p>
 <h2 id="source-spectrum-and-time-records">Source spectrum and time records<a class="headerlink" href="#source-spectrum-and-time-records" title="Permanent link">&para;</a></h2>
 <p>For the real force <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow data-search-exclude=""><mi>F</mi><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo></mrow><annotation encoding="text/plain">F(t)</annotation></semantics></math>, SRipple uses the Fourier convention</p>
 <div class="sr-equation" data-search-exclude><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>S</mi><mo stretchy="false">&#x00028;</mo><mi>f</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><msubsup><mo>&#x0222B;</mo><mrow><mo>&#x02212;</mo><mo>&#x0221E;</mo></mrow><mrow><mo>&#x0221E;</mo></mrow></msubsup><mi>F</mi><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo><msup><mi>e</mi><mrow><mi>i</mi><mn>2</mn><mi>&#x003C0;</mi><mi>f</mi><mi>t</mi></mrow></msup><mi>&#x00064;</mi><mi>t</mi><mo>&#x0002E;</mo></mrow></math></div>
