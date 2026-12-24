@@ -1,4 +1,4 @@
-name: Prepare public SRipple 0.6.1 guide pages
+name: Prepare public SRipple 0.6.2 guide pages
 on:
   push:
     branches: [main]
@@ -14,7 +14,7 @@ jobs:
         with:
           persist-credentials: false
           repository: AserAbbas/SRipple
-          ref: 09a38291e3e5a7b117cbf3449995290bd56e7c64
+          ref: ac985c1a8b90b1fe3abdd8c9bc6b0e2067a654d0
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
         with:
           python-version: '3.12'

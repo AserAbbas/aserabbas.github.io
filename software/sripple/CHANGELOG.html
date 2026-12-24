@@ -27,7 +27,7 @@
     
     
       
-        <title>Development history - SRipple 0.6.1</title>
+        <title>Development history - SRipple 0.6.2</title>
       
     
     
@@ -88,7 +88,7 @@
 
 <header class="md-header md-header--shadow" data-md-component="header">
   <nav class="md-header__inner md-grid" aria-label="Header">
-    <a href="index.html" title="SRipple 0.6.1" class="md-header__button md-logo" aria-label="SRipple 0.6.1" data-md-component="logo">
+    <a href="index.html" title="SRipple 0.6.2" class="md-header__button md-logo" aria-label="SRipple 0.6.2" data-md-component="logo">
       
   <img src="docs/brand/sripple-icon.svg" alt="logo">
 
@@ -101,7 +101,7 @@
       <div class="md-header__ellipsis">
         <div class="md-header__topic">
           <span class="md-ellipsis">
-            SRipple 0.6.1
+            SRipple 0.6.2
           </span>
         </div>
         <div class="md-header__topic" data-md-component="header-topic">
@@ -197,12 +197,12 @@
 
 <nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
   <label class="md-nav__title" for="__drawer">
-    <a href="index.html" title="SRipple 0.6.1" class="md-nav__button md-logo" aria-label="SRipple 0.6.1" data-md-component="logo">
+    <a href="index.html" title="SRipple 0.6.2" class="md-nav__button md-logo" aria-label="SRipple 0.6.2" data-md-component="logo">
       
   <img src="docs/brand/sripple-icon.svg" alt="logo">
 
     </a>
-    SRipple 0.6.1
+    SRipple 0.6.2
   </label>
   
     <div class="md-nav__source">
@@ -615,6 +615,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#062" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        0.6.2
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#061" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -875,6 +886,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#062" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        0.6.2
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#061" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -925,6 +947,11 @@
 
 
 <h1 id="sripple-changes">SRipple changes<a class="headerlink" href="#sripple-changes" title="Permanent link">&para;</a></h1>
+<h2 id="062">0.6.2<a class="headerlink" href="#062" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Prevent a rounding error at the end of a solid layer or water column from creating an extra element. Affected models could return incorrect phase velocities, attenuation and modal coefficients without a warning. The error could also prevent wavefield decomposition. Recheck earlier layered modal calculations if you did not verify the modes independently. The direct waveform integration is unchanged.</li>
+<li>Update the brief acknowledgement at the end of the opening cell in both notebooks.</li>
+</ul>
 <h2 id="061">0.6.1<a class="headerlink" href="#061" title="Permanent link">&para;</a></h2>
 <ul>
 <li>Check the actual resolution of finite layers and water during adaptive modal calculations. Very coarse inputs that exhausted the refinement budget now report unverified results. Recheck earlier modal calculations that used a coarse user-defined mesh.</li>
