@@ -1,0 +1,325 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><title>How surface waves reveal the ground | Aser Abbas</title><style>
+:root{--ink:#173746;--muted:#526d7a;--teal:#007980;--copper:#ad5d34;--line:#cadbe1;--soft:#f0f5f6}*{box-sizing:border-box}body{margin:0;background:white;color:var(--ink);font:16px/1.55 system-ui,sans-serif}.app{max-width:1400px;padding:1.5rem;margin:auto}.app:fullscreen{background:white;overflow:auto;max-width:none}h1,h2,h3{font-family:Georgia,serif;font-weight:400;line-height:1.2}h1{font-size:clamp(1.8rem,3vw,2.5rem);margin:0 0 .6rem}h2{font-size:clamp(1.5rem,2.5vw,2rem);margin:0 0 .8rem}h3{font-size:1.25rem;margin:0 0 .6rem}p{margin:.5rem 0 1rem}.eyebrow{font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;color:var(--copper);margin:0 0 .4rem}.top{display:flex;justify-content:space-between;align-items:flex-start;gap:2rem;margin-bottom:1.5rem}.top .intro{color:var(--muted);max-width:76ch}.actions{display:flex;gap:.5rem;flex-wrap:wrap}button,input,select{font:inherit;accent-color:var(--copper)}button{border:1px solid #b4cad4;border-radius:3px;background:#fff;color:var(--ink);cursor:pointer;padding:.55rem .85rem}button:hover{background:var(--soft)}button[aria-pressed=true],button.primary{background:var(--ink);color:white;border-color:var(--ink)}button:disabled{opacity:.4;cursor:default}button:focus-visible,input:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid #c98559;outline-offset:3px}a{color:#97502d}.steps{display:flex;gap:.5rem;flex-wrap:wrap;padding-bottom:1.2rem;border-bottom:1px solid var(--line);margin-bottom:1.4rem}.headline{display:grid;grid-template-columns:minmax(0,1fr) minmax(220px,.55fr);gap:2rem;align-items:start}.message{font-size:1.12rem;max-width:76ch}.question{background:var(--soft);border-left:3px solid var(--copper);padding:1rem 1.1rem}.question p{margin:.2rem 0}.question .label{color:var(--copper);font-size:.8rem;font-weight:650;letter-spacing:.08em;text-transform:uppercase}.grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:1.25rem;margin:1.4rem 0}.panel{border:1px solid var(--line);padding:1rem 1.1rem;min-width:0}.two-materials{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin:1.2rem 0}.figure{display:block;width:100%;height:auto}.ground{height:300px}.compare-ground{height:245px}.plot{height:330px}.traces{height:250px}.summary{display:flex;gap:.7rem 1.5rem;flex-wrap:wrap;margin:.8rem 0}.stat{color:var(--muted);font-size:.9rem}.stat strong{display:block;color:var(--ink);font-size:1.15rem;font-weight:600;margin-top:.2rem}.callout{font:400 1.2rem/1.5 Georgia,serif;padding:1rem 1.1rem;background:var(--soft);margin:1rem 0}.small{font-size:.875rem;color:var(--muted)}.control{margin:1rem 0}.control-head{display:flex;justify-content:space-between;align-items:center;gap:.5rem;font-size:.9rem}.control-head input{width:5.4rem;border:1px solid #b4cad4;padding:.25rem .35rem;text-align:right;color:var(--ink)}input[type=range]{width:100%;display:block;min-height:30px;margin-top:.25rem}.control-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.3rem}.control-row .control{margin:0}details{border-top:1px solid var(--line);margin-top:1.2rem;padding-top:.8rem;color:var(--muted);font-size:.9375rem}summary{cursor:pointer;color:var(--ink);font-weight:600}.stage-tools{display:flex;align-items:center;gap:.8rem;flex-wrap:wrap;margin:1rem 0}.stage-tools label{display:flex;align-items:center;gap:.6rem;font-size:.875rem}.stage-tools input[type=range]{width:180px}.legend{display:flex;gap:.7rem 1rem;flex-wrap:wrap;font-size:.875rem;color:var(--muted);margin:.6rem 0}.key:before{content:'';display:inline-block;width:20px;border-top:3px solid var(--color);margin-right:.4rem;vertical-align:middle}.key.dashed:before{border-top-style:dashed}.reason{padding:.8rem 1rem;background:var(--soft);font-size:.95rem}.reason p{margin:.2rem 0}.footer-nav{border-top:1px solid var(--line);margin-top:1.4rem;padding-top:1rem;display:flex;align-items:center;justify-content:space-between;gap:1rem}.footer-nav span{font-size:.9rem;color:var(--muted)}.candidate-list{display:flex;gap:.5rem;flex-wrap:wrap;margin:1rem 0}.candidate-list button{flex:1;min-width:150px;text-align:left}.candidate-list small{display:block;font-size:.8rem;font-weight:400;margin-top:.25rem}.notes{margin-top:1.5rem}.license{white-space:pre-wrap;font-size:.8rem}.equation{font-family:Georgia,serif;overflow-wrap:anywhere}.answer{color:var(--ink)}[hidden]{display:none!important}
+@media(max-width:900px){.grid,.headline{grid-template-columns:1fr}.headline{gap:1rem}.question{max-width:none}.plot{height:300px}.control-row{gap:.9rem}}
+@media(max-width:600px){.app{padding:1rem}.top{display:block}.top>.actions{margin-top:1rem}.two-materials,.control-row{grid-template-columns:1fr}.compare-ground{height:235px}.ground{height:290px}.panel{padding:.8rem}.steps button{flex:1;min-width:42%}.stage-tools label{width:100%}.stage-tools input[type=range]{flex:1}.plot{height:300px}.footer-nav{flex-wrap:wrap}.candidate-list button{min-width:100%}}
+</style><meta name="author" content="Aser Abbas, Ph.D., P.E."><style>.interactive-author{font:400 .875rem/1.5 system-ui,sans-serif;color:inherit;opacity:.85;margin:.5rem 0 1rem;max-width:70ch}</style></head><body><main class="app" id="app"><header class="top"><div><p class="eyebrow">CVE/OCE 585 · Start here</p><h1>How can surface waves reveal the ground?</h1><p class="interactive-author">Developed by Aser Abbas, Ph.D., P.E. · University of Rhode Island</p><p class="intro">We do not need to see a material directly to learn something about it. We can disturb it, measure how it responds, and test which material properties explain that response.</p></div><div class="actions"><button id="reset" type="button">Reset lesson</button><button id="fullscreen" type="button">Full screen</button></div></header>
+<div class="steps" role="group" aria-label="Choose a lesson step"><button type="button" data-stage="0" aria-pressed="true">One material</button><button type="button" data-stage="1" aria-pressed="false">Measure the speed</button><button type="button" data-stage="2" aria-pressed="false">Add layers</button><button type="button" data-stage="3" aria-pressed="false">Read the clues</button></div>
+<section id="lesson" aria-label="Current lesson step"><div class="headline"><div><p class="eyebrow" id="step-label"></p><h2 id="step-title"></h2><p class="message" id="step-intro"></p></div><aside class="question"><p class="label">Ask the class</p><p id="question"></p><details><summary>Reveal the key idea</summary><p id="answer" class="answer"></p></details></aside></div><div id="stage-body"></div><details id="teacher-notes"><summary>How I would explain this</summary><p id="narration"></p></details></section>
+<nav class="footer-nav" aria-label="Move through the lesson"><button id="previous" type="button">Previous step</button><span id="progress"></span><button id="next" type="button" class="primary">Next step</button></nav>
+<details class="notes"><summary>What is calculated, and what is a teaching sketch?</summary><p>The uniform-ground examples use an isotropic, linear-elastic homogeneous half-space. G₀ = ρVs², and the Rayleigh-wave speed is calculated from Vs and Poisson’s ratio. The small-strain shear modulus G₀ describes shear stiffness; it is not shear strength or bearing capacity. The two comparison materials have the same density and Poisson’s ratio.</p><p>The moving packet and hammer are explanatory drawings. The tagged crest and synthetic receiver traces move at the nondispersive half-space Rayleigh speed. They are not the complete response to an impact: body waves, near-field effects, geometrical spreading, damping and source coupling are omitted. In this special nondispersive case, packet and phase speeds agree. A broadband pulse travel time in layered ground must not be treated as a frequency-dependent phase velocity.</p><p>The layered examples calculate fundamental-mode Rayleigh phase velocities for horizontal elastic layers using the same layered solver as the existing dispersion tool. Surface sinusoids show one frequency at a time, with λ = c(f)/f. They are magnified surface motion, not paths that rays or particles follow through the layers. The teal fade is a deliberately qualitative reach sketch, not a calculated motion or property-weighting profile; it is not an eigenfunction, sensitivity kernel, exact penetration boundary or one-wavelength-to-one-depth conversion. Longer-wavelength motion generally extends deeper, and the responses of different depths overlap.</p><p>The inversion exercise uses six synthetic dispersion points from Profile A with an illustrative ±5% acceptance band. The band is a teaching assumption, not an estimated field uncertainty or confidence interval. Profile B is deliberately different but fits every point within that band. Matching these data therefore does not establish a unique profile. Field work also requires acquisition design, dispersion processing, mode identification, uncertainty assessment and geological constraints.</p><p>Background: Foti et al. (2014), <em>Surface Wave Methods for Near-Surface Site Characterization</em>; <a href="https://doi.org/10.1007/s10518-017-0206-7" target="_blank" rel="noopener">InterPACIFIC surface-wave practice guidelines</a>; <a href="https://www.usgs.gov/publications/multichannel-analysis-surface-waves" target="_blank" rel="noopener">Park, Miller and Xia (1999), MASW</a>.</p><details><summary>Layered solver attribution</summary><p>The solver adapts the disba implementation of the CPS Dunkin compound-matrix method. The original code and its full license are retained in this offline file.</p><pre class="license">BSD 3-Clause License
+
+Copyright (c) 2020, Keurfon Luu
+All rights reserved.
+
+Redistribution and use in source and binary forms, with or without
+modification, are permitted provided that the following conditions are met:
+
+1. Redistributions of source code must retain the above copyright notice, this
+   list of conditions and the following disclaimer.
+
+2. Redistributions in binary form must reproduce the above copyright notice,
+   this list of conditions and the following disclaimer in the documentation
+   and/or other materials provided with the distribution.
+
+3. Neither the name of the copyright holder nor the names of its
+   contributors may be used to endorse or promote products derived from
+   this software without specific prior written permission.
+
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS &quot;AS IS&quot;
+AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE
+IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE
+DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE
+FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL
+DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR
+SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER
+CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY,
+OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
+OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+</pre></details></details>
+</main><script>/* Original analytic elastic half-space Rayleigh-wave teaching model.
+ * x is rightward, z is downward, time convention exp(i*k*x-i*omega*t).
+ * Both displacement components share the surface vertical normalization.
+ */
+(function(global){
+  'use strict';
+  function material(vs=200,nu=.3){
+    if(!Number.isFinite(vs)||vs<50||vs>600)throw Error('Vs must be between 50 and 600 m/s.');
+    if(!Number.isFinite(nu)||nu<.1||nu>.49)throw Error('Poisson’s ratio must be between 0.10 and 0.49.');
+    const gamma=(1-2*nu)/(2*(1-nu));
+    // Rayleigh cubic in squared cR/Vs; select its physical root in (0,1).
+    const f=s=>s*s*s-8*s*s+8*(3-2*gamma)*s-16*(1-gamma);
+    let lo=.4,hi=1;
+    for(let i=0;i<65;i++){const mid=(lo+hi)/2;if(f(mid)>0)hi=mid;else lo=mid;}
+    const squared=(lo+hi)/2,ratio=Math.sqrt(squared),p=Math.sqrt(1-squared*gamma),q=Math.sqrt(1-squared),b=2*p/(1+q*q),normal=b-p;
+    return {vs,nu,vp:vs/Math.sqrt(gamma),cr:ratio*vs,ratio,p,q,b,normal,reversalRatio:Math.log(1/(b*q))/(2*Math.PI*(p-q))};
+  }
+  function shape(m,wavelength,depth){
+    if(!Number.isFinite(wavelength)||wavelength<=0||!Number.isFinite(depth)||depth<0)throw Error('Wavelength must be positive and depth nonnegative.');
+    const s=2*Math.PI*depth/wavelength,ep=Math.exp(-m.p*s),eq=Math.exp(-m.q*s);
+    return {h:(ep-m.q*m.b*eq)/m.normal,v:(-m.p*ep+m.b*eq)/m.normal};
+  }
+  function motion(m,wavelength,depth,x,phase){
+    const a=shape(m,wavelength,depth),theta=2*Math.PI*x/wavelength-phase;
+    return {ux:-a.h*Math.sin(theta),uz:a.v*Math.cos(theta)};
+  }
+  const api={material,shape,motion};global.RayleighHalfspace=api;
+  if(typeof module!=='undefined'&&module.exports)module.exports=api;
+})(typeof self!=='undefined'?self:globalThis);
+
+/*
+BSD 3-Clause License
+
+Copyright (c) 2020, Keurfon Luu
+All rights reserved.
+
+Redistribution and use in source and binary forms, with or without
+modification, are permitted provided that the following conditions are met:
+
+1. Redistributions of source code must retain the above copyright notice, this
+   list of conditions and the following disclaimer.
+
+2. Redistributions in binary form must reproduce the above copyright notice,
+   this list of conditions and the following disclaimer in the documentation
+   and/or other materials provided with the distribution.
+
+3. Neither the name of the copyright holder nor the names of its
+   contributors may be used to endorse or promote products derived from
+   this software without specific prior written permission.
+
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS"
+AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE
+IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE
+DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE
+FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL
+DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR
+SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER
+CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY,
+OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
+OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+
+*/
+/* Rayleigh-wave teaching solver.
+ * Dunkin compound matrices adapted from disba _cps/_surf96.py, commit
+ * 1a9e26d49dbaadead84cdf427d6f51b3f5c3707b, copyright 2020 Keurfon Luu.
+ * Original CPS: copyright 1986, 1991 D. R. Russell and R. B. Herrmann.
+ * Full disba BSD-3-Clause license accompanies this distribution.
+ * Elastic solid layers only. SI inputs are converted to CPS km, km/s, g/cm3.
+ */
+(function(global){
+  'use strict';
+  const PI=Math.PI;
+  function validate(layers) {
+    if(!Array.isArray(layers)||layers.length<1||layers.length>6)throw Error('Use zero to five finite layers above a half-space.');
+    layers.forEach((l,i)=>{
+      if(!Number.isFinite(l.vs)||l.vs<50||l.vs>3000)throw Error('Vs must be between 50 and 3000 m/s.');
+      if(!Number.isFinite(l.rho)||l.rho<1000||l.rho>3500)throw Error('Density must be between 1000 and 3500 kg/m³.');
+      if(!Number.isFinite(l.nu)||l.nu<0.05||l.nu>0.49)throw Error('Poisson’s ratio must be between 0.05 and 0.49.');
+      if(i<layers.length-1&&(!Number.isFinite(l.h)||l.h<0.5||l.h>100))throw Error('Finite-layer thickness must be between 0.5 and 100 m.');
+    });
+  }
+  function model(layers) {
+    validate(layers);
+    return {d:layers.map((l,i)=>i===layers.length-1?0:l.h/1000),
+      b:layers.map(l=>l.vs/1000),a:layers.map(l=>l.vs*Math.sqrt(2*(1-l.nu)/(1-2*l.nu))/1000),r:layers.map(l=>l.rho/1000)};
+  }
+  function variables(k,omega,a,b,h) {
+    const xka=omega/a,xkb=omega/b,ra=Math.sqrt((k+xka)*Math.abs(k-xka)),rb=Math.sqrt((k+xkb)*Math.abs(k-xkb));
+    let p=ra*h,q=rb*h,pex=0,sex=0,cosp,w,x,cosq,y,z;
+    if(k<xka){const s=Math.sin(p);w=s/ra;x=-ra*s;cosp=Math.cos(p);}
+    else if(k===xka){cosp=1;w=h;x=0;}
+    else{pex=p;const f=p<16?Math.exp(-2*p):0;cosp=(1+f)*.5;const s=(1-f)*.5;w=s/ra;x=ra*s;}
+    if(k<xkb){const s=Math.sin(q);y=s/rb;z=-rb*s;cosq=Math.cos(q);}
+    else if(k===xkb){cosq=1;y=h;z=0;}
+    else{sex=q;const f=q<16?Math.exp(-2*q):0;cosq=(1+f)*.5;const s=(1-f)*.5;y=s/rb;z=rb*s;}
+    return [(pex+sex)<60?Math.exp(-pex-sex):0,cosp*cosq,cosp*y,cosp*z,cosq*w,cosq*x,x*y,x*z,w*y,w*z];
+  }
+  function determinant(c,frequency,m) {
+    const omega=2*PI*frequency,k=omega/c,k2=k*k,n=m.b.length,last=n-1;
+    let ra=Math.sqrt((k+omega/m.a[last])*Math.abs(k-omega/m.a[last]));
+    let rb=Math.sqrt((k+omega/m.b[last])*Math.abs(k-omega/m.b[last]));
+    let gmk=2*(m.b[last]/omega)**2,gam=gmk*k2,gm1=gam-1,r=m.r[last];
+    let e=[r*r*(gm1*gm1-gam*gmk*ra*rb),-r*ra,r*(gm1-gmk*ra*rb),r*rb,k2-ra*rb];
+    for(let layer=n-2;layer>=0;layer--){
+      const [a0,cpcq,cpy,cpz,cqw,cqx,xy,xz,wy,wz]=variables(k,omega,m.a[layer],m.b[layer],m.d[layer]);
+      r=m.r[layer];gmk=2*(m.b[layer]/omega)**2;gam=gmk*k2;gm1=gam-1;
+      const twgm1=gam+gm1,gmgmk=gam*gmk,gmgm1=gam*gm1,gm1sq=gm1*gm1,r2=r*r,pq=a0-cpcq,t=-2*k2;
+      const ca=new Float64Array(25);
+      ca[0]=cpcq-2*gmgm1*pq-gmgmk*xz-k2*gm1sq*wy;
+      ca[1]=(k2*cpy-cqx)/r;ca[2]=-(twgm1*pq+gmk*xz+k2*gm1*wy)/r;
+      ca[3]=(cpz-k2*cqw)/r;ca[4]=-(2*k2*pq+xz+k2*k2*wy)/r2;
+      ca[5]=(gmgmk*cpz-gm1sq*cqw)*r;ca[6]=cpcq;ca[7]=gmk*cpz-gm1*cqw;ca[8]=-wz;ca[9]=ca[3];
+      ca[15]=(gm1sq*cpy-gmgmk*cqx)*r;ca[16]=-xy;ca[17]=gm1*cpy-gmk*cqx;ca[18]=ca[6];ca[19]=ca[1];
+      ca[20]=-(2*gmgmk*gm1sq*pq+gmgmk*gmgmk*xz+gm1sq*gm1sq*wy)*r2;
+      ca[21]=ca[15];ca[22]=-(gmk*gm1*twgm1*pq+gam*gmk*gmk*xz+gm1*gm1sq*wy)*r;ca[23]=ca[5];ca[24]=ca[0];
+      ca[10]=t*ca[22];ca[11]=t*ca[17];ca[12]=a0+2*(cpcq-ca[0]);ca[13]=t*ca[7];ca[14]=t*ca[2];
+      const next=new Float64Array(5);let scale=0;
+      for(let i=0;i<5;i++){for(let j=0;j<5;j++)next[i]+=e[j]*ca[j*5+i];scale=Math.max(scale,Math.abs(next[i]));}
+      if(scale<1e-40)scale=1;
+      for(let i=0;i<5;i++)next[i]/=scale;e=next;
+    }
+    return e[0];
+  }
+  function rayleighRatio(nu) {
+    const gamma2=(1-2*nu)/(2*(1-nu));let lo=.7,hi=.999999;
+    const f=x=>(2-x*x)**2-4*Math.sqrt(1-gamma2*x*x)*Math.sqrt(1-x*x);
+    for(let i=0;i<60;i++){const mid=(lo+hi)/2;if(f(mid)>0)hi=mid;else lo=mid;}
+    return (lo+hi)/2;
+  }
+  function refine(lo,hi,flo,frequency,m) {
+    for(let i=0;i<42;i++){
+      const mid=(lo+hi)/2,f=determinant(mid,frequency,m);
+      if(!Number.isFinite(f))return null;
+      if(f===0||hi-lo<1e-9*Math.max(mid,.05))return mid;
+      if(Math.sign(f)===Math.sign(flo)){lo=mid;flo=f;}else hi=mid;
+    }
+    return (lo+hi)/2;
+  }
+  function rootsAt(frequency,m,count,phaseStep=PI/48,velocitySteps=1200) {
+    const lower=.80*Math.min(...m.b),upper=m.b[m.b.length-1]*(1-1e-9),roots=[];
+    if(upper<=lower)return roots;
+    const omega=2*PI*frequency,maxStep=(upper-lower)/velocitySteps,finite=m.d.length-1;
+    let c=lower,f=determinant(c,frequency,m),iterations=0;
+    while(c<upper&&roots.length<count&&iterations++<120000){
+      let next=Math.min(upper,c+maxStep);
+      // Limit each layer's vertical P/S phase advance. This resolves clustered
+      // roots near a layer velocity much better than a uniform velocity grid.
+      for(let i=0;i<finite;i++)for(const velocity of [m.a[i],m.b[i]]){
+        if(c<velocity){if(next>velocity)next=velocity;}
+        else{
+          const q=m.d[i]*Math.sqrt(Math.max(0,(omega/velocity)**2-(omega/c)**2));
+          const target=q+phaseStep/Math.max(1,finite),den=(omega/velocity)**2-(target/m.d[i])**2;
+          if(den>0){const candidate=omega/Math.sqrt(den);if(candidate>c)next=Math.min(next,candidate);}
+        }
+      }
+      if(next<=c)next=Math.min(upper,c+Math.max(1e-10,maxStep*1e-5));
+      const fnext=determinant(next,frequency,m);
+      if(Number.isFinite(f)&&Number.isFinite(fnext)&&(f===0||fnext===0||Math.sign(f)!==Math.sign(fnext))){
+        const root=f===0?c:fnext===0?next:refine(c,next,f,frequency,m);
+        if(root!==null&&(!roots.length||root-roots.at(-1)>Math.max(1e-8,root*1e-7)))roots.push(root);
+      }
+      c=next;f=fnext;
+    }
+    if(iterations>=120000)throw Error('The model needs a finer numerical search than this classroom tool supports. Reduce layer thickness or the frequency range.');
+    return roots;
+  }
+  function solve(layers,frequencies,count=1,options={}) {
+    const m=model(layers);
+    if(!Number.isInteger(count)||count<1||count>5)throw Error('Choose one to five modes, including the fundamental.');
+    if(!Array.isArray(frequencies)||frequencies.length>250||frequencies.some(f=>!Number.isFinite(f)||f<.05||f>150))throw Error('Frequency must be between 0.05 and 150 Hz.');
+    const curves=Array.from({length:count},()=>[]);
+    for(const f of frequencies){const roots=rootsAt(f,m,count,options.phaseStep||PI/48,options.velocitySteps||1200);for(let i=0;i<count;i++)curves[i].push({f,c:i<roots.length?roots[i]*1000:null});}
+    return {curves,model:layers};
+  }
+  const api={solve,determinant,model,rootsAt,rayleighRatio};global.RayleighSolver=api;
+  if(typeof module!=='undefined'&&module.exports)module.exports=api;
+})(typeof self!=='undefined'?self:globalThis);
+
+const NoninvasiveIntroMath=Object.freeze({
+ frequencies:[4,6,10,15,22,30],
+ halfspace(gMPa=72,rho=1800,nu=.3){const vs=Math.sqrt(gMPa*1e6/rho);return {...RayleighHalfspace.material(vs,nu),rho,gMPa}},
+ arrival(cr,x,source=3){return (x-source)/cr},
+ pulse(t,arrival){const q=(t-arrival)/.012;return Math.exp(-.5*q*q)*Math.cos(2*Math.PI*18*(t-arrival))},
+ layers(h=6,top=160,base=420){return [{h,vs:top,rho:1800,nu:.3},{h:0,vs:base,rho:1800,nu:.3}]},
+ curve(layers,frequencies){return RayleighSolver.solve(layers,frequencies,1).curves[0]},
+ wavelength(c,f){return c/f},
+ candidates:{uniform:[{h:0,vs:260,rho:1800,nu:.3}],a:[{h:8,vs:160,rho:1800,nu:.3},{h:0,vs:420,rho:1800,nu:.3}],b:[{h:8.5,vs:165,rho:1800,nu:.3},{h:0,vs:430,rho:1800,nu:.3}]},
+ compare(predicted,data,fraction=.05){const deviations=predicted.map((p,i)=>Math.abs(p.c-data[i].c)/data[i].c);return {within:deviations.every(d=>d<=fraction),maxPercent:100*Math.max(...deviations),rmsPercent:100*Math.sqrt(deviations.reduce((a,d)=>a+d*d,0)/deviations.length)}}
+});
+if(typeof module!=='undefined'&&module.exports)module.exports=NoninvasiveIntroMath;
+
+(()=>{'use strict';
+const M=NoninvasiveIntroMath,$=id=>document.getElementById(id),ink='#173746',muted='#526d7a',teal='#007980',copper='#ad5d34',TAU=2*Math.PI;
+const defaults={g:72,rho:1800,h:6,top:160,base:420,f:4,uniform:false,candidate:'uniform'};
+let s={...defaults},stage=0,time=0,phase=0,playing=false,frame=0,last=0,curve=null,timer=0;
+const frequencies=Array.from({length:39},(_,i)=>i+2),cache=new Map(),truth=M.curve(M.candidates.a,M.frequencies);
+const steps=[
+ {title:'A wave carries a clue about its material.',intro:'Tap a tabletop, then a steel railing: they respond differently. Start with the same idea underground. In this simple example, the stiffer material carries a surface wave faster.',question:'Same distance. Same tap. Which material will the marked crest cross first?',answer:'The material with greater shear stiffness, when density and Poisson’s ratio are the same. The wave carries a measurable clue about the material.',narration:'“You already use a material’s response as a clue when you tap an object. But the sound also depends on the object’s size, shape and supports. Our engineering test is more specific: we measure how fast a wave travels through the ground. First, imagine just one uniform material extending down and sideways—a half-space.”'},
+ {title:'Measure how fast the wave travels.',intro:'Put two receivers on the surface. Follow the same feature at both receivers. We know their separation, so their relative arrival time gives the wave speed.',question:'If the source starts a little late, does that change the time difference between the two receivers?',answer:'No. Both records share the same source timing. The difference between their arrivals measures travel between the receivers.',narration:'“The receivers stay on the surface. We measure distance and the time between the same feature in their records. In this uniform elastic ground, the Rayleigh speed does not depend on frequency. It is related to Vs, and Vs is related to shear stiffness and density. We have learned a material property without opening the ground.”'},
+ {title:'Layers turn one speed into a pattern.',intro:'Real ground often changes with depth. Shorter- and longer-wavelength surface motion responds to different, overlapping portions of that profile. The speed can therefore change with frequency. That pattern is dispersion.',question:'If the shallow ground is soft and the deeper ground is stiff, which end of this dispersion curve is faster?',answer:'In this example, the longer-wavelength, lower-frequency end is faster because the deeper stiff ground has more influence. This is a pattern for this profile, not a rule that every dispersion curve must follow.',narration:'“A surface wave is measured at the surface, but its motion extends below it. Short wavelengths give strong clues about the shallow material; longer wavelengths extend the motion deeper. They do not each belong to a single layer. We separate the recording into frequencies and measure a phase speed for each. Those speeds form our dispersion curve.”'},
+ {title:'Use the pattern to test possible ground profiles.',intro:'Now work backward. Treat the dots as measured phase velocities. Calculate what a possible ground profile would produce, then compare. This is the basic idea of inversion.',question:'If two different profiles explain the measurements within their uncertainty, can we claim that only one is the true ground?',answer:'No. Both remain consistent with these data under the model assumptions. Other measurements and geological information can help distinguish them.',narration:'“We do not turn one frequency into one depth, and we do not take a photograph of the layers. We ask which profiles can explain the measured pattern. A good fit constrains the subsurface, but it does not automatically give a unique answer. That is why uncertainty, geology and complementary tests matter.”'}
+];
+const stat=(label,value)=>'<span class="stat">'+label+'<strong>'+value+'</strong></span>';
+const fmt=(v,n=1)=>Number.isFinite(v)?Number(v.toFixed(n)).toString():'—';
+const field=(key,label,min,max,step,unit)=>'<div class="control"><div class="control-head"><label for="'+key+'">'+label+(unit?' ('+unit+')':'')+'</label><input id="'+key+'-value" type="number" aria-label="'+label+' value" min="'+min+'" max="'+max+'" step="'+step+'" value="'+s[key]+'" data-key="'+key+'"></div><input id="'+key+'" type="range" aria-label="'+label+'" min="'+min+'" max="'+max+'" step="'+step+'" value="'+s[key]+'" data-key="'+key+'"></div>';
+const svg=(id,cls,label)=>'<svg id="'+id+'" class="figure '+cls+'" role="img" aria-label="'+label+'"></svg>';
+function getCurve(layers,fs=frequencies){const key=JSON.stringify([layers,fs]);if(!cache.has(key))cache.set(key,M.curve(layers,fs));if(cache.size>70)cache.delete(cache.keys().next().value);return cache.get(key)}
+function setup(){
+ stop();clearTimeout(timer);time=0;phase=0;const step=steps[stage];$('step-label').textContent='From surface motion to a ground model';$('step-title').textContent=step.title;$('step-intro').textContent=step.intro;$('question').textContent=step.question;$('answer').textContent=step.answer;$('narration').textContent=step.narration;$('teacher-notes').open=false;$('answer').closest('details').open=false;
+ document.querySelectorAll('[data-stage]').forEach(e=>e.setAttribute('aria-pressed',String(+e.dataset.stage===stage)));$('previous').disabled=stage===0;$('next').disabled=stage===3;$('progress').textContent='Step '+(stage+1)+' of 4';
+ let html='';
+ if(stage===0)html='<div class="stage-tools"><button id="play" type="button" class="primary">Tap both materials</button><button id="pause" type="button">Pause</button><label for="time">Elapsed time<input id="time" type="range" min="0" max=".4" step=".001" value="0"><output id="time-value">0 ms</output></label></div><div class="two-materials">'+[['a','Material A · less stiff',36],['b','Material B · stiffer',180]].map(([id,title,g])=>'<section class="panel"><h3>'+title+'</h3>'+svg('ground-'+id,'compare-ground',title+' with a tagged surface-wave crest and receiver')+'<div id="stats-'+id+'" class="summary"></div></section>').join('')+'</div><p class="small">Same density: 1,800 kg/m³ · Same Poisson’s ratio: 0.30 · Same 30 m source-to-receiver distance. The packet is a teaching sketch; its tagged crest travels at the calculated Rayleigh speed.</p><div class="callout">At fixed density, greater shear stiffness gives greater shear-wave speed: <strong>Vs = √(G₀ / ρ)</strong>.</div><details><summary>Why not use the pitch of the sound directly?</summary><p>A tapped object’s sound depends on its dimensions, supports, vibration modes and damping as well as its material. Pitch alone does not determine ground stiffness. The analogy introduces the idea of a material-dependent response; propagation measurements provide the quantitative link.</p></details>';
+ if(stage===1)html='<div class="control-row">'+field('g','Small-strain shear stiffness G₀',20,300,1,'MPa')+'</div><div class="stage-tools"><button id="play" type="button" class="primary">Tap and record</button><button id="pause" type="button">Pause</button><label for="time">Elapsed time<input id="time" type="range" min="0" max=".4" step=".001" value="0"><output id="time-value">0 ms</output></label></div><div class="grid"><section class="panel"><h3>Measure entirely at the surface.</h3>'+svg('ground','ground','Uniform half-space with two surface receivers and their 20 metre separation')+'<div id="material-stats" class="summary"></div></section><section class="panel"><h3>Compare the same marked crest.</h3>'+svg('traces','traces','Synthetic receiver records showing the same crest at two different times')+'<div id="timing-stats" class="summary"></div><div id="speed-equation" class="callout"></div></section></div><div class="reason"><p><strong>Measured:</strong> Rayleigh-wave speed along the surface.</p><p><strong>Inferred with a material model:</strong> Vs and shear stiffness. Rayleigh speed is related to Vs; they are not the same number.</p></div><details><summary>Change density too</summary>'+field('rho','Density ρ',1400,2300,50,'kg/m³')+'<p>At fixed G₀, greater density reduces Vs. Poisson’s ratio stays at 0.30. The half-space packet and phase speeds coincide here; the next step uses frequency-dependent phase velocities.</p></details>';
+ if(stage===2)html='<div class="control-row">'+field('h','Upper-layer thickness',2,15,.5,'m')+field('top','Upper-layer Vs',100,250,5,'m/s')+field('base','Underlying Vs',300,600,5,'m/s')+'</div><div class="stage-tools"><label><input type="checkbox" id="uniform"'+(s.uniform?' checked':'')+'> Compare with uniform ground</label><div class="actions" role="group" aria-label="Choose one frequency"><button data-frequency="4" type="button">4 Hz · longer wave</button><button data-frequency="10" type="button">10 Hz · middle</button><button data-frequency="30" type="button">30 Hz · shorter wave</button></div><button id="play" type="button">Animate this frequency</button></div><div class="grid"><section class="panel"><h3>One frequency at a time.</h3>'+svg('layer-ground','ground','Layered ground, surface wavelength, and an explicitly qualitative fading depth-reach sketch')+'<p class="small">Teal fade: a qualitative reminder that motion extends below the surface, with longer wavelengths reaching deeper. It is not a calculated depth profile or a cutoff.</p><div id="wave-stats" class="summary"></div><p id="depth-message" class="reason"></p></section><section class="panel"><h3>Collect the speeds into a dispersion curve.</h3>'+svg('dispersion','plot','Calculated fundamental Rayleigh phase velocity versus frequency')+'<div class="legend"><span class="key" style="--color:#007980">Calculated phase velocity</span><span>● selected frequency</span></div><p class="small">Both axes stay fixed. Density = 1,800 kg/m³ and Poisson’s ratio = 0.30 in both materials. The curve is calculated from the layered wave equations.</p></section></div><div class="reason"><p><strong>Longer wavelength does not mean one exact depth.</strong> Motion and the influence of material properties overlap across depth. The drawing shows surface motion, not a wave diving down to a layer and returning.</p></div><p class="small">Animation is slowed for viewing. In layered ground we compare phase at each frequency, rather than timing a broadband pulse as if it had one speed.</p>';
+ if(stage===3)html='<div class="candidate-list" role="group" aria-label="Choose a trial subsurface model"><button type="button" data-candidate="uniform">Uniform ground<small>One Vs at every depth</small></button><button type="button" data-candidate="a">Layered profile A<small>8 m at 160 m/s, then 420 m/s</small></button><button type="button" data-candidate="b">Layered profile B<small>8.5 m at 165 m/s, then 430 m/s</small></button></div><div class="grid"><section class="panel"><h3>The profile you are testing.</h3>'+svg('profile','plot','Trial shear-wave velocity profile versus depth')+'<p class="small">This is a model of Vs with depth. It is not a direct picture of rock type or an excavation log.</p></section><section class="panel"><h3>Does its prediction match the measurements?</h3>'+svg('inverse-plot','plot','Trial model dispersion against six synthetic phase velocity measurements with a five percent band')+'<div class="legend"><span>● synthetic measurements, ±5%</span><span class="key" style="--color:#ad5d34">Prediction from this profile</span></div><p id="fit-message" class="reason"></p></section></div><div class="callout">We measure motion, extract a dispersion curve, and compare ground models. <strong>A good fit is a supported interpretation—not a unique photograph.</strong></div><details><summary>Where did the dots and uncertainty come from?</summary><p>These are synthetic data calculated from Profile A at six frequencies. The ±5% band is a deliberately chosen teaching tolerance. Profile B differs from A but predicts every point within that band. Field uncertainties need to be estimated from measurements; this band is not a universal value.</p></details><p class="small">For more detail, continue with <a href="https://www.aserabbas.com/teaching/in-situ-site-characterization/surface-wave-dispersion/" target="_blank" rel="noopener">the layered dispersion explorer</a> or <a href="https://www.aserabbas.com/teaching/in-situ-site-characterization/rayleigh-particle-motion/" target="_blank" rel="noopener">Rayleigh motion with depth</a>.</p>';
+ $('stage-body').innerHTML=html;bind();calculate();
+}
+function bind(){
+ document.querySelectorAll('[data-key]').forEach(e=>{e.addEventListener('input',()=>{if(!Number.isFinite(e.valueAsNumber))return;s[e.dataset.key]=Math.min(+e.max,Math.max(+e.min,e.valueAsNumber));sync();if(stage===2){clearTimeout(timer);timer=setTimeout(calculate,65)}else calculate()});e.addEventListener('change',()=>{e.value=s[e.dataset.key];sync()})});
+ if($('time'))$('time').addEventListener('input',()=>{stop();time=$('time').valueAsNumber;sync();draw()});
+ if($('pause'))$('pause').addEventListener('click',stop);
+ if($('play'))$('play').addEventListener('click',()=>{if(stage===2&&playing){stop();return}stop();if(stage<2)time=0;playing=true;last=0;$('play').textContent=stage===2?'Pause motion':stage===0?'Tap both again':'Tap again';frame=requestAnimationFrame(tick)});
+ if($('uniform'))$('uniform').addEventListener('change',()=>{s.uniform=$('uniform').checked;calculate()});
+ document.querySelectorAll('[data-frequency]').forEach(e=>e.addEventListener('click',()=>{s.f=+e.dataset.frequency;draw()}));
+ document.querySelectorAll('[data-candidate]').forEach(e=>e.addEventListener('click',()=>{s.candidate=e.dataset.candidate;calculate()}));
+}
+function sync(){for(const e of document.querySelectorAll('[data-key]'))if(e!==document.activeElement)e.value=s[e.dataset.key];if($('time')){$('time').value=time;$('time-value').textContent=fmt(time*1000,0)+' ms'}}
+function calculate(){
+ if(stage===2){curve=getCurve(s.uniform?[{h:0,vs:s.base,rho:1800,nu:.3}]:M.layers(s.h,s.top,s.base));for(const key of ['h','top'])for(const id of [key,key+'-value'])$(id).disabled=s.uniform}
+ if(stage===3)curve=getCurve(M.candidates[s.candidate]);draw();
+}
+function el(parent,tag,attrs={},text){const e=document.createElementNS('http://www.w3.org/2000/svg',tag);for(const[k,v]of Object.entries(attrs))e.setAttribute(k,v);if(text!==undefined)e.textContent=text;parent.appendChild(e);return e}
+function begin(id){const svg=$(id),w=Math.max(285,svg.getBoundingClientRect().width),h=svg.classList.contains('compare-ground')?245:svg.classList.contains('traces')?250:svg.classList.contains('ground')?300:330;svg.replaceChildren();svg.setAttribute('viewBox',`0 0 ${w} ${h}`);return {svg,w,h}}
+function line(p,x1,y1,x2,y2,color=ink,extra={}){return el(p,'line',{x1,y1,x2,y2,stroke:color,...extra})}
+function text(p,x,y,value,extra={}){return el(p,'text',{x,y,fill:muted,'font-size':13,...extra},value)}
+function path(p,points,color,width=2.5,dash=''){let d='';for(const q of points){if(!Number.isFinite(q[0])||!Number.isFinite(q[1]))continue;d+=(d?'L':'M')+q[0].toFixed(2)+' '+q[1].toFixed(2)+' '}return el(p,'path',{d,fill:'none',stroke:color,'stroke-width':width,'stroke-dasharray':dash})}
+function hammer(p,x,y){el(p,'rect',{x:x-9,y:y-4,width:18,height:4,fill:copper});const rise=time===0&&!playing?5:0;line(p,x-24,y-15-rise,x-3,y-15-rise,'#8b674b',{'stroke-width':5});el(p,'rect',{x:x-4,y:y-26-rise,width:9,height:22,rx:1,fill:ink});text(p,x+10,y-23,'Tap',{'font-size':12})}
+function uniformGround(id,material,receivers=[33],color='#e2ebe6'){
+ const {svg,w,h}=begin(id),p={l:35,r:15},X=x=>p.l+x/40*(w-p.l-p.r),surface=82;
+ el(svg,'rect',{x:p.l,y:surface,width:w-p.l-p.r,height:h-surface-34,fill:color});line(svg,p.l,surface,w-p.r,surface,'#819ba8');hammer(svg,X(3),surface);
+ for(const x of [0,10,20,30,40])text(svg,X(x),h-14,String(x),{'text-anchor':'middle','font-size':12});text(svg,w/2,h-1,'Distance along the surface (m)',{'text-anchor':'middle','font-size':12});
+ const signal=Array.from({length:251},(_,i)=>{const x=40*i/250;return[X(x),surface-11*(x>=3?M.pulse(time,M.arrival(material.cr,x)):0)]});path(svg,signal,copper,2.1);
+ receivers.forEach((x,i)=>{const arrived=time>=M.arrival(material.cr,x);line(svg,X(x),surface-14,X(x),surface,ink,{'stroke-width':4});el(svg,'circle',{cx:X(x),cy:surface-18,r:4,fill:arrived?teal:'#fff',stroke:ink});text(svg,X(x),surface-29,receivers.length>1?'R'+(i+1):'Receiver',{'text-anchor':'middle','font-size':12,fill:arrived?teal:muted})});
+ const crest=3+material.cr*time;if(crest<=40){el(svg,'circle',{cx:X(crest),cy:surface-11,r:4,fill:teal});text(svg,X(crest),surface+23,'marked crest',{'text-anchor':crest<8?'start':crest>32?'end':'middle','font-size':12,fill:teal})}
+ if(receivers.length>1){const y=surface+50;line(svg,X(10),y,X(30),y,copper);line(svg,X(10),y-4,X(10),y+4,copper);line(svg,X(30),y-4,X(30),y+4,copper);text(svg,(X(10)+X(30))/2,y-7,'20 m',{'text-anchor':'middle',fill:copper})}
+ text(svg,w/2,h-59,'Uniform material continues at depth',{'text-anchor':'middle','font-size':13});
+}
+function axes(id,xmax,ymax,xlabel,ylabel,depth=false){
+ const g=begin(id),{svg,w,h}=g,p={l:53,r:18,t:18,b:49},W=w-p.l-p.r,H=h-p.t-p.b,X=x=>p.l+x/xmax*W,Y=y=>p.t+(depth?y/ymax:1-y/ymax)*H;
+ for(let i=0;i<=4;i++){const x=xmax*i/4;line(svg,X(x),p.t,X(x),h-p.b,'#e4ecef');text(svg,X(x),h-p.b+21,fmt(x,0),{'text-anchor':'middle','font-size':12})}for(const y of (depth?[0,10,20,30,35]:[0,ymax/4,ymax/2,3*ymax/4,ymax])){line(svg,p.l,Y(y),w-p.r,Y(y),'#e4ecef');text(svg,p.l-8,Y(y)+4,fmt(y,0),{'text-anchor':'end','font-size':12})}
+ text(svg,p.l+W/2,h-6,xlabel,{'text-anchor':'middle','font-size':13,fill:ink});text(svg,15,p.t+H/2,ylabel,{'text-anchor':'middle','font-size':13,fill:ink,transform:`rotate(-90 15 ${p.t+H/2})`});const clipId=id+'-clip';el(el(el(svg,'defs'),'clipPath',{id:clipId}),'rect',{x:p.l,y:p.t,width:W,height:H});const content=el(svg,'g',{'clip-path':`url(#${clipId})`});return {...g,p,X,Y,content};
+}
+function timingPlot(m){
+ const {svg,w,h}=begin('traces'),p={l:43,r:15,t:20,b:39},X=t=>p.l+t/.4*(w-p.l-p.r),centres=[65,159],arrival=[M.arrival(m.cr,10),M.arrival(m.cr,30)];
+ centres.forEach((y,i)=>{line(svg,p.l,y,w-p.r,y,'#d5e2e7');text(svg,8,y+4,'R'+(i+1),{fill:i?copper:teal});const values=Array.from({length:401},(_,j)=>[X(j/1000),y-27*M.pulse(j/1000,arrival[i])]);path(svg,values,i?copper:teal,2);line(svg,X(arrival[i]),y-38,X(arrival[i]),y+32,i?copper:teal,{'stroke-dasharray':'3 4'});text(svg,X(arrival[i]),y-43,'t'+(i+1)+' = '+fmt(arrival[i]*1000,1)+' ms',{'text-anchor':'middle','font-size':12})});
+ for(const t of [0,.1,.2,.3,.4])text(svg,X(t),h-20,fmt(t*1000,0),{'text-anchor':'middle','font-size':12});line(svg,X(time),20,X(time),h-p.b,'#7896a3');text(svg,w/2,h-3,'Time from the source crest (ms)',{'text-anchor':'middle','font-size':12});
+}
+function layerGround(c){
+ const {svg,w,h}=begin('layer-ground'),p={l:42,r:14,t:65,b:34},X=x=>p.l+x/100*(w-p.l-p.r),Y=z=>p.t+z/35*(h-p.t-p.b),boundary=s.uniform?35:s.h;
+ el(svg,'rect',{x:p.l,y:Y(0),width:w-p.l-p.r,height:Y(boundary)-Y(0),fill:s.uniform?'#c7dce4':'#ead3bf'});if(!s.uniform)el(svg,'rect',{x:p.l,y:Y(boundary),width:w-p.l-p.r,height:Y(35)-Y(boundary),fill:'#c7dce4'});
+ line(svg,p.l,Y(0),w-p.r,Y(0),'#819aa6');if(!s.uniform)line(svg,p.l,Y(s.h),w-p.r,Y(s.h),'#9ab3bf');
+ for(const z of [0,10,20,30])text(svg,p.l-7,Y(z)+4,String(z),{'text-anchor':'end','font-size':12});text(svg,11,p.t+(h-p.t-p.b)/2,'Depth (m)',{transform:`rotate(-90 11 ${p.t+(h-p.t-p.b)/2})`,'text-anchor':'middle','font-size':12});
+ for(const x of [0,25,50,75,100])text(svg,X(x),h-15,String(x),{'text-anchor':'middle','font-size':12});text(svg,w/2,h-1,'Distance along the surface (m)',{'text-anchor':'middle','font-size':12});
+ const lambda=M.wavelength(c,s.f),defs=el(svg,'defs'),gradient=el(defs,'linearGradient',{id:'reach-fade',x1:'0',y1:'0',x2:'0',y2:'1'});for(let i=0;i<=10;i++)el(gradient,'stop',{offset:(i*10)+'%','stop-color':teal,'stop-opacity':.38*Math.exp(-(35*i/10)/(.4*lambda))});el(svg,'rect',{x:X(73),y:Y(0),width:X(96)-X(73),height:Y(35)-Y(0),fill:'url(#reach-fade)'});path(svg,Array.from({length:501},(_,i)=>{const x=i/5;return[X(x),Y(0)-10*Math.cos(TAU*x/lambda-phase)]}),teal,2.3);text(svg,w/2,13,'Magnified surface motion · '+s.f+' Hz',{'text-anchor':'middle','font-size':13,fill:teal});
+ const end=Math.min(98,5+lambda);line(svg,X(5),33,X(end),33,teal);line(svg,X(5),29,X(5),37,teal);line(svg,X(end),29,X(end),37,teal);text(svg,(X(5)+X(end))/2,27,lambda<=93?'one wavelength λ':'λ extends beyond this window',{'text-anchor':'middle','font-size':12,fill:teal});
+ if(s.uniform)text(svg,p.l+12,Y(13),'Uniform Vs = '+s.base+' m/s',{fill:ink});else{if(s.h>=4)text(svg,p.l+12,Y(s.h/2)+4,'Vs = '+s.top+' m/s',{'font-size':13,fill:ink});text(svg,p.l+12,Y(Math.max(s.h+5,23)),'Underlying Vs = '+s.base+' m/s',{'font-size':13,fill:ink})}
+}
+function dispersionPlot(id,predicted,data=null){const g=axes(id,40,600,'Frequency (Hz)','Rayleigh phase velocity (m/s)'),{content,X,Y}=g;
+ if(data)for(const p of data){line(content,X(p.f),Y(p.c*.95),X(p.f),Y(p.c*1.05),ink,{'stroke-width':1.5});line(content,X(p.f)-4,Y(p.c*.95),X(p.f)+4,Y(p.c*.95),ink);line(content,X(p.f)-4,Y(p.c*1.05),X(p.f)+4,Y(p.c*1.05),ink)}
+ path(content,predicted.map(p=>[X(p.f),Y(p.c)]),data?copper:teal,2.6);
+ if(data)for(const p of data)el(content,'circle',{cx:X(p.f),cy:Y(p.c),r:4,fill:ink});else{const p=predicted.find(p=>p.f===s.f);if(p&&p.c!==null){el(content,'circle',{cx:X(p.f),cy:Y(p.c),r:5,fill:teal,stroke:'#fff','stroke-width':2});line(content,X(p.f),Y(0),X(p.f),Y(p.c),teal,{'stroke-dasharray':'3 4'})}}
+}
+function profilePlot(){const {content,X,Y}=axes('profile',600,35,'Vs (m/s)','Depth (m)',true),layers=M.candidates[s.candidate];let z=0,points=[];for(const l of layers){const bottom=l.h?z+l.h:35;el(content,'rect',{x:X(0),y:Y(z),width:X(600)-X(0),height:Y(bottom)-Y(z),fill:layers.length===1||z>0?'#c7dce4':'#ead3bf',opacity:.5});points.push([X(l.vs),Y(z)],[X(l.vs),Y(bottom)]);z=bottom}path(content,points,copper,3)}
+function draw(){
+ sync();
+ if(stage===0){for(const [id,g]of [['a',36],['b',180]]){const m=M.halfspace(g);uniformGround('ground-'+id,m,[33],id==='a'?'#ead3bf':'#c7dce4');$('stats-'+id).innerHTML=stat('Shear stiffness',g+' MPa')+stat('Rayleigh speed',fmt(m.cr)+' m/s')+stat('Crest at receiver',fmt(M.arrival(m.cr,33)*1000)+' ms')}}
+ if(stage===1){const m=M.halfspace(s.g,s.rho);uniformGround('ground',m,[10,30]);timingPlot(m);const t1=M.arrival(m.cr,10),t2=M.arrival(m.cr,30);$('material-stats').innerHTML=stat('Vs',fmt(m.vs)+' m/s')+stat('Rayleigh speed cR',fmt(m.cr)+' m/s')+stat('Density',s.rho+' kg/m³');$('timing-stats').innerHTML=stat('Receiver separation','20 m')+stat('Relative delay Δt',fmt((t2-t1)*1000)+' ms');$('speed-equation').textContent='Speed = 20 m ÷ '+fmt(t2-t1,4)+' s ≈ '+fmt(m.cr)+' m/s';}
+ if(stage===2){document.querySelectorAll('[data-frequency]').forEach(e=>e.setAttribute('aria-pressed',String(+e.dataset.frequency===s.f)));const c=curve.find(p=>p.f===s.f)?.c;if(!Number.isFinite(c))return;layerGround(c);dispersionPlot('dispersion',curve);$('wave-stats').innerHTML=stat('Frequency',s.f+' Hz')+stat('Phase velocity',fmt(c)+' m/s')+stat('Wavelength c / f',fmt(c/s.f)+' m');$('depth-message').textContent=s.uniform?'Uniform elastic half-space: all these frequencies have the same phase velocity. The wavelength changes because λ = c/f.':s.f===4?'This longer-wavelength motion extends deeper and is more influenced by the underlying stiff material.':s.f===30?'This shorter-wavelength motion is more influenced by the shallow soft layer.':'At this wavelength, both the shallow layer and underlying material influence the speed.';}
+ if(stage===3){document.querySelectorAll('[data-candidate]').forEach(e=>e.setAttribute('aria-pressed',String(e.dataset.candidate===s.candidate)));profilePlot();dispersionPlot('inverse-plot',curve,truth);const sampled=getCurve(M.candidates[s.candidate],M.frequencies),fit=M.compare(sampled,truth);$('fit-message').innerHTML=(fit.within?'<strong>This profile fits every point within the illustrative ±5% band.</strong>':'<strong>This uniform profile does not explain the measured pattern within the band.</strong>')+' Largest discrepancy: '+fmt(fit.maxPercent)+'%. '+(s.candidate==='b'?'Profile B is different from Profile A, yet these data do not distinguish them at this tolerance.':s.candidate==='a'?'Now try Profile B. Matching the data does not prove that a profile is unique.':'A layered model can account for the frequency-dependent speed.');}
+}
+function stop(){playing=false;cancelAnimationFrame(frame);last=0;if($('play'))$('play').textContent=stage===2?'Animate this frequency':stage===0?'Tap both materials':'Tap and record'}
+function tick(now){if(!playing)return;const dt=last?Math.min(.1,(now-last)/1000):0;last=now;if(stage<2){time=Math.min(.4,time+dt*.09);if(time>=.4)stop()}else phase=(phase+dt*TAU/4)%TAU;draw();if(playing)frame=requestAnimationFrame(tick)}
+document.querySelectorAll('[data-stage]').forEach(e=>e.addEventListener('click',()=>{stage=+e.dataset.stage;setup()}));$('next').addEventListener('click',()=>{stage=Math.min(3,stage+1);setup()});$('previous').addEventListener('click',()=>{stage=Math.max(0,stage-1);setup()});$('reset').addEventListener('click',()=>{s={...defaults};stage=0;setup()});
+$('fullscreen').addEventListener('click',async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await $('app').requestFullscreen()}catch{$('fullscreen').textContent='Use browser full screen'}});document.addEventListener('fullscreenchange',()=>{$('fullscreen').textContent=document.fullscreenElement?'Exit full screen':'Full screen';draw()});document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()});window.addEventListener('pagehide',stop);let width=0;new ResizeObserver(entries=>{const w=entries[0].contentRect.width;if(Math.abs(w-width)>1){width=w;draw()}}).observe($('app'));setup();
+if(window.parent!==window){const send=()=>parent.postMessage({type:'wave-demo-height',height:Math.ceil($('app').getBoundingClientRect().height)},'*');new ResizeObserver(send).observe($('app'));send()}
+})();
+</script></body></html>
