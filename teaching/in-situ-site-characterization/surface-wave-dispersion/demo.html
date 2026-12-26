@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><title>Surface-wave dispersion | Aser Abbas</title>
+<style>
+:root{--navy:#173746;--muted:#536d7a;--line:#cad9df;--copper:#ad5d34;--soft:#edf3f5;--serif:Georgia,'Times New Roman',serif;--sans:Arial,Helvetica,sans-serif}*{box-sizing:border-box}body{margin:0;background:#f5f8f9;color:var(--navy);font-family:var(--sans);font-size:16px}.app{max-width:1640px;margin:auto;padding:1.7rem 2rem}h1,h2,h3,p{margin-top:0}h1{font-family:var(--serif);font-weight:400;font-size:2.2rem;margin-bottom:.6rem}h2{font-size:1.1rem;line-height:1.4}p{line-height:1.65}.eyebrow{font-size:.875rem;letter-spacing:.13em;text-transform:uppercase;color:var(--copper);font-weight:600;margin-bottom:.8rem}.top{display:flex;justify-content:space-between;gap:2rem;align-items:start;margin-bottom:1.5rem}.intro{max-width:60rem;color:var(--muted);margin-bottom:0}.actions,.toolbar,.plot-actions{display:flex;gap:.7rem 1rem;align-items:center;flex-wrap:wrap}button,select,input{font:inherit;color:var(--navy)}button,select{background:white;border:1px solid #aebfc7;padding:.6rem .8rem;border-radius:0;min-height:42px}button{cursor:pointer}button:hover{border-color:var(--copper)}button.primary{background:var(--navy);color:white;border-color:var(--navy)}button:disabled{opacity:.55;cursor:default}:focus-visible{outline:2px solid var(--copper);outline-offset:3px}.toolbar{padding:1rem 0 1.3rem;border-bottom:1px solid var(--line);margin-bottom:1.4rem;gap:1rem 2rem}.toolbar label{font-size:.9375rem;display:flex;align-items:center;gap:.7rem}.workspace{display:grid;grid-template-columns:minmax(330px,390px) minmax(0,1fr);gap:1.5rem;align-items:start}.controls-heading{display:flex;justify-content:space-between;align-items:center;margin-bottom:.8rem}.controls-heading h2{margin:0}.small{font-size:.875rem;color:var(--muted);line-height:1.6}.layers{max-height:650px;overflow:auto;padding-right:.45rem;scrollbar-gutter:stable}.layer{border:1px solid var(--line);border-left:4px solid var(--layer-color);background:white;padding:.8rem 1rem .9rem;margin:0 0 .85rem;min-width:0}.layer legend{font-weight:600;padding:0 .35rem;font-size:.9375rem}.layer-main,.material-cells{display:grid;grid-template-columns:1fr 1fr;gap:.75rem 1rem}.layer label{display:block;font-size:.875rem;line-height:1.5}.layer input[type=number]{display:block;width:100%;min-width:0;padding:.35rem .5rem;border:1px solid #b9cbd2;background:#fafcfc;margin-top:.3rem}.layer input[type=range]{width:100%;margin:.7rem 0 .25rem;accent-color:var(--copper);height:22px}.material-cells{margin-top:.4rem}.material-cells input{font-size:.9375rem}.halfspace-depth{height:42px;display:flex;align-items:center;font-size:.9375rem;color:var(--muted)}.derived{font-size:.875rem;color:var(--muted);margin:.65rem 0 0}.plot-column{min-width:0;position:sticky;top:1rem}.plot-cards{display:grid;grid-template-columns:minmax(175px,.72fr) minmax(300px,1.6fr);gap:1rem}.plot-card{background:white;border:1px solid var(--line);padding:1rem .8rem;min-width:0}.plot-card h2{margin:0 .3rem .4rem}.plot{display:block;width:100%;height:390px;touch-action:pan-y}.legend{display:flex;gap:.5rem 1rem;flex-wrap:wrap;margin:.7rem 0 .3rem;font-size:.875rem;min-height:22px}.legend span{display:inline-flex;align-items:center;gap:.35rem}.swatch{display:inline-block;width:24px;border-top:3px solid}.swatch.reference{border-top-style:dashed;border-top-width:2px}.status-line{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin:.8rem 0}.status-line p{margin:0;font-size:.875rem;color:var(--muted)}.status-line [data-busy=true]{color:var(--copper)}.plot-actions{padding:.8rem 0}.plot-settings{border-top:1px solid var(--line);padding-top:1rem;margin-top:.7rem}.plot-settings summary,.notes summary{cursor:pointer;font-weight:600;font-size:.9375rem}.settings-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem;margin-top:1rem}.settings-grid label{font-size:.875rem}.settings-grid input[type=number]{width:100%;min-width:0;padding:.4rem;border:1px solid #b9cbd2;margin-top:.4rem}.check{font-size:.875rem;display:flex;gap:.5rem;align-items:center;margin-top:1rem}.warning,.error{font-size:.9375rem;line-height:1.6;padding:.7rem 1rem;border-left:3px solid var(--copper);background:#fff6ee;margin:.8rem 0}.error{color:#8d3022;border-color:#a94432}.probe{padding:.6rem 0;color:var(--muted);font-size:.875rem;min-height:30px}.notes{margin-top:1.5rem;padding-top:1.4rem;border-top:1px solid var(--line)}.notes-grid{display:grid;grid-template-columns:1fr 1fr;gap:2.5rem;margin-top:1.2rem}.notes h3{font-family:var(--serif);font-size:1.35rem;font-weight:400}.notes p,.notes li{font-size:.9375rem;line-height:1.75;color:var(--muted)}.notes a{color:var(--copper)}.notes ul{padding-left:1.2rem}.license{white-space:pre-wrap;font-family:monospace;font-size:.8125rem;line-height:1.5;max-height:250px;overflow:auto}.model-equation{margin:.7rem 0 .2rem}svg text{font-family:var(--sans);fill:var(--muted);font-size:14px}[hidden]{display:none!important}.updating #dispersion{opacity:.48}footer{font-size:.875rem;color:var(--muted);line-height:1.6;margin-top:1rem}
+@media(max-width:1200px){.app{padding:1.3rem}.workspace{grid-template-columns:330px minmax(0,1fr)}.plot-cards{grid-template-columns:1fr}.profile-card .plot{height:220px}.dispersion-card .plot{height:340px}.layers{max-height:830px}.settings-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:760px){.app{padding:1rem}.top{display:block}.top .actions{margin-top:1rem}.workspace{display:flex;flex-direction:column;gap:1.5rem}.controls,.plot-column{width:100%}.plot-column{position:static}.layers{max-height:none;overflow:visible;padding:0}.toolbar{gap:1rem}.toolbar label{flex-wrap:wrap}.plot-cards{grid-template-columns:1fr}.notes-grid{grid-template-columns:1fr;gap:1rem}.settings-grid{grid-template-columns:1fr 1fr}h1{font-size:1.9rem}}
+</style></head><body><main class="app" id="app">
+<header class="top"><div><p class="eyebrow">CVE/OCE 585 · Surface-wave testing</p><h1>Layers &amp; Rayleigh-wave dispersion</h1><p class="intro">Change the shear-wave velocity or thickness of a layer and watch its modal dispersion curves change. Density and Poisson’s ratio start at 1800 kg/m³ and 0.30 and can be edited for each material.</p></div><div class="actions"><button id="reset" type="button">Reset</button><button id="fullscreen" type="button">Full screen</button></div></header>
+<div class="toolbar"><label for="layer-count">Finite layers <select id="layer-count" aria-describedby="halfspace-note"><option value="0">0</option><option value="1">1</option><option value="2" selected>2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option></select></label><label for="mode-count">Modes <select id="mode-count" aria-describedby="mode-help"><option value="1" selected>1 · Fundamental only</option><option value="2">2 · Fundamental + 1 higher</option><option value="3">3 · Fundamental + 2 higher</option><option value="4">4 · Fundamental + 3 higher</option><option value="5">5 · Fundamental + 4 higher</option></select></label><label for="preset">Example <select id="preset"><option value="default">Two layers over a half-space</option><option value="uniform">Homogeneous half-space</option><option value="soft">Soft surface layer</option><option value="reversal">Buried low-velocity layer</option><option value="custom" disabled>Custom model</option></select></label></div>
+<p class="small" id="halfspace-note">The bottom material is an infinite half-space. The layer count excludes it. <span id="mode-help">One mode means the fundamental mode, R0.</span></p>
+<div id="error" class="error" role="alert" hidden></div>
+<div class="workspace"><section class="controls" aria-label="Layer properties"><div class="controls-heading"><h2>Define the ground</h2><span class="small">SI units</span></div><div class="layers" id="layers"></div><p class="small model-equation">P-wave velocity is calculated from Vs and ν:<br>Vp = Vs √[2(1 − ν)/(1 − 2ν)].</p></section>
+<section class="plot-column" id="plot-column" aria-label="Model and dispersion plots"><div class="plot-cards" id="plot-cards"><div class="plot-card profile-card"><h2>Vs profile</h2><svg class="plot" id="profile" role="img" aria-label="Shear-wave velocity versus depth for the current ground model"></svg></div><div class="plot-card dispersion-card"><h2>Rayleigh phase velocity</h2><svg class="plot" id="dispersion" role="img" aria-label="Modal Rayleigh-wave phase velocity versus frequency"></svg></div></div>
+<div class="legend" id="legend"></div><div class="status-line"><p id="status" role="status" aria-live="polite">Calculating…</p><p id="timing"></p></div><p id="probe" class="probe">Move over the dispersion plot to inspect frequency, phase velocity, and wavelength.</p><p id="range-warning" class="warning" hidden></p>
+<div class="plot-actions"><button id="pin" class="primary" type="button" disabled>Pin current curves</button><button id="clear-reference" type="button" hidden>Clear reference</button><button id="fit" type="button">Fit plot axes</button><button id="csv" type="button" disabled>Export CSV</button></div>
+<p class="small">Axes stay fixed as material properties change. Dashed curves show a pinned reference.</p>
+<details class="plot-settings"><summary>Frequency range &amp; plot axes</summary><div class="settings-grid"><label for="fmin">Minimum f (Hz)<input id="fmin" type="number" min="0.05" max="149" step="0.5" value="1"></label><label for="fmax">Maximum f (Hz)<input id="fmax" type="number" min="0.1" max="150" step="1" value="60"></label><label for="vmax">Velocity ceiling (m/s)<input id="vmax" type="number" min="100" max="4000" step="100" value="800"></label><label for="zmax">Profile depth (m)<input id="zmax" type="number" min="5" max="700" step="5" value="40"></label></div><label class="check" for="log-frequency"><input id="log-frequency" type="checkbox">Logarithmic frequency axis</label></details>
+</section></div>
+<details class="notes"><summary>Teaching notes, assumptions &amp; references</summary><div class="notes-grid"><div><h3>Try one change at a time</h3><ul><li>Pin a reference, then increase the surface-layer Vs. Compare the high- and low-frequency ends.</li><li>Keep the velocities fixed and make the soft layer thicker. Watch the frequency range over which it controls the curve.</li><li>Choose a homogeneous half-space. Its fundamental Rayleigh mode has a constant phase velocity.</li><li>Increase the mode count and use the buried low-velocity-layer example. Compare the distinct modal branches.</li></ul></div><div><h3>What the curves represent</h3><p>The model consists of isotropic, linear-elastic horizontal layers above a solid half-space. Lines are modal Rayleigh-wave phase velocities. Density and Poisson’s ratio affect the forward calculation as well as Vs and layer thickness.</p><p>Only trapped modes below the half-space Vs are included. A line is drawn only where the root search finds a solution. Higher modes can have cutoff frequencies. Their visibility in measured wavefields also depends on source, receivers, and processing.</p><p>Shorter wavelengths generally sample shallower ground. Wavelength alone does not give a unique investigation depth. Different profiles can also produce similar dispersion curves.</p></div></div><h3>Numerical method</h3><p>The solid-layer dispersion equation uses normalized Dunkin compound matrices adapted to JavaScript from <a href="https://github.com/keurfonluu/disba/blob/1a9e26d49dbaadead84cdf427d6f51b3f5c3707b/disba/_cps/_surf96.py" target="_blank" rel="noopener">disba / CPS surf96</a>. The root search limits the change in each layer’s vertical P- and S-wave phase and refines sign-changing brackets. The calculation runs locally in the browser.</p><p>For surface-wave interpretation, see Foti et al. (2018), <a href="https://doi.org/10.1007/s10518-017-0201-9" target="_blank" rel="noopener">Guidelines for the good practice of surface wave analysis: a product of the InterPACIFIC project</a>.</p><details><summary>Third-party license</summary><pre class="license">BSD 3-Clause License
+
+Copyright (c) 2020, Keurfon Luu
+All rights reserved.
+
+Redistribution and use in source and binary forms, with or without
+modification, are permitted provided that the following conditions are met:
+
+1. Redistributions of source code must retain the above copyright notice, this
+   list of conditions and the following disclaimer.
+
+2. Redistributions in binary form must reproduce the above copyright notice,
+   this list of conditions and the following disclaimer in the documentation
+   and/or other materials provided with the distribution.
+
+3. Neither the name of the copyright holder nor the names of its
+   contributors may be used to endorse or promote products derived from
+   this software without specific prior written permission.
+
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS &quot;AS IS&quot;
+AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE
+IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE
+DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE
+FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL
+DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR
+SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER
+CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY,
+OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
+OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+</pre></details></details>
+<footer>This forward-model demonstration is intended for teaching. It does not perform inversion or determine a unique Vs profile from observations.</footer>
+</main><script id="dispersion-solver">/*
+BSD 3-Clause License
+
+Copyright (c) 2020, Keurfon Luu
+All rights reserved.
+
+Redistribution and use in source and binary forms, with or without
+modification, are permitted provided that the following conditions are met:
+
+1. Redistributions of source code must retain the above copyright notice, this
+   list of conditions and the following disclaimer.
+
+2. Redistributions in binary form must reproduce the above copyright notice,
+   this list of conditions and the following disclaimer in the documentation
+   and/or other materials provided with the distribution.
+
+3. Neither the name of the copyright holder nor the names of its
+   contributors may be used to endorse or promote products derived from
+   this software without specific prior written permission.
+
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS"
+AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE
+IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE
+DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE
+FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL
+DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR
+SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER
+CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY,
+OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
+OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+
+*/
+/* Rayleigh-wave teaching solver.
+ * Dunkin compound matrices adapted from disba _cps/_surf96.py, commit
+ * 1a9e26d49dbaadead84cdf427d6f51b3f5c3707b, copyright 2020 Keurfon Luu.
+ * Original CPS: copyright 1986, 1991 D. R. Russell and R. B. Herrmann.
+ * Full disba BSD-3-Clause license accompanies this distribution.
+ * Elastic solid layers only. SI inputs are converted to CPS km, km/s, g/cm3.
+ */
+(function(global){
+  'use strict';
+  const PI=Math.PI;
+  function validate(layers) {
+    if(!Array.isArray(layers)||layers.length<1||layers.length>6)throw Error('Use zero to five finite layers above a half-space.');
+    layers.forEach((l,i)=>{
+      if(!Number.isFinite(l.vs)||l.vs<50||l.vs>3000)throw Error('Vs must be between 50 and 3000 m/s.');
+      if(!Number.isFinite(l.rho)||l.rho<1000||l.rho>3500)throw Error('Density must be between 1000 and 3500 kg/m³.');
+      if(!Number.isFinite(l.nu)||l.nu<0.05||l.nu>0.49)throw Error('Poisson’s ratio must be between 0.05 and 0.49.');
+      if(i<layers.length-1&&(!Number.isFinite(l.h)||l.h<0.5||l.h>100))throw Error('Finite-layer thickness must be between 0.5 and 100 m.');
+    });
+  }
+  function model(layers) {
+    validate(layers);
+    return {d:layers.map((l,i)=>i===layers.length-1?0:l.h/1000),
+      b:layers.map(l=>l.vs/1000),a:layers.map(l=>l.vs*Math.sqrt(2*(1-l.nu)/(1-2*l.nu))/1000),r:layers.map(l=>l.rho/1000)};
+  }
+  function variables(k,omega,a,b,h) {
+    const xka=omega/a,xkb=omega/b,ra=Math.sqrt((k+xka)*Math.abs(k-xka)),rb=Math.sqrt((k+xkb)*Math.abs(k-xkb));
+    let p=ra*h,q=rb*h,pex=0,sex=0,cosp,w,x,cosq,y,z;
+    if(k<xka){const s=Math.sin(p);w=s/ra;x=-ra*s;cosp=Math.cos(p);}
+    else if(k===xka){cosp=1;w=h;x=0;}
+    else{pex=p;const f=p<16?Math.exp(-2*p):0;cosp=(1+f)*.5;const s=(1-f)*.5;w=s/ra;x=ra*s;}
+    if(k<xkb){const s=Math.sin(q);y=s/rb;z=-rb*s;cosq=Math.cos(q);}
+    else if(k===xkb){cosq=1;y=h;z=0;}
+    else{sex=q;const f=q<16?Math.exp(-2*q):0;cosq=(1+f)*.5;const s=(1-f)*.5;y=s/rb;z=rb*s;}
+    return [(pex+sex)<60?Math.exp(-pex-sex):0,cosp*cosq,cosp*y,cosp*z,cosq*w,cosq*x,x*y,x*z,w*y,w*z];
+  }
+  function determinant(c,frequency,m) {
+    const omega=2*PI*frequency,k=omega/c,k2=k*k,n=m.b.length,last=n-1;
+    let ra=Math.sqrt((k+omega/m.a[last])*Math.abs(k-omega/m.a[last]));
+    let rb=Math.sqrt((k+omega/m.b[last])*Math.abs(k-omega/m.b[last]));
+    let gmk=2*(m.b[last]/omega)**2,gam=gmk*k2,gm1=gam-1,r=m.r[last];
+    let e=[r*r*(gm1*gm1-gam*gmk*ra*rb),-r*ra,r*(gm1-gmk*ra*rb),r*rb,k2-ra*rb];
+    for(let layer=n-2;layer>=0;layer--){
+      const [a0,cpcq,cpy,cpz,cqw,cqx,xy,xz,wy,wz]=variables(k,omega,m.a[layer],m.b[layer],m.d[layer]);
+      r=m.r[layer];gmk=2*(m.b[layer]/omega)**2;gam=gmk*k2;gm1=gam-1;
+      const twgm1=gam+gm1,gmgmk=gam*gmk,gmgm1=gam*gm1,gm1sq=gm1*gm1,r2=r*r,pq=a0-cpcq,t=-2*k2;
+      const ca=new Float64Array(25);
+      ca[0]=cpcq-2*gmgm1*pq-gmgmk*xz-k2*gm1sq*wy;
+      ca[1]=(k2*cpy-cqx)/r;ca[2]=-(twgm1*pq+gmk*xz+k2*gm1*wy)/r;
+      ca[3]=(cpz-k2*cqw)/r;ca[4]=-(2*k2*pq+xz+k2*k2*wy)/r2;
+      ca[5]=(gmgmk*cpz-gm1sq*cqw)*r;ca[6]=cpcq;ca[7]=gmk*cpz-gm1*cqw;ca[8]=-wz;ca[9]=ca[3];
+      ca[15]=(gm1sq*cpy-gmgmk*cqx)*r;ca[16]=-xy;ca[17]=gm1*cpy-gmk*cqx;ca[18]=ca[6];ca[19]=ca[1];
+      ca[20]=-(2*gmgmk*gm1sq*pq+gmgmk*gmgmk*xz+gm1sq*gm1sq*wy)*r2;
+      ca[21]=ca[15];ca[22]=-(gmk*gm1*twgm1*pq+gam*gmk*gmk*xz+gm1*gm1sq*wy)*r;ca[23]=ca[5];ca[24]=ca[0];
+      ca[10]=t*ca[22];ca[11]=t*ca[17];ca[12]=a0+2*(cpcq-ca[0]);ca[13]=t*ca[7];ca[14]=t*ca[2];
+      const next=new Float64Array(5);let scale=0;
+      for(let i=0;i<5;i++){for(let j=0;j<5;j++)next[i]+=e[j]*ca[j*5+i];scale=Math.max(scale,Math.abs(next[i]));}
+      if(scale<1e-40)scale=1;
+      for(let i=0;i<5;i++)next[i]/=scale;e=next;
+    }
+    return e[0];
+  }
+  function rayleighRatio(nu) {
+    const gamma2=(1-2*nu)/(2*(1-nu));let lo=.7,hi=.999999;
+    const f=x=>(2-x*x)**2-4*Math.sqrt(1-gamma2*x*x)*Math.sqrt(1-x*x);
+    for(let i=0;i<60;i++){const mid=(lo+hi)/2;if(f(mid)>0)hi=mid;else lo=mid;}
+    return (lo+hi)/2;
+  }
+  function refine(lo,hi,flo,frequency,m) {
+    for(let i=0;i<42;i++){
+      const mid=(lo+hi)/2,f=determinant(mid,frequency,m);
+      if(!Number.isFinite(f))return null;
+      if(f===0||hi-lo<1e-9*Math.max(mid,.05))return mid;
+      if(Math.sign(f)===Math.sign(flo)){lo=mid;flo=f;}else hi=mid;
+    }
+    return (lo+hi)/2;
+  }
+  function rootsAt(frequency,m,count,phaseStep=PI/48,velocitySteps=1200) {
+    const lower=.80*Math.min(...m.b),upper=m.b[m.b.length-1]*(1-1e-9),roots=[];
+    if(upper<=lower)return roots;
+    const omega=2*PI*frequency,maxStep=(upper-lower)/velocitySteps,finite=m.d.length-1;
+    let c=lower,f=determinant(c,frequency,m),iterations=0;
+    while(c<upper&&roots.length<count&&iterations++<120000){
+      let next=Math.min(upper,c+maxStep);
+      // Limit each layer's vertical P/S phase advance. This resolves clustered
+      // roots near a layer velocity much better than a uniform velocity grid.
+      for(let i=0;i<finite;i++)for(const velocity of [m.a[i],m.b[i]]){
+        if(c<velocity){if(next>velocity)next=velocity;}
+        else{
+          const q=m.d[i]*Math.sqrt(Math.max(0,(omega/velocity)**2-(omega/c)**2));
+          const target=q+phaseStep/Math.max(1,finite),den=(omega/velocity)**2-(target/m.d[i])**2;
+          if(den>0){const candidate=omega/Math.sqrt(den);if(candidate>c)next=Math.min(next,candidate);}
+        }
+      }
+      if(next<=c)next=Math.min(upper,c+Math.max(1e-10,maxStep*1e-5));
+      const fnext=determinant(next,frequency,m);
+      if(Number.isFinite(f)&&Number.isFinite(fnext)&&(f===0||fnext===0||Math.sign(f)!==Math.sign(fnext))){
+        const root=f===0?c:fnext===0?next:refine(c,next,f,frequency,m);
+        if(root!==null&&(!roots.length||root-roots.at(-1)>Math.max(1e-8,root*1e-7)))roots.push(root);
+      }
+      c=next;f=fnext;
+    }
+    if(iterations>=120000)throw Error('The model needs a finer numerical search than this classroom tool supports. Reduce layer thickness or the frequency range.');
+    return roots;
+  }
+  function solve(layers,frequencies,count=1,options={}) {
+    const m=model(layers);
+    if(!Number.isInteger(count)||count<1||count>5)throw Error('Choose one to five modes, including the fundamental.');
+    if(!Array.isArray(frequencies)||frequencies.length>250||frequencies.some(f=>!Number.isFinite(f)||f<.05||f>150))throw Error('Frequency must be between 0.05 and 150 Hz.');
+    const curves=Array.from({length:count},()=>[]);
+    for(const f of frequencies){const roots=rootsAt(f,m,count,options.phaseStep||PI/48,options.velocitySteps||1200);for(let i=0;i<count;i++)curves[i].push({f,c:i<roots.length?roots[i]*1000:null});}
+    return {curves,model:layers};
+  }
+  const api={solve,determinant,model,rootsAt,rayleighRatio};global.RayleighSolver=api;
+  if(typeof module!=='undefined'&&module.exports)module.exports=api;
+})(typeof self!=='undefined'?self:globalThis);
+</script><script>(() => {
+  'use strict';
+  const $=id=>document.getElementById(id),clone=x=>JSON.parse(JSON.stringify(x));
+  const modeColors=['#ad5d34','#236889','#637c35','#865d99','#b18a22'];
+  const layerColors=['#d9996c','#8bb7c8','#a5bf8b','#c3afd1','#ceb875','#bcc6cb'];
+  const presets={default:[{h:5,vs:180,rho:1800,nu:.3},{h:15,vs:320,rho:1800,nu:.3},{h:0,vs:600,rho:1800,nu:.3}],uniform:[{h:0,vs:400,rho:1800,nu:.3}],soft:[{h:10,vs:180,rho:1800,nu:.3},{h:0,vs:650,rho:1800,nu:.3}],reversal:[{h:3,vs:400,rho:1800,nu:.3},{h:12,vs:180,rho:1800,nu:.3},{h:0,vs:650,rho:1800,nu:.3}]};
+  let layers=clone(presets.default),result=null,reference=null,worker=null,timer=null,request=0,busy=false;
+  function settings(){return {fmin:Number($('fmin').value),fmax:Number($('fmax').value),vmax:Number($('vmax').value),zmax:Number($('zmax').value),log:$('log-frequency').checked,modes:Number($('mode-count').value)};}
+  function validateSettings(s){
+    if(!Number.isFinite(s.fmin)||!Number.isFinite(s.fmax)||s.fmin<.05||s.fmax>150||s.fmin>=s.fmax)throw Error('Use a frequency range from 0.05 to 150 Hz, with the maximum greater than the minimum.');
+    if(!Number.isFinite(s.vmax)||s.vmax<100||s.vmax>4000)throw Error('The velocity ceiling must be between 100 and 4000 m/s.');
+    if(!Number.isFinite(s.zmax)||s.zmax<5||s.zmax>700)throw Error('The profile depth must be between 5 and 700 m.');
+  }
+  const numberField=(i,key,label,min,max,step)=>`<label for="${key}-${i}">${label}<input id="${key}-${i}" data-layer="${i}" data-property="${key}" type="number" min="${min}" max="${max}" step="${step}" value="${layers[i][key]}"></label>`;
+  function renderControls(){
+    $('layer-count').value=String(layers.length-1);
+    $('layers').innerHTML=layers.map((l,i)=>{
+      const half=i===layers.length-1;
+      return `<fieldset class="layer" style="--layer-color:${layerColors[i]}"><legend>${half?'Half-space':'Layer '+(i+1)}</legend><div class="layer-main"><div>${numberField(i,'vs','Vs (m/s)',50,3000,5)}<input type="range" min="50" max="${Math.max(1500,Math.ceil(l.vs/500)*500)}" step="5" value="${l.vs}" data-layer="${i}" data-property="vs" aria-label="${half?'Half-space':'Layer '+(i+1)} Vs slider"></div><div>${half?'<label>Thickness</label><span class="halfspace-depth">Infinite</span>':numberField(i,'h','Thickness (m)',.5,100,.5)+`<input type="range" min="0.5" max="${Math.max(50,Math.ceil(l.h/25)*25)}" step="0.5" value="${l.h}" data-layer="${i}" data-property="h" aria-label="Layer ${i+1} thickness slider">`}</div></div><div class="material-cells">${numberField(i,'rho','Density (kg/m³)',1000,3500,10)}${numberField(i,'nu','Poisson’s ratio ν',.05,.49,.01)}</div><p class="derived" id="vp-${i}"></p></fieldset>`;
+    }).join('');
+    updateVp();
+  }
+  function updateVp(){layers.forEach((l,i)=>{$('vp-'+i).textContent=Number.isFinite(l.vs)&&l.nu>0&&l.nu<.5?'Derived Vp: '+Math.round(l.vs*Math.sqrt(2*(1-l.nu)/(1-2*l.nu)))+' m/s':'Derived Vp: —';});}
+  function setBusy(value){busy=value;$('plot-column').classList.toggle('updating',value);$('status').dataset.busy=String(value);$('pin').disabled=value||!result;$('csv').disabled=value||!result;}
+  function fail(message){$('error').hidden=false;$('error').textContent=message;setBusy(false);result=null;$('dispersion').innerHTML='';$('pin').disabled=true;$('csv').disabled=true;$('status').textContent='Correct the inputs to update the curves.';}
+  function frequencies(s,n){return Array.from({length:n},(_,i)=>s.fmin*(s.fmax/s.fmin)**(i/(n-1)));}
+  function schedule(final=false){
+    clearTimeout(timer);if(worker){worker.terminate();worker=null;}request++;
+    try{RayleighSolver.model(layers);validateSettings(settings());$('error').hidden=true;renderProfile();}catch(e){fail(e.message);return;}
+    setBusy(true);$('status').textContent='Updating curves…';const token=request;
+    timer=setTimeout(()=>calculate(token,final?100:64),final?0:70);
+  }
+  function calculate(token,n){
+    const current=clone(layers),s=settings(),freqs=frequencies(s,n),start=performance.now();
+    const accept=data=>{
+      if(token!==request)return;
+      if(data.error){fail(data.error);return;}
+      result={...data,layers:current,settings:s};setBusy(false);renderPlots();
+      const counts=data.curves.map(c=>c.filter(p=>p.c!==null).length),found=counts.filter(n=>n>0).length;
+      $('status').textContent=`${found} of ${s.modes} requested ${s.modes===1?'mode':'modes'} found in this frequency range.`;
+      $('timing').textContent='Updated in '+Math.round(performance.now()-start)+' ms';postHeight();
+    };
+    if(typeof Worker!=='undefined'){
+      const source=$('dispersion-solver').textContent+'\nself.onmessage=e=>{try{self.postMessage(RayleighSolver.solve(e.data.layers,e.data.frequencies,e.data.count));}catch(error){self.postMessage({error:error.message});}};';
+      const url=URL.createObjectURL(new Blob([source],{type:'text/javascript'}));
+      try{
+        const taskWorker=new Worker(url);worker=taskWorker;URL.revokeObjectURL(url);
+        taskWorker.onmessage=e=>{taskWorker.terminate();if(worker===taskWorker)worker=null;accept(e.data);};
+        taskWorker.onerror=()=>{taskWorker.terminate();if(worker===taskWorker)worker=null;if(token===request)runOnMain();};
+        taskWorker.postMessage({layers:current,frequencies:freqs,count:s.modes});
+      }catch{URL.revokeObjectURL(url);runOnMain();}
+    }else runOnMain();
+    function runOnMain(){setTimeout(()=>{if(token!==request)return;try{accept(RayleighSolver.solve(current,freqs,s.modes));}catch(e){accept({error:e.message});}},0);}
+  }
+  const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const text=(x,y,label,attrs='')=>`<text x="${x}" y="${y}" ${attrs}>${esc(label)}</text>`;
+  const line=(x1,y1,x2,y2,attrs='')=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" ${attrs}/>`;
+  function dims(svg){return {w:Math.max(180,svg.clientWidth||400),h:Math.max(180,svg.clientHeight||390)};}
+  function profilePath(model,x,y,zmax){let z=0,d='';model.forEach((l,i)=>{const bottom=i===model.length-1?zmax:Math.min(z+l.h,zmax);if(z>=zmax)return;d+=(d?'L':'M')+x(l.vs)+','+y(z)+'L'+x(l.vs)+','+y(bottom);z+=i===model.length-1?zmax:l.h;});return d;}
+  function renderProfile(){
+    const svg=$('profile'),s=settings();if(!Number.isFinite(s.vmax)||!Number.isFinite(s.zmax)||s.vmax<=0||s.zmax<=0)return;
+    const {w,h}=dims(svg),p={l:49,r:15,t:18,b:48},x=v=>p.l+v/s.vmax*(w-p.l-p.r),y=z=>p.t+z/s.zmax*(h-p.t-p.b);
+    let content='<defs><clipPath id="profile-clip"><rect x="'+p.l+'" y="'+p.t+'" width="'+(w-p.l-p.r)+'" height="'+(h-p.t-p.b)+'"/></clipPath></defs>';
+    for(let i=0;i<=4;i++){const z=s.zmax*i/4;content+=line(p.l,y(z),w-p.r,y(z),'stroke="#e1e9ed"')+text(p.l-8,y(z)+5,z.toFixed(z<10?1:0),'text-anchor="end"');}
+    for(let i=0;i<=2;i++){const v=s.vmax*i/2;content+=text(x(v),h-p.b+23,Math.round(v),'text-anchor="middle"');}
+    content+=text((p.l+w-p.r)/2,h-5,'Vs (m/s)','text-anchor="middle"')+`<text transform="translate(15 ${(p.t+h-p.b)/2}) rotate(-90)" text-anchor="middle">Depth (m)</text>`;
+    let z=0;content+='<g clip-path="url(#profile-clip)">';
+    layers.forEach((l,i)=>{const half=i===layers.length-1,bottom=half?s.zmax:Math.min(z+l.h,s.zmax);if(z<s.zmax){content+=`<rect x="${p.l}" y="${y(z)}" width="${w-p.l-p.r}" height="${Math.max(0,y(bottom)-y(z))}" fill="${layerColors[i]}" opacity=".22"/>`;
+      if(!half)content+=line(p.l,y(bottom),w-p.r,y(bottom),'stroke="#c2cfd5" stroke-dasharray="3 3"');
+    }z+=half?s.zmax:l.h;});
+    if(reference)content+=`<path d="${profilePath(reference.layers,x,y,s.zmax)}" fill="none" stroke="#768792" stroke-width="2" stroke-dasharray="6 4"/>`;
+    content+=`<path d="${profilePath(layers,x,y,s.zmax)}" fill="none" stroke="#173746" stroke-width="3"/></g>`;
+    content+=line(p.l,p.t,p.l,h-p.b,'stroke="#748d98"')+line(p.l,h-p.b,w-p.r,h-p.b,'stroke="#748d98"');
+    const finite=layers.slice(0,-1).reduce((a,l)=>a+l.h,0);if(finite<s.zmax)content+=text(w-p.r-4,h-p.b-8,'∞','text-anchor="end" fill="#173746"');
+    svg.setAttribute('viewBox',`0 0 ${w} ${h}`);svg.innerHTML=content;
+  }
+  function curvePath(curve,x,y){let d='',drawing=false;for(const p of curve){if(p.c===null||!Number.isFinite(p.c)){drawing=false;continue;}d+=(drawing?'L':'M')+x(p.f).toFixed(3)+','+y(p.c).toFixed(3);drawing=true;}return d;}
+  function renderDispersion(){
+    const svg=$('dispersion'),s=settings(),{w,h}=dims(svg),p={l:62,r:18,t:18,b:50},x=f=>p.l+(s.log?Math.log(f/s.fmin)/Math.log(s.fmax/s.fmin):(f-s.fmin)/(s.fmax-s.fmin))*(w-p.l-p.r),y=c=>h-p.b-c/s.vmax*(h-p.t-p.b);
+    let content=`<defs><clipPath id="curve-clip"><rect x="${p.l}" y="${p.t}" width="${w-p.l-p.r}" height="${h-p.t-p.b}"/></clipPath></defs>`;
+    for(let i=0;i<=4;i++){const c=s.vmax*i/4;content+=line(p.l,y(c),w-p.r,y(c),'stroke="#e1e9ed"')+text(p.l-9,y(c)+5,Math.round(c),'text-anchor="end"');}
+    for(let i=0;i<=4;i++){const f=s.log?s.fmin*(s.fmax/s.fmin)**(i/4):s.fmin+(s.fmax-s.fmin)*i/4;content+=line(x(f),p.t,x(f),h-p.b,'stroke="#edf2f4"')+text(x(f),h-p.b+23,f<10?Number(f.toFixed(1)):Math.round(f),'text-anchor="middle"');}
+    content+=text((p.l+w-p.r)/2,h-5,'Frequency (Hz)','text-anchor="middle"')+`<text transform="translate(16 ${(p.t+h-p.b)/2}) rotate(-90)" text-anchor="middle">Phase velocity (m/s)</text><g clip-path="url(#curve-clip)">`;
+    if(reference)reference.curves.forEach((c,i)=>{content+=`<path d="${curvePath(c,x,y)}" fill="none" stroke="${modeColors[i]}" opacity=".55" stroke-width="2" stroke-dasharray="6 4"/>`;});
+    if(result)result.curves.forEach((c,i)=>{content+=`<path d="${curvePath(c,x,y)}" fill="none" stroke="${modeColors[i]}" stroke-width="2.7"/>`;});
+    content+='</g>'+line(p.l,p.t,p.l,h-p.b,'stroke="#748d98"')+line(p.l,h-p.b,w-p.r,h-p.b,'stroke="#748d98"');
+    svg.setAttribute('viewBox',`0 0 ${w} ${h}`);svg.innerHTML=content;svg._axis={x,p,w,s};
+    $('legend').innerHTML=Array.from({length:s.modes},(_,i)=>`<span><i class="swatch" style="border-color:${modeColors[i]}"></i>${i===0?'R0 · Fundamental':'R'+i+' · Higher mode '+i}</span>`).join('')+(reference?'<span><i class="swatch reference" style="border-color:#768792"></i>Pinned reference</span>':'');
+  }
+  function renderPlots(){renderProfile();renderDispersion();const s=settings(),tooFast=layers.some(l=>l.vs>s.vmax)||(result&&result.curves.some(c=>c.some(p=>p.c>s.vmax))),tooDeep=layers.slice(0,-1).reduce((a,l)=>a+l.h,0)>s.zmax;const messages=[];if(tooFast)messages.push('Some velocities extend beyond the fixed velocity ceiling.');if(tooDeep)messages.push('Some layer boundaries lie below the plotted depth.');$('range-warning').hidden=!messages.length;$('range-warning').textContent=messages.join(' ')+' Use Fit plot axes or edit the axis limits.';}
+  function postHeight(){if(window.parent!==window)window.parent.postMessage({type:'wave-demo-height',height:Math.ceil(document.documentElement.scrollHeight)},location.origin);}
+  $('layers').addEventListener('input',e=>{const f=e.target;if(!f.dataset.property)return;const i=Number(f.dataset.layer),key=f.dataset.property,value=Number(f.value);layers[i][key]=value;document.querySelectorAll(`[data-layer="${i}"][data-property="${key}"]`).forEach(other=>{if(other!==f){if(other.type==='range'&&value>Number(other.max))other.max=String(key==='vs'?Math.min(3000,Math.ceil(value/500)*500):Math.min(100,Math.ceil(value/25)*25));other.value=f.value;}});updateVp();$('preset').value='custom';schedule(false);});
+  $('layers').addEventListener('change',e=>{if(e.target.dataset.property)schedule(true);});
+  $('layer-count').addEventListener('change',()=>{const n=Number($('layer-count').value),half=clone(layers.at(-1)),finite=layers.slice(0,-1);while(finite.length<n){const previous=finite.at(-1);finite.push({h:10,vs:previous?Math.round((previous.vs+half.vs)/2):Math.round(half.vs*.55),rho:1800,nu:.3});}layers=finite.slice(0,n).concat({...half,h:0});$('preset').value='custom';renderControls();schedule(true);postHeight();});
+  $('mode-count').addEventListener('change',()=>schedule(true));
+  $('preset').addEventListener('change',()=>{if(!presets[$('preset').value])return;layers=clone(presets[$('preset').value]);renderControls();schedule(true);postHeight();});
+  ['fmin','fmax'].forEach(id=>$(id).addEventListener('change',()=>schedule(true)));
+  ['vmax','zmax'].forEach(id=>$(id).addEventListener('change',()=>{try{validateSettings(settings());$('error').hidden=true;if(result)renderPlots();else schedule(true);}catch(e){fail(e.message);}}));
+  $('log-frequency').addEventListener('change',renderPlots);
+  $('pin').addEventListener('click',()=>{if(!result||busy)return;reference=clone(result);$('clear-reference').hidden=false;renderPlots();});
+  $('clear-reference').addEventListener('click',()=>{reference=null;$('clear-reference').hidden=true;renderPlots();});
+  $('fit').addEventListener('click',()=>{const maxCurve=result?Math.max(0,...result.curves.flat().map(p=>p.c||0)):0;$('vmax').value=String(Math.ceil(Math.max(maxCurve,...layers.map(l=>l.vs))*1.1/100)*100);$('zmax').value=String(Math.max(10,Math.ceil(layers.slice(0,-1).reduce((a,l)=>a+l.h,0)*1.4/5)*5));renderPlots();});
+  $('reset').addEventListener('click',()=>{layers=clone(presets.default);reference=null;result=null;$('mode-count').value='1';$('preset').value='default';$('fmin').value='1';$('fmax').value='60';$('vmax').value='800';$('zmax').value='40';$('log-frequency').checked=false;$('clear-reference').hidden=true;renderControls();renderPlots();schedule(true);postHeight();});
+  $('fullscreen').addEventListener('click',async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen();}catch{$('fullscreen').textContent='Use browser full screen';}});
+  $('csv').addEventListener('click',()=>{if(!result||busy)return;const lines=['# Rayleigh phase velocity; elastic horizontal layers over a half-space','# model_SI='+JSON.stringify(result.layers),'mode,frequency_Hz,phase_velocity_m_per_s,wavelength_m'];result.curves.forEach((curve,i)=>curve.forEach(p=>{if(p.c!==null)lines.push([i,p.f,p.c,p.c/p.f].join(','));}));const url=URL.createObjectURL(new Blob([lines.join('\n')+'\n'],{type:'text/csv'})),a=document.createElement('a');a.href=url;a.download='rayleigh-dispersion.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);});
+  $('dispersion').addEventListener('pointermove',e=>{if(!result||busy)return;const svg=$('dispersion'),axis=svg._axis;if(!axis)return;const box=svg.getBoundingClientRect(),px=(e.clientX-box.left)*axis.w/box.width,t=Math.max(0,Math.min(1,(px-axis.p.l)/(axis.w-axis.p.l-axis.p.r))),f=axis.s.log?axis.s.fmin*(axis.s.fmax/axis.s.fmin)**t:axis.s.fmin+(axis.s.fmax-axis.s.fmin)*t;const values=[];let sampled=f;result.curves.forEach((curve,i)=>{const p=curve.reduce((best,p)=>Math.abs(p.f-f)<Math.abs(best.f-f)?p:best,curve[0]);sampled=p.f;if(p.c!==null)values.push(`R${i}: ${p.c.toFixed(1)} m/s, λ ${(p.c/p.f).toFixed(1)} m`);});$('probe').textContent='Sample at '+sampled.toFixed(2)+' Hz · '+(values.join(' · ')||'No trapped-mode root at this sampled frequency.');});
+  window.addEventListener('resize',()=>{renderPlots();postHeight();});
+  if(typeof ResizeObserver!=='undefined'){new ResizeObserver(()=>{renderPlots();postHeight();}).observe($('plot-cards'));new ResizeObserver(postHeight).observe(document.body);}
+  document.querySelectorAll('details').forEach(d=>d.addEventListener('toggle',postHeight));
+  renderControls();renderPlots();schedule(true);postHeight();
+})();
+</script></body></html>
