@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><title>Sand, shear & volume change | Aser Abbas</title>
+<style>
+:root{--navy:#173746;--muted:#536d7a;--line:#cbdadf;--copper:#ad5d34;--blue:#286b88;--soft:#edf3f5}*{box-sizing:border-box}body{margin:0;background:#f5f8f9;color:var(--navy);font:16px Arial,Helvetica,sans-serif;line-height:1.6}.app{max-width:1450px;margin:auto;padding:1.7rem 2rem}h1,h2,h3,p{margin-top:0}h1,h2,h3{font-family:Georgia,'Times New Roman',serif;font-weight:400;line-height:1.2}h1{font-size:2.25rem;margin-bottom:.7rem}h2{font-size:1.65rem;margin-bottom:.5rem}h3{font-size:1.4rem}.eyebrow{font-size:.875rem;letter-spacing:.13em;color:var(--copper);text-transform:uppercase;font-weight:600;margin-bottom:.7rem}.top{display:flex;justify-content:space-between;gap:2rem;align-items:start}.intro{color:var(--muted);max-width:62rem;margin-bottom:1rem}.top-actions{flex-shrink:0}.top-actions,.buttons,.options{display:flex;flex-wrap:wrap;gap:.7rem 1rem;align-items:center}button,input{font:inherit}button{white-space:nowrap;color:var(--navy);background:white;border:1px solid #aebfc7;padding:.6rem 1rem;min-height:43px;border-radius:0;cursor:pointer}button:hover{border-color:var(--copper)}button.primary{background:var(--navy);border-color:var(--navy);color:white}:focus-visible{outline:2px solid var(--copper);outline-offset:3px}.controls{background:white;border:1px solid var(--line);padding:1rem 1.3rem;margin:1.1rem 0 1.5rem}.slider-row{display:grid;grid-template-columns:auto minmax(160px,1fr) auto;gap:1.5rem;align-items:center}.slider-row label{font-weight:600}input[type=range]{width:100%;accent-color:var(--copper);height:30px}.options{margin-top:.6rem;color:var(--muted);font-size:.9375rem}.options label{display:flex;gap:.4rem;align-items:center}.controls-bottom{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;margin-top:.8rem}.small{font-size:.875rem;color:var(--muted)}.controls-bottom p{margin:0}.samples{display:grid;grid-template-columns:1fr 1fr;gap:1.3rem}.sample{background:white;border:1px solid var(--line);border-top:3px solid var(--accent);padding:1.2rem 1.2rem 1rem;min-width:0}.sample .eyebrow{color:var(--accent);margin-bottom:.35rem}.diagram{display:block;width:100%;height:auto;aspect-ratio:600/410}.diagram text{font:16px Arial,Helvetica,sans-serif;fill:var(--muted)}.diagram .label-strong{fill:var(--navy);font-weight:600}.metrics{display:grid;grid-template-columns:1fr 1fr;gap:1rem;border-top:1px solid var(--line);padding-top:.9rem}.metric-label{display:block;font-size:.875rem;color:var(--muted)}.metric-value{display:block;font-size:1.6rem;color:var(--accent);font-variant-numeric:tabular-nums;line-height:1.4}.metric-note{font-size:.875rem;color:var(--muted)}.sample-text{color:var(--muted);min-height:3.4rem;margin:.8rem 0 0}.explanation{display:grid;grid-template-columns:.9fr 1.1fr;gap:2.5rem;margin:2rem 0}.explanation p{color:var(--muted)}.insight{border-left:3px solid var(--copper);padding-left:1.1rem}.plot-card{background:white;border:1px solid var(--line);padding:1.2rem;min-width:0}.plot-card h2{font-size:1.3rem}.plot{display:block;width:100%;height:260px}.plot text{font:14px Arial,Helvetica,sans-serif;fill:var(--muted)}.legend{display:flex;gap:1.4rem;flex-wrap:wrap;font-size:.875rem;color:var(--muted)}.legend span{display:flex;align-items:center;gap:.4rem}.swatch{width:22px;border-top:3px solid}.notes{border-top:1px solid var(--line);padding-top:1.2rem}.notes summary{cursor:pointer;font-weight:600}.notes-grid{display:grid;grid-template-columns:1fr 1fr;gap:2.5rem;margin-top:1.3rem}.notes p,.notes li{color:var(--muted);font-size:.9375rem}.notes li{margin-bottom:.6rem}.notes ul{padding-left:1.2rem}.notes a{color:var(--copper)}footer{font-size:.875rem;color:var(--muted);margin-top:1.3rem}[hidden]{display:none!important}@media(max-width:900px){.app{padding:1.3rem}.sample{padding:1rem}.explanation{gap:1.3rem}.top{display:block}.top-actions{margin:.5rem 0 1rem}.diagram text{font-size:17px}}@media(max-width:670px){.app{padding:1rem}.samples,.explanation,.notes-grid{grid-template-columns:1fr}.slider-row{grid-template-columns:1fr auto;gap:.3rem 1rem}.slider-row input{grid-column:1/-1;grid-row:2}.sample-text{min-height:0}.explanation{margin-top:1.5rem}.controls{padding:1rem}h1{font-size:1.9rem}.sample h2{font-size:1.5rem}.diagram{min-height:225px}.metric-value{font-size:1.5rem}.plot-card{padding:1rem}.plot{height:245px}}
+</style></head><body><main class="app">
+<header class="top"><div><p class="eyebrow">Soil behavior · Particle rearrangement</p><h1>Same grains. Different packing.</h1><p class="intro">Shear both arrangements to the right. Watch closely packed grains climb past their neighbors and a loose arrangement settle into the gaps. The grains keep the same size; the space between them changes.</p></div><div class="top-actions"><button id="fullscreen" type="button">Full screen</button></div></header>
+<section class="controls" aria-label="Shear controls"><div class="slider-row"><label for="shear">Shear progress</label><input id="shear" type="range" min="0" max="100" step="0.5" value="0" aria-describedby="shear-help"><output id="progress" for="shear">0%</output></div><div class="controls-bottom"><div class="buttons"><button type="button" id="play" class="primary">Play shear</button><button type="button" id="reset">Reset</button></div><p class="small" id="shear-help">One idealized rearrangement, from 0 to half a grain diameter of slip per row.</p></div><div class="options"><label><input type="checkbox" id="contacts" checked>Highlight a grain and its supporting contact</label><label><input type="checkbox" id="initial" checked>Show the initial height</label></div></section>
+<div class="samples"><section class="sample" style="--accent:#ad5d34"><p class="eyebrow">Dense arrangement</p><h2>Grains must climb.</h2><svg id="dense" class="diagram" viewBox="0 0 600 410" role="img" aria-label="Dense circular grains shearing right and moving upward as they climb past neighboring grains"></svg><div class="metrics"><div><span class="metric-label">Change in model area</span><output id="dense-change" class="metric-value">0.0%</output><span class="metric-note">Positive means expansion.</span></div><div><span class="metric-label">Void area / total area</span><output id="dense-void" class="metric-value"></output><span class="metric-note">Two-dimensional illustration.</span></div></div><p class="sample-text" id="dense-text"></p></section>
+<section class="sample" style="--accent:#286b88"><p class="eyebrow">Loose arrangement</p><h2>Grains can settle.</h2><svg id="loose" class="diagram" viewBox="0 0 600 410" role="img" aria-label="Loose circular grains shearing right and moving downward as they settle into gaps"></svg><div class="metrics"><div><span class="metric-label">Change in model area</span><output id="loose-change" class="metric-value">0.0%</output><span class="metric-note">Negative means contraction.</span></div><div><span class="metric-label">Void area / total area</span><output id="loose-void" class="metric-value"></output><span class="metric-note">Two-dimensional illustration.</span></div></div><p class="sample-text" id="loose-text"></p></section></div>
+<section class="explanation"><div><p class="eyebrow">What changes?</p><h2>The voids change,<br>not the grain size.</h2><p>In the dense arrangement, neighboring grains obstruct sideways movement. Maintaining contact while moving past them requires upward motion, increasing the height and void space.</p><p>In the loose arrangement, grains can move sideways and down into a more closely packed arrangement. The height and void space decrease.</p><p class="insight"><strong>Vertical movement is allowed.</strong> This illustrates the geometric mechanism behind drained volume change. A fixed width makes the area change follow the height change.</p></div><div class="plot-card"><h2>Compare the area changes</h2><p class="small">Exact geometry of this illustration; expansion is positive.</p><svg id="chart" class="plot" role="img" aria-label="Model area change versus shear progress, with a rising dense-arrangement curve and a falling loose-arrangement curve"></svg><div class="legend"><span><i class="swatch" style="border-color:#ad5d34"></i>Dense arrangement</span><span><i class="swatch" style="border-color:#286b88"></i>Loose arrangement</span></div></div></section>
+<details class="notes"><summary>Teaching notes, physical limits &amp; references</summary><div class="notes-grid"><div><h3>How to use this in class</h3><ul><li>Before moving the slider, ask which specimen will rise and which will settle.</li><li>Follow the highlighted grain. Its distance from the supporting grain stays equal to one grain diameter.</li><li>Compare void area and total area. The total grain area remains constant.</li><li>Resetting reverses the drawing; it does not represent unloading or a cyclic soil test.</li></ul><h3>Connections to engineering</h3><p>Near a pile shaft or an advancing probe, surrounding soil can restrain dilation. That restraint can increase normal effective stress and frictional resistance. The freely moving boundary here does not calculate that confined response or a pile capacity.</p></div><div><h3>A mechanism, not a soil-test prediction</h3><p>This is a prescribed, two-dimensional contact geometry using equal rigid circles and horizontally repeating rows. It is not a discrete-element simulation, a force-equilibrium solution, or a constitutive model. The load arrows indicate a maintained normal load qualitatively; its magnitude is not calculated. The percentages describe this drawing, not a real sand's volumetric strain or void ratio.</p><p>Real dense sand often contracts slightly at first and then dilates. Whether sand contracts or dilates depends on its state relative to the critical state at the prevailing effective stress, as well as fabric and stress path. Higher confinement can suppress dilation; grain crushing can promote contraction. This short rearrangement does not show initial contraction, crushing, or approach to critical state.</p><p>In saturated undrained shearing, water cannot readily leave or enter and volume change is strongly restricted. Contractive and dilative tendencies can instead generate changes in pore-water pressure. Those conditions are not animated here.</p></div></div><p>Further reading: Terzaghi, Peck &amp; Mesri (1996), <cite>Soil Mechanics in Engineering Practice</cite>, 3rd ed., Article 18.2; and <a href="https://www.publications.usace.army.mil/Portals/76/Publications/EngineerManuals/EM_1110-2-1902.pdf" target="_blank" rel="noopener">USACE EM 1110-2-1902, Appendix D: shear strength and volume change</a>.</p></details>
+<footer>Use this idealized rearrangement to explain the mechanism. Real sand contains irregular grains and does not rearrange in ordered rows. Dense sand may contract initially before dilating.</footer>
+</main><script>/* Original, purely kinematic 2-D teaching construction; not a DEM or soil law. */
+(function(global){
+  'use strict';
+  const ROWS=4,COLUMNS=8,RADIUS=25;
+  function state(kind,progress){
+    if(!['dense','loose'].includes(kind))throw Error('Choose dense or loose.');
+    if(!Number.isFinite(progress)||progress<0||progress>1)throw Error('Progress must be between zero and one.');
+    const r=RADIUS,u=r*progress,offset=kind==='dense'?r+u:u;
+    const dx=kind==='dense'?2*r-offset:offset;
+    const spacing=Math.sqrt(4*r*r-dx*dx),initialSpacing=kind==='dense'?Math.sqrt(3)*r:2*r;
+    const height=2*r+(ROWS-1)*spacing,initialHeight=2*r+(ROWS-1)*initialSpacing;
+    const width=2*r*COLUMNS,solidArea=ROWS*COLUMNS*Math.PI*r*r,area=width*height;
+    return {kind,progress,r,u,offset,spacing,initialSpacing,height,initialHeight,width,solidArea,area,
+      areaChange:100*(height/initialHeight-1),voidFraction:1-solidArea/area,
+      topDisplacement:(ROWS-1)*u,rows:ROWS,columns:COLUMNS};
+  }
+  function grains(s){
+    const out=[];
+    for(let row=0;row<s.rows;row++)for(let col=-4;col<s.columns+4;col++){
+      const x=s.r+2*s.r*col+row*s.offset;
+      if(x+s.r>=0&&x-s.r<=s.width)out.push({x,y:s.r+row*s.spacing,row,col,r:s.r});
+    }
+    return out;
+  }
+  const api={state,grains};global.SandDilatancy=api;
+  if(typeof module!=='undefined'&&module.exports)module.exports=api;
+})(typeof self!=='undefined'?self:globalThis);
+</script><script>(() => {
+  'use strict';
+  const $=id=>document.getElementById(id),colors={dense:'#ad5d34',loose:'#286b88'};
+  let progress=0,playing=false,frame=0,last=0;
+  const line=(x1,y1,x2,y2,attrs='')=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" ${attrs}/>`;
+  const text=(x,y,label,attrs='')=>`<text x="${x}" y="${y}" ${attrs}>${label}</text>`;
+  function drawSample(kind){
+    const s=SandDilatancy.state(kind,progress),initial=SandDilatancy.state(kind,0),left=70,base=340,top=base-s.height,accent=colors[kind],marked=$('contacts').checked;
+    const arrow=`<defs><clipPath id="${kind}-clip"><rect x="${left}" y="${top}" width="${s.width}" height="${s.height}"/></clipPath><marker id="${kind}-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="${accent}"/></marker><marker id="${kind}-gray" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#6c858e"/></marker></defs>`;
+    let out=arrow+`<rect x="${left}" y="${top}" width="${s.width}" height="${s.height}" fill="#f4f7f8"/>`;
+    out+=text(270,36,'Shear to the right','text-anchor="middle" class="label-strong"')+line(210,51,330,51,`stroke="${accent}" stroke-width="3" marker-end="url(#${kind}-arrow)"`);
+    out+=text(110,87,'Normal load')+line(125,96,125,top-12,`stroke="#6c858e" stroke-width="2" marker-end="url(#${kind}-gray)"`)+line(420,96,420,top-12,`stroke="#6c858e" stroke-width="2" marker-end="url(#${kind}-gray)"`);
+    out+='<g clip-path="url(#'+kind+'-clip)">';
+    for(const p of SandDilatancy.grains(s))out+=`<circle cx="${left+p.x}" cy="${base-p.y}" r="${p.r}" fill="${kind==='dense'?'#e4c8b2':'#c5dbe3'}" stroke="${kind==='dense'?'#a88569':'#7799a9'}" stroke-width="1.4"/>`;
+    if(marked){
+      const x0=left+s.r+6*s.r,upper={x:x0+s.offset,y:base-s.r-s.spacing},support={x:kind==='dense'?x0+2*s.r:x0,y:base-s.r};
+      out+=line(upper.x,upper.y,support.x,support.y,`stroke="${accent}" stroke-width="3" stroke-dasharray="4 3"`);
+      out+=`<circle cx="${support.x}" cy="${support.y}" r="${s.r}" fill="none" stroke="${accent}" stroke-width="3"/><circle cx="${upper.x}" cy="${upper.y}" r="${s.r}" fill="${accent}" stroke="#173746" stroke-width="2"/><circle cx="${upper.x}" cy="${upper.y}" r="3" fill="white"/>`;
+      const oldY=base-s.r-initial.spacing,oldX=x0+initial.offset;
+      if(progress>.04){out+=`<circle cx="${oldX}" cy="${oldY}" r="${s.r}" fill="none" stroke="${accent}" stroke-width="1.5" stroke-dasharray="4 4" opacity=".65"/>`;}
+    }
+    out+='</g>';
+    if($('initial').checked){const y=base-initial.height;out+=line(left-12,y,left+s.width+15,y,'stroke="#8199a4" stroke-width="1.5" stroke-dasharray="6 5"')+text(left+8,y-13,'Initial height');}
+    out+=line(left,base,left+s.width,base,'stroke="#173746" stroke-width="7"')+text(left+s.width/2,374,'Base fixed · rows repeat horizontally','text-anchor="middle"');
+    out+=line(left,top,left+s.width,top,`stroke="${accent}" stroke-width="7"`);
+    // Marks translate with the top row; the platen spans the repeating strip.
+    for(let x=left+12+s.topDisplacement%30;x<left+s.width;x+=30)out+=line(x-4,top-6,x+4,top+6,`stroke="${accent}" stroke-width="1.3"`);
+    out+=line(515,top,515,base,'stroke="#8199a4" stroke-width="1.5"')+line(506,top,524,top,'stroke="#8199a4"')+line(506,base,524,base,'stroke="#8199a4"')+text(533,(top+base)/2,'H','class="label-strong"');
+    const delta=initial.height-s.height;
+    if(Math.abs(delta)>1.5)out+=line(555,base-initial.height,555,top,`stroke="${accent}" stroke-width="3" marker-end="url(#${kind}-arrow)"`);
+    $(kind).innerHTML=out;
+    const labelSize=Math.max(16,14*600/($(kind).clientWidth||600));
+    $(kind).querySelectorAll('text').forEach(el=>{el.style.fontSize=labelSize+'px';});
+    $(kind+'-change').textContent=Math.abs(s.areaChange)<.05?'0.0%':(s.areaChange>0?'+':'')+s.areaChange.toFixed(1)+'%';
+    $(kind+'-void').textContent=(100*s.voidFraction).toFixed(1)+'%';
+    $(kind+'-text').textContent=progress===0?(kind==='dense'?'The upper grains start in the pockets between neighboring grains.':'The open arrangement has space for grains to move sideways and down.'):(kind==='dense'?'The highlighted grain climbs along its neighbor. The rows separate, increasing void space.':'The highlighted grain moves down along its neighbor. The rows settle closer together, reducing void space.');
+  }
+  function drawChart(){
+    const svg=$('chart'),w=Math.max(240,svg.clientWidth||500),h=260,p={l:51,r:17,t:15,b:48},x=q=>p.l+q*(w-p.l-p.r),y=v=>p.t+(15-v)/30*(h-p.t-p.b);
+    let out='';
+    for(const v of [-10,0,10])out+=line(p.l,y(v),w-p.r,y(v),`stroke="${v===0?'#94aeb9':'#e0e9ed'}"`)+text(p.l-8,y(v)+5,(v>0?'+':'')+v+'%','text-anchor="end"');
+    for(const q of [0,.25,.5,.75,1])out+=text(x(q),h-p.b+24,Math.round(q*100)+'%','text-anchor="middle"');
+    out+=text((p.l+w-p.r)/2,h-3,'Shear progress','text-anchor="middle"');
+    for(const kind of ['dense','loose']){
+      let path='';for(let i=0;i<=100;i++){const s=SandDilatancy.state(kind,i/100);path+=(i?'L':'M')+x(i/100)+','+y(s.areaChange);}
+      out+=`<path d="${path}" fill="none" stroke="${colors[kind]}" stroke-width="2.6"/>`;
+      const s=SandDilatancy.state(kind,progress);out+=`<circle cx="${x(progress)}" cy="${y(s.areaChange)}" r="5" fill="${colors[kind]}" stroke="white" stroke-width="1.5"/>`;
+    }
+    out+=line(x(progress),p.t,x(progress),h-p.b,'stroke="#8199a4" stroke-dasharray="3 4"');
+    svg.setAttribute('viewBox',`0 0 ${w} ${h}`);svg.innerHTML=out;
+  }
+  function postHeight(){if(window.parent!==window)window.parent.postMessage({type:'wave-demo-height',height:Math.ceil(document.querySelector('main.app').getBoundingClientRect().height)},location.origin);}
+  function render(){
+    $('shear').value=String(progress*100);$('progress').textContent=Math.round(progress*100)+'%';$('shear').setAttribute('aria-valuetext',Math.round(progress*100)+' percent of one rearrangement');
+    drawSample('dense');drawSample('loose');drawChart();postHeight();
+  }
+  function pause(){playing=false;cancelAnimationFrame(frame);$('play').textContent=progress>=1?'Replay shear':'Play shear';last=0;}
+  function tick(time){if(!playing)return;if(last)progress=Math.min(1,progress+(time-last)/10000);last=time;render();if(progress>=1)pause();else frame=requestAnimationFrame(tick);}
+  $('play').addEventListener('click',()=>{if(playing){pause();return;}if(progress>=1)progress=0;playing=true;last=0;$('play').textContent='Pause';frame=requestAnimationFrame(tick);});
+  $('reset').addEventListener('click',()=>{pause();progress=0;$('play').textContent='Play shear';render();});
+  $('shear').addEventListener('input',()=>{pause();progress=Number($('shear').value)/100;render();$('play').textContent=progress>=1?'Replay shear':'Play shear';});
+  ['contacts','initial'].forEach(id=>$(id).addEventListener('change',render));
+  $('fullscreen').addEventListener('click',async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen();}catch{$('fullscreen').textContent='Use browser full screen';}});
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)pause();});
+  window.addEventListener('resize',render);document.querySelectorAll('details').forEach(el=>el.addEventListener('toggle',postHeight));
+  if(typeof ResizeObserver!=='undefined'){new ResizeObserver(()=>{drawChart();postHeight();}).observe($('chart'));new ResizeObserver(postHeight).observe(document.body);}
+  render();
+})();
+</script></body></html>
