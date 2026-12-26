@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><title>Rayleigh-wave motion with depth | Aser Abbas</title><style>
+:root{--navy:#173746;--muted:#536d7a;--line:#cad9df;--copper:#ad5d34;--blue:#286b88;--soft:#edf3f5}*{box-sizing:border-box}body{margin:0;background:#f5f8f9;color:var(--navy);font:16px Arial,Helvetica,sans-serif;line-height:1.6}.app{max-width:1450px;margin:auto;padding:1.7rem 2rem}h1,h2,h3,p{margin-top:0}h1,h2,h3{font-family:Georgia,'Times New Roman',serif;font-weight:400;line-height:1.2}h1{font-size:2.2rem;margin-bottom:.7rem}h2{font-size:1.45rem;margin-bottom:.6rem}h3{font-size:1.3rem}.eyebrow{font-size:.875rem;letter-spacing:.13em;text-transform:uppercase;color:var(--copper);font-weight:600;margin-bottom:.7rem}.intro{color:var(--muted);max-width:64rem}.small{font-size:.875rem;color:var(--muted)}button,input{font:inherit;color:var(--navy)}button{background:white;border:1px solid #adbec6;padding:.6rem .9rem;min-height:43px;border-radius:0;cursor:pointer}button:hover{border-color:var(--copper)}button.primary{background:var(--navy);border-color:var(--navy);color:white}:focus-visible{outline:2px solid var(--copper);outline-offset:3px}.controls{background:white;border:1px solid var(--line);padding:1rem 1.2rem;margin:1rem 0 1.2rem}.slider-row{display:grid;grid-template-columns:auto minmax(120px,1fr) 80px;gap:1.2rem;align-items:center}.slider-row label{font-weight:600}input[type=range]{width:100%;height:30px;accent-color:var(--copper)}output{font-variant-numeric:tabular-nums}.buttons{display:flex;align-items:center;gap:.7rem 1rem;flex-wrap:wrap;margin-top:.8rem}.buttons .small{margin:0}.stats{display:flex;gap:.7rem 2rem;flex-wrap:wrap;margin:0 0 1.5rem;color:var(--muted);font-size:.9375rem}.stats strong{color:var(--navy);font-weight:600}.workspace{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(250px,1fr);gap:1.3rem}.panel{background:white;border:1px solid var(--line);padding:1rem 1.2rem;min-width:0}.wavefield{display:block;width:100%;height:450px}.profile{display:block;width:100%;height:450px}.profile text{font:14px Arial,Helvetica,sans-serif;fill:var(--muted)}.legend{display:flex;gap:.5rem 1.2rem;align-items:center;flex-wrap:wrap;font-size:.875rem;color:var(--muted)}.legend span{display:flex;align-items:center;gap:.4rem}.swatch{width:23px;border-top:3px solid}.guide-note{margin:.6rem 0 0}.probe-section{display:grid;grid-template-columns:minmax(250px,1fr) 300px;gap:2.5rem;align-items:center;margin-top:1.5rem}.probe-section .slider-row{grid-template-columns:auto 1fr 80px}.probe-section .button-link{margin:.7rem 0 1rem}.probe-metrics{display:flex;gap:.7rem 2rem;flex-wrap:wrap;margin:.8rem 0}.probe-metrics span{display:block;font-size:.875rem;color:var(--muted)}.probe-metrics strong{display:block;font-size:1.3rem;color:var(--navy);font-weight:400}.probe-sense{color:var(--blue);font-weight:600;margin:.5rem 0}.orbit{display:block;width:100%;height:270px}.orbit text{font:14px Arial,Helvetica,sans-serif;fill:var(--muted)}.phase-controls{border-top:1px solid var(--line);margin-top:1.1rem;padding-top:.7rem}.phase-controls label{display:flex;justify-content:space-between;font-size:.875rem;color:var(--muted)}.material{border-top:1px solid var(--line);padding-top:1rem;margin:1.5rem 0 1rem}.material summary,.notes summary{font-weight:600;cursor:pointer}.material-fields{display:flex;flex-wrap:wrap;gap:1rem 2rem;margin-top:1rem}.material-fields label{font-size:.9375rem;display:flex;gap:.6rem;align-items:center}.material-fields input{width:95px;border:1px solid #adbec6;padding:.4rem}.error{border-left:3px solid #a94432;background:#fff0e9;color:#8c3020;padding:.7rem 1rem}.insight{border-left:3px solid var(--copper);padding-left:1rem;color:var(--muted);margin:1.3rem 0}.notes{border-top:1px solid var(--line);padding-top:1rem}.notes-grid{display:grid;grid-template-columns:1fr 1fr;gap:2.5rem;margin-top:1.1rem}.notes p,.notes li{font-size:.9375rem;color:var(--muted)}.notes a{color:var(--copper)}.equation{font-size:.9375rem;line-height:1.9;color:var(--navy)}[hidden]{display:none!important}@media(max-width:950px){.app{padding:1.3rem}.workspace{grid-template-columns:minmax(0,1.25fr) minmax(250px,1fr)}.panel{padding:1rem}.wavefield,.profile{height:410px}.probe-section{gap:1.3rem;grid-template-columns:1fr 250px}}@media(max-width:700px){.app{padding:1rem}h1{font-size:1.9rem}.workspace,.probe-section,.notes-grid{grid-template-columns:1fr}.wavefield{height:385px}.profile{height:380px}.slider-row,.probe-section .slider-row{grid-template-columns:1fr 80px;gap:.2rem 1rem}.slider-row input{grid-column:1/-1;grid-row:2}.orbit{height:260px;max-width:340px;margin:auto}.probe-section{gap:.7rem}.stats{gap:.5rem 1.2rem}.material-fields label{flex-wrap:wrap}}
+</style></head><body><main class="app">
+<header><p class="eyebrow">CVE/OCE 585 · Surface-wave testing</p><h1>Rayleigh waves beneath the surface.</h1><p class="intro">Change the wavelength and watch how the particle motion extends with depth. Inspect a particle to see its horizontal and vertical components and its elliptical orbit in a homogeneous elastic half-space.</p></header>
+<section class="controls" aria-label="Wave controls"><div class="slider-row"><label for="wavelength">Wavelength λ</label><input id="wavelength" type="range" min="5" max="40" step="1" value="20"><output id="wavelength-value" for="wavelength">20 m</output></div><div class="buttons"><button type="button" id="play" class="primary">Animate wave</button><button type="button" id="reset">Reset</button><button type="button" id="fullscreen">Full screen</button><p class="small">Playback is slowed 60 times. Displacements are magnified.</p></div></section>
+<p class="error" id="error" role="alert" hidden></p>
+<div class="stats"><span>Vs <strong id="vs-value">200 m/s</strong></span><span>ν <strong id="nu-value">0.30</strong></span><span>Rayleigh speed <strong id="speed"></strong></span><span>Frequency f = cR / λ <strong id="frequency"></strong></span></div>
+<div class="workspace"><section class="panel"><h2>Particle motion through the half-space</h2><p class="small">Fixed 40 m horizontal and 60 m depth windows. The wave travels right; particles orbit their resting positions.</p><canvas class="wavefield" id="wavefield" role="img" aria-label="Animated Rayleigh wave moving right over a half-space, with particle orbits that change and diminish with depth">Rayleigh-wave particle motion, shown at horizontal positions and depths.</canvas><div class="legend"><span><i class="swatch" style="border-color:#ad5d34"></i>Inspected depth</span><span><i class="swatch" style="border-color:#8cb3c5;border-top-style:dashed"></i>Wavelength guides</span></div><p class="small guide-note" id="guides"></p></section>
+<section class="panel"><h2>Motion components with depth</h2><p class="small">Both shapes use the surface vertical amplitude as one common reference.</p><svg id="profile" class="profile" role="img" aria-label="Signed horizontal and vertical Rayleigh displacement shapes versus depth"></svg><div class="legend"><span><i class="swatch" style="border-color:#286b88;border-top-style:dashed"></i>Horizontal H(z)</span><span><i class="swatch" style="border-color:#ad5d34"></i>Vertical V(z)</span></div><p class="small guide-note">A negative H means the horizontal component has reversed phase. These are shape functions, not a snapshot of displacement.</p></section></div>
+<section class="panel probe-section"><div><p class="eyebrow">Inspect one particle</p><div class="slider-row"><label for="depth">Depth below the surface</label><input id="depth" type="range" min="0" max="60" step="any" value="0"><output id="depth-value" for="depth">0.00 m</output></div><button class="button-link" type="button" id="vertical-only">Find vertical-only motion</button><p id="probe-sense" class="probe-sense"></p><div class="probe-metrics"><div><span>Depth / wavelength</span><strong id="depth-ratio"></strong></div><div><span>Horizontal amplitude |H|</span><strong id="horizontal-value"></strong></div><div><span>Vertical amplitude |V|</span><strong id="vertical-value"></strong></div></div><p class="small">The orbit keeps the same displacement scale at every depth, so its shrinking size remains visible. Horizontal and vertical motion are magnified equally.</p><div class="phase-controls"><label for="phase">Position in one cycle <output id="phase-value" for="phase">0°</output></label><input id="phase" type="range" min="0" max="360" step="any" value="0"></div></div><div><h2>Orbit at the inspected depth</h2><svg id="orbit" class="orbit" role="img" aria-label="Particle orbit and moving particle at the selected depth"></svg><p class="small">Horizontal rightward; vertical downward. One unit is the surface vertical amplitude.</p></div></section>
+<p class="insight"><strong>Longer wavelengths extend the motion deeper.</strong> The depth scale stays fixed while λ changes. The λ/2 and λ lines are guides, not boundaries: motion continues below them, and they do not define an exact investigation depth.</p>
+<details class="material"><summary>Half-space properties</summary><div class="material-fields"><label for="vs">Vs (m/s) <input id="vs" type="number" min="50" max="600" step="10" value="200"></label><label for="nu">Poisson’s ratio ν <input id="nu" type="number" min="0.10" max="0.49" step="0.01" value="0.30"></label></div><p class="small" id="vp-value"></p><p class="small">At fixed ν and λ, changing Vs changes wave speed and frequency, while these normalized depth shapes stay the same.</p></details>
+<details class="notes"><summary>Teaching notes, assumptions &amp; references</summary><div class="notes-grid"><div><h3>What to try</h3><p>Keep the inspected depth at a fixed number of meters and compare short and long wavelengths. Then find the depth where horizontal motion vanishes: the ellipse becomes a vertical line. Above that depth motion is retrograde; below it, prograde.</p><p>“Retrograde” means that at the top of its orbit a particle moves against the rightward propagation direction. The vertical component can increase slightly just below the surface before it decays. Depth shapes depend on z/λ and Poisson’s ratio.</p><h3>What is held fixed</h3><p>The medium is an isotropic, linear-elastic, homogeneous solid half-space with a traction-free surface. This is a single plane Rayleigh wave, without material damping, geometric spreading, a source or finite layers. Particle paths represent relative displacements, not soil grains being transported with the wave.</p></div><div><h3>What this does not measure</h3><p>The loss of motion with depth is evanescence of the surface-wave eigenfunction, not material attenuation with propagation distance. The half-space has no lower boundary and its Rayleigh speed is independent of frequency. In a layered ground model, dispersion and depth shapes can be different.</p><p>A displacement-versus-depth curve is not a parameter-sensitivity kernel or an inversion-resolution estimate. There is no unique mapping from a wavelength to one sampling depth or an exact maximum depth of investigation.</p><h3>Analytic model</h3><p class="equation">s = 2πz/λ; p = √[1 − (cR/Vp)²]; q = √[1 − (cR/Vs)²]; b = 2p/(1 + q²).<br>H(z) = [exp(−ps) − qb exp(−qs)] / (b − p).<br>V(z) = [−p exp(−ps) + b exp(−qs)] / (b − p).<br>ux/a₀ = −H sin(kx − ωt); uz/a₀ = V cos(kx − ωt), with z positive downward.</p></div></div><p class="small">Reading: Foti et al. (2014), <cite>Surface Wave Methods for Near-Surface Site Characterization</cite>, Section 2.2; and <a href="https://web.ics.purdue.edu/~nowack/geos557/lecture15b-dir/lecture15b.htm" target="_blank" rel="noopener">R. L. Nowack, Purdue EAS 557, Lecture 15B</a>. The drawings here are original; cR is solved from the elastic Rayleigh equation.</p></details>
+</main><script>/* Original analytic elastic half-space Rayleigh-wave teaching model.
+ * x is rightward, z is downward, time convention exp(i*k*x-i*omega*t).
+ * Both displacement components share the surface vertical normalization.
+ */
+(function(global){
+  'use strict';
+  function material(vs=200,nu=.3){
+    if(!Number.isFinite(vs)||vs<50||vs>600)throw Error('Vs must be between 50 and 600 m/s.');
+    if(!Number.isFinite(nu)||nu<.1||nu>.49)throw Error('Poisson’s ratio must be between 0.10 and 0.49.');
+    const gamma=(1-2*nu)/(2*(1-nu));
+    // Rayleigh cubic in squared cR/Vs; select its physical root in (0,1).
+    const f=s=>s*s*s-8*s*s+8*(3-2*gamma)*s-16*(1-gamma);
+    let lo=.4,hi=1;
+    for(let i=0;i<65;i++){const mid=(lo+hi)/2;if(f(mid)>0)hi=mid;else lo=mid;}
+    const squared=(lo+hi)/2,ratio=Math.sqrt(squared),p=Math.sqrt(1-squared*gamma),q=Math.sqrt(1-squared),b=2*p/(1+q*q),normal=b-p;
+    return {vs,nu,vp:vs/Math.sqrt(gamma),cr:ratio*vs,ratio,p,q,b,normal,reversalRatio:Math.log(1/(b*q))/(2*Math.PI*(p-q))};
+  }
+  function shape(m,wavelength,depth){
+    if(!Number.isFinite(wavelength)||wavelength<=0||!Number.isFinite(depth)||depth<0)throw Error('Wavelength must be positive and depth nonnegative.');
+    const s=2*Math.PI*depth/wavelength,ep=Math.exp(-m.p*s),eq=Math.exp(-m.q*s);
+    return {h:(ep-m.q*m.b*eq)/m.normal,v:(-m.p*ep+m.b*eq)/m.normal};
+  }
+  function motion(m,wavelength,depth,x,phase){
+    const a=shape(m,wavelength,depth),theta=2*Math.PI*x/wavelength-phase;
+    return {ux:-a.h*Math.sin(theta),uz:a.v*Math.cos(theta)};
+  }
+  const api={material,shape,motion};global.RayleighHalfspace=api;
+  if(typeof module!=='undefined'&&module.exports)module.exports=api;
+})(typeof self!=='undefined'?self:globalThis);
+</script><script>(() => {
+  'use strict';
+  const $=id=>document.getElementById(id),M=RayleighHalfspace;
+  let medium=M.material(),wavelength=20,depth=0,phase=0,playing=false,last=0,frame=0,valid=true;
+  const line=(x1,y1,x2,y2,attrs='')=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" ${attrs}/>`;
+  const text=(x,y,s,attrs='')=>`<text x="${x}" y="${y}" ${attrs}>${s}</text>`;
+  function canvasSetup(){
+    const canvas=$('wavefield'),w=canvas.clientWidth,h=canvas.clientHeight,dpr=window.devicePixelRatio||1;
+    if(canvas.width!==Math.round(w*dpr)||canvas.height!==Math.round(h*dpr)){canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);}
+    const ctx=canvas.getContext('2d');ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,w,h);return {ctx,w,h};
+  }
+  function drawField(){
+    const {ctx:c,w,h}=canvasSetup(),p={l:51,r:18,t:90,b:48},pw=w-p.l-p.r,ph=h-p.t-p.b,x=v=>p.l+v/40*pw,y=z=>p.t+z/60*ph,amplitude=11;
+    c.font='14px Arial';c.lineWidth=1;c.fillStyle='#f1f6f7';c.fillRect(p.l,p.t,pw,ph);
+    c.strokeStyle='#173746';c.beginPath();c.moveTo(x(3),19);c.lineTo(x(15),19);c.stroke();c.beginPath();c.moveTo(x(15)-6,15);c.lineTo(x(15),19);c.lineTo(x(15)-6,23);c.stroke();c.fillStyle='#536d7a';c.textAlign='left';c.fillText('Propagation to the right',p.l,12);
+    const end=x(wavelength);c.strokeStyle='#286b88';c.beginPath();c.moveTo(x(0),60);c.lineTo(end,60);c.moveTo(x(0),55);c.lineTo(x(0),65);c.moveTo(end,55);c.lineTo(end,65);c.stroke();c.textAlign='center';c.fillText('λ = '+wavelength.toFixed(0)+' m',(x(0)+end)/2,51);
+    for(let z=0;z<=60;z+=10){c.strokeStyle='#e0e9ed';c.beginPath();c.moveTo(p.l,y(z));c.lineTo(w-p.r,y(z));c.stroke();c.textAlign='right';c.fillStyle='#536d7a';c.fillText(String(z),p.l-8,y(z)+5);}
+    c.save();c.beginPath();c.rect(p.l,p.t-18,pw,ph+18);c.clip();
+    for(const z of [wavelength/2,wavelength]){c.setLineDash([5,5]);c.strokeStyle='#8cb3c5';c.beginPath();c.moveTo(p.l,y(z));c.lineTo(w-p.r,y(z));c.stroke();}c.setLineDash([]);
+    const columns=Math.max(22,Math.min(36,Math.floor(pw/14)));
+    for(let z=0;z<=60;z+=5){
+      const a=M.shape(medium,wavelength,z);
+      if(Math.abs(a.h)+Math.abs(a.v)>1e-7){c.strokeStyle='#b5c9d1';c.lineWidth=1;c.beginPath();c.ellipse(x(20),y(z),Math.abs(a.h)*amplitude,Math.abs(a.v)*amplitude,0,0,2*Math.PI);c.stroke();}
+      for(let j=0;j<=columns;j++){
+        const xx=j*40/columns,theta=2*Math.PI*xx/wavelength-phase;
+        c.fillStyle='#b7c9d1';c.beginPath();c.arc(x(xx),y(z),1,0,2*Math.PI);c.fill();
+        c.fillStyle='#286b88';c.beginPath();c.arc(x(xx)-amplitude*a.h*Math.sin(theta),y(z)+amplitude*a.v*Math.cos(theta),1.9,0,2*Math.PI);c.fill();
+      }
+    }
+    c.strokeStyle='#ad5d34';c.lineWidth=1.5;c.setLineDash([4,4]);c.beginPath();c.moveTo(p.l,y(depth));c.lineTo(w-p.r,y(depth));c.stroke();c.setLineDash([]);
+    const a=M.shape(medium,wavelength,depth),u=M.motion(medium,wavelength,depth,20,phase);
+    c.strokeStyle='#ad5d34';c.beginPath();c.ellipse(x(20),y(depth),Math.abs(a.h)*amplitude,Math.abs(a.v)*amplitude,0,0,2*Math.PI);c.stroke();c.fillStyle='#ad5d34';c.beginPath();c.arc(x(20)+amplitude*u.ux,y(depth)+amplitude*u.uz,4,0,2*Math.PI);c.fill();
+    c.strokeStyle='#ad5d34';c.lineWidth=1.6;c.beginPath();for(let j=0;j<=240;j++){const xx=j/240*40,yy=p.t+amplitude*Math.cos(2*Math.PI*xx/wavelength-phase);if(j)c.lineTo(x(xx),yy);else c.moveTo(x(xx),yy);}c.stroke();c.restore();
+    c.strokeStyle='#8199a4';c.lineWidth=1;c.beginPath();c.moveTo(p.l,p.t);c.lineTo(p.l,h-p.b);c.lineTo(w-p.r,h-p.b);c.stroke();
+    c.textAlign='center';c.fillStyle='#536d7a';for(const xx of [0,10,20,30,40])c.fillText(String(xx),x(xx),h-p.b+24);c.fillText('Distance x (m)',p.l+pw/2,h-4);
+    c.save();c.translate(14,p.t+ph/2);c.rotate(-Math.PI/2);c.fillText('Depth (m)',0,0);c.restore();
+  }
+  function drawProfile(){
+    const svg=$('profile'),w=svg.clientWidth||350,h=svg.clientHeight||450,p={l:49,r:16,t:18,b:49},x=v=>p.l+(v+.5)/1.7*(w-p.l-p.r),y=z=>p.t+z/60*(h-p.t-p.b);
+    let out='';
+    for(let z=0;z<=60;z+=10)out+=line(p.l,y(z),w-p.r,y(z),'stroke="#e1e9ed"')+text(p.l-8,y(z)+5,z,'text-anchor="end"');
+    for(const value of [-.5,0,.5,1])out+=line(x(value),p.t,x(value),h-p.b,`stroke="${value===0?'#94aeb9':'#edf2f4'}"`)+text(x(value),h-p.b+23,value,'text-anchor="middle"');
+    for(const z of [wavelength/2,wavelength])out+=line(p.l,y(z),w-p.r,y(z),'stroke="#8cb3c5" stroke-dasharray="5 5"');
+    for(const key of ['h','v']){
+      let d='';for(let i=0;i<=300;i++){const z=i/5,a=M.shape(medium,wavelength,z);d+=(i?'L':'M')+x(a[key])+','+y(z);}
+      out+=`<path d="${d}" fill="none" stroke="${key==='h'?'#286b88':'#ad5d34'}" stroke-width="2.5" ${key==='h'?'stroke-dasharray="5 3"':''}/>`;
+    }
+    const a=M.shape(medium,wavelength,depth);out+=line(p.l,y(depth),w-p.r,y(depth),'stroke="#ad5d34" stroke-dasharray="3 4"');
+    for(const key of ['h','v'])out+=`<circle cx="${x(a[key])}" cy="${y(depth)}" r="4.5" fill="${key==='h'?'#286b88':'#ad5d34'}" stroke="white" stroke-width="1.2"/>`;
+    out+=text((p.l+w-p.r)/2,h-3,'Relative displacement shape','text-anchor="middle"')+`<text transform="translate(13 ${(p.t+h-p.b)/2}) rotate(-90)" text-anchor="middle">Depth (m)</text>`;
+    svg.setAttribute('viewBox',`0 0 ${w} ${h}`);svg.innerHTML=out;
+  }
+  function drawOrbit(){
+    const svg=$('orbit'),w=svg.clientWidth||300,h=svg.clientHeight||270,cx=w/2,cy=h/2-8,scale=Math.min(w-60,h-65)/2.4,a=M.shape(medium,wavelength,depth),u=M.motion(medium,wavelength,depth,20,phase),rx=Math.abs(a.h)*scale,ry=Math.abs(a.v)*scale;
+    let out='<defs><marker id="orbit-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#286b88"/></marker></defs>';
+    out+=line(cx-1.2*scale,cy,cx+1.2*scale,cy,'stroke="#c4d3da"')+line(cx,cy-1.2*scale,cx,cy+1.2*scale,'stroke="#c4d3da"');
+    for(const v of [-1,1])out+=text(cx+v*scale,cy+18,v,'text-anchor="middle"')+text(cx-9,cy+v*scale+5,v,'text-anchor="end"');
+    out+=text(cx,h-3,'Horizontal displacement / a₀','text-anchor="middle"');
+    if(rx<.05)out+=line(cx,cy-ry,cx,cy+ry,'stroke="#ad5d34" stroke-width="2.3"');
+    else out+=`<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="none" stroke="#ad5d34" stroke-width="2.3"/>`;
+    const theta=2*Math.PI*20/wavelength-phase,dx=a.h*Math.cos(theta),dz=a.v*Math.sin(theta),speed=Math.hypot(dx,dz),px=cx+scale*u.ux,py=cy+scale*u.uz;
+    if(speed>1e-8)out+=line(px,py,px+13*dx/speed,py+13*dz/speed,'stroke="#286b88" stroke-width="2" marker-end="url(#orbit-arrow)"');
+    out+=`<circle cx="${px}" cy="${py}" r="4.5" fill="#ad5d34"/>`;
+    svg.setAttribute('viewBox',`0 0 ${w} ${h}`);svg.innerHTML=out;svg.setAttribute('aria-label',`Particle orbit at ${depth.toFixed(2)} meters, depth divided by wavelength ${(depth/wavelength).toFixed(3)}`);
+  }
+  function number(v){v=Math.abs(v);return v<.001&&v!==0?v.toExponential(1):v.toFixed(3);}
+  function readouts(){
+    $('wavelength-value').textContent=wavelength.toFixed(0)+' m';$('depth-value').textContent=depth.toFixed(2)+' m';$('vs-value').textContent=medium.vs.toFixed(0)+' m/s';$('nu-value').textContent=medium.nu.toFixed(2);$('speed').textContent=medium.cr.toFixed(1)+' m/s';$('frequency').textContent=(medium.cr/wavelength).toFixed(2)+' Hz';$('vp-value').textContent='Derived Vp: '+medium.vp.toFixed(1)+' m/s. No finite layers or water layer.';
+    $('guides').textContent='λ/2 = '+(wavelength/2).toFixed(1)+' m · λ = '+wavelength.toFixed(1)+' m. The half-space continues below the drawing.';
+    const a=M.shape(medium,wavelength,depth),vertical=Math.abs(depth-medium.reversalRatio*wavelength)<1e-7;
+    $('depth-ratio').textContent=(depth/wavelength).toFixed(3)+' λ';$('horizontal-value').textContent=vertical?'0 (horizontal node)':number(a.h);$('vertical-value').textContent=number(a.v);
+    $('probe-sense').textContent=vertical?'Vertical-only motion at the horizontal node':(a.h>0?'Retrograde orbit':'Prograde orbit')+(Math.hypot(a.h,a.v)<.001?' · very small motion at this depth':'');
+  }
+  function phaseView(){$('phase').value=String(phase*180/Math.PI);$('phase-value').textContent=Math.round(phase*180/Math.PI)+'°';drawField();drawOrbit();}
+  function render(){readouts();drawProfile();phaseView();postHeight();}
+  function update(){
+    try{const m=M.material(Number($('vs').value),Number($('nu').value));medium=m;wavelength=Number($('wavelength').value);depth=Number($('depth').value);valid=true;$('error').hidden=true;$('play').disabled=false;$('vertical-only').disabled=false;document.querySelectorAll('canvas,svg').forEach(el=>{el.style.opacity='1';});render();}
+    catch(e){pause();valid=false;$('error').hidden=false;$('error').textContent=e.message+' Correct the inputs to update the model.';$('play').disabled=true;$('vertical-only').disabled=true;document.querySelectorAll('canvas,svg').forEach(el=>{el.style.opacity='.3';});postHeight();}
+  }
+  function pause(){playing=false;last=0;cancelAnimationFrame(frame);$('play').textContent='Animate wave';}
+  function tick(t){if(!playing||!valid)return;if(last)phase=(phase+(t-last)/1000*2*Math.PI*(medium.cr/wavelength)/60)%(2*Math.PI);last=t;phaseView();frame=requestAnimationFrame(tick);}
+  function postHeight(){if(window.parent!==window)window.parent.postMessage({type:'wave-demo-height',height:Math.ceil(document.querySelector('main.app').getBoundingClientRect().height)},location.origin);}
+  ['wavelength','depth'].forEach(id=>$(id).addEventListener('input',update));
+  ['vs','nu'].forEach(id=>$(id).addEventListener('input',update));
+  $('phase').addEventListener('input',()=>{pause();phase=Number($('phase').value)*Math.PI/180;phaseView();});
+  $('vertical-only').addEventListener('click',()=>{pause();depth=medium.reversalRatio*wavelength;$('depth').value=String(depth);render();});
+  $('play').addEventListener('click',()=>{if(playing){pause();return;}playing=true;last=0;$('play').textContent='Pause';frame=requestAnimationFrame(tick);});
+  $('reset').addEventListener('click',()=>{pause();phase=0;$('vs').value='200';$('nu').value='0.30';$('wavelength').value='20';$('depth').value='0';update();});
+  $('fullscreen').addEventListener('click',async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen();}catch{$('fullscreen').textContent='Use browser full screen';}});
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)pause();});window.addEventListener('resize',()=>{if(valid)render();});
+  document.querySelectorAll('details').forEach(el=>el.addEventListener('toggle',postHeight));
+  if(typeof ResizeObserver!=='undefined'){new ResizeObserver(()=>{if(valid)render();}).observe($('wavefield'));new ResizeObserver(postHeight).observe(document.body);}
+  update();
+})();
+</script></body></html>
