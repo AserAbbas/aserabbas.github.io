@@ -175,6 +175,9 @@ a.key-jump{margin-left:.75rem;scroll-margin-top:6rem}
   $('play').addEventListener('click',()=>{if(playing){pause();return;}playing=true;last=0;$('play').textContent='Pause';frame=requestAnimationFrame(tick);});
   $('phase').addEventListener('input',()=>{pause();phase=Number($('phase').value)*Math.PI/180;drawSelected();});
   $('reset').addEventListener('click',()=>{pause();n=3;modes=BuildingModes.solve(n);chosen=0;phase=0;$('stories').value='3';render();});
+  document.addEventListener('fullscreenchange',()=>{
+    $('fullscreen').textContent=document.fullscreenElement?'Exit full screen':'Full screen';
+  });
   $('fullscreen').addEventListener('click',async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen();}catch{$('fullscreen').textContent='Use browser full screen';}});
   document.addEventListener('visibilitychange',()=>{if(document.hidden)pause();});window.addEventListener('resize',()=>{drawSelected();postHeight();});
   document.querySelectorAll('details').forEach(el=>el.addEventListener('toggle',postHeight));if(typeof ResizeObserver!=='undefined')new ResizeObserver(postHeight).observe(document.body);

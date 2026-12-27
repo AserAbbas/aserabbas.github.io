@@ -81,7 +81,7 @@ a.key-jump{margin-left:.75rem;scroll-margin-top:6rem}
 @media screen and (max-width:480px){.symbol-guide .key-entry{grid-template-columns:1fr;gap:.13rem}.symbol-guide{padding:.8rem}a.key-jump{margin-left:0;display:block}}
 @media print{a.key-jump,.symbol-guide .key-return{display:none!important}.symbol-guide{margin:.65rem 0;padding:.5rem;border:0;border-top:1px solid #9aabb6}.symbol-guide .key-sections,.symbol-guide .key-block:only-child dl{display:block}.symbol-guide .key-entry{grid-template-columns:8rem 1fr;padding:.2rem 0}.symbol-guide dt,.symbol-guide dd{font-size:9pt}.symbol-guide h3{margin:.4rem 0 .15rem;font-size:10pt;break-after:avoid}.symbol-guide h2{font-size:14pt}.symbol-guide .key-title{break-after:avoid;margin:0}.symbol-guide .key-block{break-inside:avoid}}
 </style>
-<style>@media screen and (min-width:911px){.symbol-guide .key-block:first-child{grid-row:span 2}.symbol-guide .key-sections{align-items:start}}</style></head><body><main class="app" id="app"><header class="top"><div><p class="eyebrow">CVE/OCE 585 · Interactive teaching tool</p><h1>Bessel functions</h1><p class="interactive-author">Developed by Aser Abbas, Ph.D., P.E. · University of Rhode Island<a id="key-top" class="key-jump" href="#symbol-key">Symbols and units</a></p><p>Explore standing circular waves, receiver correlation, and why spatial autocorrelation gives J₀. Compare general Bessel functions in the expandable explorer.</p></div><div class="small-actions"><button id="reset" type="button">Reset</button><button id="fullscreen" type="button">Full screen</button></div></header><section id="bh-lesson" aria-label="Cylindrical waves and seismic measurements"><div class="tabs" role="group" aria-label="Choose a view"><button type="button" data-bh-view="rings" aria-pressed="true">Circular waves</button><button type="button" data-bh-view="correlation" aria-pressed="false">Receiver correlation</button><button type="button" data-bh-view="spac" aria-pressed="false">Why SPAC gives J₀</button></div><div class="bh-layout"><aside class="controls" aria-label="View controls"><h2 id="bh-controls-title">Explore</h2><div id="bh-controls"></div></aside><section class="bh-main"><h2 id="bh-title"></h2><p id="bh-intro" class="bh-intro"></p><div id="bh-visuals"></div><div id="bh-metrics" class="metrics"></div><div id="bh-equation" class="equations"></div><p id="bh-takeaway" class="hint"></p><details class="bh-notes"><summary>Explanation &amp; assumptions</summary><div id="bh-notes"></div></details></section></div><p class="bh-credits">Further reading: <a href="https://dlmf.nist.gov/10.4#E3" target="_blank" rel="noopener">Hankel definitions</a> · <a href="https://dlmf.nist.gov/10.7" target="_blank" rel="noopener">Source limit</a> · <a href="https://dlmf.nist.gov/10.9#E1" target="_blank" rel="noopener">Bessel integral</a> · <a href="https://dlmf.nist.gov/10.17" target="_blank" rel="noopener">Far-field expansions</a>.</p></section><details class="bh-advanced"><summary>General-function explorer · orders 0–5</summary><div class="layout"><aside class="controls" aria-label="Function parameters"><h2>Parameters</h2><div id="fields"></div><div id="visibility"></div><p class="control-summary">The axes stay fixed when parameters change. Fit axes is a manual view adjustment.</p></aside><section class="graph-wrap" aria-label="Plots and equations"><div class="plots"><div><h2 class="plot-heading">Function values versus x</h2><div id="legend" class="legend"></div><svg id="plot" class="plot" role="img" aria-label="Interactive function plot"></svg><div class="plot-tools"><label for="span">Right bound x<input id="span" type="number" min="1" max="60" step=".5" value="25"></label><label for="ylim">Vertical limit<input id="ylim" type="number" min=".05" max="1000000000000000" step="any" value="2"></label><button id="fit" type="button">Fit axes</button></div><p id="clipped" class="warning" hidden>A curve extends beyond the fixed vertical range. Adjust the vertical limit or choose Fit axes.</p><div class="animation-controls"><button id="animate" type="button" aria-pressed="false">Animate probe</button><label for="speed">Animation speed<input id="speed" type="range" min=".1" max="3" step=".1" value="1" aria-label="Animation speed"></label></div></div></div><div id="equations" class="equations" aria-label="Equations"></div><div id="metrics" class="metrics"></div><p id="hint" class="hint"></p></section></div></details><footer class="footer"><details class="numerical-notes"><summary>Definitions &amp; numerical notes</summary><p>These plots use integer orders 0–5 and positive real arguments. J is regular at zero for these orders; Y is singular. Increasing the argument scale compresses the oscillations along the horizontal axis.</p><p><a href="https://dlmf.nist.gov/10.2" target="_blank" rel="noopener">NIST definitions</a></p><p>Bessel values use SheetJS bessel 1.0.2, licensed under Apache 2.0. Integer orders 0–5 and positive real arguments are supported.</p></details></footer><div class="symbol-guide" tabindex="-1" id="symbol-key" role="region" aria-label="Symbols and units"><div class="key-title"><h2>Symbols and units</h2><a href="#key-top" class="key-return">Back to controls ↑</a></div><div class="key-sections"><div class="key-block"><h3>Functions and wave motion</h3><dl><div class="key-entry"><dt><span data-tex="n,\ J_n,\ Y_n"></span></dt><dd>Order and the Bessel functions of the first and second kind. Order zero has no angular variation. <span>unitless</span></dd></div><div class="key-entry"><dt><span data-tex="H_n^{(1)},\ H_n^{(2)}"></span></dt><dd>Hankel functions of the first and second kind. With the negative time exponent used here, the first travels outward and the second inward. <span>unitless</span></dd></div><div class="key-entry"><dt><span data-tex="\mathrm{i},\ \operatorname{Re},\ \operatorname{Im}"></span></dt><dd>Imaginary unit and the real and imaginary parts of a complex value. Vertical bars mark its magnitude.</dd></div><div class="key-entry"><dt><span data-tex="r,\ \lambda"></span></dt><dd>Radial distance or receiver spacing, and wavelength. The ring plot measures radius in wavelengths. <span>m</span></dd></div><div class="key-entry"><dt><span data-tex="k,\ kr"></span></dt><dd>Angular wavenumber and its product with radius in the wave view. <span>rad/m, rad</span></dd></div><div class="key-entry"><dt><span data-tex="\omega,\ t,\ \omega t"></span></dt><dd>Angular frequency, elapsed time and cycle phase. <span>rad/s, s, rad</span></dd></div><div class="key-entry"><dt><span data-tex="u_{\mathrm{standing}},\ u_{\mathrm{travelling}}"></span></dt><dd>Relative displacement in the standing and traveling wave views. <span>relative amplitude</span></dd></div><div class="key-entry"><dt><span data-tex="x,\ k,\ z"></span></dt><dd>In the function explorer, x is the coordinate, k scales it and z is the scaled input. <span>unitless</span></dd></div><div class="key-entry"><dt><span data-tex="A"></span></dt><dd>Vertical amplitude scale in the function explorer. <span>relative amplitude</span></dd></div></dl></div><div class="key-block"><h3>Bessel equation</h3><dl><div class="key-entry"><dt><span data-tex="F(x),\ B(z)"></span></dt><dd>Scaled curve at x and the unscaled Bessel solution at the argument z. <span>unitless</span></dd></div><div class="key-entry"><dt><span data-tex="B',\ B''"></span></dt><dd>First and second derivatives of the solution with respect to its argument. <span>unitless</span></dd></div></dl></div><div class="key-block"><h3>Correlation and spatial averaging</h3><dl><div class="key-entry"><dt><span data-tex="A(t),\ B(t),\ b"></span></dt><dd>Two records in the correlation view and the amplitude of the second relative to the first. <span>relative amplitude</span></dd></div><div class="key-entry"><dt><span data-tex="\mathbf A,\ \mathbf B"></span></dt><dd>Vectors of samples. The dot takes their inner product. Double bars give each vector’s length.</dd></div><div class="key-entry"><dt><span data-tex="\Delta\phi,\ \rho"></span></dt><dd>Phase lag of the second record and normalized zero-lag correlation. Trigonometric functions use radians. <span>angle, unitless</span></dd></div><div class="key-entry"><dt><span data-tex="f,\ c"></span></dt><dd>Frequency and phase speed of the incident plane wave. <span>Hz, m/s</span></dd></div><div class="key-entry"><dt><span data-tex="\theta,\ \Delta\phi(\theta)"></span></dt><dd>Angle between the radius and propagation direction, and the phase difference at that angle. <span>rad</span></dd></div><div class="key-entry"><dt><span data-tex="\rho_{\mathrm{pair}},\ \rho_{\mathrm{circle}}"></span></dt><dd>Correlation for one pair and the mean over all azimuths. SPAC stands for spatial autocorrelation. <span>unitless</span></dd></div><div class="key-entry"><dt><span data-tex="\pi,\ \mathrm d\theta"></span></dt><dd>Circle constant and an angular increment in the integral over directions.</dd></div></dl></div></div></div></main><script>/*
+<style>@media screen and (min-width:911px){.symbol-guide .key-block:first-child{grid-row:span 2}.symbol-guide .key-sections{align-items:start}}</style></head><body><main class="app" id="app"><header class="top"><div><p class="eyebrow">CVE/OCE 585 · Interactive teaching tool</p><h1>Bessel functions</h1><p class="interactive-author">Developed by Aser Abbas, Ph.D., P.E. · University of Rhode Island<a id="key-top" class="key-jump" href="#symbol-key">Symbols and units</a></p><p>Explore standing circular waves, receiver correlation, and why spatial autocorrelation gives J₀. Compare general Bessel functions in the expandable explorer.</p></div><div class="small-actions"><button id="reset" type="button">Reset</button><button id="fullscreen" type="button">Full screen</button></div></header><section id="bh-lesson" aria-label="Cylindrical waves and seismic measurements"><div class="tabs" role="group" aria-label="Choose a view"><button type="button" data-bh-view="rings" aria-pressed="true">Circular waves</button><button type="button" data-bh-view="correlation" aria-pressed="false">Receiver correlation</button><button type="button" data-bh-view="spac" aria-pressed="false">Why SPAC gives J₀</button></div><div class="bh-layout"><aside class="controls" aria-label="View controls"><h2 id="bh-controls-title">Explore</h2><div id="bh-controls"></div></aside><section class="bh-main"><h2 id="bh-title"></h2><p id="bh-intro" class="bh-intro"></p><div id="bh-visuals"></div><div id="bh-metrics" class="metrics"></div><div id="bh-equation" class="equations"></div><p id="bh-takeaway" class="hint"></p><details class="bh-notes"><summary>Explanation &amp; assumptions</summary><div id="bh-notes"></div></details></section></div><p class="bh-credits">Further reading: <a href="https://dlmf.nist.gov/10.4#E3" target="_blank" rel="noopener">Hankel definitions</a> · <a href="https://dlmf.nist.gov/10.7" target="_blank" rel="noopener">Source limit</a> · <a href="https://dlmf.nist.gov/10.9#E1" target="_blank" rel="noopener">Bessel integral</a> · <a href="https://dlmf.nist.gov/10.17" target="_blank" rel="noopener">Far-field expansions</a>.</p></section><details class="bh-advanced"><summary>General-function explorer · orders 0–5</summary><div class="layout"><aside class="controls" aria-label="Function parameters"><h2>Parameters</h2><div id="fields"></div><div id="visibility"></div><p class="control-summary">The axes stay fixed when parameters change. Fit axes is a manual view adjustment.</p></aside><section class="graph-wrap" aria-label="Plots and equations"><div class="plots"><div><h2 class="plot-heading">Function values versus x</h2><div id="legend" class="legend"></div><svg id="plot" class="plot" role="img" aria-label="Interactive function plot"></svg><div class="plot-tools"><label for="span">Right bound x<input id="span" type="number" min="1" max="60" step="any" value="25"></label><label for="ylim">Vertical limit<input id="ylim" type="number" min=".05" max="1000000000000000" step="any" value="2"></label><button id="fit" type="button">Fit axes</button></div><p id="clipped" class="warning" hidden>A curve extends beyond the fixed vertical range. Adjust the vertical limit or choose Fit axes.</p><div class="animation-controls"><button id="animate" type="button" aria-pressed="false">Animate probe</button><label for="speed">Animation speed<input id="speed" type="range" min=".1" max="3" step=".1" value="1" aria-label="Animation speed"></label></div></div></div><div id="equations" class="equations" aria-label="Equations"></div><div id="metrics" class="metrics"></div><p id="hint" class="hint"></p></section></div></details><footer class="footer"><details class="numerical-notes"><summary>Definitions &amp; numerical notes</summary><p>These plots use integer orders 0–5 and positive real arguments. J is regular at zero for these orders; Y is singular. Increasing the argument scale compresses the oscillations along the horizontal axis.</p><p><a href="https://dlmf.nist.gov/10.2" target="_blank" rel="noopener">NIST definitions</a></p><p>Bessel values use SheetJS bessel 1.0.2, licensed under Apache 2.0. Integer orders 0–5 and positive real arguments are supported.</p></details></footer><div class="symbol-guide" tabindex="-1" id="symbol-key" role="region" aria-label="Symbols and units"><div class="key-title"><h2>Symbols and units</h2><a href="#key-top" class="key-return">Back to controls ↑</a></div><div class="key-sections"><div class="key-block"><h3>Functions and wave motion</h3><dl><div class="key-entry"><dt><span data-tex="n,\ J_n,\ Y_n"></span></dt><dd>Order and the Bessel functions of the first and second kind. Order zero has no angular variation. <span>unitless</span></dd></div><div class="key-entry"><dt><span data-tex="H_n^{(1)},\ H_n^{(2)}"></span></dt><dd>Hankel functions of the first and second kind. With the negative time exponent used here, the first travels outward and the second inward. <span>unitless</span></dd></div><div class="key-entry"><dt><span data-tex="\mathrm{i},\ \operatorname{Re},\ \operatorname{Im}"></span></dt><dd>Imaginary unit and the real and imaginary parts of a complex value. Vertical bars mark its magnitude.</dd></div><div class="key-entry"><dt><span data-tex="r,\ \lambda"></span></dt><dd>Radial distance or receiver spacing, and wavelength. The ring plot measures radius in wavelengths. <span>m</span></dd></div><div class="key-entry"><dt><span data-tex="k,\ kr"></span></dt><dd>Angular wavenumber and its product with radius in the wave view. <span>rad/m, rad</span></dd></div><div class="key-entry"><dt><span data-tex="\omega,\ t,\ \omega t"></span></dt><dd>Angular frequency, elapsed time and cycle phase. <span>rad/s, s, rad</span></dd></div><div class="key-entry"><dt><span data-tex="u_{\mathrm{standing}},\ u_{\mathrm{travelling}}"></span></dt><dd>Relative displacement in the standing and traveling wave views. <span>relative amplitude</span></dd></div><div class="key-entry"><dt><span data-tex="x,\ k,\ z"></span></dt><dd>In the function explorer, x is the coordinate, k scales it and z is the scaled input. <span>unitless</span></dd></div><div class="key-entry"><dt><span data-tex="A"></span></dt><dd>Vertical amplitude scale in the function explorer. <span>relative amplitude</span></dd></div></dl></div><div class="key-block"><h3>Bessel equation</h3><dl><div class="key-entry"><dt><span data-tex="F(x),\ B(z)"></span></dt><dd>Scaled curve at x and the unscaled Bessel solution at the argument z. <span>unitless</span></dd></div><div class="key-entry"><dt><span data-tex="B',\ B''"></span></dt><dd>First and second derivatives of the solution with respect to its argument. <span>unitless</span></dd></div></dl></div><div class="key-block"><h3>Correlation and spatial averaging</h3><dl><div class="key-entry"><dt><span data-tex="A(t),\ B(t),\ b"></span></dt><dd>Two records in the correlation view and the amplitude of the second relative to the first. <span>relative amplitude</span></dd></div><div class="key-entry"><dt><span data-tex="\mathbf A,\ \mathbf B"></span></dt><dd>Vectors of samples. The dot takes their inner product. Double bars give each vector’s length.</dd></div><div class="key-entry"><dt><span data-tex="\Delta\phi,\ \rho"></span></dt><dd>Phase lag of the second record and normalized zero-lag correlation. Trigonometric functions use radians. <span>angle, unitless</span></dd></div><div class="key-entry"><dt><span data-tex="f,\ c"></span></dt><dd>Frequency and phase speed of the incident plane wave. <span>Hz, m/s</span></dd></div><div class="key-entry"><dt><span data-tex="\theta,\ \Delta\phi(\theta)"></span></dt><dd>Angle between the radius and propagation direction, and the phase difference at that angle. <span>rad</span></dd></div><div class="key-entry"><dt><span data-tex="\rho_{\mathrm{pair}},\ \rho_{\mathrm{circle}}"></span></dt><dd>Correlation for one pair and the mean over all azimuths. SPAC stands for spatial autocorrelation. <span>unitless</span></dd></div><div class="key-entry"><dt><span data-tex="\pi,\ \mathrm d\theta"></span></dt><dd>Circle constant and an angular increment in the integral over directions.</dd></div></dl></div></div></div></main><script>/*
 Copyright (C) 2013-present  SheetJS
 
    Licensed under the Apache License, Version 2.0 (the "License");
@@ -361,6 +361,41 @@ let animation=0,last=0,geometry={};
 const num=(x,d=3)=>{if(!Number.isFinite(x))return 'undefined';if(x!==0&&(Math.abs(x)>=1e4||Math.abs(x)<1e-3))return x.toExponential(2);return Number(x.toFixed(d)).toString()};
 const rotate=z=>{const t=state.mode==='wave'?state.tau*Math.PI:0;return {re:z.re*Math.cos(t)+z.im*Math.sin(t),im:z.im*Math.cos(t)-z.re*Math.sin(t)}};
 const point=()=>TOOL==='complex'?(state.mode==='phasor'?SpecialMath.phasor(state.probe,state.a,state.f,state.phase*Math.PI,state.alpha):SpecialMath.complexSine(state.probe,state.a,state.f,state.phase*Math.PI,state.eta)):rotate(SpecialMath.hankel(state.k*state.probe,state.n,state.kind));
+// Keep the slider at the model value, even when a typed value is between its usual detents.
+function displayControl(el,value){
+ const step=el.dataset.increment||(el.dataset.increment=el.step);
+ const ticks=(value-Number(el.min))/Number(step);
+ const extent=(Number(el.max)-Number(el.min))/Number(step);
+ const onGrid=t=>Math.abs(t-Math.round(t))<1e-9;
+ const needed=onGrid(ticks)&&onGrid(extent)?step:'any';
+ if(el.step!==needed)el.step=needed;
+ if(el.valueAsNumber!==value)el.value=String(value);
+}
+function bindControl(el,current,apply){
+ const commit=()=>displayControl(el,current());
+ commit();
+ el.addEventListener('input',()=>{
+  let value=el.valueAsNumber;
+  if(el.type==='range'&&el.step==='any'&&value>+el.min&&value<+el.max){
+   const step=Number(el.dataset.increment);
+   value=Number((+el.min+Math.round((value-el.min)/step)*step).toPrecision(14));
+  }
+  if(Number.isFinite(value))apply(Math.max(+el.min,Math.min(+el.max,value)));
+  if(el.type==='range')commit();
+ });
+ el.addEventListener('change',commit);
+ el.addEventListener('blur',commit);
+ el.addEventListener('keydown',event=>{
+  if(event.key==='Enter')commit();
+  if(el.step!=='any'||!['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(event.key))return;
+  if(el.type==='number'&&['ArrowLeft','ArrowRight'].includes(event.key))return;
+  event.preventDefault();
+  const direction=event.key==='ArrowDown'||event.key==='ArrowLeft'?-1:1;
+  const value=Number((current()+direction*Number(el.dataset.increment)).toPrecision(14));
+  apply(Math.max(+el.min,Math.min(+el.max,value)));
+  commit();
+ });
+}
 function field(key,label,min,max,step,unit=''){
  return '<div class="control"><div class="control-head"><label for="'+key+'-slider">'+label+(unit?' ('+unit+')':'')+'</label><input type="number" id="'+key+'-number" aria-label="'+label+' '+unit+'" min="'+min+'" max="'+max+'" step="'+step+'" value="'+state[key]+'" data-key="'+key+'"></div><input type="range" id="'+key+'-slider" aria-label="'+label+' slider" min="'+min+'" max="'+max+'" step="'+step+'" value="'+state[key]+'" data-key="'+key+'"></div>';
 }
@@ -378,7 +413,16 @@ function controls(){
  if(TOOL==='complex')$('visibility').innerHTML=check('showReal','Show real component')+check('showImag','Show imaginary component')+check('showMagnitude','Show magnitude');
  if(TOOL==='bessel')$('visibility').innerHTML=check('showJ','Show Jₙ')+check('showY','Show Yₙ')+check('showZeros','Mark first three positive Jₙ zeros');
  if(TOOL==='hankel')$('visibility').innerHTML=state.mode==='wave'?check('showEnvelope','Show ± magnitude envelope')+check('showAsymptotic','Show large-argument envelope'):check('showReal','Show real component')+check('showImag','Show imaginary component')+check('showMagnitude','Show magnitude');
- $('fields').querySelectorAll('[data-key]').forEach(e=>e.addEventListener('input',()=>{if(!Number.isFinite(e.valueAsNumber))return;state[e.dataset.key]=Math.min(+e.max,Math.max(+e.min,e.valueAsNumber));$(e.dataset.key+(e.type==='range'?'-number':'-slider')).value=num(state[e.dataset.key],4);render()}));
+ $('fields').querySelectorAll('[data-key]').forEach(el=>{
+  const key=el.dataset.key;
+  if(key==='probe'||key==='tau')el.addEventListener('focus',stop);
+  bindControl(el,()=>state[key],value=>{
+   if(key==='probe'||key==='tau')stop();
+   state[key]=value;
+   displayControl($(key+(el.type==='range'?'-number':'-slider')),value);
+   render();
+  });
+ });
  $('visibility').querySelectorAll('[data-toggle]').forEach(e=>e.addEventListener('change',()=>{state[e.dataset.toggle]=e.checked;render()}));
  if($('order'))$('order').addEventListener('change',()=>{state.n=+$('order').value;render()});
  if($('kind'))$('kind').addEventListener('change',()=>{state.kind=+$('kind').value;render()});
@@ -419,12 +463,17 @@ function draw(){
  const p=Math.max(lo,Math.min(state.span,state.probe));svgEl(svg,'line',{x1:g.X(p),x2:g.X(p),y1:g.pad.t,y2:h-g.pad.b,stroke:'#91aab4','stroke-dasharray':'3 4'});
  for(const l of lines()){let y=l.fn(p);if(Number.isFinite(y)&&Math.abs(y)<=state.ylim)svgEl(svg,'circle',{cx:g.X(p),cy:g.Y(y),r:4,fill:l.color})}
  $('legend').innerHTML=lines().filter(x=>!x.hide).map(l=>'<span><i class="swatch '+(l.dash?'dash':'')+'" style="border-color:'+l.color+'"></i>'+l.label+'</span>').join('');
+ if(TOOL==='hankel'){
+  const z=point();
+  clipped=clipped||state.a*Math.max(Math.abs(z.re),Math.abs(z.im))>state.ylim;
+ }
  $('clipped').hidden=!clipped;
  if(TOOL!=='bessel')drawPlane();
 }
 function drawPlane(){
  const svg=$('plane'),w=Math.max(280,svg.getBoundingClientRect().width),h=w-3,g=axis(svg,w,h,-state.ylim,state.ylim,state.ylim,'Real','Imaginary');
- let d='',pen=false;for(let i=0;i<=600;i++){let x=(TOOL==='complex'?0:.05)+(state.span-(TOOL==='complex'?0:.05))*i/600,z=TOOL==='complex'?(state.mode==='phasor'?SpecialMath.phasor(x,state.a,state.f,state.phase*Math.PI,state.alpha):SpecialMath.complexSine(x,state.a,state.f,state.phase*Math.PI,state.eta)):rotate(SpecialMath.hankel(state.k*x,state.n,state.kind));if(TOOL==='hankel'){z.re*=state.a;z.im*=state.a}if(!Number.isFinite(z.re)||!Number.isFinite(z.im)||Math.abs(z.re)>10*state.ylim||Math.abs(z.im)>10*state.ylim){pen=false;continue}d+=(pen?'L':'M')+g.X(z.re).toFixed(2)+' '+g.Y(z.im).toFixed(2)+' ';pen=true}
+ const count=Math.max(600,Math.ceil(state.span*state.k*12));
+ let d='',pen=false;for(let i=0;i<=count;i++){let x=(TOOL==='complex'?0:.05)+(state.span-(TOOL==='complex'?0:.05))*i/count,z=TOOL==='complex'?(state.mode==='phasor'?SpecialMath.phasor(x,state.a,state.f,state.phase*Math.PI,state.alpha):SpecialMath.complexSine(x,state.a,state.f,state.phase*Math.PI,state.eta)):rotate(SpecialMath.hankel(state.k*x,state.n,state.kind));if(TOOL==='hankel'){z.re*=state.a;z.im*=state.a}if(!Number.isFinite(z.re)||!Number.isFinite(z.im)||Math.abs(z.re)>10*state.ylim||Math.abs(z.im)>10*state.ylim){pen=false;continue}d+=(pen?'L':'M')+g.X(z.re).toFixed(2)+' '+g.Y(z.im).toFixed(2)+' ';pen=true}
  svgEl(svg,'path',{d,fill:'none',stroke:'#b5c9d0','stroke-width':1.7,'clip-path':g.clip});let z=point();if(TOOL==='hankel'){z.re*=state.a;z.im*=state.a}
  if(Number.isFinite(z.re)&&Number.isFinite(z.im)&&Math.abs(z.re)<=state.ylim&&Math.abs(z.im)<=state.ylim){svgEl(svg,'line',{x1:g.X(0),y1:g.Y(0),x2:g.X(z.re),y2:g.Y(z.im),stroke:'#173746','stroke-width':2});svgEl(svg,'line',{x1:g.X(z.re),x2:g.X(z.re),y1:g.Y(0),y2:g.Y(z.im),stroke:'#ad5d34','stroke-dasharray':'4 4'});svgEl(svg,'circle',{cx:g.X(z.re),cy:g.Y(z.im),r:5,fill:'#ad5d34'})}
 }
@@ -449,18 +498,36 @@ function text(){
  }
 }
 function render(){draw();text()}
+function showAnimatedValue(key){
+ const value=Number(state[key].toFixed(4));
+ displayControl($(key+'-slider'),value);
+ displayControl($(key+'-number'),value);
+}
 function stop(){state.playing=false;cancelAnimationFrame(animation);last=0;$('animate').setAttribute('aria-pressed','false');$('animate').textContent=TOOL==='hankel'&&state.mode==='wave'?'Animate wave':'Animate probe'}
-function tick(now){if(!state.playing)return;const dt=last?Math.min(.1,(now-last)/1000):0;last=now;if(TOOL==='hankel'&&state.mode==='wave'){state.tau=(state.tau+dt*state.speed)%2;$('tau-slider').value=state.tau;$('tau-number').value=num(state.tau)}else{const lo=TOOL==='complex'?0:.05;state.probe=lo+((state.probe-lo+dt*state.speed)%(state.span-lo));$('probe-slider').value=state.probe;$('probe-number').value=num(state.probe)}render();animation=requestAnimationFrame(tick)}
+function tick(now){if(!state.playing)return;const dt=last?Math.min(.1,(now-last)/1000):0;last=now;if(TOOL==='hankel'&&state.mode==='wave'){state.tau=(state.tau+dt*state.speed)%2;showAnimatedValue('tau')}else{const lo=TOOL==='complex'?0:.05;state.probe=lo+((state.probe-lo+dt*state.speed)%(state.span-lo));showAnimatedValue('probe')}render();animation=requestAnimationFrame(tick)}
 document.querySelectorAll('[data-mode]').forEach(b=>b.addEventListener('click',()=>{stop();state.mode=b.dataset.mode;document.querySelectorAll('[data-mode]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));controls();render()}));
 $('reset').addEventListener('click',()=>{stop();const mode=state.mode;Object.assign(state,initial,{mode});$('span').value=state.span;$('ylim').value=state.ylim;controls();render()});
 $('animate').addEventListener('click',()=>{if(state.playing){stop();return}state.playing=true;last=0;$('animate').textContent='Pause';$('animate').setAttribute('aria-pressed','true');animation=requestAnimationFrame(tick)});
 $('speed').addEventListener('input',()=>{state.speed=$('speed').valueAsNumber});
+// Invalid or incomplete axis edits leave the last valid plot in place.
+for(const key of ['span','ylim']){
+ const el=$(key);
+ const commit=()=>{el.value=String(state[key])};
+ el.addEventListener('change',commit);
+ el.addEventListener('blur',commit);
+ el.addEventListener('keydown',event=>{if(event.key==='Enter')commit()});
+}
 $('span').addEventListener('input',()=>{const x=$('span').valueAsNumber;if(Number.isFinite(x)&&x>=(TOOL==='complex'?.5:1)&&x<=60){state.span=x;state.probe=Math.min(state.probe,x);controls();render()}});
 $('ylim').addEventListener('input',()=>{const y=$('ylim').valueAsNumber;if(Number.isFinite(y)&&y>=.05&&y<=1e15){state.ylim=y;render()}});
-$('fit').addEventListener('click',()=>{let max=0,lo=TOOL==='complex'?0:.05;for(const l of lines())for(let i=0;i<=1600;i++){const y=l.fn(lo+(state.span-lo)*i/1600);if(Number.isFinite(y))max=Math.max(max,Math.abs(y))}state.ylim=Math.max(.1,Math.ceil(max*1.15*10)/10);$('ylim').value=state.ylim;render()});
+$('fit').addEventListener('click',()=>{let max=0,lo=TOOL==='complex'?0:.05;for(const l of lines())for(let i=0;i<=1600;i++){const y=l.fn(lo+(state.span-lo)*i/1600);if(Number.isFinite(y))max=Math.max(max,Math.abs(y))}if(TOOL==='hankel'){
+  // The complex plane remains visible when individual component traces are hidden.
+  const z=SpecialMath.hankel(state.k*lo,state.n,state.kind);
+  max=Math.max(max,state.a*Math.hypot(z.re,z.im));
+ }
+ state.ylim=Math.max(.1,Math.ceil(max*1.15*10)/10);$('ylim').value=state.ylim;render()});
 $('fullscreen').addEventListener('click',async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await $('app').requestFullscreen()}catch{$('fullscreen').textContent='Use browser full screen'}});
 document.addEventListener('fullscreenchange',()=>{$('fullscreen').textContent=document.fullscreenElement?'Exit full screen':'Full screen';render()});document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()});
-$('plot').addEventListener('pointermove',e=>{if(state.playing)return;const r=$('plot').getBoundingClientRect(),g=geometry,x=(e.clientX-r.left)*g.w/r.width;if(x<g.pad.l||x>g.w-g.pad.r)return;state.probe=g.lo+(x-g.pad.l)/g.pw*(g.hi-g.lo);$('probe-slider').value=state.probe;$('probe-number').value=num(state.probe);render()});
+$('plot').addEventListener('pointermove',e=>{if(state.playing)return;const r=$('plot').getBoundingClientRect(),g=geometry,x=(e.clientX-r.left)*g.w/r.width;if(x<g.pad.l||x>g.w-g.pad.r)return;state.probe=g.lo+(x-g.pad.l)/g.pw*(g.hi-g.lo);showAnimatedValue('probe');render()});
 new ResizeObserver(draw).observe($('plot'));controls();render();
 if(window.parent!==window){const send=()=>parent.postMessage({type:'wave-demo-height',height:Math.ceil($('app').getBoundingClientRect().height)},'*');new ResizeObserver(send).observe($('app'));send()}
 /* Real positive arguments; exp(-i omega t). SheetJS BESSEL is bundled by the page. */
@@ -501,13 +568,32 @@ function controls(){
  if(view==='spac')h=field('f','Frequency',.5,20,.1,'Hz')+field('c','Phase velocity',50,600,5,'m/s')+field('r','Ring radius',1,40,.5,'m')+field('n','Ring receivers',3,64,1)+field('beta','Wave direction',0,180,1,'°')+'<p class="bh-range-hint">Equally spaced receivers, plus one at the centre. The first ring receiver is on the right.</p>';
  if(view==='spreading')h=field('r1','Reference distance r₁',5,40,1,'m')+field('r2','Second distance r₂',5,100,1,'m')+field('alpha','Attenuation α',0,.05,.001,'m⁻¹')+'<p class="bh-range-hint">This model assumes both distances are in the far field. r₂ is kept at or beyond r₁.</p>';
  $('controls').innerHTML=h;
- $('controls').querySelectorAll('[data-bh-key]').forEach(e=>e.addEventListener('input',()=>{if(!Number.isFinite(e.valueAsNumber))return;if(view==='rings')stop();const k=e.dataset.bhKey;s[k]=Math.min(+e.max,Math.max(+e.min,e.valueAsNumber));if(k==='n')s.n=Math.round(s.n);if(s.r2<s.r1)s.r2=s.r1;sync();draw()}));
+ $('controls').querySelectorAll('[data-bh-key]').forEach(el=>{
+  const key=el.dataset.bhKey;
+  if(view==='rings')el.addEventListener('focus',stop);
+  bindControl(el,()=>s[key],value=>{
+   if(view==='rings')stop();
+   s[key]=key==='n'?Math.round(value):value;
+   if(s.r2<s.r1)s.r2=s.r1;
+   sync();draw();
+  });
+ });
+ sync();
  if($('kind'))$('kind').addEventListener('change',()=>{s.kind=+$('kind').value;draw()});
  if($('play'))$('play').addEventListener('click',()=>{if(playing)stop();else{playing=true;previous=0;$('play').textContent='Pause';$('play').setAttribute('aria-pressed','true');frame=requestAnimationFrame(tick)}});
  if($('quarter'))$('quarter').addEventListener('click',()=>{stop();s.cycles=.25;sync();draw()});
  $('controls').querySelectorAll('[data-bh-phase]').forEach(e=>e.addEventListener('click',()=>{s.phase=+e.dataset.bhPhase;sync();draw()}));
 }
-function sync(){for(const e of $('controls').querySelectorAll('[data-bh-key]'))if(document.activeElement!==e)e.value=fmt(s[e.dataset.bhKey],4)}
+function sync(){
+ if(view==='spreading'){
+  $('r2').min=$('r2-value').min=String(s.r1);
+ }
+ for(const el of $('controls').querySelectorAll('[data-bh-key]')){
+  if(el.type==='number'&&el===document.activeElement)continue;
+  const key=el.dataset.bhKey;
+  displayControl(el,key==='cycles'?Number(fmt(s.cycles,4)):s[key]);
+ }
+}
 function el(p,t,a={},text){const e=document.createElementNS('http://www.w3.org/2000/svg',t);for(const [k,v]of Object.entries(a))e.setAttribute(k,v);if(text!==undefined)e.textContent=text;p.appendChild(e);return e}
 function plot(id,lo,hi,ylim,xlabel,ylabel,curves,probe=null,nodes=[]){
  const root=$(id),w=Math.max(290,root.getBoundingClientRect().width),h=w<450?275:255,p={l:49,r:16,t:15,b:49},W=w-p.l-p.r,H=h-p.t-p.b,X=x=>p.l+(x-lo)/(hi-lo)*W,Y=y=>p.t+H*(ylim-y)/(2*ylim);

@@ -205,6 +205,9 @@ a.key-jump{margin-left:.75rem;scroll-margin-top:6rem}
   $('play').addEventListener('click',()=>{if(playing){pause();return;}playing=true;last=0;$('play').textContent='Pause';frame=requestAnimationFrame(tick);});
   $('reset').addEventListener('click',()=>{pause();phase=0;$('vs').value='200';$('nu').value='0.30';$('wavelength').value='20';$('depth').value='0';update();});
   $('fullscreen').addEventListener('click',async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen();}catch{$('fullscreen').textContent='Use browser full screen';}});
+  document.addEventListener('fullscreenchange',()=>{
+    $('fullscreen').textContent=document.fullscreenElement?'Exit full screen':'Full screen';
+  });
   document.addEventListener('visibilitychange',()=>{if(document.hidden)pause();});window.addEventListener('resize',()=>{if(valid)render();});
   document.querySelectorAll('details').forEach(el=>el.addEventListener('toggle',postHeight));
   if(typeof ResizeObserver!=='undefined'){new ResizeObserver(()=>{if(valid)render();}).observe($('wavefield'));new ResizeObserver(postHeight).observe(document.body);}

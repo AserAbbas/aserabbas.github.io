@@ -82,7 +82,7 @@ a.key-jump{margin-left:.75rem;scroll-margin-top:6rem}
 <header class="top"><div><p class="eyebrow">CVE 687 · Interactive teaching tool</p><h1>Amplitude, frequency, phase & attenuation</h1><p class="interactive-author">Developed by Aser Abbas, Ph.D., P.E. · University of Rhode Island<a id="key-top" class="key-jump" href="#symbol-key">Symbols and units</a></p><p>Change amplitude to make the wave taller, frequency to change the number of cycles, and phase to shift it in time. Then explore exponential amplitude decay.</p></div><div class="small-actions"><button id="reset" type="button">Reset</button><button id="fullscreen" type="button">Full screen</button></div></header>
 <div class="tabs" role="group" aria-label="Choose a demonstration"><button type="button" data-mode="compare" aria-pressed="true">Compare waves</button><button type="button" data-mode="decay" aria-pressed="false">Attenuation</button><button type="button" data-mode="components" aria-pressed="false">Sine + cosine</button></div>
 <div class="layout"><aside class="controls" aria-label="Wave parameters"><h2 id="control-title">Wave parameters</h2><div class="options"><label for="phase-unit">Phase units<select id="phase-unit"><option value="pi">Multiples of π</option><option value="rad">Radians</option><option value="deg">Degrees</option></select></label><label for="freq-unit">Frequency units<select id="freq-unit"><option value="hz">Hz</option><option value="angular">rad/s</option></select></label></div><div id="fields" class="fields"></div><div id="visibility"></div><p id="control-summary" class="control-summary"></p></aside>
-<section class="graph-wrap" aria-label="Wave plot and equations"><div class="legend" id="legend"></div><svg id="plot" class="plot" role="img" aria-labelledby="plot-title plot-desc" viewBox="0 0 900 440"><title id="plot-title">Harmonic displacement versus time</title><desc id="plot-desc">The plot updates as the amplitude, frequency, phase, or decay rate changes.</desc></svg><div class="readout" id="readout">Move over the plot to inspect a time and displacement.</div><div class="plot-tools"><label for="span">Time window (s)<input id="span" type="number" min=".25" max="60" step=".25" value="7.35"></label><label for="ylim">Vertical limit (µm)<input id="ylim" type="number" min=".1" max="20" step=".1" value="6"></label><button type="button" id="fit">Fit axes</button></div><p class="hint">The axes stay fixed while you change the wave. Use the view controls above to adjust the plot range.</p><p id="clipped" class="warning" hidden>A curve exceeds the fixed vertical range. Increase the vertical limit or choose Fit axes to see the full amplitude.</p><div class="animation-controls"><button id="animate" type="button" aria-pressed="false">Animate phase</button><label for="speed">Animation speed<input id="speed" type="range" min=".1" max="2" step=".1" value=".5" aria-label="Animation speed"></label></div><div class="equations" id="equations" aria-label="Current equations"></div><div class="metrics" id="metrics" aria-live="polite"></div><p id="hint" class="hint"></p></section></div>
+<section class="graph-wrap" aria-label="Wave plot and equations"><div class="legend" id="legend"></div><svg id="plot" class="plot" role="img" aria-labelledby="plot-title plot-desc" viewBox="0 0 900 440"><title id="plot-title">Harmonic displacement versus time</title><desc id="plot-desc">The plot updates as the amplitude, frequency, phase, or decay rate changes.</desc></svg><div class="readout" id="readout">Move over the plot to inspect a time and displacement.</div><div class="plot-tools"><label for="span">Time window (s)<input id="span" type="number" min=".25" max="60" step="any" value="7.35"></label><label for="ylim">Vertical limit (µm)<input id="ylim" type="number" min=".1" max="20" step=".1" value="6"></label><button type="button" id="fit">Fit axes</button></div><p class="hint">The axes stay fixed while you change the wave. Use the view controls above to adjust the plot range.</p><p id="clipped" class="warning" hidden>A curve exceeds the fixed vertical range. Increase the vertical limit or choose Fit axes to see the full amplitude.</p><div class="animation-controls"><button id="animate" type="button" aria-pressed="false">Animate phase</button><label for="speed">Animation speed<input id="speed" type="range" min=".1" max="2" step=".1" value=".5" aria-label="Animation speed"></label></div><div class="equations" id="equations" aria-label="Current equations"></div><div class="metrics" id="metrics" aria-live="polite"></div><p id="hint" class="hint"></p></section></div>
 <footer class="footer">Adapted from the <a href="https://www.desmos.com/calculator/0a13ee7b30" target="_blank" rel="noopener">Desmos graph used in class</a>. Time is in seconds and displacement is in micrometers. The attenuation view uses exponential decay in time, with α in s⁻¹.</footer>
 <div class="symbol-guide" tabindex="-1" id="symbol-key" role="region" aria-label="Symbols and units"><div class="key-title"><h2>Symbols and units</h2><a href="#key-top" class="key-return">Back to controls ↑</a></div><div class="key-sections"><div class="key-block"><h3>Time and phase</h3><dl><div class="key-entry"><dt><span data-tex="t,\ f,\ 2\pi f"></span></dt><dd>Time, frequency and angular frequency. <span>s, Hz, rad/s</span></dd></div><div class="key-entry"><dt><span data-tex="\phi,\ \phi_1,\ \phi_2"></span></dt><dd>Starting phase and the starting phases of the two waves. The equations use radians. <span>rad or degrees</span></dd></div><div class="key-entry"><dt><span data-tex="\Delta\phi"></span></dt><dd>Phase increase. At fixed frequency, a positive increase shifts the sine to earlier times. <span>rad</span></dd></div></dl></div><div class="key-block"><h3>Comparing waves</h3><dl><div class="key-entry"><dt><span data-tex="U(t),\ G(t)"></span></dt><dd>Displacements of waves one and two at the selected time. <span>µm</span></dd></div><div class="key-entry"><dt><span data-tex="a,\ A"></span></dt><dd>Amplitudes of waves one and two. Their ratio is dimensionless. <span>µm</span></dd></div></dl></div><div class="key-block"><h3>Attenuation</h3><dl><div class="key-entry"><dt><span data-tex="L(t),\ A"></span></dt><dd>Decaying displacement and the initial amplitude of its envelope. <span>µm</span></dd></div><div class="key-entry"><dt><span data-tex="\alpha,\ e,\ \ln"></span></dt><dd>Temporal amplitude decay rate, natural exponential base and natural logarithm. <span>s⁻¹ for the rate</span></dd></div><div class="key-entry"><dt><span data-tex="1/\alpha,\ \ln(2)/\alpha"></span></dt><dd>Times to reach about 37% and half the initial envelope. Neither is finite at zero decay. <span>s</span></dd></div></dl></div><div class="key-block"><h3>Adding sine and cosine</h3><dl><div class="key-entry"><dt><span data-tex="U(t),\ c,\ b"></span></dt><dd>Combined displacement and the signed sine and cosine coefficients. <span>µm</span></dd></div><div class="key-entry"><dt><span data-tex="a,\ \phi"></span></dt><dd>Resulting amplitude and phase. Phase is undefined when both coefficients vanish. <span>µm, rad</span></dd></div><div class="key-entry"><dt><span data-tex="\operatorname{atan2}(b,c)"></span></dt><dd>Angle from the two coefficients, accounting for their signs and quadrant. <span>rad</span></dd></div></dl></div></div></div></main><script>
 'use strict';
@@ -108,6 +108,51 @@ function control(key,label,min,max,step,unit=''){
 function group(title,content){return '<fieldset><legend>'+title+'</legend>'+content+'</fieldset>'}
 function waveControls(amp,freq,phase,title){return group(title,control(amp,'Amplitude',0,5,.01,'µm')+control(freq,'Frequency',.05,5,.01,state.freqUnit==='angular'?'rad/s':'Hz')+control(phase,'Phase',-2*Math.PI,2*Math.PI,.01,phaseLabel()))}
 function checkbox(key,label){return '<label class="check"><input type="checkbox" data-visible="'+key+'"'+(state[key]?' checked':'')+'>'+label+'</label>'}
+// Keep typed and converted values exact between slider increments.
+function wireFields(){
+ for(const input of $('fields').querySelectorAll('[data-key]')){
+  const key=input.dataset.key,number=$(key+'-number'),range=$(key+'-slider');
+  const step=+input.step,lo=+number.min,hi=+number.max,factor=+(input.dataset.factor||1);
+  const clamp=v=>Math.max(lo,Math.min(hi,v));
+  const sync=()=>{
+   const v=clamp(state[key]/factor);
+   range.value=v;
+   number.value=clamp(Number(v.toPrecision(12)));
+  };
+  input.step='any';
+  if(input===range){
+   // Chrome serializes range values to 15 digits. Keep the exact scientific bounds on the number input.
+   range.min=Number(lo.toPrecision(14));
+   range.max=Number(hi.toPrecision(14));
+  }
+  function commit(v){
+   if(!Number.isFinite(v))return;
+   if(state.playing&&((state.mode==='components'&&(key==='b'||key==='c'))||(state.mode==='compare'&&key==='phase')))stop();
+   state[key]=clamp(v)*factor;
+   if(input===range)sync();else range.value=clamp(v);
+   render();
+  }
+  input.addEventListener('input',()=>{
+   const v=input.valueAsNumber;
+   if(input===number)commit(v);
+   else if(v<=+range.min)commit(lo);
+   else if(v>=+range.max)commit(hi);
+   else commit(Number((Math.round(v/step)*step).toPrecision(12)));
+  });
+  if(input===number){
+   input.addEventListener('change',sync);
+   input.addEventListener('blur',sync);
+  }
+  input.addEventListener('keydown',e=>{
+   const dir=e.key==='ArrowUp'||(input===range&&e.key==='ArrowRight')?1:
+             e.key==='ArrowDown'||(input===range&&e.key==='ArrowLeft')?-1:0;
+   if(!dir)return;
+   e.preventDefault();
+   commit(Number((state[key]/factor+dir*step).toPrecision(12)));sync();
+  });
+  sync();
+ }
+}
 function buildControls(){
  $('phase-unit').value=state.phaseUnit;$('freq-unit').value=state.freqUnit;
  if(state.mode==='compare'){
@@ -124,12 +169,7 @@ function buildControls(){
   $('control-summary').textContent='Changing the coefficients changes the amplitude and phase of their sum. If both are zero, phase is undefined.';
  }
  $('phase-unit').disabled=state.mode==='components';
- $('fields').querySelectorAll('[data-key]').forEach(input=>input.addEventListener('input',()=>{
-  const n=input.valueAsNumber;if(!Number.isFinite(n))return;
-  const v=Math.max(+input.min,Math.min(+input.max,n));state[input.dataset.key]=v*(+input.dataset.factor);
-  if(input.type==='range'){$(input.dataset.key+'-number').value=format(v,4)}else{$(input.dataset.key+'-slider').value=v}
-  render();
- }));
+ wireFields();
  $('visibility').querySelectorAll('[data-visible]').forEach(input=>input.addEventListener('change',()=>{state[input.dataset.visible]=input.checked;render()}));
  $('animate').textContent=state.playing?'Pause':state.mode==='decay'?'Animate time':state.mode==='components'?'Animate coefficients':'Animate phase';
 }
@@ -138,7 +178,7 @@ function curves(){
  if(state.mode==='decay')return [state.reference?{name:'Unattenuated reference',color:'#81959e',dash:'4 5',fn:t=>WaveMath.harmonic(t,state.da,state.decayF,state.dp)}:null,state.envelope?{name:'Amplitude envelope',color:'#317765',dash:'7 5',fn:t=>state.da*Math.exp(-state.alpha*t)}:null,state.envelope?{name:'Lower envelope',color:'#317765',dash:'7 5',hideLegend:true,fn:t=>-state.da*Math.exp(-state.alpha*t)}:null,{name:'Attenuating wave · L',color:'#ad5d34',fn:t=>WaveMath.decay(t,state.da,state.decayF,state.dp,state.alpha)}].filter(Boolean);
  return [state.parts?{name:CourseMath.inline(String.raw`c\sin(2\pi ft)`),plainName:'Sine component',color:'#28648b',dash:'5 5',fn:t=>state.c*Math.sin(2*Math.PI*state.df*t)}:null,state.parts?{name:CourseMath.inline(String.raw`b\cos(2\pi ft)`),plainName:'Cosine component',color:'#317765',dash:'2 5',fn:t=>state.b*Math.cos(2*Math.PI*state.df*t)}:null,{name:'Sum',color:'#ad5d34',fn:t=>WaveMath.components(t,state.c,state.b,state.df)}].filter(Boolean);
 }
-function maxAmplitude(){return state.mode==='compare'?Math.max(state.a,state.A):state.mode==='decay'?state.da:Math.max(Math.abs(state.c),Math.abs(state.b),Math.hypot(state.c,state.b))}
+function maxAmplitude(){return state.mode==='compare'?Math.max(state.show1?state.a:0,state.show2?state.A:0):state.mode==='decay'?state.da:Math.max(Math.abs(state.c),Math.abs(state.b),Math.hypot(state.c,state.b))}
 function fitY(){state.ylim=Math.max(.1,Math.ceil(maxAmplitude()*1.25*10)/10);$('ylim').value=format(state.ylim)}
 function el(tag,attrs,text,parent=$('plot')){const n=document.createElementNS(NS,tag);Object.entries(attrs).forEach(([k,v])=>n.setAttribute(k,v));if(text!==undefined)n.textContent=text;parent.appendChild(n);return n}
 function drawPlot(){
@@ -153,6 +193,7 @@ function drawPlot(){
  const fmax=state.mode==='compare'?Math.max(state.f,state.F):state.mode==='decay'?state.decayF:state.df,n=Math.max(700,Math.ceil(state.span*fmax*48));
  curves().forEach(c=>{let d='';for(let i=0;i<=n;i++){const t=state.span*i/n,y=c.fn(t);d+=(i?'L':'M')+X(t).toFixed(2)+' '+Y(y).toFixed(2)+' '}el('path',{d,fill:'none',stroke:c.color,'stroke-width':c.dash?1.8:2.5,'stroke-dasharray':c.dash||'','clip-path':'url(#wave-clip)'})});
  if(state.cursor!==null){const t=Math.max(0,Math.min(state.span,state.cursor)),x=X(t);el('line',{x1:x,x2:x,y1:pad.t,y2:h-pad.b,stroke:'#8da5af','stroke-dasharray':'3 4'});curves().filter(c=>!c.hideLegend).forEach(c=>{const y=c.fn(t);if(Math.abs(y)<=state.ylim)el('circle',{cx:x,cy:Y(y),r:4,fill:c.color})});$('readout').textContent='t = '+format(t,2)+' s; '+curves().filter(c=>!c.hideLegend).map(c=>(c.plainName||c.name)+': '+format(c.fn(t))+' µm').join('; ')}
+ else $('readout').textContent='Move over the plot to inspect a time and displacement.';
  $('legend').innerHTML=curves().filter(c=>!c.hideLegend).map(c=>'<span><i aria-hidden="true" class="swatch '+(c.dash?'dash':'')+'" style="border-color:'+c.color+'"></i>'+c.name+'</span>').join('');
  $('clipped').hidden=maxAmplitude()<=state.ylim;
 }
@@ -179,13 +220,28 @@ function renderText(){
 function render(){drawPlot();renderText()}
 function stop(){state.playing=false;cancelAnimationFrame(animationId);lastFrame=0;$('animate').setAttribute('aria-pressed','false');$('animate').textContent=state.mode==='decay'?'Animate time':state.mode==='components'?'Animate coefficients':'Animate phase'}
 function frame(now){if(!state.playing)return;const dt=lastFrame?Math.min((now-lastFrame)/1000,.1):0;lastFrame=now;
- if(state.mode==='compare'){state.phase=((state.phase+dt*state.speed*Math.PI+2*Math.PI)%(4*Math.PI))-2*Math.PI;const f=phaseFactor();$('phase-slider').value=state.phase/f;$('phase-number').value=format(state.phase/f,3)}
+ if(state.mode==='compare'){state.phase=((state.phase+dt*state.speed*Math.PI+2*Math.PI)%(4*Math.PI))-2*Math.PI;const f=phaseFactor();$('phase-slider').value=state.phase/f;$('phase-number').value=Math.min(2*Math.PI/f,Math.max(-2*Math.PI/f,Number((state.phase/f).toPrecision(10))))}
  else if(state.mode==='decay'){state.cursor=((state.cursor||0)+dt*state.speed) % state.span}
- else{const q=WaveMath.equivalent(state.c,state.b),amp=q.amplitude||1,angle=(q.phase||0)+dt*state.speed*Math.PI;state.c=amp*Math.cos(angle);state.b=amp*Math.sin(angle);for(const key of ['c','b']){$(key+'-slider').value=state[key];$(key+'-number').value=format(state[key],3)}}
+ else{const q=WaveMath.equivalent(state.c,state.b),amp=q.amplitude,angle=(q.phase||0)+dt*state.speed*Math.PI;state.c=amp*Math.cos(angle);state.b=amp*Math.sin(angle);for(const key of ['c','b']){$(key+'-slider').value=state[key];$(key+'-number').value=Number(state[key].toPrecision(10))}}
  render();animationId=requestAnimationFrame(frame);
 }
 document.querySelectorAll('[data-mode]').forEach(b=>b.addEventListener('click',()=>{stop();state.mode=b.dataset.mode;state.cursor=null;$('readout').textContent='Move over the plot to inspect a time and displacement.';document.querySelectorAll('[data-mode]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));buildControls();render()}));
 $('phase-unit').addEventListener('change',()=>{state.phaseUnit=$('phase-unit').value;buildControls();render()});$('freq-unit').addEventListener('change',()=>{state.freqUnit=$('freq-unit').value;buildControls();render()});
+// On incomplete or out-of-range edits, restore the last plotted limit.
+for(const key of ['span','ylim']){
+ const input=$(key),restore=()=>{input.value=state[key]};
+ const increment=+input.step;
+ input.step='any';
+ if(Number.isFinite(increment))input.addEventListener('keydown',e=>{
+  if(e.key!=='ArrowUp'&&e.key!=='ArrowDown')return;
+  e.preventDefault();
+  const next=state[key]+(e.key==='ArrowUp'?increment:-increment);
+  input.value=Math.max(+input.min,Math.min(+input.max,Number(next.toPrecision(12))));
+  input.dispatchEvent(new Event('input',{bubbles:true}));
+ });
+ input.addEventListener('change',restore);
+ input.addEventListener('blur',restore);
+}
 $('span').addEventListener('input',()=>{const n=$('span').valueAsNumber;if(Number.isFinite(n)&&n>=.25&&n<=60){state.span=n;state.cursor=null;render()}});
 $('ylim').addEventListener('input',()=>{const n=$('ylim').valueAsNumber;if(Number.isFinite(n)&&n>=.1&&n<=20){state.ylim=n;render()}});
 $('fit').addEventListener('click',()=>{fitY();render()});

@@ -126,14 +126,60 @@ const colors=['#286b88','#ad5d34','#357967','#735b8d','#8b6c22','#456d94','#a14c
 const initial={direction:40,speed:200,frequency:4,trialDirection:110,trialSpeed:300,diameter:40,layout:'ring',cycle:0};
 let s={...initial},points=[],raw=[],corrected=[],scan=null,playing=false,frame=0,last=0,experiment='',mapGeometry=null,fieldPhases=null;
 const fmt=(v,n=2)=>Number(v.toFixed(n)).toString();
+// Keep the slider at the model value, even when a typed value is between its usual detents.
+function displayControl(el,value){
+ const step=el.dataset.increment||(el.dataset.increment=el.step);
+ const ticks=(value-Number(el.min))/Number(step);
+ const extent=(Number(el.max)-Number(el.min))/Number(step);
+ const onGrid=t=>Math.abs(t-Math.round(t))<1e-9;
+ const needed=onGrid(ticks)&&onGrid(extent)?step:'any';
+ if(el.step!==needed)el.step=needed;
+ if(el.valueAsNumber!==value)el.value=String(value);
+}
+function bindControl(el,current,apply){
+ const commit=()=>displayControl(el,current());
+ commit();
+ el.addEventListener('input',()=>{
+  let value=el.valueAsNumber;
+  if(el.type==='range'&&el.step==='any'&&value>+el.min&&value<+el.max){
+   const step=Number(el.dataset.increment);
+   value=Number((+el.min+Math.round((value-el.min)/step)*step).toPrecision(14));
+  }
+  if(Number.isFinite(value))apply(Math.max(+el.min,Math.min(+el.max,value)));
+  if(el.type==='range')commit();
+ });
+ el.addEventListener('change',commit);
+ el.addEventListener('blur',commit);
+ el.addEventListener('keydown',event=>{
+  if(event.key==='Enter')commit();
+  if(el.step!=='any'||!['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(event.key))return;
+  if(el.type==='number'&&['ArrowLeft','ArrowRight'].includes(event.key))return;
+  event.preventDefault();
+  const direction=event.key==='ArrowDown'||event.key==='ArrowLeft'?-1:1;
+  const value=Number((current()+direction*Number(el.dataset.increment)).toPrecision(14));
+  apply(Math.max(+el.min,Math.min(+el.max,value)));
+  commit();
+ });
+}
 const field=(key,label,min,max,step,unit)=>'<div class="control"><div class="control-head"><label for="'+key+'">'+label+(unit?' ('+unit+')':'')+'</label><input type="number" id="'+key+'-value" aria-label="'+label+' value" min="'+min+'" max="'+max+'" step="'+step+'" value="'+s[key]+'" data-key="'+key+'"></div><input type="range" id="'+key+'" aria-label="'+label+'" min="'+min+'" max="'+max+'" step="'+step+'" value="'+s[key]+'" data-key="'+key+'"></div>';
 function buildControls(){
  $('trial-fields').innerHTML=field('trialDirection','Trial direction',0,360,1,'°')+field('trialSpeed','Trial speed',100,500,5,'m/s');
  $('wave-fields').innerHTML=field('direction','Wave direction',0,360,5,'°')+field('speed','Wave speed',100,500,5,'m/s')+field('frequency','Frequency',1,12,.5,'Hz');
  $('array-fields').innerHTML=field('diameter','Array span',10,100,5,'m');
- document.querySelectorAll('[data-key]').forEach(e=>{e.addEventListener('input',()=>{if(!Number.isFinite(e.valueAsNumber))return;s[e.dataset.key]=Math.max(+e.min,Math.min(+e.max,e.valueAsNumber));experiment='';sync();update(!e.dataset.key.startsWith('trial'))});e.addEventListener('change',()=>{e.value=fmt(s[e.dataset.key],3);sync()})});
+ document.querySelectorAll('[data-key]').forEach(el=>{
+  const key=el.dataset.key;
+  bindControl(el,()=>s[key],value=>{
+   s[key]=value;sync();
+   experiment='';update(!key.startsWith('trial'));
+  });
+ });
 }
-function sync(){for(const e of document.querySelectorAll('[data-key]'))if(e!==document.activeElement)e.value=fmt(s[e.dataset.key],3);$('layout').value=s.layout;$('cycle').value=fmt(s.cycle*360,1);$('cycle-value').textContent=fmt(s.cycle*360,0)+'°'}
+function sync(){
+ for(const el of document.querySelectorAll('[data-key]')){
+  if(el.type==='range'||el!==document.activeElement)displayControl(el,s[el.dataset.key]);
+ }
+ $('layout').value=s.layout;$('cycle').value=fmt(s.cycle*360,1);$('cycle-value').textContent=fmt(s.cycle*360,0)+'°'
+}
 const metric=(name,value)=>'<span class="metric">'+name+' <strong>'+value+'</strong></span>';
 function update(rebuild=true){
  points=M.geometry(s.layout,s.diameter);raw=M.recorded(points,s.frequency,s.direction,s.speed);corrected=M.corrected(points,s.frequency,s.direction,s.speed,s.trialDirection,s.trialSpeed);

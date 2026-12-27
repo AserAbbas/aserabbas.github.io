@@ -89,7 +89,7 @@ a.key-jump{margin-left:.75rem;scroll-margin-top:6rem}
 <div class="legend" id="legend"></div><div class="status-line"><p id="status" role="status" aria-live="polite">Calculating…</p><p id="timing"></p></div><p id="probe" class="probe">Move over the dispersion plot to inspect frequency, phase velocity, and wavelength.</p><p id="range-warning" class="warning" hidden></p>
 <div class="plot-actions"><button id="pin" class="primary" type="button" disabled>Pin current curves</button><button id="clear-reference" type="button" hidden>Clear reference</button><button id="fit" type="button">Fit plot axes</button><button id="csv" type="button" disabled>Export CSV</button></div>
 <p class="small">Axes stay fixed as material properties change. Dashed curves show a pinned reference.</p>
-<details class="plot-settings"><summary>Frequency range &amp; plot axes</summary><div class="settings-grid"><label for="fmin">Minimum f (Hz)<input id="fmin" type="number" min="0.05" max="149" step="0.5" value="1"></label><label for="fmax">Maximum f (Hz)<input id="fmax" type="number" min="0.1" max="150" step="1" value="60"></label><label for="vmax">Velocity ceiling (m/s)<input id="vmax" type="number" min="100" max="4000" step="100" value="800"></label><label for="zmax">Profile depth (m)<input id="zmax" type="number" min="5" max="700" step="5" value="40"></label></div><label class="check" for="log-frequency"><input id="log-frequency" type="checkbox">Logarithmic frequency axis</label></details>
+<details class="plot-settings"><summary>Frequency range &amp; plot axes</summary><div class="settings-grid"><label for="fmin">Minimum f (Hz)<input id="fmin" type="number" min="0.05" max="150" step="0.01" value="1"></label><label for="fmax">Maximum f (Hz)<input id="fmax" type="number" min="0.05" max="150" step="0.01" value="60"></label><label for="vmax">Velocity ceiling (m/s)<input id="vmax" type="number" min="100" max="4000" step="100" value="800"></label><label for="zmax">Profile depth (m)<input id="zmax" type="number" min="5" max="700" step="5" value="40"></label></div><label class="check" for="log-frequency"><input id="log-frequency" type="checkbox">Logarithmic frequency axis</label></details>
 </section></div>
 <details class="notes"><summary>Explore further, assumptions &amp; references</summary><div class="notes-grid"><div><h3>Try one change at a time</h3><ul><li>Pin a reference, then increase the surface-layer Vs. Compare the high- and low-frequency ends.</li><li>Keep the velocities fixed and make the soft layer thicker. Watch the frequency range over which it controls the curve.</li><li>Choose a homogeneous half-space. Its fundamental Rayleigh mode has a constant phase velocity.</li><li>Increase the mode count and use the buried low-velocity-layer example. Compare the distinct modal branches.</li></ul></div><div><h3>What the curves represent</h3><p>The model consists of isotropic, linear-elastic horizontal layers above a solid half-space. Lines are modal Rayleigh-wave phase velocities. Density and Poisson’s ratio affect the forward calculation as well as Vs and layer thickness.</p><p>Only trapped modes below the half-space Vs are included. A line is drawn only where the root search finds a solution. Higher modes can have cutoff frequencies. Their visibility in measured wavefields also depends on source, receivers, and processing.</p><p>Shorter wavelengths generally sample shallower ground. Wavelength alone does not give a unique investigation depth. Different profiles can also produce similar dispersion curves.</p></div></div><h3>Numerical method</h3><p>The solid-layer dispersion equation uses normalized Dunkin compound matrices adapted to JavaScript from <a href="https://github.com/keurfonluu/disba/blob/1a9e26d49dbaadead84cdf427d6f51b3f5c3707b/disba/_cps/_surf96.py" target="_blank" rel="noopener">disba / CPS surf96</a>. The root search limits the change in each layer’s vertical P- and S-wave phase and refines sign-changing brackets. The calculation runs locally in the browser.</p><p>For surface-wave interpretation, see Foti et al. (2018), <a href="https://doi.org/10.1007/s10518-017-0201-9" target="_blank" rel="noopener">Guidelines for the good practice of surface wave analysis: a product of the InterPACIFIC project</a>.</p><details><summary>Third-party license</summary><pre class="license">BSD 3-Clause License
 
@@ -282,21 +282,49 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
     if(!Number.isFinite(s.vmax)||s.vmax<100||s.vmax>4000)throw Error('The velocity ceiling must be between 100 and 4000 m/s.');
     if(!Number.isFinite(s.zmax)||s.zmax<5||s.zmax>700)throw Error('The profile depth must be between 5 and 700 m.');
   }
-  const numberField=(i,key,label,min,max,step)=>`<label for="${key}-${i}">${label}<input id="${key}-${i}" data-layer="${i}" data-property="${key}" type="number" min="${min}" max="${max}" step="${step}" value="${layers[i][key]}"></label>`;
+  const numberField=(i,key,label,min,max,step)=>`<label for="${key}-${i}">${label}<input id="${key}-${i}" data-layer="${i}" data-property="${key}" type="number" min="${min}" max="${max}" step="any" value="${layers[i][key]}"></label>`;
   function renderControls(){
     $('layer-count').value=String(layers.length-1);
     $('layers').innerHTML=layers.map((l,i)=>{
       const half=i===layers.length-1;
-      return `<fieldset class="layer" style="--layer-color:${layerColors[i]}"><legend>${half?'Half-space':'Layer '+(i+1)}</legend><div class="layer-main"><div>${numberField(i,'vs','Vs (m/s)',50,3000,5)}<input type="range" min="50" max="${Math.max(1500,Math.ceil(l.vs/500)*500)}" step="5" value="${l.vs}" data-layer="${i}" data-property="vs" aria-label="${half?'Half-space':'Layer '+(i+1)} Vs slider"></div><div>${half?'<label>Thickness</label><span class="halfspace-depth">Infinite</span>':numberField(i,'h','Thickness (m)',.5,100,.5)+`<input type="range" min="0.5" max="${Math.max(50,Math.ceil(l.h/25)*25)}" step="0.5" value="${l.h}" data-layer="${i}" data-property="h" aria-label="Layer ${i+1} thickness slider">`}</div></div><div class="material-cells">${numberField(i,'rho','Density (kg/m³)',1000,3500,10)}${numberField(i,'nu','Poisson’s ratio ν',.05,.49,.01)}</div><p class="derived" id="vp-${i}"></p></fieldset>`;
+      return `<fieldset class="layer" style="--layer-color:${layerColors[i]}"><legend>${half?'Half-space':'Layer '+(i+1)}</legend><div class="layer-main"><div>${numberField(i,'vs','Vs (m/s)',50,3000,5)}<input type="range" min="50" max="${Math.max(1500,Math.ceil(l.vs/500)*500)}" step="any" data-increment="5" value="${l.vs}" data-layer="${i}" data-property="vs" aria-label="${half?'Half-space':'Layer '+(i+1)} Vs slider"></div><div>${half?'<label>Thickness</label><span class="halfspace-depth">Infinite</span>':numberField(i,'h','Thickness (m)',.5,100,.5)+`<input type="range" min="0.5" max="${Math.max(50,Math.ceil(l.h/25)*25)}" step="any" data-increment="0.5" value="${l.h}" data-layer="${i}" data-property="h" aria-label="Layer ${i+1} thickness slider">`}</div></div><div class="material-cells">${numberField(i,'rho','Density (kg/m³)',1000,3500,10)}${numberField(i,'nu','Poisson’s ratio ν',.05,.49,.01)}</div><p class="derived" id="vp-${i}"></p></fieldset>`;
     }).join('');
+    $('layers').querySelectorAll('[data-increment]').forEach(r=>setLayerStep(r,Number(r.value)));
     updateVp();
   }
   function updateVp(){layers.forEach((l,i)=>{$('vp-'+i).textContent=Number.isFinite(l.vs)&&l.nu>0&&l.nu<.5?'Derived Vp: '+Math.round(l.vs*Math.sqrt(2*(1-l.nu)/(1-2*l.nu)))+' m/s':'Derived Vp: —';});}
+  // Accept an exact typed value between slider ticks and keep keyboard increments predictable.
+  function setLayerStep(range,value){
+    const step=Number(range.dataset.increment),ticks=(value-Number(range.min))/step;
+    range.step=Math.abs(ticks-Math.round(ticks))<1e-9 ? String(step) : 'any';
+  }
+  $('layers').addEventListener('keydown',e=>{
+    const field=e.target;
+    if(!field.dataset.increment || field.step!=='any')return;
+    const sign={ArrowLeft:-1,ArrowDown:-1,ArrowRight:1,ArrowUp:1}[e.key];
+    if(!sign)return;
+    e.preventDefault();
+    field.value=Number(field.value)+sign*Number(field.dataset.increment);
+    field.dispatchEvent(new Event('input',{bubbles:true}));
+    field.dispatchEvent(new Event('change',{bubbles:true}));
+  });
+  const probeHelp=$('probe').textContent;
+  function invalidate(){
+    clearTimeout(timer);
+    if(worker){worker.terminate();worker=null;}
+    ++request;
+    result=null;
+    $('probe').textContent=probeHelp;
+    $('timing').textContent='';
+    $('dispersion').replaceChildren();
+    $('dispersion')._axis=null;
+    $('range-warning').hidden=true;
+  }
   function setBusy(value){busy=value;$('plot-column').classList.toggle('updating',value);$('status').dataset.busy=String(value);$('pin').disabled=value||!result;$('csv').disabled=value||!result;}
-  function fail(message){$('error').hidden=false;$('error').textContent=message;setBusy(false);result=null;$('dispersion').innerHTML='';$('pin').disabled=true;$('csv').disabled=true;$('status').textContent='Correct the inputs to update the curves.';}
-  function frequencies(s,n){return Array.from({length:n},(_,i)=>s.fmin*(s.fmax/s.fmin)**(i/(n-1)));}
+  function fail(message){invalidate();$('profile').replaceChildren();$('legend').replaceChildren();$('error').hidden=false;$('error').textContent=message;setBusy(false);result=null;$('dispersion').innerHTML='';$('pin').disabled=true;$('csv').disabled=true;$('status').textContent='Correct the inputs to update the curves.';}
+  function frequencies(s,n){return Array.from({length:n},(_,i)=>i===0?s.fmin:i===n-1?s.fmax:s.fmin*(s.fmax/s.fmin)**(i/(n-1)));}
   function schedule(final=false){
-    clearTimeout(timer);if(worker){worker.terminate();worker=null;}request++;
+    invalidate();
     try{RayleighSolver.model(layers);validateSettings(settings());$('error').hidden=true;renderProfile();}catch(e){fail(e.message);return;}
     setBusy(true);$('status').textContent='Updating curves…';const token=request;
     timer=setTimeout(()=>calculate(token,final?100:64),final?0:70);
@@ -350,7 +378,7 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
     const svg=$('dispersion'),s=settings(),{w,h}=dims(svg),p={l:62,r:18,t:18,b:50},x=f=>p.l+(s.log?Math.log(f/s.fmin)/Math.log(s.fmax/s.fmin):(f-s.fmin)/(s.fmax-s.fmin))*(w-p.l-p.r),y=c=>h-p.b-c/s.vmax*(h-p.t-p.b);
     let content=`<defs><clipPath id="curve-clip"><rect x="${p.l}" y="${p.t}" width="${w-p.l-p.r}" height="${h-p.t-p.b}"/></clipPath></defs>`;
     for(let i=0;i<=4;i++){const c=s.vmax*i/4;content+=line(p.l,y(c),w-p.r,y(c),'stroke="#e1e9ed"')+text(p.l-9,y(c)+5,Math.round(c),'text-anchor="end"');}
-    for(let i=0;i<=4;i++){const f=s.log?s.fmin*(s.fmax/s.fmin)**(i/4):s.fmin+(s.fmax-s.fmin)*i/4;content+=line(x(f),p.t,x(f),h-p.b,'stroke="#edf2f4"')+text(x(f),h-p.b+23,f<10?Number(f.toFixed(1)):Math.round(f),'text-anchor="middle"');}
+    for(let i=0;i<=4;i++){const f=s.log?s.fmin*(s.fmax/s.fmin)**(i/4):s.fmin+(s.fmax-s.fmin)*i/4;content+=line(x(f),p.t,x(f),h-p.b,'stroke="#edf2f4"')+text(x(f),h-p.b+23,Number(f.toFixed(Math.max(0,Math.min(6,Math.ceil(-Math.log10((s.fmax-s.fmin)/4))+1),f<10?2:0))),'text-anchor="middle"');}
     content+=text((p.l+w-p.r)/2,h-5,'Frequency (Hz)','text-anchor="middle"')+`<text transform="translate(16 ${(p.t+h-p.b)/2}) rotate(-90)" text-anchor="middle">Phase velocity (m/s)</text><g clip-path="url(#curve-clip)">`;
     if(reference)reference.curves.forEach((c,i)=>{content+=`<path d="${curvePath(c,x,y)}" fill="none" stroke="${modeColors[i]}" opacity=".55" stroke-width="2" stroke-dasharray="6 4"/>`;});
     if(result)result.curves.forEach((c,i)=>{content+=`<path d="${curvePath(c,x,y)}" fill="none" stroke="${modeColors[i]}" stroke-width="2.7"/>`;});
@@ -358,20 +386,39 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
     svg.setAttribute('viewBox',`0 0 ${w} ${h}`);svg.innerHTML=content;svg._axis={x,p,w,s};
     $('legend').innerHTML=Array.from({length:s.modes},(_,i)=>`<span><i class="swatch" style="border-color:${modeColors[i]}"></i>${i===0?'R0 · Fundamental':'R'+i+' · Higher mode '+i}</span>`).join('')+(reference?'<span><i class="swatch reference" style="border-color:#768792"></i>Pinned reference</span>':'');
   }
-  function renderPlots(){renderProfile();renderDispersion();const s=settings(),tooFast=layers.some(l=>l.vs>s.vmax)||(result&&result.curves.some(c=>c.some(p=>p.c>s.vmax))),tooDeep=layers.slice(0,-1).reduce((a,l)=>a+l.h,0)>s.zmax;const messages=[];if(tooFast)messages.push('Some velocities extend beyond the fixed velocity ceiling.');if(tooDeep)messages.push('Some layer boundaries lie below the plotted depth.');$('range-warning').hidden=!messages.length;$('range-warning').textContent=messages.join(' ')+' Use Fit plot axes or edit the axis limits.';}
+  function renderPlots(){
+    // Resizing or toggling axes must never render an invalid or obsolete solution.
+    if(!$('error').hidden)return;
+    try{validateSettings(settings());}catch(e){fail(e.message);return;}
+    renderProfile();renderDispersion();const s=settings(),tooFast=layers.some(l=>l.vs>s.vmax)||(result&&result.curves.some(c=>c.some(p=>p.c>s.vmax))),tooDeep=layers.slice(0,-1).reduce((a,l)=>a+l.h,0)>s.zmax;const messages=[];if(tooFast)messages.push('Some velocities extend beyond the fixed velocity ceiling.');if(tooDeep)messages.push('Some layer boundaries lie below the plotted depth.');$('range-warning').hidden=!messages.length;$('range-warning').textContent=messages.join(' ')+' Use Fit plot axes or edit the axis limits.';}
   function postHeight(){if(window.parent!==window)window.parent.postMessage({type:'wave-demo-height',height:Math.ceil(document.getElementById('app').getBoundingClientRect().height)},location.origin);}
-  $('layers').addEventListener('input',e=>{const f=e.target;if(!f.dataset.property)return;const i=Number(f.dataset.layer),key=f.dataset.property,value=Number(f.value);layers[i][key]=value;document.querySelectorAll(`[data-layer="${i}"][data-property="${key}"]`).forEach(other=>{if(other!==f){if(other.type==='range'&&value>Number(other.max))other.max=String(key==='vs'?Math.min(3000,Math.ceil(value/500)*500):Math.min(100,Math.ceil(value/25)*25));other.value=f.value;}});updateVp();$('preset').value='custom';schedule(false);});
+  $('layers').addEventListener('input',e=>{const f=e.target;if(!f.dataset.property)return;const i=Number(f.dataset.layer),key=f.dataset.property,value=Number(f.value);layers[i][key]=value;document.querySelectorAll(`[data-layer="${i}"][data-property="${key}"]`).forEach(other=>{if(other!==f){if(other.type==='range'&&value>Number(other.max))other.max=String(key==='vs'?Math.min(3000,Math.ceil(value/500)*500):Math.min(100,Math.ceil(value/25)*25));if(other.dataset.increment)setLayerStep(other,value);other.value=f.value;}});updateVp();$('preset').value='custom';schedule(false);});
   $('layers').addEventListener('change',e=>{if(e.target.dataset.property)schedule(true);});
   $('layer-count').addEventListener('change',()=>{const n=Number($('layer-count').value),half=clone(layers.at(-1)),finite=layers.slice(0,-1);while(finite.length<n){const previous=finite.at(-1);finite.push({h:10,vs:previous?Math.round((previous.vs+half.vs)/2):Math.round(half.vs*.55),rho:1800,nu:.3});}layers=finite.slice(0,n).concat({...half,h:0});$('preset').value='custom';renderControls();schedule(true);postHeight();});
   $('mode-count').addEventListener('change',()=>schedule(true));
   $('preset').addEventListener('change',()=>{if(!presets[$('preset').value])return;layers=clone(presets[$('preset').value]);renderControls();schedule(true);postHeight();});
-  ['fmin','fmax'].forEach(id=>$(id).addEventListener('change',()=>schedule(true)));
-  ['vmax','zmax'].forEach(id=>$(id).addEventListener('change',()=>{try{validateSettings(settings());$('error').hidden=true;if(result)renderPlots();else schedule(true);}catch(e){fail(e.message);}}));
+  for(const id of ['fmin','fmax']){
+    $(id).addEventListener('input',()=>schedule(false));
+    $(id).addEventListener('change',()=>schedule(true));
+  }
+  function refreshAxes(){
+    try{validateSettings(settings());}
+    catch(e){fail(e.message);return;}
+    if(!result){schedule(true);return;}
+    renderPlots();
+  }
+  for(const id of ['vmax','zmax']){
+    $(id).addEventListener('input',refreshAxes);
+    $(id).addEventListener('change',refreshAxes);
+  }
   $('log-frequency').addEventListener('change',renderPlots);
   $('pin').addEventListener('click',()=>{if(!result||busy)return;reference=clone(result);$('clear-reference').hidden=false;renderPlots();});
   $('clear-reference').addEventListener('click',()=>{reference=null;$('clear-reference').hidden=true;renderPlots();});
-  $('fit').addEventListener('click',()=>{const maxCurve=result?Math.max(0,...result.curves.flat().map(p=>p.c||0)):0;$('vmax').value=String(Math.ceil(Math.max(maxCurve,...layers.map(l=>l.vs))*1.1/100)*100);$('zmax').value=String(Math.max(10,Math.ceil(layers.slice(0,-1).reduce((a,l)=>a+l.h,0)*1.4/5)*5));renderPlots();});
+  $('fit').addEventListener('click',()=>{const maxCurve=result?Math.max(0,...result.curves.flat().map(p=>p.c||0)):0;$('vmax').value=String(Math.ceil(Math.max(maxCurve,...layers.map(l=>l.vs))*1.1/100)*100);$('zmax').value=String(Math.max(10,Math.ceil(layers.slice(0,-1).reduce((a,l)=>a+l.h,0)*1.4/5)*5));refreshAxes();});
   $('reset').addEventListener('click',()=>{layers=clone(presets.default);reference=null;result=null;$('mode-count').value='1';$('preset').value='default';$('fmin').value='1';$('fmax').value='60';$('vmax').value='800';$('zmax').value='40';$('log-frequency').checked=false;$('clear-reference').hidden=true;renderControls();renderPlots();schedule(true);postHeight();});
+  document.addEventListener('fullscreenchange',()=>{
+    $('fullscreen').textContent=document.fullscreenElement?'Exit full screen':'Full screen';
+  });
   $('fullscreen').addEventListener('click',async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen();}catch{$('fullscreen').textContent='Use browser full screen';}});
   $('csv').addEventListener('click',()=>{if(!result||busy)return;const lines=['# Rayleigh phase velocity; elastic horizontal layers over a half-space','# model_SI='+JSON.stringify(result.layers),'mode,frequency_Hz,phase_velocity_m_per_s,wavelength_m'];result.curves.forEach((curve,i)=>curve.forEach(p=>{if(p.c!==null)lines.push([i,p.f,p.c,p.c/p.f].join(','));}));const url=URL.createObjectURL(new Blob([lines.join('\n')+'\n'],{type:'text/csv'})),a=document.createElement('a');a.href=url;a.download='rayleigh-dispersion.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);});
   $('dispersion').addEventListener('pointermove',e=>{if(!result||busy)return;const svg=$('dispersion'),axis=svg._axis;if(!axis)return;const box=svg.getBoundingClientRect(),px=(e.clientX-box.left)*axis.w/box.width,t=Math.max(0,Math.min(1,(px-axis.p.l)/(axis.w-axis.p.l-axis.p.r))),f=axis.s.log?axis.s.fmin*(axis.s.fmax/axis.s.fmin)**t:axis.s.fmin+(axis.s.fmax-axis.s.fmin)*t;const values=[];let sampled=f;result.curves.forEach((curve,i)=>{const p=curve.reduce((best,p)=>Math.abs(p.f-f)<Math.abs(best.f-f)?p:best,curve[0]);sampled=p.f;if(p.c!==null)values.push(`R${i}: ${p.c.toFixed(1)} m/s, λ ${(p.c/p.f).toFixed(1)} m`);});$('probe').textContent='Sample at '+sampled.toFixed(2)+' Hz · '+(values.join(' · ')||'No trapped-mode root at this sampled frequency.');});

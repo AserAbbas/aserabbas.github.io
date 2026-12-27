@@ -165,7 +165,7 @@ a.key-jump{margin-left:.75rem;scroll-margin-top:6rem}
 <div class="legend"><span><i class="key loadkey"></i> Added stress <span data-tex="\Delta \sigma_v"></span></span><span><i class="key"></i> Excess pore pressure <span data-tex="\Delta u"></span></span><span><i class="key soil"></i> Soil skeleton (spring) <span data-tex="\Delta \sigma'_v"></span></span></div>
 <div class="split" id="twins"></div>
 <div class="actions"><button id="drain" class="primary">Open drain A</button><button id="fresh">Close and reload</button>
-<div class="scrub"><label for="diss" class="ends"><span>Excess pressure dissipated in A</span><output id="pc"></output></label><input type="range" id="diss" min="0" max="100" step="1" value="0"></div>
+<div class="scrub"><label for="diss" class="ends"><span>Excess pressure dissipated in A</span><output id="pc"></output></label><input type="range" id="diss" min="0" max="100" step="any" value="0"></div>
 <button id="half">Halfway</button><button id="end">Equilibrium</button></div>
 <div class="row detailbar"><span id="eq"></span><a href="#rate" class="navlink">Test the loading rate ↓</a></div>
 <p class="printonly" id="printcase"></p>
@@ -221,6 +221,13 @@ function shell(k){
 }
 $('twins').innerHTML=shell('A')+shell('B');
 const valve=document.createElement('button');valve.id='valve';valve.type='button';valve.onclick=()=>play('drain');$('mA').append(valve);
+// Keep the water and grain labels complementary. Reserve the endpoints for actual equilibrium states.
+function shareLabels(d){
+ const pct=Math.round(d*100);
+ if(d>0&&pct===0)return ['>99%','<1%'];
+ if(d<1&&pct===100)return ['<1%','>99%'];
+ return [(100-pct)+'%',pct+'%']
+}
 function draw(k,q,d,open,flow){
  const e=q*d,u=q-e,y=84+e*.29,top=y+8,foot=243,water='#286b88',rust='#ad5d34',ink='#173746';
  const tint=(u/200*.47+.08).toFixed(3),liquid=37*e/200;
@@ -243,8 +250,8 @@ function draw(k,q,d,open,flow){
  im+='<path d="M260 174V157" stroke="#597087" stroke-width="1.5"/><text x="260" y="148" text-anchor="middle" fill="'+(open?'#006b62':ink)+'" font-size="16" font-weight="700">'+(open?'Open':'Closed')+'</text>';
  im+='<text x="139" y="273" text-anchor="middle" font-size="15.8" font-weight="700" fill="'+rust+'">Soil spring</text><text x="312" y="272" text-anchor="middle" fill="#245d89" font-size="15">Outflow</text></g></svg>';
  const machine=$('m'+k);if(k==='A') {machine.querySelector('svg')?.remove();machine.insertAdjacentHTML('afterbegin',im)}else machine.innerHTML=im;text('u'+k,pval(u));text('e'+k,pval(e));text('s'+k,settle(e));
- const pct=Math.round(d*100),vals=q>0?[100-pct,pct]:[0,0];
- [...$('bar'+k).children].forEach((el,i)=>{el.style.width=vals[i]+'%';el.textContent=vals[i]>=14?vals[i]+'%':''});
+ const labels=shareLabels(d),vals=q>0?[(1-d)*100,d*100]:[0,0];
+ [...$('bar'+k).children].forEach((el,i)=>{el.style.width=vals[i]+'%';el.textContent=vals[i]>=14?labels[i]:''});
 }
 function graph(){
  let V=Number($('ratio').value),r=10**V;
@@ -288,12 +295,14 @@ function render(){
  text('takeA',!Q?'Move the stress slider or select a load to begin.':!aOpen?'Trapped water takes the entire increment. The spring stays at its original height.':D>=1?'The excess pressure is gone. A has now settled as much as B.':'As water escapes, the spring shortens. Its share of the added stress grows.');
  text('takeB',!Q?'Both samples start from the same equilibrium.':'Water can escape during slow loading. The spring takes the added stress. The layer stays saturated.');
  Eq.write('eq','<b>A</b>'+Eq.math("\\Delta\\sigma_v=\\Delta u+\\Delta\\sigma'_v")+Eq.math(Eq.val(pval(q))+'\\approx '+Eq.val(pval(q*(1-D)))+' + '+Eq.val(pval(q*D)))+'<span>Motion exaggerated</span>');
- $('diss').value=D*100; text('pc',D<1&&D>.995?'>99%':Math.round(D*100)+'%');$('diss').setAttribute('aria-valuetext',Math.round(D*100)+' percent dissipated');
+ const dissipated=shareLabels(D)[1];
+ $('diss').value=D*100; text('pc',dissipated);
+ $('diss').setAttribute('aria-valuetext',dissipated.replace('<','Less than ').replace('>','More than ').replace('%',' percent dissipated'));
  text('drain',draining?'Pause drainage':D>=1?'Replay drainage':aOpen?'Resume drainage':'Open drain A');
  text('apply',loading?'Finish loading':'Replay loading');
  for(const id of ['drain','fresh','half','end','diss'])$(id).disabled=!Q||loading;
  $('apply').disabled=!Q;valve.disabled=!Q||loading;valve.title=$('drain').textContent;valve.setAttribute('aria-label',valve.title+' at the valve');
- text('printcase','Excess pressure dissipated in A  '+Math.round(D*100)+'%. What changes after opening the drain while total stress stays fixed?');
+ text('printcase','Excess pressure dissipated in A  '+dissipated+'. What changes after opening the drain while total stress stays fixed?');
  Eq.write('properties',us?Eq.row('H\\approx6.562\\,\\mathrm{ft}','M\\approx208.854\\,\\mathrm{ksf}')+'Multiply the shortening in feet by 12 to obtain inches.':Eq.row('H=2.00\\,\\mathrm{m}','M=10{,}000\\,\\mathrm{kPa}')+'Multiply the shortening in metres by 1,000 to obtain millimetres.');
  graph();
 }

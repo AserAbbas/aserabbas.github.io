@@ -318,6 +318,41 @@ const steps=[
 ];
 const stat=(label,value)=>'<span class="stat">'+label+'<strong>'+value+'</strong></span>';
 const fmt=(v,n=1)=>Number.isFinite(v)?Number(v.toFixed(n)).toString():'—';
+// Keep the slider at the model value, even when a typed value is between its usual detents.
+function displayControl(el,value){
+ const step=el.dataset.increment||(el.dataset.increment=el.step);
+ const ticks=(value-Number(el.min))/Number(step);
+ const extent=(Number(el.max)-Number(el.min))/Number(step);
+ const onGrid=t=>Math.abs(t-Math.round(t))<1e-9;
+ const needed=onGrid(ticks)&&onGrid(extent)?step:'any';
+ if(el.step!==needed)el.step=needed;
+ if(el.valueAsNumber!==value)el.value=String(value);
+}
+function bindControl(el,current,apply){
+ const commit=()=>displayControl(el,current());
+ commit();
+ el.addEventListener('input',()=>{
+  let value=el.valueAsNumber;
+  if(el.type==='range'&&el.step==='any'&&value>+el.min&&value<+el.max){
+   const step=Number(el.dataset.increment);
+   value=Number((+el.min+Math.round((value-el.min)/step)*step).toPrecision(14));
+  }
+  if(Number.isFinite(value))apply(Math.max(+el.min,Math.min(+el.max,value)));
+  if(el.type==='range')commit();
+ });
+ el.addEventListener('change',commit);
+ el.addEventListener('blur',commit);
+ el.addEventListener('keydown',event=>{
+  if(event.key==='Enter')commit();
+  if(el.step!=='any'||!['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(event.key))return;
+  if(el.type==='number'&&['ArrowLeft','ArrowRight'].includes(event.key))return;
+  event.preventDefault();
+  const direction=event.key==='ArrowDown'||event.key==='ArrowLeft'?-1:1;
+  const value=Number((current()+direction*Number(el.dataset.increment)).toPrecision(14));
+  apply(Math.max(+el.min,Math.min(+el.max,value)));
+  commit();
+ });
+}
 const field=(key,label,min,max,step,unit)=>'<div class="control"><div class="control-head"><label for="'+key+'">'+label+(unit?' ('+unit+')':'')+'</label><input id="'+key+'-value" type="number" aria-label="'+label+' value" min="'+min+'" max="'+max+'" step="'+step+'" value="'+s[key]+'" data-key="'+key+'"></div><input id="'+key+'" type="range" aria-label="'+label+'" min="'+min+'" max="'+max+'" step="'+step+'" value="'+s[key]+'" data-key="'+key+'"></div>';
 const svg=(id,cls,label)=>'<svg id="'+id+'" class="figure '+cls+'" role="img" aria-label="'+label+'"></svg>';
 function getCurve(layers,fs=frequencies){const key=JSON.stringify([layers,fs]);if(!cache.has(key))cache.set(key,M.curve(layers,fs));if(cache.size>70)cache.delete(cache.keys().next().value);return cache.get(key)}
@@ -332,7 +367,13 @@ function setup(){
  $('stage-body').innerHTML=html;bind();calculate();
 }
 function bind(){
- document.querySelectorAll('[data-key]').forEach(e=>{e.addEventListener('input',()=>{if(!Number.isFinite(e.valueAsNumber))return;s[e.dataset.key]=Math.min(+e.max,Math.max(+e.min,e.valueAsNumber));sync();if(stage===2){clearTimeout(timer);timer=setTimeout(calculate,65)}else calculate()});e.addEventListener('change',()=>{e.value=s[e.dataset.key];sync()})});
+ document.querySelectorAll('[data-key]').forEach(el=>{
+  const key=el.dataset.key;
+  bindControl(el,()=>s[key],value=>{
+   s[key]=value;sync();
+   if(stage===2){clearTimeout(timer);timer=setTimeout(calculate,65)}else calculate();
+  });
+ });
  if($('time'))$('time').addEventListener('input',()=>{stop();time=$('time').valueAsNumber;sync();draw()});
  if($('pause'))$('pause').addEventListener('click',stop);
  if($('play'))$('play').addEventListener('click',()=>{if(stage===2&&playing){stop();return}stop();if(stage<2)time=0;playing=true;last=0;$('play').textContent=stage===2?'Pause motion':stage===0?'Tap both again':'Tap again';frame=requestAnimationFrame(tick)});
@@ -340,7 +381,12 @@ function bind(){
  document.querySelectorAll('[data-frequency]').forEach(e=>e.addEventListener('click',()=>{s.f=+e.dataset.frequency;draw()}));
  document.querySelectorAll('[data-candidate]').forEach(e=>e.addEventListener('click',()=>{s.candidate=e.dataset.candidate;calculate()}));
 }
-function sync(){for(const e of document.querySelectorAll('[data-key]'))if(e!==document.activeElement)e.value=s[e.dataset.key];if($('time')){$('time').value=time;$('time-value').textContent=fmt(time*1000,0)+' ms'}}
+function sync(){
+ for(const el of document.querySelectorAll('[data-key]')){
+  if(el.type==='range'||el!==document.activeElement)displayControl(el,s[el.dataset.key]);
+ }
+ if($('time')){$('time').value=time;$('time-value').textContent=fmt(time*1000,0)+' ms'}
+}
 function calculate(){
  if(stage===2){curve=getCurve(s.uniform?[{h:0,vs:s.base,rho:1800,nu:.3}]:M.layers(s.h,s.top,s.base));for(const key of ['h','top'])for(const id of [key,key+'-value'])$(id).disabled=s.uniform}
  if(stage===3)curve=getCurve(M.candidates[s.candidate]);draw();
