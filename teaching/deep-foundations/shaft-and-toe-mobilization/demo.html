@@ -1,0 +1,520 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lab 01 · Shaft and toe mobilization | CVE/OCE 583</title>
+<style>
+*{box-sizing:border-box}
+:root{
+ --ink:#16253E;--shaft:#00766F;--toe:#B54C21;--ochre:#D29A4B;--sky:#BBD4ED;
+ --muted:#465D73;--rule:#CBD6E1;--mist:#F0F5F8;--paper:#FFF;
+ font:clamp(16px,1.2vw,21px)/1.4 "Segoe UI",Arial,sans-serif;font-variant-numeric:tabular-nums;
+ color:var(--ink);background:var(--paper)
+}
+body,h1,h2,h3,p,figure,fieldset{margin:0}
+main,.mast,footer{width:93%;max-width:1800px;margin:auto}
+main{padding-bottom:.75rem}
+header{background:var(--ink);color:white}
+.mast,.tools,.cluster,.predict,.key,.line,.foot,.compare,.mode,.equation{display:flex;align-items:center;gap:.6rem}
+.mast,.line,.foot,.compare{justify-content:space-between}
+.mast{padding:1.02rem 0 .95rem}
+.brand,.tag,.letter{font-size:.78rem;letter-spacing:.15em;font-weight:700;text-transform:uppercase}
+.brand{color:var(--sky)}
+.brand span{color:var(--ochre);margin:0 .85em}
+h1,h2{font-family:Georgia,"Times New Roman",serif;line-height:1.15}
+h1{font-size:clamp(1.75rem,2.62vw,2.4rem);margin:.15em 0 0;letter-spacing:-.02em}
+h1::after{content:"";display:block;width:2em;height:3px;background:var(--ochre);margin-top:.27em}
+h2{font-size:1.36rem}
+button,input,.mode label{color:inherit;font:inherit}
+button,.mode label{cursor:pointer;min-height:2.4em;border-radius:4px;border:1px solid #93A7BB;padding:.42em 1em;background:white;font-size:.93rem;font-weight:600;line-height:1.32;text-align:center}
+button:hover,.mode label:hover{border-color:var(--ink);background:#E2EBF3}
+button[aria-pressed=true],button:active,input[type=radio]:checked+label{background:var(--ink);color:white;border-color:var(--ink)}
+:focus-visible,input[type=radio]:focus-visible+label{outline:3px solid #CE8730;outline-offset:3px}
+.tools button{font-size:.87rem;background:transparent;border:1px solid #849AB4;display:flex;align-items:center;gap:.5em;color:#fff}
+.tools button:hover{background:#34475E}
+.tools{flex-shrink:0}
+.units{display:flex;align-items:center}
+.units button{border-radius:4px 0 0 4px;padding-inline:.85em}
+.units button+button{border-radius:0 4px 4px 0;margin-left:-1px}
+.units button[aria-pressed=true]{background:#F7E2BB;border-color:#F7E2BB;color:var(--ink);z-index:1}
+.units button:focus-visible{z-index:2}
+#print .wide{margin-left:-.25em}
+@media screen and (max-width:490px){
+ .tools{gap:.4rem;max-width:100%}
+ .tools button{padding-inline:.7em;gap:.34em}
+ #print .wide{display:none}
+}
+@media screen and (max-width:360px){
+ .tools button{font-size:.8rem!important;padding-inline:.54em}
+}
+@media screen and (min-width:841px) and (max-width:955px){
+ .tools{gap:.45rem}.tools button{padding-inline:.76em}
+}
+.tools svg{color:inherit;width:1.1em;height:1.1em}
+.bar,.controls{background:var(--mist);padding:.77rem 1.3rem;margin-top:.98rem;display:grid;gap:.2rem 1.8rem;align-items:center}
+input[type=range]{margin:0;display:block;width:100%;height:1.55rem;min-width:0;accent-color:var(--shaft);cursor:pointer}
+.small,legend,.fine,figcaption,footer,.foot{color:var(--muted);font-size:.89rem}
+legend,.small{font-weight:600;padding:0}
+.line{margin:.9rem 0}
+.key{column-gap:1.35rem;row-gap:.35rem;flex-wrap:wrap;font-size:.95rem}
+.key b,.legend{display:inline-flex;align-items:center;gap:.45em;font-weight:600}
+.key b:before,.legend:before{content:"";width:1.9em;border-top:3px solid}
+.key b.toe:before,.legend.t:before,.layer .key b.shaft:before{border-top-style:dashed}
+.layer .key b.toe:before,.legend.t:before{border-top-style:dotted}
+.legend.s:before{border-top-style:dashed}
+.key b.total:before,.legend.total:before{border-top-width:5px}
+.shaft,.s,.tag{color:var(--shaft)}.toe,.t{color:var(--toe)}
+figure,.view,.readout,.plots,.art{min-width:0}
+figcaption{font-size:.9rem;line-height:1.38;padding:.6rem 0}
+.fhead{font-size:1.03rem;font-weight:650;color:var(--ink);border-top:1px solid var(--rule);padding:.52rem 0 .28rem}
+.letter{color:#93601E;margin-right:.72em}
+svg{color:var(--ink);display:block;width:100%;height:auto;overflow:visible}
+svg text{font-family:"Segoe UI",Arial,sans-serif;fill:currentColor;font-size:16px}
+.predict{flex-wrap:wrap;padding:.74rem 0;border-block:1px solid var(--rule);gap:.55rem .85rem}
+.predict p{flex:1 1 20rem;font-weight:600}
+.predict .tag{padding-left:.85rem;border-left:3px solid var(--ochre)}
+#feedback:empty,#error:empty{display:none}
+#feedback{flex-basis:100%;background:#E8F5F2;padding:.65rem .9rem;line-height:1.42}
+table{width:100%;border-collapse:collapse;margin:.68rem 0;text-align:right;font-size:.93rem}
+td,th{padding:.38em .7em;border-bottom:1px solid var(--rule)}
+th:first-child,td:first-child{text-align:left}thead th{background:var(--mist);font-weight:600}
+tbody th{font-weight:500}sub{line-height:0}
+footer,.foot{padding:.8rem 0 1.35rem}
+.print,[hidden]{display:none!important}
+@media screen and (max-width:1060px){
+ main,.mast,footer{width:95%}.bar,.controls{gap:.2rem 1rem}.key{column-gap:1rem}
+ .line{font-size:.86rem}.fhead{font-size:.95rem}.letter{margin-right:.45em}
+}
+@media screen and (max-width:840px){
+ .line,.foot{align-items:flex-start;flex-direction:column;gap:.36rem}
+ .mast{flex-wrap:wrap;gap:.85rem}.tools button{font-size:.84rem}
+ .predict p{flex-basis:75%}.predict .cluster{margin-left:auto}
+ .brand{font-size:.71rem;letter-spacing:.11em}.brand span{margin:0 .55em}
+ .bar,.controls{padding:.6rem 1rem}
+}
+@media screen and (max-width:650px){
+ main,.mast,footer{width:92%}
+ .mast{padding:.95rem 0}.tools button,button,.mode label{min-height:40px}
+ .brand{font-size:clamp(.61rem,2.75vw,.76rem)}.brand span{margin:0 .33em}
+ .predict .cluster{margin:0;gap:.4rem;width:100%}.cluster button{flex:1 1 auto;padding:.34em .5em}
+ .predict p{flex-basis:100%}.predict{gap:.5rem}.line{margin:.72rem 0}
+ .key{font-size:.88rem;gap:.42rem .9rem}.key b:before{width:1.35em}
+ .foot{font-size:.84rem;gap:.9rem}
+ table{font-size:clamp(.72rem,3.1vw,.87rem)}th,td{padding:.48em .24em}
+}
+@media screen and (max-width:840px) and (min-height:590px){
+ .bar,.controls{position:sticky;top:0;z-index:2;box-shadow:0 1px 0 var(--rule)}
+ :focus-visible{scroll-margin-top:11rem}
+}
+@media screen and (min-width:1050px) and (max-height:840px){
+ .mast{padding:.6rem 0}h1{font-size:1.95rem}
+ .bar,.controls{margin-top:.6rem;padding-block:.52rem}.line{margin:.6rem 0}
+ .predict{padding:.52rem 0}.foot{padding:.6rem 0}
+}
+@media print{
+ :root{font-size:10pt;line-height:1.25;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+ main,.mast,footer{width:100%}main{padding:0}.mast{padding:.5rem .95rem}
+ .tools,.bar,.controls,.screen,.predict .cluster,#feedback,#error{display:none!important}
+ .print{display:block!important}.line{margin:.5rem 0}.key{font-size:.92rem}
+ h1{font-size:1.85rem}.brand{font-size:.73rem}h2{font-size:1.18rem}
+ .predict{padding:.45rem 0}figure,table,footer,.work{break-inside:avoid}
+ .foot,footer{padding:.45rem 0}.fhead{font-size:1.02rem}.fine,figcaption{font-size:.9rem}
+}
+.bar{grid-template-columns:auto 7.6rem 1fr}
+fieldset{border:0;padding:0;min-width:0}
+.mode{gap:0;margin-top:.25rem}
+.mode label{border-radius:0 4px 4px 0}
+.mode label:first-of-type{border-radius:4px 0 0 4px}
+input[type=radio]{position:absolute;width:1px;height:1px;opacity:0}
+output{display:block;font-size:1.72rem;line-height:1.35;font-weight:700}
+.slide{padding-top:.36rem}
+.ticks{display:flex;justify-content:space-between;padding:0 8px}
+.ticks button{padding:0;margin:0 -1.1em;width:2.2em;border:0;background:none;font-size:.87rem;min-height:1.7rem;color:var(--muted)}
+.ticks button:hover,.ticks button[aria-current=true]{color:var(--shaft);text-decoration:underline;text-underline-offset:3px;font-weight:700}
+.art{display:grid;grid-template-columns:.62fr 1fr 1fr;gap:1.3rem}
+figure{display:flex;flex-direction:column}
+figure svg{margin:auto}
+.equation{background:var(--mist);padding:.7rem 1rem;justify-content:space-evenly;text-align:center}
+.equation div{flex:1}.equation strong{display:block;font-size:1.58rem;line-height:1.28}
+.equation span{font-size:.94rem;font-weight:600}
+.equation>b{font-size:1.6rem;font-weight:400;color:var(--muted)}
+.compare{padding:.73rem 0;font-size:.95rem;flex-wrap:wrap;gap:.4rem .85rem}
+.foot{align-items:baseline}.foot strong{flex-shrink:0}
+summary{font-weight:700;color:var(--ink);cursor:pointer}
+details[open]{max-width:68rem}
+details p{margin-top:.7rem}
+@media screen and (max-width:1060px){
+ .bar{grid-template-columns:auto 6.5rem 1fr}.art{gap:.8rem}
+ .equation{padding:.6rem .3rem;gap:.25rem}.equation span{font-size:.85rem}
+ .fhead{font-size:.9rem}.compare{font-size:.88rem}
+}
+@media screen and (max-width:895px){
+ .bar{grid-template-columns:1fr auto}.slide{grid-column:1/-1}
+ .art{grid-template-columns:1fr 1fr}.section{grid-column:1/-1}.section svg{max-width:240px}
+ .fhead{font-size:1rem}.equation span{font-size:.8rem}.equation strong{font-size:1.25rem}
+ .foot{display:block}.foot strong{display:block;margin-top:.55rem}
+}
+@media screen and (max-width:680px){
+ .art{display:flex;flex-direction:column}.section svg{max-width:265px}
+ .mode label{font-size:.85rem;padding:.42em .55em;display:grid;place-items:center}
+ .mode{margin-top:.15rem}.bar{padding:.6rem .78rem;gap:.2rem .4rem}
+ output{font-size:1.35rem;line-height:1.95}
+ .small,legend{font-size:.78rem}.ticks button{min-height:1.8rem}
+ .equation{display:block;padding:.65rem;margin-top:.6rem}
+ .equation div{display:flex;justify-content:space-between;gap:.2rem;align-items:center;padding:.22rem 0;text-align:left}
+ .equation b{display:none}.equation strong{font-size:1.08rem;white-space:nowrap}
+ .equation div:last-child{border-top:1px solid var(--rule)}.compare{display:grid}
+ .compare span{display:flex;justify-content:space-between;gap:.25rem}
+ .compare b{white-space:nowrap}
+}
+@media screen and (max-width:365px){.mode label{font-size:.78rem}.bar{padding:.5rem}.small,legend{font-size:.74rem}.equation span{font-size:.75rem}.equation strong{font-size:.95rem}}
+@media screen and (min-width:1050px) and (max-height:840px){
+ .equation{padding-block:.5rem}.compare{padding:.5rem 0}.fhead{padding:.32rem 0 .1rem}
+}
+@page{size:landscape;margin:9mm 10mm}
+@media print{
+ .art{gap:.9rem}.predict,details{display:none}.equation{padding:.46rem 1rem}
+ .record{padding:.56rem 0;border-top:1px solid var(--rule)}.record p{margin:.36rem 0}
+ .knots{font-size:.84rem;margin:.3rem 0}.knots th,.knots td{padding:.1em .5em}.knots tr:first-child{background:var(--mist);font-weight:600}.knots th{width:26%}.record .work{border-bottom:1px solid var(--rule);padding-bottom:1.15rem}
+ .compare{padding:.52rem 0}.foot{padding-top:0}.foot strong{font-size:.9rem}
+}
+@media print{:root{font-size:9.6pt}.art{width:96%;margin:auto}.record .work{padding-bottom:.88rem}.foot{display:block;padding:0}.record{padding:.35rem 0}}
+output{white-space:nowrap}
+.slide{--gutter:1.4rem}
+.slide input[type=range]{margin-inline:calc(var(--gutter) - 8px);width:calc(100% + 16px - 2 * var(--gutter))}
+.ticks{padding-inline:0}
+.ticks button{width:calc(2 * var(--gutter));margin:0}
+@media screen and (min-width:1367px) and (max-height:1100px){
+ .mast{padding:.82rem 0}.bar{margin-top:.8rem;padding-block:.63rem}
+ .line{margin:.7rem 0}.foot{padding:.57rem 0}.predict{padding:.57rem 0}main{padding-bottom:0}
+}
+@media screen and (max-width:680px){
+ .slide{--gutter:1.25rem}
+ .ticks button{font-size:.81rem}
+}
+@media screen and (max-width:390px){
+ .mode label{padding-inline:.38em;font-size:.78rem}
+ output{font-size:1.17rem}
+ .ticks button{font-size:.73rem}.slide{--gutter:1.1rem}
+}
+@media screen and (max-width:340px){
+ .mode label{font-size:.72rem}
+ output{font-size:1.05rem}
+}
+@media print{
+ .equation{gap:.3rem}.equation span{font-size:.87rem}
+ .compare{font-size:.91rem}.record p{margin:.24rem 0}
+}
+</style>
+<noscript><style>.live,.tools{display:none}details{display:block!important}table{font-size:clamp(11px,2.4vw,16px)}.foot{display:block}.foot strong{display:block;margin-top:1em}</style></noscript>
+</head>
+<body>
+<header><div class="mast">
+<div><div class="brand">CVE/OCE 583<span>/</span>Deep Foundations<span>/</span>Lab 01</div>
+<h1>Shaft and toe mobilization</h1></div>
+<div class="tools">
+<div class="units" role="group" aria-label="Display units">
+<button type="button" data-units="si" aria-pressed="true" title="SI units">SI</button>
+<button type="button" data-units="us" aria-pressed="false" title="English units (US customary)">English</button>
+</div>
+<button id="reset"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 4v7h7 M3 11a9 9 0 1 1 2 7"/></svg>Reset</button>
+<button id="print"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M6 9V3h12v6 M6 17H2V9h20v8h-4 M6 14h12v8H6z M17 11.5h2"/></svg>Print<span class="wide"> view</span></button>
+</div></div></header>
+<main>
+<div class="live">
+<div class="bar">
+<fieldset><legend>Shaft response</legend><div class="mode">
+<input id="hard" type="radio" name="case" checked><label for="hard">Hardening</label>
+<input id="soft" type="radio" name="case"><label for="soft">Softening</label>
+</div></fieldset>
+<div><label class="small" for="settle">Settlement</label><output for="settle" id="mm">10 mm</output></div>
+<div class="slide">
+<input id="settle" type="range" min="0" max="50" step="1" value="10" aria-describedby="keys">
+<div class="ticks" id="ticks"></div>
+</div>
+</div>
+<div class="line"><b class="print" id="caseName"></b>
+<div class="key" aria-label="Legend"><b class="shaft">Shaft</b><b class="toe">Toe</b><b class="total">Total force</b></div>
+<p class="fine screen" id="keys">Move the slider with the arrow keys or select a mark in mm.</p>
+</div>
+<div class="art">
+<figure class="section">
+<figcaption class="fhead"><span class="letter">A</span>Pile in compression</figcaption>
+<svg viewBox="0 -11 264 264" role="img" aria-label="A rigid pile settles in compression. Shaft and toe reactions point up, and the applied force points down.">
+<defs>
+<pattern id="grains" width="26" height="19" patternUnits="userSpaceOnUse"><path d="M2 10l4 -2m11 8h3m-6 -12h3" stroke="#b4c4c6" fill="none" stroke-width="1.3"/></pattern>
+<pattern id="stone" width="18" height="22" patternUnits="userSpaceOnUse"><path d="M11 6l3 4h-5zM2 17h3" fill="none" stroke="#96acbb" stroke-width="1"/></pattern>
+</defs>
+<path fill="#eef3f2" d="M2 70H262V236H2z"/><path fill="url(#grains)" d="M2 70H262V236H2z"/>
+<path stroke="#8ca2a3" d="M2 70H262" stroke-width="1.7"/>
+<path d="M67 42H205" fill="none" stroke="#688597" stroke-dasharray="4 4"/>
+<text x="8" y="47">Initial</text>
+<g id="pile">
+<path d="M105 42h54v141h-54z" fill="#d8e4ed" stroke="#16253E" stroke-width="2"/>
+<path d="M106 43h52v139h-52z" fill="url(#stone)"/>
+<path d="M99 42H165" stroke="#16253E" stroke-width="4"/>
+<g id="arrows">
+<path fill="#16253E" d="M130 3h4v24h6l-8 11-8-11h6z"/>
+<text x="117" y="15" text-anchor="end" style="font-weight:600">Load</text>
+<g fill="#00766F" id="shaftArrows">
+<path d="M92 124v-23h-5l7-10 7 10h-5v23zm0 41v-23h-5l7-10 7 10h-5v23zM168 124v-23h-5l7-10 7 10h-5v23zm0 41v-23h-5l7-10 7 10h-5v23z"/>
+</g>
+<text x="78" y="135" text-anchor="end" style="fill:#00766F;font-weight:700">Shaft</text>
+<path d="M106 183H158" stroke="#B54C21" stroke-width="3"/>
+<path fill="#B54C21" d="M130 214v-17h-6l8-11 8 11h-6v17z"/>
+<text x="150" y="208" style="fill:#B54C21;font-weight:700">Toe</text>
+</g>
+</g>
+<path id="drop" fill="none" stroke="#16253E" stroke-width="1.4"/>
+<text x="194" y="34" text-anchor="middle" id="shift"></text>
+</svg>
+</figure>
+<figure>
+<figcaption class="fhead"><span class="letter">B</span>Fraction of each reference</figcaption>
+<svg viewBox="0 0 426 264" id="fractions" role="img" aria-label="Shaft and toe fractions as a percentage of each component’s own reference force"></svg>
+</figure>
+<figure>
+<figcaption class="fhead"><span class="letter">C</span>Forces at the same settlement</figcaption>
+<svg viewBox="0 0 426 264" id="forces" role="img" aria-label="Shaft, toe and total forces in kilonewtons at each common settlement"></svg>
+</figure>
+</div>
+<div class="equation" aria-live="polite" aria-atomic="true">
+<div class="shaft"><span id="sCalc"></span><strong id="sForce"></strong></div>
+<b>+</b><div class="toe"><span id="tCalc"></span><strong id="tForce"></strong></div>
+<b id="equalMark">=</b><div><span id="sumLabel"></span><strong id="sum"></strong></div>
+</div>
+<div class="compare">
+<span>Sum of separate peaks &nbsp; <b id="separate">1,500 kN</b></span>
+<span>Largest total over <span id="range">0–50 mm</span> &nbsp; <b id="peak"></b></span>
+<span>Difference &nbsp; <b id="gap"></b></span>
+</div>
+<div class="predict">
+<span class="tag">Predict</span><p id="question">At 30 mm, which carries more force?</p>
+<div class="cluster" role="group" aria-labelledby="question">
+<button data-choice="shaft">Shaft</button><button data-choice="toe">Toe</button><button data-choice="equal">Equal</button></div>
+<p id="feedback" role="status"></p>
+</div>
+<section class="print record">
+<h2>Read both plots at a common settlement</h2>
+<p>Assume a rigid, weightless pile under imposed compression. Arrows show direction only. Movement is exaggerated.</p>
+<p id="printModel">Use 500 kN for the shaft and 1,000 kN for the toe. The shaft follows a shape-preserving cubic (PCHIP) through these values. The toe is linear.</p>
+<table class="knots" aria-label="Interpolation values"><tbody id="print-knots"></tbody></table>
+<p class="work"><b>1.</b> <span id="printQuestion">At 30 mm, which carries more force?</span> Use both percentages to explain your result.</p>
+<p class="work" id="printCompare"><b>2.</b> In the hardening case, the shaft reaches 100% at 20 mm and stays there. In the softening case, it falls from 100% to 70% between 20 and 50 mm. The toe rises linearly from 0% at 0 mm to 100% at 50 mm in both cases. Compare the two totals at 50 mm.</p>
+</section>
+</div>
+<noscript><p>Use the exact values in the table below in place of the slider. Multiply each fraction by its own reference force, then add both forces from the same row. Which component carries more at 30 mm?</p></noscript>
+<div class="foot">
+<details id="model" open>
+<summary>Model, reference values and limits</summary>
+<p>Assume a rigid pile in monotonic, imposed downward movement. Ignore pile weight, elastic shortening and soil movement. Use the same settlement at the shaft and toe. The sketch exaggerates movement. Arrows show force directions only.</p>
+<p id="reference">The shaft reference is 500 kN and the toe reference is 1,000 kN. Read each percentage relative to its own reference. At a chosen settlement, multiply each reference by its fraction and add the two forces. The maximum of that sum can be less than the sum of independent maxima.</p>
+<table>
+<thead><tr><th scope="col" id="settlementUnit">Settlement (mm)</th><th scope="col">Shaft, hardening (%)</th><th scope="col">Shaft, softening (%)</th><th scope="col">Toe, both (%)</th></tr></thead>
+<tbody id="points">
+<tr><th scope="row">0</th><td>0</td><td>0</td><td>0</td></tr>
+<tr><th scope="row">2</th><td>36</td><td>36</td><td>4</td></tr>
+<tr><th scope="row">5</th><td>60</td><td>60</td><td>10</td></tr>
+<tr><th scope="row">10</th><td>80</td><td>80</td><td>20</td></tr>
+<tr><th scope="row">20</th><td>100</td><td>100</td><td>40</td></tr>
+<tr><th scope="row">30</th><td>100</td><td>90</td><td>60</td></tr>
+<tr><th scope="row">40</th><td>100</td><td>80</td><td>80</td></tr>
+<tr><th scope="row">50</th><td>100</td><td>70</td><td>100</td></tr>
+</tbody>
+</table>
+<p>The table gives all interpolation knots. Between them, the shaft follows a shape-preserving piecewise cubic Hermite interpolating polynomial (PCHIP). Interior slopes use the weighted harmonic mean of neighboring secants, with zero slope at plateaus and changes of sign. The end slopes use a one-sided three-point estimate limited to preserve monotonicity.</p>
+<p id="modelNotes">Both shaft curves reach 100% at 20 mm. The hardening curve stays there. The softening curve drops smoothly to 90% at 30 mm, then linearly to 70% at 50 mm. The toe gains two percentage points per millimeter throughout. The slider advances by 1 mm. Calculations use unrounded values.</p>
+<p>Concepts from Coduto et al. (2016), Fig. 13.4, and O’Neill &amp; Reese (1999), Fig. 11.1, as discussed in the original Module 01, slide 15. See slides 14 and 17 in this edition. All numerical values are invented for this exercise. The endpoint of a plotted range does not define failure or a serviceability criterion.</p>
+</details>
+<strong>Illustrative model only. Do not use for design.</strong>
+</div>
+</main>
+<script>
+'use strict';
+// Keep the physical state and model in SI. Only input/output uses the selected units.
+// One kip is 1000 lbf, with 1 lb = 0.45359237 kg and standard gravity 9.80665 m/s².
+const KN_PER_KIP = 4.4482216152605;
+let english = new URLSearchParams(location.search).get('units') === 'us';
+const unitControls = document.querySelectorAll('[data-units]');
+function showUnits(){
+  unitControls.forEach(b=>b.setAttribute('aria-pressed', b.dataset.units === (english?'us':'si')));
+}
+unitControls.forEach(b=>b.addEventListener('click',()=>{
+  const us = b.dataset.units === 'us';
+  if(us === english) return;
+  english = us;
+  refreshUnits();
+}));
+const el = id => document.getElementById(id);
+const rows = Array.from(el('points').rows, tr => Array.from(tr.cells, cell => Number(cell.textContent)));
+const ref = Object.freeze({shaft:500, toe:1000});
+// Shape-preserving cubic Hermite interpolation in percentage points per mm.
+function tangents(col){
+  const h=rows.slice(1).map((r,i)=>r[0]-rows[i][0]);
+  const d=h.map((width,i)=>(rows[i+1][col]-rows[i][col])/width);
+  const end=(a,b,p,q)=>{
+    const m=((2*a+b)*p-a*q)/(a+b);
+    if(m*p<=0)return 0;
+    return p*q<=0 && Math.abs(m)>3*Math.abs(p)?3*p:m;
+  };
+  const n=h.length;
+  return rows.map((_,i)=>{
+    if(i===0)return end(h[0],h[1],d[0],d[1]);
+    if(i===n)return end(h[n-1],h[n-2],d[n-1],d[n-2]);
+    if(d[i-1]*d[i]<=0)return 0;
+    const w=2*h[i]+h[i-1],v=h[i]+2*h[i-1];
+    return (w+v)/(w/d[i-1]+v/d[i]);
+  });
+}
+const slopes=[null,tangents(1),tangents(2)];
+function response(x,soft){
+  if(!Number.isFinite(x)||x<0||x>50)throw new RangeError('Use a settlement from 0 to 50 mm.');
+  const i=Math.max(1,rows.findIndex(row=>row[0]>=x));
+  const a=rows[i-1],b=rows[i],h=b[0]-a[0],u=(x-a[0])/h;
+  const col=soft?2:1,m=slopes[col];
+  const shaftPct=a[col]+u*u*(3-2*u)*(b[col]-a[col])
+    +h*u*(1-u)*((1-u)*m[i-1]-u*m[i]);
+  const toePct=2*x;
+  const shaft=shaftPct*ref.shaft/100,toe=toePct*ref.toe/100;
+  return {x,shaftPct,toePct,shaft,toe,total:shaft+toe};
+}
+const fmt = value => value.toLocaleString('en-US',{maximumFractionDigits:2});
+const force = value => english ? (value/KN_PER_KIP).toFixed(2)+' kip' : fmt(value)+' kN';
+const lengthUnit = () => english?'in':'mm';
+const lengthValue = x => english && x ? (x/25.4).toFixed(3) : String(x);
+const distance = x => lengthValue(x)+' '+lengthUnit();
+const spokenDistance = x => lengthValue(x)+(english?' inches':x===1?' millimeter':' millimeters');
+const ink='#16253E', teal='#00766F', orange='#B54C21';
+const X=x=>61+(english?341:348)*x/50;
+function plot(id,series,point,asPct){
+  const svg=el(id), limit=asPct?100:1500;
+  const Y=y=>204-166*y/limit;
+  const markX=X(point.x);
+  const line=(a,b,c,d,color='#D5DFE8',w=1,dash='none')=>
+    `<line x1="${a}" y1="${b}" x2="${c}" y2="${d}" stroke="${color}" stroke-width="${w}" stroke-dasharray="${dash}"/>`;
+  const label=(x,y,t,anchor='middle',bold=false)=>`<text x="${x}" y="${y}" text-anchor="${anchor}" font-weight="${bold?650:400}" style="fill:${bold?ink:'#3D546C'}">${t}</text>`;
+  let html='';
+  const axis=asPct?[0,20,40,60,80,100]:english?[0,75,150,225,300]:[0,300,600,900,1200,1500];
+  for(const v of axis){
+    const y=Y(!asPct && english?v*KN_PER_KIP:v);
+    html+=line(61,y,X(50),y)+label(52,y+5.5,fmt(v)+(asPct?'%':''),'end');
+  }
+  for(let x=0;x<=50;x+=10){
+    html+=line(X(x),38,X(x),204)+label(X(x),226,lengthValue(x));
+  }
+  html+=label(X(25),252,'Settlement ('+lengthUnit()+')','middle',true)+line(61,204,X(50),204,'#768A9E',1.25)+line(61,38,61,204,'#768A9E',1.25);
+  if(!asPct)html+=label(45,20,english?'kip':'kN','end',true);
+  html+=line(markX,29,markX,209,'#546C85',1.7,'4 4');
+  const tagX=Math.max(90,Math.min(markX,389));
+  html+=`<path fill="${ink}" d="M${markX-5} 23h10l-5 7z"/>`+label(tagX,18,distance(point.x),'middle',true);
+  const specs=asPct?[['shaftPct',teal],['toePct',orange]]:[['shaft',teal],['toe',orange],['total',ink]];
+  // Exact Bézier representation of the same Hermite pieces used by the calculator.
+  const m=slopes[el('soft').checked?2:1];
+  for(const [key,c] of specs){
+    const slope=i=>key==='shaftPct'?m[i]:5*m[i]+(key==='total'?20:0);
+    let path='M'+X(0)+' '+Y(0);
+    if(c===orange)path+='L'+X(50)+' '+Y(series.at(-1)[key]);
+    else for(let i=1;i<series.length;i++){
+      const a=series[i-1],b=series[i],r=(b.x-a.x)/3;
+      path+=`C${X(a.x+r)} ${Y(a[key]+r*slope(i-1))} ${X(b.x-r)} ${Y(b[key]-r*slope(i))} ${X(b.x)} ${Y(b[key])}`;
+    }
+    html+=`<path fill="none" d="${path}" stroke="${c}" stroke-width="${c===ink?4.4:3.5}" stroke-linejoin="round" stroke-dasharray="${c===orange?'9 5':'none'}"/>`;
+  }
+  for(const [key,c] of specs){
+    const y=Y(point[key]);
+    if(c===orange)html+=`<path d="M${markX} ${y-6}l6 6-6 6-6-6z" fill="${c}" stroke="white" stroke-width="1.5"/>`;
+    else html+=`<circle cx="${markX}" cy="${y}" r="${c===ink?5:6}" fill="white" stroke="${c}" stroke-width="3"/>`;
+  }
+  svg.innerHTML=html;
+}
+const slider=el('settle');
+function update(){
+  const x=slider.valueAsNumber, soft=el('soft').checked;
+  const q=response(x,soft), series=rows.map(row=>response(row[0],soft));
+  // The greatest shaft loss is 20/3 kN/mm on 20–30 mm. The toe gains 20 kN/mm throughout, so the total peaks at 50 mm.
+  const peak=Math.max(...series.map(p=>p.total));
+  const separate=Math.max(...series.map(p=>p.shaft))+Math.max(...series.map(p=>p.toe));
+  el('caseName').textContent=(soft?'Softening':'Hardening')+' at '+distance(x);
+  el('mm').textContent=distance(x);
+  slider.setAttribute('aria-valuetext',spokenDistance(x));
+  for (const tick of el('ticks').children){
+    if(Number(tick.dataset.mm)===x) tick.setAttribute('aria-current','true');
+    else tick.removeAttribute('aria-current');
+  }
+  el('sCalc').textContent='Shaft · '+fmt(q.shaftPct)+'% × '+force(ref.shaft);
+  el('tCalc').textContent='Toe · '+fmt(q.toePct)+'% × '+force(ref.toe);
+  el('equalMark').textContent=english?'≈':'=';
+  el('sForce').textContent=force(q.shaft);
+  el('tForce').textContent=force(q.toe);
+  el('sumLabel').textContent='Total at '+distance(x);
+  el('sum').textContent=force(q.total);
+  el('separate').textContent=force(separate);
+  el('peak').textContent=force(peak);
+  el('gap').textContent=force(separate-peak);
+  const delta=x*.4;
+  el('pile').setAttribute('transform','translate(0 '+delta+')');
+  el('arrows').setAttribute('visibility',x?'visible':'hidden');
+  el('drop').setAttribute('d',`M163 ${42+delta}H205 M194 42v${delta}`);
+  el('shift').textContent=distance(x);
+  plot('fractions',series,q,true);
+  plot('forces',series,q,false);
+}
+function move(x){
+  slider.value=String(x);
+  el('feedback').textContent='';
+  document.querySelectorAll('[data-choice]').forEach(b=>b.setAttribute('aria-pressed','false'));
+  update();
+}
+for(let n=0;n<=50;n+=10){
+  const button=document.createElement('button');
+  button.dataset.mm=n;
+  button.onclick=()=>move(n);
+  el('ticks').append(button);
+}
+slider.addEventListener('input',()=>move(slider.value));
+document.querySelectorAll('input[name=case]').forEach(r=>r.onchange=()=>move(slider.value));
+document.querySelectorAll('[data-choice]').forEach(button=>button.onclick=()=>{
+  move(30);
+  button.setAttribute('aria-pressed','true');
+  feedback(button);
+});
+function feedback(button){
+  const p=response(30,el('soft').checked);
+  const prefix=button.dataset.choice==='toe'?'Correct. ':'Check the two reference forces. ';
+  el('feedback').textContent=prefix+`At ${distance(30)} the toe carries ${force(p.toe)} at 60%. The shaft carries ${force(p.shaft)} at ${p.shaftPct}% of a smaller reference. Compare both cases at ${distance(50)}.`;
+}
+function refreshUnits(){
+  showUnits();
+  const unit=lengthUnit(), shaft=force(ref.shaft), toe=force(ref.toe);
+  for(const tick of el('ticks').children){
+    const n=Number(tick.dataset.mm);
+    tick.textContent=lengthValue(n);
+    tick.setAttribute('aria-label','Set settlement to '+spokenDistance(n));
+  }
+  el('forces').setAttribute('aria-label','Shaft, toe and total forces in '+(english?'kips':'kilonewtons')+' at each common settlement');
+  el('keys').textContent=english?'Choose a mark in inches or use the arrow keys (≈ 0.03937 in per step).':'Move the slider with the arrow keys or select a mark in mm.';
+  el('range').textContent='0–'+distance(50);
+  el('question').textContent=el('printQuestion').textContent=`At ${distance(30)}, which carries more force?`;
+  el('settlementUnit').textContent='Settlement ('+unit+')';
+  rows.forEach((row,i)=>el('points').rows[i].cells[0].textContent=lengthValue(row[0]));
+  el('print-knots').innerHTML=[el('settlementUnit').textContent,'Shaft · hardening (%)','Shaft · softening (%)','Toe · both cases (%)'].map((title,j)=>'<tr><th scope="row">'+title+'</th>'+rows.map(row=>'<td>'+(j?row[j]:lengthValue(row[0]))+'</td>').join('')+'</tr>').join('');
+  el('reference').textContent=`The shaft reference is ${shaft} and the toe reference is ${toe}. Read each percentage relative to its own reference. At a chosen settlement, multiply each reference by its fraction and add the two forces. The maximum of that sum can be less than the sum of independent maxima.`;
+  el('modelNotes').textContent=`Both shaft curves reach 100% at ${distance(20)}. The hardening curve stays there. The softening curve drops smoothly to 90% at ${distance(30)}, then linearly to 70% at ${distance(50)}. `+(english?'The toe gains 50.8 percentage points per inch. Each slider step is 1/25.4 in (1 mm). One kip equals 4.4482216152605 kN. ':'The toe gains two percentage points per millimeter throughout. The slider advances by 1 mm. ')+'Calculations use unrounded values.';
+  el('printModel').textContent=`Use ${shaft} for the shaft and ${toe} for the toe. The shaft follows a shape-preserving cubic (PCHIP) through these values. The toe is linear.`+(english?' Values are rounded for display.':'');
+  el('printCompare').innerHTML=`<b>2.</b> At ${distance(20)}, the shaft reaches 100% in both cases. At ${distance(50)}, it is still at 100% for hardening but drops to 70% for softening. The toe rises linearly from 0% to 100% over 0–${distance(50)}. Compare the two totals at ${distance(50)}.`;
+  update();
+  const choice=document.querySelector('[data-choice][aria-pressed=true]');
+  if(choice)feedback(choice);
+}
+el('reset').onclick=()=>{
+  el('hard').checked=true;
+  el('model').open=false;
+  move(10);
+};
+el('print').onclick=()=>window.print();
+el('reset').onclick();
+refreshUnits();
+</script>
+</body>
+</html>

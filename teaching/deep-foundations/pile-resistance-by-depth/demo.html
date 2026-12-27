@@ -1,0 +1,475 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab 02 | Pile resistance by depth | CVE/OCE 583</title>
+<style>
+*{box-sizing:border-box}
+:root{
+ --ink:#16253E;--shaft:#00766F;--toe:#B54C21;--ochre:#D29A4B;--sky:#BBD4ED;
+ --muted:#465D73;--rule:#CBD6E1;--mist:#F0F5F8;--paper:#FFF;
+ font:clamp(16px,1.2vw,21px)/1.4 "Segoe UI",Arial,sans-serif;font-variant-numeric:tabular-nums;
+ color:var(--ink);background:var(--paper)
+}
+body,h1,h2,h3,p,figure,fieldset{margin:0}
+main,.mast,footer{width:93%;max-width:1800px;margin:auto}
+main{padding-bottom:.75rem}
+header{background:var(--ink);color:white}
+.mast,.tools,.cluster,.predict,.key,.line,.foot,.compare,.mode,.equation{display:flex;align-items:center;gap:.6rem}
+.mast,.line,.foot,.compare{justify-content:space-between}
+.mast{padding:1.02rem 0 .95rem}
+.brand,.tag,.letter{font-size:.78rem;letter-spacing:.15em;font-weight:700;text-transform:uppercase}
+.brand{color:var(--sky)}
+.brand span{color:var(--ochre);margin:0 .85em}
+h1,h2{font-family:Georgia,"Times New Roman",serif;line-height:1.15}
+h1{font-size:clamp(1.75rem,2.62vw,2.4rem);margin:.15em 0 0;letter-spacing:-.02em}
+h1::after{content:"";display:block;width:2em;height:3px;background:var(--ochre);margin-top:.27em}
+h2{font-size:1.36rem}
+button,input,.mode label{color:inherit;font:inherit}
+button,.mode label{cursor:pointer;min-height:2.4em;border-radius:4px;border:1px solid #93A7BB;padding:.42em 1em;background:white;font-size:.93rem;font-weight:600;line-height:1.32;text-align:center}
+button:hover,.mode label:hover{border-color:var(--ink);background:#E2EBF3}
+button[aria-pressed=true],button:active,input[type=radio]:checked+label{background:var(--ink);color:white;border-color:var(--ink)}
+:focus-visible,input[type=radio]:focus-visible+label{outline:3px solid #CE8730;outline-offset:3px}
+.tools button{font-size:.87rem;background:transparent;border:1px solid #849AB4;display:flex;align-items:center;gap:.5em;color:#fff}
+.tools button:hover{background:#34475E}
+.tools{flex-shrink:0}
+.units{display:flex;align-items:center}
+.units button{border-radius:4px 0 0 4px;padding-inline:.85em}
+.units button+button{border-radius:0 4px 4px 0;margin-left:-1px}
+.units button[aria-pressed=true]{background:#F7E2BB;border-color:#F7E2BB;color:var(--ink);z-index:1}
+.units button:focus-visible{z-index:2}
+#print .wide{margin-left:-.25em}
+@media screen and (max-width:490px){
+ .tools{gap:.4rem;max-width:100%}
+ .tools button{padding-inline:.7em;gap:.34em}
+ #print .wide{display:none}
+}
+@media screen and (max-width:360px){
+ .tools button{font-size:.8rem!important;padding-inline:.54em}
+}
+@media screen and (min-width:841px) and (max-width:955px){
+ .tools{gap:.45rem}.tools button{padding-inline:.76em}
+}
+.tools svg{color:inherit;width:1.1em;height:1.1em}
+.bar,.controls{background:var(--mist);padding:.77rem 1.3rem;margin-top:.98rem;display:grid;gap:.2rem 1.8rem;align-items:center}
+input[type=range]{margin:0;display:block;width:100%;height:1.55rem;min-width:0;accent-color:var(--shaft);cursor:pointer}
+.small,legend,.fine,figcaption,footer,.foot{color:var(--muted);font-size:.89rem}
+legend,.small{font-weight:600;padding:0}
+.line{margin:.9rem 0}
+.key{column-gap:1.35rem;row-gap:.35rem;flex-wrap:wrap;font-size:.95rem}
+.key b,.legend{display:inline-flex;align-items:center;gap:.45em;font-weight:600}
+.key b:before,.legend:before{content:"";width:1.9em;border-top:3px solid}
+.key b.toe:before,.legend.t:before,.layer .key b.shaft:before{border-top-style:dashed}
+.layer .key b.toe:before,.legend.t:before{border-top-style:dotted}
+.legend.s:before{border-top-style:dashed}
+.key b.total:before,.legend.total:before{border-top-width:5px}
+.shaft,.s,.tag{color:var(--shaft)}.toe,.t{color:var(--toe)}
+figure,.view,.readout,.plots,.art{min-width:0}
+figcaption{font-size:.9rem;line-height:1.38;padding:.6rem 0}
+.fhead{font-size:1.03rem;font-weight:650;color:var(--ink);border-top:1px solid var(--rule);padding:.52rem 0 .28rem}
+.letter{color:#93601E;margin-right:.72em}
+svg{color:var(--ink);display:block;width:100%;height:auto;overflow:visible}
+svg text{font-family:"Segoe UI",Arial,sans-serif;fill:currentColor;font-size:16px}
+.predict{flex-wrap:wrap;padding:.74rem 0;border-block:1px solid var(--rule);gap:.55rem .85rem}
+.predict p{flex:1 1 20rem;font-weight:600}
+.predict .tag{padding-left:.85rem;border-left:3px solid var(--ochre)}
+#feedback:empty,#error:empty{display:none}
+#feedback{flex-basis:100%;background:#E8F5F2;padding:.65rem .9rem;line-height:1.42}
+table{width:100%;border-collapse:collapse;margin:.68rem 0;text-align:right;font-size:.93rem}
+td,th{padding:.38em .7em;border-bottom:1px solid var(--rule)}
+th:first-child,td:first-child{text-align:left}thead th{background:var(--mist);font-weight:600}
+tbody th{font-weight:500}sub{line-height:0}
+footer,.foot{padding:.8rem 0 1.35rem}
+.print,[hidden]{display:none!important}
+@media screen and (max-width:1060px){
+ main,.mast,footer{width:95%}.bar,.controls{gap:.2rem 1rem}.key{column-gap:1rem}
+ .line{font-size:.86rem}.fhead{font-size:.95rem}.letter{margin-right:.45em}
+}
+@media screen and (max-width:840px){
+ .line,.foot{align-items:flex-start;flex-direction:column;gap:.36rem}
+ .mast{flex-wrap:wrap;gap:.85rem}.tools button{font-size:.84rem}
+ .predict p{flex-basis:75%}.predict .cluster{margin-left:auto}
+ .brand{font-size:.71rem;letter-spacing:.11em}.brand span{margin:0 .55em}
+ .bar,.controls{padding:.6rem 1rem}
+}
+@media screen and (max-width:650px){
+ main,.mast,footer{width:92%}
+ .mast{padding:.95rem 0}.tools button,button,.mode label{min-height:40px}
+ .brand{font-size:clamp(.61rem,2.75vw,.76rem)}.brand span{margin:0 .33em}
+ .predict .cluster{margin:0;gap:.4rem;width:100%}.cluster button{flex:1 1 auto;padding:.34em .5em}
+ .predict p{flex-basis:100%}.predict{gap:.5rem}.line{margin:.72rem 0}
+ .key{font-size:.88rem;gap:.42rem .9rem}.key b:before{width:1.35em}
+ .foot{font-size:.84rem;gap:.9rem}
+ table{font-size:clamp(.72rem,3.1vw,.87rem)}th,td{padding:.48em .24em}
+}
+@media screen and (max-width:840px) and (min-height:590px){
+ .bar,.controls{position:sticky;top:0;z-index:2;box-shadow:0 1px 0 var(--rule)}
+ :focus-visible{scroll-margin-top:11rem}
+}
+@media screen and (min-width:1050px) and (max-height:840px){
+ .mast{padding:.6rem 0}h1{font-size:1.95rem}
+ .bar,.controls{margin-top:.6rem;padding-block:.52rem}.line{margin:.6rem 0}
+ .predict{padding:.52rem 0}.foot{padding:.6rem 0}
+}
+@media print{
+ :root{font-size:10pt;line-height:1.25;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+ main,.mast,footer{width:100%}main{padding:0}.mast{padding:.5rem .95rem}
+ .tools,.bar,.controls,.screen,.predict .cluster,#feedback,#error{display:none!important}
+ .print{display:block!important}.line{margin:.5rem 0}.key{font-size:.92rem}
+ h1{font-size:1.85rem}.brand{font-size:.73rem}h2{font-size:1.18rem}
+ .predict{padding:.45rem 0}figure,table,footer,.work{break-inside:avoid}
+ .foot,footer{padding:.45rem 0}.fhead{font-size:1.02rem}.fine,figcaption{font-size:.9rem}
+}
+.controls{grid-template-columns:auto 1fr auto}
+#number{width:4.65em;height:2.3em;border:1px solid #819AB1;border-radius:4px;padding:.2em .3em;text-align:right;font-size:1.12rem;font-weight:650}
+#number[aria-invalid=true]{border-color:var(--toe)}
+#error{grid-column:1/-1;color:#962E03;font-weight:600}
+.predict{border-top:0;margin-top:.25rem}
+.view{display:grid;grid-template-columns:minmax(0,1fr) minmax(13rem,20%);gap:1.65rem}
+.plots{display:grid;grid-template-columns:minmax(0,298fr) minmax(0,578fr);gap:.8rem}
+.readout{border-left:1px solid var(--rule);padding-left:1.6rem;display:grid;align-content:start}
+.readout h2{font-size:1.34rem}.readout .fine{font-size:1rem;margin-top:.16rem}
+.reading{padding:1rem 0}.reading + .reading{border-top:1px solid var(--rule)}
+.reading:last-child{border-top:2px solid var(--ink)}
+.value{font-weight:700;font-size:2rem;line-height:1.25;letter-spacing:-.025em}
+.value small{font-size:1.05rem;font-weight:600;letter-spacing:0}
+.reading:last-child .value{font-size:2.22rem}
+.work{padding-top:.86rem;border-top:2px solid var(--ink);margin-top:.65rem}.work h2{margin-bottom:.42rem}
+.math{font-family:Cambria,Georgia,serif;font-size:1.13em}
+td:last-child{font-weight:700}tr.active{background:#FDF2E4}tr.active th{box-shadow:inset 4px 0 0 var(--ochre)}
+#steps p{margin:.4rem 0}
+footer{border-top:1px solid var(--rule)}footer p+p{margin-top:.3rem}
+@media screen and (max-width:1130px){
+ .view{gap:1rem}.readout{padding-left:1rem}
+ .value,.reading:last-child .value{font-size:1.75rem}
+ .readout h2{font-size:1.12rem}.reading{padding:.7rem 0}.readout .fine{font-size:.9rem}
+ .line{align-items:flex-start;flex-direction:column;gap:.3rem}
+}
+@media screen and (max-width:990px){
+ .view{grid-template-columns:1fr;gap:.65rem}
+ .readout{grid-row:1;border:0;border-block:1px solid var(--rule);padding:.55rem 0;grid-template-columns:repeat(4,auto);gap:.5rem;align-items:center;justify-content:space-between}
+ .reading,.reading + .reading,.reading:last-child{padding:0;border:0}
+ .value,.reading:last-child .value{font-size:1.42rem}.value small{font-size:.89rem}
+ .legend{font-size:.88rem}.legend:before{display:none}
+ .controls{gap:.5rem 1rem}.predict .cluster{gap:.45rem}.cluster button{padding:.42em .75em}
+}
+@media screen and (max-width:760px){
+ .controls{grid-template-columns:1fr auto}.controls .cluster{gap:.4rem}
+ #depth{grid-column:1/-1;grid-row:2}
+ .readout{grid-template-columns:repeat(3,auto)}
+ .readout>div:first-child{display:flex;align-items:baseline;gap:1rem;grid-column:1/-1}
+ .predict p{flex-basis:70%}
+}
+@media screen and (max-width:690px){
+ .plots{grid-template-columns:1fr}.plots>svg:first-child{max-width:300px;margin:auto}
+ #plot text{font-size:20px}.plots{gap:1.3rem}
+ .controls{padding:.5rem .68rem}.cluster button{padding:.43em .5em}
+ .small{display:none}.reading .value{font-size:1.24rem}.value small{font-size:.78rem}
+ .value,.reading:last-child .value{font-size:1.18rem}
+ th:first-child{max-width:8em}td,th{padding:.55em .24em}tbody th{padding-left:.55em}
+}
+@media screen and (max-width:460px){
+ .controls{grid-template-columns:1fr}.controls .cluster{justify-content:space-between}.small{display:inline}
+ .controls .cluster label{margin-right:auto}.value small{display:block}.value,.reading:last-child .value{font-size:1.27rem}
+ .work h2{font-size:1.23rem}
+}
+@media screen and (max-width:380px){.value,.reading:last-child .value{font-size:1.08rem}.reading .legend{font-size:.81rem}.cluster button{font-size:.86rem}}
+@media screen and (min-width:1050px) and (max-height:840px){
+ .reading{padding:.8rem 0}.work{margin-top:.25rem;padding-top:.6rem}
+}
+@page{size:portrait;margin:10mm}
+@media print{
+ :root{font-size:9.7pt}.view{display:block}.plots{width:96%;margin:auto}
+ .readout{border:none;padding:.35rem 0;display:flex;justify-content:space-between;align-items:center}
+ .reading,.reading + .reading,.reading:last-child{padding:0;border:0}.value,.reading:last-child .value{font-size:1.45rem}.readout h2{font-size:1.15rem}
+ .line{flex-wrap:wrap;gap:.25rem}.key{font-size:.95rem}
+ .work,footer{margin-top:.35rem;padding-top:.45rem}.work h2{margin-bottom:.24rem}
+ table{font-size:.9rem;margin:.35rem 0}td,th{padding:.28em .7em}#steps p{margin:.24rem 0}
+ figcaption{padding:.36rem 0}.legend{font-size:.95rem}
+}
+#number{width:5.38em}
+#number[step="any"]::-webkit-inner-spin-button{display:none}
+#steps b{white-space:nowrap}
+#rounding{font-size:.87rem;color:var(--muted);grid-column:1/-1}
+#rounding:empty{display:none}
+[data-depth]{white-space:nowrap}
+#layers th span{white-space:nowrap}
+@media screen and (max-width:880px){
+ .controls .cluster{gap:.38rem}.controls .cluster button{padding-inline:.6em}
+}
+@media screen and (max-width:680px){
+ .controls{grid-template-columns:1fr}
+ .controls .cluster{justify-content:space-between}
+ .controls .cluster label{margin-right:auto}.controls .small{display:inline}
+ .controls .cluster button{flex:none}
+ #layers th span{display:block}
+ .value small{display:block}
+}
+@media screen and (max-width:475px){
+ #layers th{padding-left:.33em}
+ .work table{font-size:clamp(.67rem,2.93vw,.85rem)}
+ td,th{padding-inline:.16em}
+}
+@media screen and (max-width:370px){
+ .work table{font-size:3.01vw}
+ .readout{gap:.3rem}.readout h2{font-size:1rem}
+ .readout>div:first-child{gap:.5rem}
+ .controls .cluster button{padding-inline:.36em}
+}
+@media print{
+ .value small{font-size:.93rem}.readout{gap:.75rem}
+ .plots{width:93%}
+}
+</style>
+<noscript><style>.tools,.predict,.controls,.view,.work,#limits,.line{display:none}</style></noscript>
+</head>
+<body class="layer">
+<header><div class="mast">
+<div><div class="brand">CVE/OCE 583<span>/</span>Deep Foundations<span>/</span>Lab 02</div>
+<h1>Pile resistance by depth</h1></div>
+<div class="tools">
+<div class="units" role="group" aria-label="Display units">
+<button type="button" data-units="si" aria-pressed="true" title="SI units">SI</button>
+<button type="button" data-units="us" aria-pressed="false" title="English units (US customary)">English</button>
+</div>
+<button id="reset"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 4v7h7 M3 11a9 9 0 1 1 2 7"/></svg>Reset</button>
+<button id="print"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M6 9V3h12v6 M6 17H2V9h20v8h-4 M6 14h12v8H6z M17 11.5h2"/></svg>Print<span class="wide"> sheet</span></button>
+</div></div></header>
+<main>
+<noscript>Open this offline file in a browser with JavaScript enabled to use the model.</noscript>
+<section class="predict" aria-label="Prediction">
+<span class="tag">Predict</span>
+<p id="question">The toe moves from 11.9 m to 12.1 m. How will the total nominal resistance change?</p>
+<div class="cluster" role="group" aria-labelledby="question">
+<button data-guess="rise" aria-pressed="false">Rise</button>
+<button data-guess="same" aria-pressed="false">Stay the same</button>
+<button data-guess="fall" aria-pressed="false">Fall</button>
+</div>
+<div id="feedback" role="status"></div>
+</section>
+<div class="controls">
+<div class="cluster"><label for="number"><strong>Toe depth</strong></label><input id="number" type="number" min="0.1" max="18" step="0.1" value="10.0" required aria-describedby="limits error" aria-label="Toe depth in metres"><strong id="depthUnit">m</strong></div>
+<input id="depth" type="range" min="0.1" max="18" step="0.1" value="10" aria-label="Toe depth in metres" aria-describedby="limits">
+<div class="cluster"><span class="small">Compare</span><button data-depth="11.9" aria-pressed="false">11.9 m</button><button data-depth="12.1" aria-pressed="false">12.1 m</button></div>
+<p id="rounding" role="status"></p>
+<p id="error" role="alert"></p>
+</div>
+<div class="line"><div class="key" aria-label="Legend"><b class="shaft">Shaft</b><b class="toe">Toe</b><b class="total">Total resistance</b></div>
+<p class="fine" id="profile">Circular pile, 1.0 m in diameter, in a synthetic three-layer profile.</p></div>
+<section class="view" aria-label="Profile and results">
+<figure>
+<div class="plots">
+<svg id="soil" viewBox="0 0 298 395" role="img" aria-label="Soil profile with the pile extending from the surface to its selected depth"></svg>
+<svg id="plot" viewBox="0 0 578 395" role="img" aria-label="Nominal resistance versus candidate toe depth. Shaft resistance accumulates continuously. Toe and total resistance jump at the soil interfaces."></svg>
+</div>
+<figcaption id="explain">Each depth represents a different pile length. At 6 and 12 m, the filled point uses the lower layer. The open point shows the limit from above. Pile width is exaggerated.</figcaption>
+</figure>
+<div class="readout" role="status" aria-atomic="true">
+<div><h2 id="current"></h2><div id="bearing" class="fine"></div></div>
+<div class="reading s"><span class="legend s"><span>Shaft <i>R</i><sub>s</sub></span></span><div class="value"><span id="shaft"></span> <small>kN</small></div></div>
+<div class="reading t"><span class="legend t"><span>Toe <i>R</i><sub>p</sub></span></span><div class="value"><span id="toe"></span> <small>kN</small></div></div>
+<div class="reading"><strong>Total <i>R</i><sub>n</sub></strong><div class="value"><span id="total"></span> <small>kN</small></div></div>
+</div>
+</section>
+<section class="work">
+<h2>Build the resistance one layer at a time</h2>
+<p>The pile diameter <i>B</i> is <span id="diameter">1.0 m</span>. For each embedded length <i>h</i><sub>i</sub>, multiply the contact area <span class="math"><i>A</i><sub>s,i</sub> = π<i>Bh</i><sub>i</sub></span> by the layer’s unit shaft resistance <i>f</i><sub>s,i</sub>. <span id="unitsCheck">Each kPa × m² gives one kN.</span></p>
+<table aria-label="Imposed unit resistances and calculated shaft forces">
+<thead><tr id="columnUnits"><th scope="col">Layer<br>(m)</th><th scope="col"><i>f</i><sub>s</sub><br>(kPa)</th><th scope="col"><i>q</i><sub>p</sub><br>(kPa)</th><th scope="col"><i>h</i><sub>i</sub><br>(m)</th><th scope="col"><i>A</i><sub>s,i</sub><br>(m²)</th><th scope="col"><i>R</i><sub>s,i</sub><br>(kN)</th></tr></thead>
+<tbody id="layers"></tbody>
+</table>
+<div id="steps"></div>
+<p class="fine">The calculation uses full precision before rounding each displayed value.</p>
+</section>
+</main>
+<footer>
+<p><strong>Model limits.</strong> Unit resistances are constant within each layer. The toe switches layers instantly, with no transition zone. Keep foundation weight separate. This exercise cannot establish allowable load or settlement. Do not use it for design.</p>
+<p><strong>Basis.</strong> Circular pile equations from the original Module 01, slides 20 and 22. The invented data are independent of the FHWA H-pile example.</p>
+<p id="limits" class="screen">Set a depth from 0.1 to 18.0 m in 0.1 m steps. Use the slider’s arrow keys or type a value and press Enter.</p>
+</footer>
+<script>
+'use strict';
+// Keep the physical state and model in SI. Only input/output uses the selected units.
+// One kip is 1000 lbf, with 1 lb = 0.45359237 kg and standard gravity 9.80665 m/s².
+const KN_PER_KIP = 4.4482216152605;
+let english = new URLSearchParams(location.search).get('units') === 'us';
+const unitControls = document.querySelectorAll('[data-units]');
+function showUnits(){
+  unitControls.forEach(b=>b.setAttribute('aria-pressed', b.dataset.units === (english?'us':'si')));
+}
+unitControls.forEach(b=>b.addEventListener('click',()=>{
+  const us = b.dataset.units === 'us';
+  if(us === english) return;
+  english = us;
+  refreshUnits();
+}));
+const $ = id => document.getElementById(id);
+const M_PER_FT=0.3048;
+const B = 1, Ap = Math.PI * B * B / 4;
+const lenUnit = () => english?'ft':'m';
+const forceUnit = () => english?'kip':'kN';
+const stressUnit = () => english?'ksf':'kPa';
+const depthNumber = d => english ? fmt(d/M_PER_FT,2) : fmt(d);
+const depthLabel = d => depthNumber(d)+' '+lenUnit();
+const depthTick = n => english && n ? depthNumber(n) : String(n);
+const forceNumber = n => english ? fmt(n/KN_PER_KIP,2) : fmt(n);
+const stress = (n,digits=4) => english ? fmt(n*M_PER_FT**2/KN_PER_KIP,digits) : fmt(n,0);
+const area = n => fmt(english?n/M_PER_FT**2:n,3);
+const lengthTerm = d => english ? fmt(d/M_PER_FT,5) : fmt(d);
+const layers = [
+  {soil:'Upper clay', from:0, to:6, fs:20, qp:500, fill:'#E1EAEF'},
+  {soil:'Dense sand', from:6, to:12, fs:60, qp:4000, fill:'#F9E9C9'},
+  {soil:'Lower clay', from:12, to:18, fs:30, qp:900, fill:'#D6E4E9'}
+];
+const fmt = (n,digits=1) => n.toLocaleString('en-US',{minimumFractionDigits:digits,maximumFractionDigits:digits});
+function model(d){
+  if(!Number.isFinite(d) || d < 0.1 || d > 18) throw new RangeError('Depth outside the soil profile');
+  const layer = layers[d>=12 ? 2 : d>=6 ? 1 : 0];
+  const parts = layers.map(l=>{
+    const h = Math.max(0,Math.min(d,l.to)-l.from);
+    const area = Math.PI*B*h;
+    return {...l,h,area,force:l.fs*area};
+  });
+  const shaft = parts.reduce((sum,p)=>sum+p.force,0);
+  const toe = layer.qp*Ap;
+  return {d,layer,parts,shaft,toe,total:shaft+toe};
+}
+const ink='#16253E', teal='#00766F', orange='#B54C21';
+const y = d=>73+17*d;
+const x = r => (english?70:52) + (english?480:498)*r/5000;
+const label=(a,b,t,anchor='start',attrs='')=>`<text x="${a}" y="${b}" text-anchor="${anchor}" ${attrs}>${t}</text>`;
+const line=(x1,y1,x2,y2,c='#B8C7CE',w=1,dash='')=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="${w}" stroke-dasharray="${dash||'none'}"/>`;
+const circle=(a,b,c,fill='white',r=4)=>`<circle cx="${a}" cy="${b}" r="${r}" fill="${fill}" stroke="${c}" stroke-width="2"/>`;
+function draw(){
+  let soil=`<defs><pattern id="clayStripes" width="15" height="10" patternUnits="userSpaceOnUse"><path d="M0 5h7" stroke="#7293AA" opacity=".28"/></pattern><pattern id="sandDots" width="12" height="12" patternUnits="userSpaceOnUse"><circle cx="4" cy="3" r="1" fill="#BA8E43" opacity=".42"/><circle cx="10" cy="10" r="1" fill="#BA8E43" opacity=".42"/></pattern></defs>`;
+  const left=english?51:38, soilWidth=292-left;
+  soil+=label(2,24,'Depth ('+lenUnit()+')','start','font-weight="650"')+label(280,24,'Soil profile','end','font-weight="650"');
+  let plot=label(302,24,'Nominal resistance ('+forceUnit()+')','middle','font-weight="650"')+label(3,24,'Depth','start','style="font-size:15px"')+label(11,44,'('+lenUnit()+')','start','style="font-size:15px"');
+  let curves='',ends='';
+  for(const l of layers){
+    const a=y(l.from);
+    soil+=`<rect x="${left}" y="${a}" width="${soilWidth}" height="102" fill="${l.fill}"/><rect x="${left}" y="${a}" width="${soilWidth}" height="102" fill="url(#${l.from===6?'sandDots':'clayStripes'})"/>`;
+    soil+=label(113,a+31,l.soil,'start','font-weight="700" style="font-size:18px"')+
+      label(113,a+56,'f<tspan dy="4" style="font-size:12px">s</tspan><tspan dy="-4"> = '+stress(l.fs,3)+' '+stressUnit()+'</tspan>')+
+      label(113,a+78,'q<tspan dy="4" style="font-size:12px">p</tspan><tspan dy="-4"> = '+stress(l.qp,3)+' '+stressUnit()+'</tspan>');
+    plot+=`<rect x="${x(0)}" y="${a}" width="${x(5000)-x(0)}" height="102" fill="${l.fill}" opacity=".3"/>`;
+    // Draw each linear segment separately so a discontinuity never becomes a sloping ramp.
+    const start=Math.max(l.from,0.1);
+    const p=model(start).shaft,q=model(l.to).shaft,t=l.qp*Ap;
+    for(const [v,w,c,dash] of [[p,q,teal,'10 5'],[t,t,orange,'3 4'],[p+t,q+t,ink,'']]){
+      curves+=line(x(v),y(start),x(w),y(l.to),c,c===ink?4.4:3.5,dash);
+      if(c!==teal && l.to<18) ends+=circle(x(w),y(l.to),c);
+      if(c!==teal && l.from>0) ends+=circle(x(v),y(start),c,c);
+    }
+  }
+  for(let i=0;i<=18;i+=3){
+    const a=y(i);
+    soil+=label(left-6,a+5,depthTick(i),'end')+line(left-3,a,i%6?left:292,a,'#7993A0');
+    plot+=label(x(0)-10,a+5,depthTick(i),'end')+line(x(0),a,x(5000),a,i%6?'#CFDDE2':'#91A8B2');
+  }
+  for(let i=0;i<=5;i++){
+    const tick=i*(english?200:1000);
+    const px=x(english?tick*KN_PER_KIP:tick);
+    plot+=label(px,57,fmt(tick,0),'middle')+line(px,73,px,379,'#CAD5E0');
+  }
+  if(english)plot+=line(x(5000),73,x(5000),379,'#CAD5E0');
+  $('soil').innerHTML=soil+`<rect x="58" y="73" width="32" id="pile" fill="white" stroke="${ink}" stroke-width="2"/><path d="M51 73H97" stroke="${ink}" stroke-width="5"/><g id="tip"></g>`;
+  $('plot').innerHTML=plot+`<g id="guide"></g>`+curves+ends+`<g id="points"></g>`;
+}
+let current=10;
+function update(d,write=true){
+  const m=model(d);
+  current=d;
+  if(write)$('number').value=depthNumber(d);
+  $('number').removeAttribute('aria-invalid');
+  $('error').textContent='';
+  $('rounding').textContent='';
+  $('depth').value=d;
+  $('depth').setAttribute('aria-valuetext',depthNumber(d)+(english?' feet':' metres'));
+  document.querySelectorAll('[data-depth]').forEach(el=>el.setAttribute('aria-pressed',Number(el.dataset.depth)===d));
+  $('current').textContent='Toe at '+depthLabel(d);
+  $('bearing').textContent=m.layer.soil;
+  for(const term of ['shaft','toe','total'])$(term).textContent=forceNumber(m[term]);
+  const a=y(d);
+  $('pile').setAttribute('height',a-73);
+  $('tip').innerHTML=line(56,a,92,a,orange,5)+`<path d="M94 ${a}l11 -6v12z" fill="${orange}"/>`;
+  $('guide').innerHTML=line(x(0),a,x(5000),a,'#526E81',1.6,'6 4');
+  $('points').innerHTML=[[m.shaft,teal],[m.toe,orange],[m.total,ink]].map(([r,c])=>circle(x(r),a,c,'white',6.5)+circle(x(r),a,c,c,2.2)).join('');
+  $('layers').innerHTML=m.parts.map(l=>`<tr class="${l.from===m.layer.from?'active':''}"><th scope="row">${l.soil} <span>${depthTick(l.from)}–${depthTick(l.to)}</span></th><td>${stress(l.fs)}</td><td>${stress(l.qp)}</td><td>${depthNumber(l.h)}</td><td>${area(l.area)}</td><td>${forceNumber(l.force)}</td></tr>`).join('');
+  const sign=english?'≈':'=';
+  $('steps').innerHTML=`
+  <p><strong class="s">Shaft</strong> &nbsp; <span class="math"><i>R</i><sub>s</sub> = Σ <i>f</i><sub>s,i</sub> <i>A</i><sub>s,i</sub></span> ${sign} π × ${lengthTerm(B)} × (${m.parts.map(l=>stress(l.fs,5)+' × '+lengthTerm(l.h)).join(' + ')}) ≈ <b>${forceNumber(m.shaft)} ${forceUnit()}</b></p>
+  <p><strong class="t">Toe</strong> &nbsp; <span class="math"><i>R</i><sub>p</sub> = <i>q</i><sub>p</sub> π<i>B</i>² / 4</span> ${sign} ${stress(m.layer.qp,5)} ${stressUnit()} × (π × ${lengthTerm(B)}² / 4) ${lenUnit()}² ≈ <b>${forceNumber(m.toe)} ${forceUnit()}</b></p>
+  <p><strong>Total</strong> &nbsp; <span class="math"><i>R</i><sub>n</sub> = <i>R</i><sub>s</sub> + <i>R</i><sub>p</sub></span> ≈ ${forceNumber(m.shaft)} + ${forceNumber(m.toe)} ≈ <b>${forceNumber(m.total)} ${forceUnit()}</b></p>`;
+}
+function validate(write){
+  const n=$('number');
+  if(!n.validity.valid){
+    n.setAttribute('aria-invalid','true');
+    $('rounding').textContent='';
+    $('error').textContent='Enter '+depthNumber(.1)+' to '+depthLabel(18)+(english?'':' in 0.1 m steps')+'. Results still show '+depthLabel(current)+'.';
+    return;
+  }
+  // Map rounded English labels back to the original grid before deciding the layer.
+  const entered=n.valueAsNumber;
+  const depth=english ? Math.round(entered*M_PER_FT*10)/10 : entered;
+  const rounded=english && Math.abs(entered-depth/M_PER_FT)>.00500001;
+  update(depth,write);
+  if(rounded)$('rounding').textContent=`Nearest step to ${entered} ft is ${depthLabel(depth)}. Results use this depth.`;
+}
+$('number').addEventListener('input',()=>validate(false));
+$('number').addEventListener('change',()=>validate(true));
+$('number').addEventListener('keydown',e=>{
+  if(e.key==='Enter'){e.preventDefault();validate(true);}
+  if(e.key==='Escape')update(current);
+  if(english && ['ArrowUp','ArrowDown'].includes(e.key)){
+    e.preventDefault();
+    update(Math.max(1,Math.min(180,Math.round(10*current)+(e.key==='ArrowUp'?1:-1)))/10);
+  }
+});
+$('depth').addEventListener('input',e=>update(e.target.valueAsNumber));
+document.querySelectorAll('[data-depth]').forEach(el=>el.addEventListener('click',()=>update(Number(el.dataset.depth))));
+const guesses=document.querySelectorAll('[data-guess]');
+guesses.forEach(el=>el.addEventListener('click',()=>{
+  guesses.forEach(btn=>btn.setAttribute('aria-pressed',btn===el));
+  feedback(el.dataset.guess);
+}));
+function feedback(guess){
+  const a=model(11.9),b=model(12.1);
+  $('feedback').innerHTML=`<strong>${guess==='fall'?'Correct.':'Look at the toe layer.'} Resistance falls from ${forceNumber(a.total)} to ${forceNumber(b.total)} ${forceUnit()}.</strong> The extra ${english?'0.6562 ft':'0.2 m'} adds ${forceNumber(b.shaft-a.shaft)} ${forceUnit()} along the shaft. The toe moves from dense sand into lower clay and loses ${forceNumber(a.toe-b.toe)} ${forceUnit()}. The net drop is ${forceNumber(a.total-b.total)} ${forceUnit()}. Use the two depth buttons to compare the piles.`;
+}
+function refreshUnits(){
+  showUnits();
+  $('question').textContent=`The toe moves from ${depthLabel(11.9)} to ${depthLabel(12.1)}. How will the total nominal resistance change?`;
+  $('depthUnit').textContent=lenUnit();
+  for(const field of [$('number'),$('depth')]) field.setAttribute('aria-label','Toe depth in '+(english?'feet':'metres'));
+  const number=$('number');
+  number.min=english?'0.32808':'0.1';
+  number.max=english?'59.06':'18';
+  number.step=english?'any':'.1';
+  document.querySelectorAll('[data-depth]').forEach(b=>b.textContent=depthLabel(Number(b.dataset.depth)));
+  const diameter=english?'3.28084 ft':'1.0 m';
+  $('profile').textContent=`Circular pile, ${diameter} in diameter, in a synthetic three-layer profile.`;
+  $('diameter').textContent=diameter;
+  $('explain').textContent=`Each depth represents one pile length. At ${depthTick(6)} and ${depthTick(12)} ${lenUnit()}, filled points use the lower layer. Open points show the limit from above. Pile width is exaggerated.`;
+  document.querySelectorAll('.value small').forEach(el=>el.textContent=forceUnit());
+  $('unitsCheck').textContent=english?'Each ksf × ft² gives one kip.':'Each kPa × m² gives one kN.';
+  const units=[lenUnit(),stressUnit(),stressUnit(),lenUnit(),lenUnit()+'²',forceUnit()];
+  units.forEach((unit,i)=>$('columnUnits').cells[i].lastChild.textContent='('+unit+')');
+  $('limits').textContent=(english?'The depth ranges from 0.33 to 59.06 ft. Entries round to the nearest step of 0.32808 ft (0.1 m). One foot equals 0.3048 m and one kip equals 4.4482216152605 kN.':'Set a depth from 0.1 to 18.0 m in 0.1 m steps.')+' Use the slider’s arrow keys or type a value and press Enter.';
+  draw();
+  update(current);
+  const guess=document.querySelector('[data-guess][aria-pressed=true]');
+  if(guess)feedback(guess.dataset.guess);
+}
+$('reset').addEventListener('click',()=>{
+  update(10);
+  guesses.forEach(btn=>btn.setAttribute('aria-pressed','false'));
+  $('feedback').textContent='';
+});
+$('print').addEventListener('click',()=>window.print());
+refreshUnits();
+</script>
+</body>
+</html>

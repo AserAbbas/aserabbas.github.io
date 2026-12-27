@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab 03 · Drained and undrained loading | CVE/OCE 583</title>
+<style>
+*{box-sizing:border-box} :root{--navy:#16253e;--teal:#006f68;--blue:#165da6;--rust:#aa461d;--gold:#d49b4d;--paper:#f1f5f8;--rule:#c8d5df;--sub:#455d72;font:clamp(16px,1.14vw,21px)/1.39 "Segoe UI",Arial,sans-serif;color:var(--navy);font-variant-numeric:tabular-nums}
+body{margin:0}main,header>div,footer{width:94%;max-width:1840px;margin:auto}header{background:var(--navy);color:white;border-bottom:3px solid var(--gold)}header>div,.row,.tools,.switch,.legend,.question,.actions{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.6rem}header>div{padding:.9rem 0 1rem}h1,h2,h3,p,figure,fieldset{margin:0}h1,h2,h3{font-family:Georgia,serif;line-height:1.14}h1{font-size:clamp(1.65rem,2.33vw,2.12rem);margin-top:.13rem}h2{font-size:1.58rem}h3{font-size:1.32rem}.small,.tag{font-size:.77rem;text-transform:uppercase;font-weight:700;letter-spacing:.11em;color:var(--teal)}header .small{color:#bcd7e5}.tag{letter-spacing:.075em;font-size:.7rem}.tools{gap:.65rem}.switch{gap:0;border:1px solid #92a8ba;border-radius:5px;overflow:hidden}button,summary,input{font:inherit;cursor:pointer;accent-color:var(--teal)}button{border:1px solid #a0b4c6;border-radius:5px;color:var(--navy);background:white;font-weight:600;font-size:.89rem;padding:.43rem .85rem;min-height:2.15rem;line-height:1.25}button:hover{background:#e3eff4}button:focus-visible,input:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid #d79639;outline-offset:3px}header button{background:transparent;color:white;border-color:#8699ad}header button:hover{background:#304867}.switch button{border:0;border-radius:0;padding-inline:.78rem}.switch button[aria-pressed=true]{background:#fff;color:var(--navy)}.switch button:focus-visible{outline-offset:-4px}.switch button:first-child{border-right:1px solid #97a7b9}
+.lede{padding:.9rem 0 .8rem}.lede p,.desc{color:var(--sub);font-size:.9rem;margin-top:.25rem}.controls{background:var(--paper);padding:.8rem 1rem;display:grid;grid-template-columns:auto 1fr auto;gap:1.25rem;align-items:center}.load{display:flex;flex-direction:column;min-width:9rem}.load b{font-size:1.25rem;line-height:1.2}.load span,.hint{font-size:.8rem;color:var(--sub)}input[type=range]{width:100%;margin:0;height:1.15rem;display:block}.ends{display:flex;justify-content:space-between;color:var(--sub);font-size:.77rem;font-weight:600}.presets{display:flex;gap:.45rem;align-items:center}.presets button{font-size:.81rem}.presets button[aria-pressed=true],.choices button[aria-pressed=true],.outline[aria-pressed=true]{border-color:var(--teal);background:#dfefee;color:#075e58}
+.legend{justify-content:center;gap:1.45rem;color:var(--sub);margin:.65rem 0 .7rem;font-size:.84rem}.legend span{display:inline-flex;gap:.38rem;align-items:center}.key{display:inline-block;width:.92rem;height:.64rem;border-radius:2px;background:var(--blue)}.key.soil{background:repeating-linear-gradient(128deg,#ad481c 0 5px,#de8254 5px 7px)}.key.loadkey{background:var(--navy)}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}article{min-width:0;padding:0 1.38rem}article:first-child{padding-left:0;border-right:1px solid var(--rule)}article:last-child{padding-right:0}.case{display:flex;align-items:baseline;gap:.66rem;padding:.56rem 0 .34rem;border-top:3px solid var(--blue)}article:last-child .case{border-color:var(--rust)}.case .num{font:bold 1.22rem Georgia,serif;color:var(--blue)}article:last-child .num{color:var(--rust)}
+.apparatus{display:grid;grid-template-columns:53% minmax(0,1fr);gap:.45rem;align-items:center}.machine svg{width:100%;height:auto;display:block}.carddata{margin:.6rem 0;min-width:0}.carddata div{padding:.35rem 0 .43rem}.carddata div+div{border-top:1px solid #d6e2eb}.carddata span{display:block;font-weight:600;font-size:.83rem}.carddata strong{font-size:1.36rem;display:block;letter-spacing:-.018em;line-height:1.21}.waterText{color:var(--blue)}.soilText{color:var(--rust)}.bar{border-radius:3px;display:flex;height:1.45rem;overflow:hidden;background:#edf2f6;color:white;font-size:.8rem;font-weight:700}.bar b{background:var(--blue);display:grid;place-items:center;white-space:nowrap}.bar b:last-child{background:repeating-linear-gradient(128deg,#a84319 0 6px,#bc5c30 6px 8px)}
+.take{font-size:.87rem;margin:.45rem 0 0;min-height:2.5em}.actions{justify-content:start;padding:.72rem 0 .83rem;border-block:1px solid var(--rule);margin-top:.65rem;gap:.5rem}.primary{background:var(--teal);color:white;border-color:var(--teal)}.primary:hover{background:#005e58}.actions .primary{min-width:9.8rem}.scrub{flex:1;min-width:12rem;margin:0 .7rem}.scrub .ends{font-size:.8rem}.scrub output{color:var(--teal);font-weight:700}.question{background:#f4f7fa;padding:.8rem 1rem;gap:.65rem;margin:1.1rem 0}.question strong{font-size:.96rem}.choices{display:flex;gap:.5rem;flex-wrap:wrap}.feedback:empty{display:none}.feedback{width:100%;font-size:.91rem;font-weight:600;color:#075e58}.feedback.retry{color:#974011}
+#rate{margin:2rem 0 .9rem;scroll-margin-top:1rem;border-top:3px solid var(--navy);padding-top:1.08rem}.experiment{display:grid;grid-template-columns:minmax(280px, .85fr) minmax(0,1.37fr);gap:2.1rem;margin:1.1rem 0;align-items:center}.readout{display:block;color:var(--teal);font-weight:700;font-size:1.15rem;padding:.5rem 0}.rateval{font:bold 1.55rem Georgia,serif;color:var(--blue)}.analysis{padding-top:1rem;margin-top:1rem;border-top:1px solid var(--rule)}.analysis p{padding-top:.35rem}.graph svg{display:block;width:100%;height:auto}.graph figcaption{font-size:.82rem;color:var(--sub);margin-left:2rem}#rate .presets{margin:.7rem 0}.ratekeys{display:flex;gap:.7rem;justify-content:center;flex-wrap:wrap;font-weight:600;font-size:.84rem}.ratekeys span:before{content:"";width:1.3rem;border-top:3px solid;display:inline-block;vertical-align:middle;margin-right:.33rem}.ratekeys span:nth-child(2):before{border-top-style:dashed}.ratekeys span:last-child:before{border-top-style:dotted}details{margin:.7rem 0;border-top:1px solid var(--rule);padding:.67rem 0;font-size:.9rem}summary{font-weight:650;color:var(--teal)}details p{margin:.6rem 0}.navlink,a{color:var(--teal);font-weight:600;text-underline-offset:3px;font-size:.88rem}.detailbar{padding:.7rem 0 0}.detailbar span{font-size:.82rem;color:var(--sub)}footer{padding:1rem 0 1.5rem;font-size:.78rem;color:var(--sub);border-top:1px solid var(--rule)}.printonly{display:none}main sub{line-height:0}.atom{white-space:nowrap}
+@media(max-width:1100px){.apparatus{grid-template-columns:52% minmax(0,1fr)}article{padding:0 .78rem}.carddata strong{font-size:1.2rem}.carddata span{font-size:.79rem}.presets{flex-wrap:wrap}.controls{gap:.65rem}.case h3{font-size:1.2rem}.tools{gap:.4rem}.legend{gap:.64rem}.experiment{gap:1rem}.graph figcaption{margin:0}.question{align-items:flex-start}.scrub{margin:0 .2rem}}
+@media(max-width:870px){.experiment{grid-template-columns:1fr}.case{min-height:4rem;align-items:center}.controls{grid-template-columns:auto minmax(0,1fr)}.controls .presets{grid-column:1/-1}.apparatus{grid-template-columns:1fr}.machine svg{max-height:250px}.carddata{margin:0}.carddata div{display:flex;gap:.1rem;flex-wrap:wrap;align-items:center;justify-content:space-between;padding:.17rem 0}.carddata span{font-size:.78rem}.carddata strong{font-size:1.1rem}.scrub{flex-basis:100%;order:3}.actions{justify-content:center}.navlink{margin-top:.2rem}.detailbar{display:block}.legend{font-size:.75rem}.case .num{display:none}.tag{font-size:.69rem}}
+@media(max-width:590px){.split{grid-template-columns:1fr}article,article:first-child,article:last-child{padding:0;border:0}.case{min-height:0}.case .num{display:inline}.apparatus{grid-template-columns:50% minmax(0,1fr)}.carddata div{display:block;padding:.25rem 0}.carddata strong{font-size:1.1rem}.carddata span{font-size:.77rem}.take{min-height:0;margin-bottom:.8rem}.actions{margin-top:0}.bar{height:1.1rem}.lede h2{font-size:1.32rem}.legend{justify-content:flex-start;gap:.25rem .8rem}.case h3{font-size:1.16rem}.tools button,.switch button{padding:.35rem .61rem;font-size:.84rem}.controls{padding:.6rem}.load{min-width:7.6rem}.presets button{font-size:.78rem;min-height:2.1rem;padding:.31rem .59rem}.actions button{font-size:.8rem;padding:.33rem .5rem}.actions .primary{min-width:7.7rem}.detailbar span,.navlink{display:block}#rate{margin-top:1.1rem}.question{margin:.9rem 0;padding:.76rem}.choices{gap:.25rem}.choices button{padding:.3rem .55rem}.graph{margin:0 -.36rem}}
+@media print{@page{size:landscape;margin:9mm}:root{font-size:11pt}body{print-color-adjust:exact;-webkit-print-color-adjust:exact}header>div,main,footer{width:100%}header>div{padding:.5rem 0}.tools,button,.actions,.choices,.navlink,summary,input,.ends,.question,.presets,.noprint{display:none!important}.printonly{display:block}.split{grid-template-columns:1fr 1fr}.apparatus{grid-template-columns:50% minmax(0,1fr)}.carddata div{display:block;padding:.45rem 0}.case{min-height:0}#rate{break-before:page;border-top:0;padding:0;margin:0}.experiment{grid-template-columns:36% 1fr}.graph svg{max-height:255px}.legend{margin:.4rem 0}.machine svg{max-height:215px}.controls{display:block}.load{flex-direction:row;justify-content:space-between}.ratekeys{font-size:.78rem}details{font-size:.8rem}details p{margin:.4rem 0}footer{padding:.35rem 0}.analysis{padding-top:.4rem;margin-top:.4rem}.lede{padding:.6rem 0}h2{font-size:1.4rem}}
+.bar{margin-top:.36rem}button:disabled{opacity:.6;cursor:default}.switch button[aria-pressed=true]{background:#ffebc2;color:#15243c}
+@media print{#guide{break-before:page}details{font-size:.96rem;padding:.4rem 0}summary{display:block!important;color:#164d64}main>.row:last-child{display:none}.machine svg{max-height:235px}.graph svg{max-height:320px}.question{display:block!important;margin:.4rem 0;padding:.5rem 0} .question .choices{display:none!important}}
+#mA{position:relative}#valve{position:absolute;left:71.82%;top:68.73%;transform:translate(-50%,-50%);width:max(42px,12%);aspect-ratio:1;padding:0;min-height:0;border:2px solid transparent;border-radius:50%;background:transparent}#valve:enabled:hover,#valve:focus-visible{background:#f3c37828;border-color:#b7711a}#valve:disabled{pointer-events:none}#rate .switch button{color:var(--navy);background:white;border:none}#rate .switch [aria-pressed=true]{background:var(--navy);color:white}#rateLoad{color:var(--teal)}#rate .row{column-gap:1rem}
+</style></head>
+<body>
+<header><div><div><div class="small">CVE/OCE 583 &nbsp; / &nbsp; Deep foundations &nbsp; / &nbsp; Lab 03</div><h1>Drained and undrained loading</h1></div>
+<div class="tools"><div class="switch" role="group" aria-label="Display units"><button id="si" aria-pressed="true">SI</button><button id="us" aria-pressed="false">English</button></div><button id="reset">↺ Reset</button><button id="print">Print</button></div></div></header>
+<main>
+<section id="compare"><div class="lede"><h2>Who carries the added load?</h2>
+<p>Two identical saturated layers cannot expand sideways. Load A with the drain closed. Load B slowly enough for water to escape.</p></div>
+<div class="controls">
+<div class="load"><label for="load" class="tag">Added stress Δσᵥ</label><b id="stress">100 kPa</b></div>
+<div><input type="range" id="load" aria-label="Added vertical stress" min="0" max="200" step="any" value="100"><div class="ends"><span>0</span><span id="maxload"></span></div></div>
+<div class="presets"><button id="metric">100 kPa</button><button id="imperial">2.00 ksf</button><button id="apply">Replay loading</button></div>
+</div>
+<div class="legend"><span><i class="key loadkey"></i> Added stress Δσᵥ</span><span><i class="key"></i> Excess pore pressure Δu</span><span><i class="key soil"></i> Soil skeleton (spring) Δσ′ᵥ</span></div>
+<div class="split" id="twins"></div>
+<div class="actions"><button id="drain" class="primary">Open drain A</button><button id="fresh">Close and reload</button>
+<div class="scrub"><label for="diss" class="ends"><span>Excess pressure dissipated in A</span><output id="pc"></output></label><input type="range" id="diss" min="0" max="100" step="1" value="0"></div>
+<button id="half">Halfway</button><button id="end">Equilibrium</button></div>
+<div class="row detailbar"><span id="eq"></span><a href="#rate" class="navlink">Test the loading rate ↓</a></div>
+<p class="printonly" id="printcase"></p>
+<div class="question"><strong>Keep the load fixed. What happens as A drains?</strong><div class="choices" id="q1"><button>Stress on grains rises</button><button>Total stress falls</button><button>Settlement stops</button></div><p class="feedback" id="fb1" role="status"></p></div>
+</section>
+<section id="rate"><div class="row"><div><div class="small">Experiment 2 &nbsp; / &nbsp; Open drain</div><h2>Can water escape quickly enough?</h2></div><div class="row"><b>Final added stress &nbsp; <output id="rateLoad"></output></b><div class="switch noprint" role="group" aria-label="Display units for both experiments"><button id="rsi" aria-pressed="true">SI</button><button id="rus" aria-pressed="false">English</button></div></div></div>
+<p class="desc">Keep the same layer and drain. Change how long it takes to apply the load, then hold the load steady. A short loading time can leave most of the added stress in the water.</p>
+<div class="experiment"><div>
+<label for="ratio"><b>Loading time ÷ drainage time</b></label><output id="ratioOut" class="readout"></output>
+<input type="range" id="ratio" min="-2" max="2" step=".01" value="0">
+<div class="ends"><span>Fast · 0.01</span><span>1</span><span>Slow · 100</span></div>
+<div class="presets"><button data-v="-2">Rapid</button><button data-v="0">Intermediate</button><button data-v="2">Slow</button></div>
+<div class="analysis"><div class="small">At the end of loading</div><div id="endpress" class="rateval"></div><p id="ratecomment"></p><p id="ratecalc" class="hint"></p></div></div>
+<figure class="graph"><div class="ratekeys"><span>Added stress</span><span class="waterText">Excess pressure</span><span class="soilText">Skeleton</span></div><div id="chart"></div>
+<figcaption>Each stage has its own time scale. The dashed vertical line marks the end of loading. T is the model’s drainage time constant.</figcaption></figure>
+</div>
+<div class="question"><strong>Can the same clay respond as drained under one load and nearly undrained under another?</strong><div class="choices" id="q2"><button>Yes</button><button>No</button></div><p class="feedback" id="fb2" role="status"></p></div>
+</section>
+<section id="guide">
+<details><summary>What changes in the soil, and what stays the same?</summary>
+<p><b>Undrained loading</b> leaves too little time for appreciable water flow. In A the closed valve enforces that condition. With incompressible water and grains, the confined layer cannot shorten. The added load initially raises pore pressure.</p>
+<p><b>Drained loading</b> allows flow fast enough to keep excess pore pressure negligible. The grain contacts take the added load as it is applied. The layer stays saturated. Zero excess pressure still allows the original hydrostatic pressure to remain.</p>
+<p><b>Consolidation</b> occurs in A after the valve opens. Even at constant load, water leaves, excess pressure dissipates, effective stress increases and the layer shortens. The two tests reach the same final state here because the model uses the same linear elastic skeleton.</p>
+<p>Sand can respond nearly undrained during very rapid loading. Clay can respond drained during very slow loading. Permeability and the length of the drainage path matter as well as the load duration.</p>
+</details>
+<details><summary>Model, equations and limits</summary>
+<p>The spring represents the stiffness of a saturated soil skeleton, and the piston represents a vertical load on a laterally confined layer. Piston travel and discharged water are exaggerated. Values are increments from the initial equilibrium. The graduated collector is schematic.</p>
+<p id="properties"></p>
+<p><b>Stress balance</b> Δσᵥ = Δσ′ᵥ + Δu. <b>Settlement</b> s = H Δσ′ᵥ / M. In the first experiment, with dissipated fraction D after opening A, Δu = (1 − D) Δσᵥ. The slider represents a fraction, not elapsed time. Playback is illustrative.</p>
+<p>Experiment 2 uses a single spring and a linear hydraulic resistance. The model has one drainage time constant T. During a linear stress ramp of duration tₗ, r = tₗ/T. At time t during the ramp, Δu = (Δσᵥ,final / r) [1 − exp(−t/T)]. During the hold, Δu decays exponentially from that value with elapsed hold time. The graph changes horizontal scale at the stage boundary.</p>
+<p>These are compression experiments. In general undrained shear, the soil can distort without volume change and can generate positive or negative excess pressure. The simple Δu = Δσᵥ result for A does not apply to every loading path. The model cannot predict shear strength, pile capacity, or field consolidation time.</p>
+</details>
+<details><summary>How does this affect a foundation check?</summary>
+<p>Decide how quickly the foundation loads the soil compared with drainage. A common short-term idealization for saturated clay uses undrained shear strength sᵤ in a total-stress analysis. For drained shear, use effective normal stress with the appropriate drained strength parameters c′ and φ′. Partly drained loading may require additional analysis. A soil name alone cannot establish the drainage condition.</p></details>
+</section>
+<div class="row"><a href="#compare">↑ Return to the two samples</a></div></main>
+<footer>Concepts from Coduto, Kitch &amp; Yeung (2016), <i>Foundation Design</i>, 3rd ed., §§3.3–3.5, Fig. 3.15 and §4.2. The apparatus, parameters and rate model are classroom illustrations. 1 ksf = 47.88026 kPa. 1 in = 25.4 mm.</footer>
+<script>
+'use strict';
+const $=id=>document.getElementById(id), C=47.88025898033584;
+let us=new URLSearchParams(location.search).get('units')==='us',Q=us&&location.hash==='#rate'?2*C:100,D=0,loadFraction=1,opening=false,running='',frame=0,lastRate='';
+const fmt=(x,k)=>x.toLocaleString('en-US',{minimumFractionDigits:k,maximumFractionDigits:k});
+const unit=()=>us?'ksf':'kPa',pval=q=>fmt(us?q/C:q,us?3:1)+' '+unit(),settle=q=>fmt(q*.2/(us?25.4:1),us?3:1)+(us?' in':' mm');
+const text=(id,s)=>{$(id).textContent=s};
+const pressed=(el,v)=>el.setAttribute('aria-pressed',String(v));
+const lines=(n,fun)=>Array.from({length:n},(_,i)=>fun(i)).join('');
+const reduced=window.matchMedia('(prefers-reduced-motion: reduce)');
+function shell(k){
+ return '<article><div class="case"><b class="num">'+k+'</b><h3 id="title'+k+'"></h3></div><div class="apparatus"><div class="machine" id="m'+k+'"></div><div class="carddata"><div class="waterText"><span>Excess pressure Δu</span><strong id="u'+k+'"></strong></div><div class="soilText"><span>Effective stress gain Δσ′ᵥ</span><strong id="e'+k+'"></strong></div><div><span>Settlement s</span><strong id="s'+k+'"></strong></div></div></div><div class="bar" id="bar'+k+'" aria-hidden="true"><b></b><b></b></div><p class="take" id="take'+k+'"></p></article>';
+}
+$('twins').innerHTML=shell('A')+shell('B');
+const valve=document.createElement('button');valve.id='valve';valve.type='button';valve.onclick=()=>play('drain');$('mA').append(valve);
+function draw(k,q,d,open,flow){
+ const e=q*d,u=q-e,y=84+e*.29,top=y+8,foot=243,water='#165da6',rust='#ae471d',ink='#1a3048';
+ const tint=(u/200*.47+.08).toFixed(3),liquid=37*e/200;
+ let coil='M 139 '+top+' L 139 '+(top+6);
+ for(let i=0;i<12;i++)coil+=' L '+(i%2?174:104)+' '+(top+8+(foot-top-16)*(i+.5)/12);
+ coil+=' L139 '+(foot-7)+' V'+foot;
+ let arrows=lines(3,i=>{let x=84+i*55;if(q<.01)return '';let b=y-18,a=b-18-q*.14;return '<path stroke="'+ink+'" stroke-width="4" d="M'+x+' '+a+'V'+(b-5)+'"/><path d="M'+(x-7)+' '+(b-9)+'h14l-7 11z" fill="'+ink+'"/>'});
+ let motion=flow&&!reduced.matches?lines(3,i=>{let t=((performance.now()/1070+i/3)%1)*129;return '<circle cx="'+(219+Math.min(t,93))+'" cy="'+(189+Math.max(0,t-93))+'" r="3" fill="#2275c1"/>'}):'';
+ let im='<svg viewBox="0 0 362 275" role="img" aria-label="Sample '+k+' under '+pval(q)+'. Drain '+(open?'open':'closed')+'. Piston settlement '+settle(e)+'."><defs><linearGradient id="pist'+k+'" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#758da0"/><stop offset=".38" stop-color="#e7edf0"/><stop offset="1" stop-color="#9caebe"/></linearGradient><pattern id="base'+k+'" patternUnits="userSpaceOnUse" width="8" height="8"><path d="M0 8L8 0" stroke="#a1b1bf" stroke-width="1.4"/></pattern></defs><g font-family="Segoe UI,Arial" font-size="16" fill="'+ink+'">';
+ im+='<rect x="55" y="64" width="168" height="181" fill="#f4f7f9"/><path d="M55 64V246H223V64" stroke="#435a72" stroke-width="6" fill="none"/><rect x="40" y="249" width="197" height="11" fill="url(#base'+k+')"/>';
+ im+='<rect x="58" y="'+y+'" width="162" height="'+(244-y)+'" fill="#dbf1fc"/><rect x="58" y="'+y+'" width="162" height="'+(244-y)+'" fill="#1b6ab7" opacity="'+tint+'"/>';
+ im+='<path d="M55 84H227" stroke="#74899c" stroke-width="1.4" stroke-dasharray="5 4"/><path d="'+coil+'" stroke="#803410" stroke-width="6" stroke-linejoin="round" fill="none"/><path d="'+coil+'" stroke="#f69850" stroke-width="2.3" stroke-linejoin="round" fill="none"/>';
+ im+='<rect x="56" y="'+(y-14)+'" width="166" height="20" rx="3" fill="url(#pist'+k+')" stroke="#1d354d" stroke-width="2"/><rect x="101" y="'+(y+5)+'" width="76" height="4" fill="#2a4158"/>'+arrows;
+ im+='<text x="139" y="'+(y-41-q*.14)+'" text-anchor="middle" font-size="17.5" font-weight="700">'+pval(q)+'</text>';
+ im+='<path d="M44 84H31V'+y+'H44" fill="none" stroke="#516578" stroke-width="1.6"/>';
+ if(e>1) im+='<path d="M25 '+(y-5)+'l6 7 6 -7" fill="none" stroke="#516578" stroke-width="2"/><text x="18" y="'+((y+84)/2+5)+'" text-anchor="middle" font-weight="700">s</text>';
+ im+='<path d="M219 189H303Q312 189 312 199V209" fill="none" stroke="#55758a" stroke-width="11"/><path d="M219 189H303Q312 189 312 199V209" fill="none" stroke="#eff8ff" stroke-width="7"/><path d="M219 189H'+(open?'303Q312 189 312 199V209':'260')+'" fill="none" stroke="'+(open?'#90c5eb':water)+'" stroke-width="6"/>';
+ im+='<rect x="283" y="'+(250-liquid)+'" width="58" height="'+liquid+'" fill="#85c4ed"/><path d="M282 211V251H342V211" fill="none" stroke="#48677f" stroke-width="2.7"/>'+lines(4,i=>'<path d="M342 '+(243-8*i)+'h-9" stroke="#48677f" stroke-width="1.6"/>')+motion;
+ im+='<circle cx="260" cy="189" r="12" stroke="'+(open?'#006f68':ink)+'" stroke-width="3" fill="white"/><path d="'+(open?'M251 189h18':'M260 180v18')+'" stroke="'+(open?'#006f68':ink)+'" stroke-width="5" stroke-linecap="round"/>';
+ im+='<path d="M260 174V157" stroke="#597087" stroke-width="1.5"/><text x="260" y="148" text-anchor="middle" fill="'+(open?'#006b62':ink)+'" font-size="16" font-weight="700">'+(open?'Open':'Closed')+'</text>';
+ im+='<text x="139" y="273" text-anchor="middle" font-size="15.8" font-weight="700" fill="'+rust+'">Soil spring</text><text x="312" y="272" text-anchor="middle" fill="#245d89" font-size="15">Outflow</text></g></svg>';
+ const machine=$('m'+k);if(k==='A') {machine.querySelector('svg')?.remove();machine.insertAdjacentHTML('afterbegin',im)}else machine.innerHTML=im;text('u'+k,pval(u));text('e'+k,pval(e));text('s'+k,settle(e));
+ const pct=Math.round(d*100),vals=q>0?[100-pct,pct]:[0,0];
+ [...$('bar'+k).children].forEach((el,i)=>{el.style.width=vals[i]+'%';el.textContent=vals[i]>=14?vals[i]+'%':''});
+}
+function graph(){
+ let V=Number($('ratio').value),r=10**V;
+ const key=[Q,V,us].join('-'); if(key===lastRate)return;lastRate=key;
+ const frac=-Math.expm1(-r)/r;
+ text('ratioOut',+r.toPrecision(3)+' × T to load');
+ $('ratio').setAttribute('aria-valuetext',+r.toPrecision(3)+' times the drainage time constant');
+ document.querySelectorAll('[data-v]').forEach(b=>pressed(b,+b.dataset.v===V));
+ text('endpress',Q?fmt(100*frac,1)+'% in the water':'No load applied');
+ text('ratecomment',!Q?'Choose a positive added stress above.':r<.1?'Almost undrained. Even with an outlet, little water escapes during this rapid load.':r>20?'Nearly drained. Water escapes almost as fast as the stress increases.':'Partly drained. Some of the added stress is already on the grain contacts.');
+ text('ratecalc','Δu = '+pval(Q*frac)+'  ·  Δσ′ᵥ = '+pval(Q*(1-frac))+'  ·  s = '+settle(Q*(1-frac)));
+ const X=t=>76+(t<=1?t*285:285+(t-1)*66),Y=q=>253-q/(Q||1)*206;
+ let s='<svg viewBox="0 0 738 320" role="img" aria-label="Applied stress, excess pressure and effective stress increment as load rises and then remains constant. At end of loading the excess pressure is '+pval(Q*frac)+'."><g font-family="Segoe UI,Arial" font-size="16" fill="#405870"><rect x="361" y="36" width="330" height="217" fill="#f3f7fb"/><text x="76" y="21">'+unit()+'</text><text x="216" y="21" text-anchor="middle" font-weight="700">Apply load</text><text x="530" y="21" text-anchor="middle" font-weight="700">Hold load</text>';
+ for(let j=0;j<=4;j++){
+  let y=253-j/4*206;
+  s+='<path stroke="#c6d5df" stroke-width="1" d="M76 '+y+'H691"/><text x="63" y="'+(y+5)+'" text-anchor="end">'+(Q||!j?fmt(Q*j/4/(us?C:1),us?2:1):'')+'</text>';
+ }
+ s+='<path d="M76 35V253H696" fill="none" stroke="#52667b" stroke-width="1.5"/><path d="M361 36V255" stroke="#71889c" stroke-dasharray="5 4" stroke-width="2"/>';
+ const names=['#16253e','#165da6','#aa461d'];
+ for(let k=0;k<3;k++){
+  let d='',end;
+  for(let j=0;j<=1200;j++){
+   let a=j/200,q=Math.min(a,1)*Q,u=a<=1?(-Math.expm1(-a*r)*Q/r):frac*Q*Math.exp(-(a-1)),y=Y([q,u,q-u][k]);
+   d+=(j?'L':'M')+X(a).toFixed(2)+' '+y.toFixed(2);if(j===200)end=y
+  }
+  s+='<path d="'+d+'" fill="none" stroke="'+names[k]+'" stroke-width="'+(k?3.4:4.5)+'" stroke-linecap="round" stroke-dasharray="'+['none','9 6','2 6'][k]+'"/><circle cx="361" cy="'+end+'" r="5" stroke="'+names[k]+'" fill="white" stroke-width="3"/>';
+ }
+ for(const [j,t] of [[0,'0'],[.5,'½ load'],[1,'Full load'],[2,'+1T'],[3,'+2T'],[4,'+3T'],[5,'+4T'],[6,'+5T']])s+='<text x="'+X(j)+'" y="280" text-anchor="middle">'+t+'</text>';
+ $('chart').innerHTML=s+'<text x="383" y="310" text-anchor="middle">Time</text></g></svg>';
+}
+function render(){
+ const q=Q*loadFraction,aOpen=opening||D>0,draining=running==='drain',loading=running==='load';
+ pressed($('rsi'),!us);pressed($('rus'),us);text('rateLoad',pval(Q));
+ pressed($('si'),!us);pressed($('us'),us);
+ pressed($('metric'),Math.abs(Q-100)<.00001);pressed($('imperial'),Math.abs(Q-C*2)<.00001);
+ $('load').value=Q;$('load').setAttribute('aria-valuetext',pval(Q));text('stress',pval(q));text('maxload',pval(200));
+ text('titleA',!aOpen?'Undrained loading':D>=1?'After consolidation':'Draining under constant load');
+ text('titleB','Drained loading');
+ draw('A',q,D,aOpen,draining);draw('B',q,1,true,loading);
+ text('takeA',!Q?'Move the stress slider or select a load to begin.':!aOpen?'Trapped water takes the entire increment. The spring stays at its original height.':D>=1?'The excess pressure is gone. A has now settled as much as B.':'As water escapes, the spring shortens. Its share of the added stress grows.');
+ text('takeB',!Q?'Both samples start from the same equilibrium.':'Water can escape during slow loading. The spring takes the added stress. The layer stays saturated.');
+ text('eq','A   ·   Δσᵥ = Δu + Δσ′ᵥ     ·     '+fmt(q/(us?C:1),us?3:1)+' ≈ '+fmt(q*(1-D)/(us?C:1),us?3:1)+' + '+pval(q*D)+'     ·     Motion exaggerated');
+ $('diss').value=D*100; text('pc',D<1&&D>.995?'>99%':Math.round(D*100)+'%');$('diss').setAttribute('aria-valuetext',Math.round(D*100)+' percent dissipated');
+ text('drain',draining?'Pause drainage':D>=1?'Replay drainage':aOpen?'Resume drainage':'Open drain A');
+ text('apply',loading?'Finish loading':'Replay loading');
+ for(const id of ['drain','fresh','half','end','diss'])$(id).disabled=!Q||loading;
+ $('apply').disabled=!Q;valve.disabled=!Q||loading;valve.title=$('drain').textContent;valve.setAttribute('aria-label',valve.title+' at the valve');
+ text('printcase','Excess pressure dissipated in A  '+Math.round(D*100)+'%. What changes after opening the drain while total stress stays fixed?');
+ text('properties',us?'H = 6.562 ft. M = 208.854 ksf. Multiply the calculated shortening in feet by 12 to get inches.':'H = 2.00 m. M = 10,000 kPa. Multiply the calculated shortening in metres by 1,000 to get millimetres.');
+ graph();
+}
+function stop(){cancelAnimationFrame(frame);running=''}
+function scrub(v){stop();loadFraction=1;D=v;opening=D>0;render()}
+function setStress(q){Q=Math.max(0,Math.min(200,q));scrub(0)}
+function play(type){
+ if(running===type){stop();loadFraction=1;render();return}
+ stop();
+ if(type==='load'){D=0;opening=false;loadFraction=0}
+ else{loadFraction=1;if(D>=1)D=0;opening=true}
+ const d0=D,start=performance.now(),ms=(type==='load'?3300:6700)*(type==='load'?1:Math.cbrt(1-D));
+ running=type;
+ function step(now){
+  const a=reduced.matches?1:Math.min(1,Math.max(0,(now-start)/ms));
+  if(type==='load')loadFraction=a;else D=1-(1-d0)*(1-a)**3;
+  if(a>=1)running='';else frame=requestAnimationFrame(step);
+  render()
+ }
+ step(start)
+}
+for(let id of ['si','us','rsi','rus'])$(id).onclick=()=>{us=id.endsWith('us');render()};
+$('load').oninput=e=>setStress(+e.target.value);
+$('load').onkeydown=e=>{if(['ArrowLeft','ArrowDown','ArrowUp','ArrowRight'].includes(e.key)){e.preventDefault();setStress(Q+(['ArrowUp','ArrowRight'].includes(e.key)?1:-1)*(us?.05*C:1))}};
+$('metric').onclick=()=>setStress(100);$('imperial').onclick=()=>setStress(2*C);
+$('apply').onclick=()=>play('load');$('drain').onclick=()=>play('drain');
+$('fresh').onclick=()=>scrub(0);$('half').onclick=()=>scrub(.5);$('end').onclick=()=>scrub(1);
+$('diss').oninput=e=>scrub(+e.target.value/100);
+$('ratio').oninput=graph;document.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{$('ratio').value=b.dataset.v;graph()});
+function ask(n,feedback){document.querySelectorAll('#q'+n+' button').forEach((b,i)=>b.onclick=()=>{
+ for(const t of b.parentElement.children)pressed(t,t===b);$('fb'+n).classList.toggle('retry',!!i);text('fb'+n,feedback[i]);
+})}
+ask(1,['Yes. As Δu falls under a fixed load, Δσ′ᵥ must rise. The layer shortens as water leaves.','Check the two downward loads. The total stays fixed while its distribution changes.','Watch the piston on A after you open the valve. It can move as water leaves.']);
+ask(2,['Yes. Compare the duration of loading with the time needed for drainage. Try Rapid, then Slow.','Try the two extremes of the time slider. The soil is identical in both tests.']);
+$('reset').onclick=()=>{for(let n of [1,2]){text('fb'+n,'');document.querySelectorAll('#q'+n+' button').forEach(b=>pressed(b,false))}$('ratio').value=0;setStress(100)};
+let flags=[];window.addEventListener('beforeprint',()=>{if(running==='load')loadFraction=1;stop();render();flags=[...document.querySelectorAll('details')].map(d=>d.open);document.querySelectorAll('details').forEach(d=>d.open=true)});
+window.addEventListener('afterprint',()=>document.querySelectorAll('details').forEach((d,i)=>d.open=flags[i]));
+$('print').onclick=()=>window.print();render();
+</script></body></html>
