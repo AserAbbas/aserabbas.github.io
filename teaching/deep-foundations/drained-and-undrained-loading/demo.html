@@ -128,9 +128,31 @@ footer,.foot{color:var(--muted);font-size:.875rem}
 }
 @media print{.lab-intro,.interactive-author{display:none!important}}
 @media screen{#rate figure.graph{margin:0}#rate .experiment>*{min-width:0}.calcs{padding-top:.85rem}#rate,#compare{scroll-margin-top:12px}}
-@media print{header{color:#173746!important;background:white!important;border-bottom:1px solid #cbdadf!important}.mast .brand{font:600 .84rem Arial,sans-serif;letter-spacing:.09em;text-transform:uppercase;color:#994c26}.mast h1{font-family:Georgia,serif;font-weight:400;color:#173746}.mast h1::after{display:none}}</style></head>
+@media print{header{color:#173746!important;background:white!important;border-bottom:1px solid #cbdadf!important}.mast .brand{font:600 .84rem Arial,sans-serif;letter-spacing:.09em;text-transform:uppercase;color:#994c26}.mast h1{font-family:Georgia,serif;font-weight:400;color:#173746}.mast h1::after{display:none}}</style><style id="symbol-style">
+.symbol-guide{box-sizing:border-box;grid-column:1/-1;clear:both;min-width:0;margin:1.3rem 0 .5rem;padding:1.1rem 1.3rem;background:white;color:#18394b;border:1px solid #c9dbe2;border-top:3px solid #246a84;font:normal 1rem/1.45 'Segoe UI',Arial,sans-serif;text-align:left;scroll-margin-top:6rem;color-scheme:light}
+.symbol-guide .key-title{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.45rem;margin:0 0 .85rem}
+.symbol-guide h2{margin:0;color:#173746;font:normal 1.65rem/1.22 Georgia,serif;letter-spacing:normal;text-transform:none}
+.symbol-guide h3{margin:0 0 .5rem;color:#995027;font:bold 1rem/1.35 'Segoe UI',Arial,sans-serif;text-transform:none;letter-spacing:normal}
+.symbol-guide .key-sections{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.1rem 2rem}
+.symbol-guide .key-block:only-child{grid-column:1/-1}
+.symbol-guide dl{display:block;margin:0;padding:0}
+.symbol-guide .key-block:only-child dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:2rem}
+.symbol-guide .key-entry{display:grid;grid-template-columns:minmax(5.6rem,26%) minmax(0,1fr);align-items:baseline;border-top:1px solid #dae6eb;gap:.5rem;padding:.46rem 0;break-inside:avoid}
+.symbol-guide dt,.symbol-guide dd{margin:0;padding:0;line-height:1.42;min-width:0;font-size:.96rem;color:#28485a;text-align:left;font-weight:400}
+.symbol-guide dt{color:#143849;font-weight:600;overflow-wrap:anywhere}
+.symbol-guide dd span{color:#17627d;font-size:.91em;font-weight:600;display:inline-block}
+.symbol-guide dd span::before{content:'·';color:#839ca7;margin:0 .38em 0 .18em}
+.symbol-guide dt math{font-size:1.12em}
+a.key-jump,.symbol-guide a.key-return{font:600 .91rem/1.5 'Segoe UI',Arial,sans-serif;display:inline-block;color:#146079;text-decoration:underline;text-underline-offset:.16em;letter-spacing:normal;white-space:nowrap;text-transform:none}
+a.key-jump{margin-left:.75rem;scroll-margin-top:6rem}
+.key-jump:focus-visible,.key-return:focus-visible,.symbol-guide:focus-visible{outline:3px solid #ad5528;outline-offset:.22rem}
+@media screen and (max-width:910px){.symbol-guide .key-sections,.symbol-guide .key-block:only-child dl{grid-template-columns:1fr}.symbol-guide{padding:1rem}.symbol-guide h2{font-size:1.4rem}}
+@media screen and (max-width:480px){.symbol-guide .key-entry{grid-template-columns:1fr;gap:.13rem}.symbol-guide{padding:.8rem}a.key-jump{margin-left:0;display:block}}
+@media print{a.key-jump,.symbol-guide .key-return{display:none!important}.symbol-guide{margin:.65rem 0;padding:.5rem;border:0;border-top:1px solid #9aabb6}.symbol-guide .key-sections,.symbol-guide .key-block:only-child dl{display:block}.symbol-guide .key-entry{grid-template-columns:8rem 1fr;padding:.2rem 0}.symbol-guide dt,.symbol-guide dd{font-size:9pt}.symbol-guide h3{margin:.4rem 0 .15rem;font-size:10pt;break-after:avoid}.symbol-guide h2{font-size:14pt}.symbol-guide .key-title{break-after:avoid;margin:0}.symbol-guide .key-block{break-inside:avoid}}
+</style>
+</head>
 <body>
-<header><div class="mast"><div><div class="brand">Soil behavior · Vertical loading</div><h1>Drained and undrained loading</h1><p class="interactive-author">Developed by Aser Abbas, Ph.D., P.E. · University of Rhode Island</p></div>
+<header><div class="mast"><div><div class="brand">Soil behavior · Vertical loading</div><h1>Drained and undrained loading</h1><p class="interactive-author">Developed by Aser Abbas, Ph.D., P.E. · University of Rhode Island<a id="key-top" class="key-jump" href="#symbol-key">Symbols and units</a></p></div>
 <div class="tools"><div class="switch" role="group" aria-label="Display units"><button id="si" aria-pressed="true">SI</button><button id="us" aria-pressed="false">English</button></div><button type="button" id="fullscreen">Full screen</button><button id="reset">Reset</button><button id="print">Print</button></div></div></header>
 <main>
 <section id="compare"><div class="lede"><h2>Who carries the added load?</h2>
@@ -182,7 +204,7 @@ footer,.foot{color:var(--muted);font-size:.875rem}
 <details><summary>How does this affect a foundation check?</summary>
 <p>Decide how quickly the foundation loads the soil compared with drainage. A common short-term idealization for saturated clay uses undrained shear strength <span data-tex="s_u"></span> in a total-stress analysis. For drained shear, use effective normal stress with the appropriate drained strength parameters <span data-tex="c'"></span> and <span data-tex="\phi'"></span>. Partly drained loading may require additional analysis. A soil name alone cannot establish the drainage condition.</p></details>
 </section>
-<div class="row"><a href="#compare">↑ Return to the two samples</a></div></main>
+<div class="row"><a href="#compare">↑ Return to the two samples</a></div><div class="symbol-guide" tabindex="-1" id="symbol-key" role="region" aria-label="Symbols and units"><div class="key-title"><h2>Symbols and units</h2><a href="#key-top" class="key-return">Back to controls ↑</a></div><div class="key-sections"><div class="key-block"><h3>Where the load goes</h3><dl><div class="key-entry"><dt><span data-tex="\Delta\sigma_v"></span></dt><dd>Added total vertical stress. The subscript “final” marks the end of the loading ramp. <span>kPa or ksf</span></dd></div><div class="key-entry"><dt><span data-tex="\Delta u"></span></dt><dd>Pore-water pressure change from the starting value. <span>kPa or ksf</span></dd></div><div class="key-entry"><dt><span data-tex="\Delta\sigma'_v"></span></dt><dd>Increase in vertical effective stress carried by the grain contacts. <span>kPa or ksf</span></dd></div><div class="key-entry"><dt><span data-tex="s"></span></dt><dd>Settlement of the confined layer, positive downward. <span>mm or in</span></dd></div><div class="key-entry"><dt><span data-tex="H,\ M"></span></dt><dd>Initial layer thickness and constrained modulus. Use consistent length and stress units before converting settlement. <span>m or ft, kPa or ksf</span></dd></div><div class="key-entry"><dt><span data-tex="D"></span></dt><dd>Fraction of the initial excess pressure that has dissipated in the first experiment. <span>fraction or %</span></dd></div></dl></div><div class="key-block"><h3>Rate and strength</h3><dl><div class="key-entry"><dt><span data-tex="t,\ t_L"></span></dt><dd>Elapsed time from the start of loading and duration of the loading ramp. <span>same time units</span></dd></div><div class="key-entry"><dt><span data-tex="T"></span></dt><dd>Drainage time constant of this model. The plot uses it as the time scale. <span>time</span></dd></div><div class="key-entry"><dt><span data-tex="r"></span></dt><dd>Duration of loading relative to the drainage time constant. <span>unitless</span></dd></div><div class="key-entry"><dt><span data-tex="\exp"></span></dt><dd>Natural exponential used in the pressure response. Its argument is dimensionless.</dd></div><div class="key-entry"><dt><span data-tex="s_u"></span></dt><dd>Undrained shear strength in a total-stress analysis. <span>kPa or ksf</span></dd></div><div class="key-entry"><dt><span data-tex="c',\ \phi'"></span></dt><dd>Cohesion intercept and friction angle in effective stresses. <span>kPa or ksf, degrees</span></dd></div></dl></div></div></div></main>
 <footer>The apparatus, parameters and rate model are classroom illustrations.<div class="math-line"><span data-tex="1\,\mathrm{ksf}\approx47.88026\,\mathrm{kPa}"></span><span data-tex="1\,\mathrm{in}=25.4\,\mathrm{mm}"></span></div></footer>
 <script>
 'use strict';
@@ -310,4 +332,21 @@ $('reset').onclick=()=>{for(let n of [1,2]){text('fb'+n,'');document.querySelect
 let flags=[];window.addEventListener('beforeprint',()=>{if(running==='load')loadFraction=1;stop();render();flags=[...document.querySelectorAll('details')].map(d=>d.open);document.querySelectorAll('details').forEach(d=>d.open=true)});
 window.addEventListener('afterprint',()=>document.querySelectorAll('details').forEach((d,i)=>d.open=flags[i]));
 $('print').onclick=()=>window.print();render();
-</script><script>(()=>{const control=document.getElementById('fullscreen');if(!document.fullscreenEnabled)control.hidden=true;control.onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch{control.textContent='Use browser full screen'}};document.addEventListener('fullscreenchange',()=>control.textContent=document.fullscreenElement?'Exit full screen':'Full screen')})();</script></body></html>
+</script><script>(()=>{const control=document.getElementById('fullscreen');if(!document.fullscreenEnabled)control.hidden=true;control.onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch{control.textContent='Use browser full screen'}};document.addEventListener('fullscreenchange',()=>control.textContent=document.fullscreenElement?'Exit full screen':'Full screen')})();</script><script>
+(() => {
+  const link = document.getElementById("key-top");
+  function visit(el) {
+    el.focus({preventScroll:true});
+    el.scrollIntoView({block:"start",behavior:"instant"});
+  }
+  link.addEventListener("click", e => {
+    e.preventDefault();
+    const current = Array.from(document.querySelectorAll(".symbol-guide")).find(item => item.getClientRects().length);
+    if (current) visit(current);
+  });
+  document.querySelectorAll(".key-return").forEach(back => back.addEventListener("click", e => {
+    e.preventDefault();
+    visit(link);
+  }));
+})();
+</script></body></html>

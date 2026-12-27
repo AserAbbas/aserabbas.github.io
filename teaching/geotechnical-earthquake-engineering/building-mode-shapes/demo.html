@@ -54,15 +54,37 @@ SOFTWARE.
   new MutationObserver(records=>{for(const r of records)for(const node of r.addedNodes)if(node.nodeType===1&&!node.closest('math,.course-math'))renderAll(node);}).observe(document.body,{childList:true,subtree:true});
  });
 })();
-</script><meta name="author" content="Aser Abbas, Ph.D., P.E."><style>.interactive-author{font:400 .875rem/1.5 system-ui,sans-serif;color:inherit;opacity:.85;margin:.5rem 0 1rem;max-width:70ch}</style></head><body><main class="app">
-<header><p class="eyebrow">CVE 687 · Structural vibration</p><h1>More stories. More modes.</h1><p class="interactive-author">Developed by Aser Abbas, Ph.D., P.E. · University of Rhode Island</p><p class="intro">Give each floor one sideways motion. A building with N stories then has N independent floor motions and N natural vibration modes. Change the story count, choose a mode, and watch its shape move.</p></header>
+</script><meta name="author" content="Aser Abbas, Ph.D., P.E."><style>.interactive-author{font:400 .875rem/1.5 system-ui,sans-serif;color:inherit;opacity:.85;margin:.5rem 0 1rem;max-width:70ch}</style><style id="symbol-style">
+.symbol-guide{box-sizing:border-box;grid-column:1/-1;clear:both;min-width:0;margin:1.3rem 0 .5rem;padding:1.1rem 1.3rem;background:white;color:#18394b;border:1px solid #c9dbe2;border-top:3px solid #246a84;font:normal 1rem/1.45 'Segoe UI',Arial,sans-serif;text-align:left;scroll-margin-top:6rem;color-scheme:light}
+.symbol-guide .key-title{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.45rem;margin:0 0 .85rem}
+.symbol-guide h2{margin:0;color:#173746;font:normal 1.65rem/1.22 Georgia,serif;letter-spacing:normal;text-transform:none}
+.symbol-guide h3{margin:0 0 .5rem;color:#995027;font:bold 1rem/1.35 'Segoe UI',Arial,sans-serif;text-transform:none;letter-spacing:normal}
+.symbol-guide .key-sections{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.1rem 2rem}
+.symbol-guide .key-block:only-child{grid-column:1/-1}
+.symbol-guide dl{display:block;margin:0;padding:0}
+.symbol-guide .key-block:only-child dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:2rem}
+.symbol-guide .key-entry{display:grid;grid-template-columns:minmax(5.6rem,26%) minmax(0,1fr);align-items:baseline;border-top:1px solid #dae6eb;gap:.5rem;padding:.46rem 0;break-inside:avoid}
+.symbol-guide dt,.symbol-guide dd{margin:0;padding:0;line-height:1.42;min-width:0;font-size:.96rem;color:#28485a;text-align:left;font-weight:400}
+.symbol-guide dt{color:#143849;font-weight:600;overflow-wrap:anywhere}
+.symbol-guide dd span{color:#17627d;font-size:.91em;font-weight:600;display:inline-block}
+.symbol-guide dd span::before{content:'·';color:#839ca7;margin:0 .38em 0 .18em}
+.symbol-guide dt math{font-size:1.12em}
+a.key-jump,.symbol-guide a.key-return{font:600 .91rem/1.5 'Segoe UI',Arial,sans-serif;display:inline-block;color:#146079;text-decoration:underline;text-underline-offset:.16em;letter-spacing:normal;white-space:nowrap;text-transform:none}
+a.key-jump{margin-left:.75rem;scroll-margin-top:6rem}
+.key-jump:focus-visible,.key-return:focus-visible,.symbol-guide:focus-visible{outline:3px solid #ad5528;outline-offset:.22rem}
+@media screen and (max-width:910px){.symbol-guide .key-sections,.symbol-guide .key-block:only-child dl{grid-template-columns:1fr}.symbol-guide{padding:1rem}.symbol-guide h2{font-size:1.4rem}}
+@media screen and (max-width:480px){.symbol-guide .key-entry{grid-template-columns:1fr;gap:.13rem}.symbol-guide{padding:.8rem}a.key-jump{margin-left:0;display:block}}
+@media print{a.key-jump,.symbol-guide .key-return{display:none!important}.symbol-guide{margin:.65rem 0;padding:.5rem;border:0;border-top:1px solid #9aabb6}.symbol-guide .key-sections,.symbol-guide .key-block:only-child dl{display:block}.symbol-guide .key-entry{grid-template-columns:8rem 1fr;padding:.2rem 0}.symbol-guide dt,.symbol-guide dd{font-size:9pt}.symbol-guide h3{margin:.4rem 0 .15rem;font-size:10pt;break-after:avoid}.symbol-guide h2{font-size:14pt}.symbol-guide .key-title{break-after:avoid;margin:0}.symbol-guide .key-block{break-inside:avoid}}
+</style>
+</head><body><main class="app">
+<header><p class="eyebrow">CVE 687 · Structural vibration</p><h1>More stories. More modes.</h1><p class="interactive-author">Developed by Aser Abbas, Ph.D., P.E. · University of Rhode Island<a id="key-top" class="key-jump" href="#symbol-key">Symbols and units</a></p><p class="intro">Give each floor one sideways motion. A building with N stories then has N independent floor motions and N natural vibration modes. Change the story count, choose a mode, and watch its shape move.</p></header>
 <div class="toolbar"><label for="stories">Stories <select id="stories"><option>1</option><option>2</option><option selected>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option></select></label><button type="button" id="play" class="primary">Animate mode</button><button type="button" id="reset">Reset</button><button type="button" id="fullscreen">Full screen</button></div>
 <div class="count" id="count" role="status" aria-live="polite"><span><b>3</b>stories</span><span><b>3</b>degrees of freedom</span><span><b>3</b>modes</span></div>
 <div class="workspace"><section class="selected"><div class="selected-heading"><h2 id="selected-title">Fundamental</h2><p id="frequency"><span data-tex="f/f_0=1.00"></span></p></div><p id="node-count" class="node-count" role="status" aria-live="polite">0 crossings · 0 internal nodes</p><svg id="building" class="building" role="img" aria-label="Selected building mode shape"></svg><div class="legend"><span><i class="line" style="border-color:#b4c4cc;border-top-style:dashed"></i>Undeformed / zero</span><span><i class="line" style="border-color:#ad5d34"></i>Selected mode</span><span><i class="node-symbol"></i>Internal node</span></div><p class="node-help">Count crossings of the dashed centerline, excluding the fixed base. Blue circles mark the nodes and stay fixed during animation.</p><div class="phase"><label for="phase">Position in one cycle <output id="phase-value" for="phase">0°</output></label><input id="phase" type="range" min="0" max="360" step="1" value="0"></div><p id="observation" class="observation">All floors move in the same direction in the first mode.</p></section>
 <section><div class="gallery-heading"><h2 id="gallery-title">All 3 mode shapes</h2><p>Choose a shape to view and animate it. These small drawings stay at their maximum modal displacement.</p></div><div class="gallery" id="gallery" role="group" aria-label="Choose a vibration mode"></div></section></div>
 <p class="model-note"><strong>The key assumption:</strong> one horizontal degree of freedom per floor. This fixed-base shear-building model uses equal floor masses and equal story stiffnesses. Real buildings have additional modes when other motions, such as torsion, are included.</p>
 <details class="notes"><summary>A little more about the model</summary><p>A mode shape gives the relative floor displacements, not their absolute size. Every shape is scaled so its largest floor displacement is one, and the motion is exaggerated for visibility. Floors on opposite sides of the undeformed position move in opposite directions in that mode. The Fundamental has no internal nodes, the 1st higher mode has one, the 2nd higher has two, and so on in this shear-building model. Node heights between floors are interpolated along the straight mode-shape segments; they are not a member-bending solution. At a quarter cycle all floors pass through zero together, which does not create additional nodes in the mode shape.</p><p>Each mode has its own natural frequency. The displayed frequency ratio compares it with the fundamental frequency f₀ of the same building. Animation uses slow motion, preserving these frequency ratios. There is no earthquake input or damping; this is free vibration in a single mode.</p><p class="equation"><span data-tex="\mathbf{K}\boldsymbol{\phi}=\omega^2\mathbf{M}\boldsymbol{\phi}" data-display="true"></span><span data-tex="\mathbf{u}(t)=\boldsymbol{\phi}\cos(\omega t)" data-display="true"></span></p><p>For this uniform model, <span data-tex="\theta_h=\frac{(2h+1)\pi}{2N+1}"></span>, <span data-tex="\phi_{ih}\propto\sin(i\theta_h)"></span>, and <span data-tex="\omega_h=2\sqrt{k/m}\sin(\theta_h/2)"></span>, with <span data-tex="h=0"></span> for the Fundamental and <span data-tex="h=1"></span> for the 1st higher mode. Floors i are numbered upward from the fixed base. The connecting lines indicate floor translations; they do not resolve the bending shape of individual columns.</p><p>See Chopra (2017), <cite>Dynamics of Structures</cite>, 5th ed., Sections 10.1–10.2, and the <a href="https://terpconnect.umd.edu/~austin/aladdin.d/matrix-appl-building.html" target="_blank" rel="noopener">University of Maryland shear-building modal-analysis example</a> for the modeling assumptions and eigenvalue formulation.</p></details>
-</main><script>/* Uniform fixed-base shear building: one horizontal translation per floor.
+<div class="symbol-guide" tabindex="-1" id="symbol-key" role="region" aria-label="Symbols and units"><div class="key-title"><h2>Symbols and units</h2><a href="#key-top" class="key-return">Back to controls ↑</a></div><div class="key-sections"><div class="key-block"><h3>Floors and modes</h3><dl><div class="key-entry"><dt><span data-tex="N,\ i"></span></dt><dd>Number of stories and floor index. Number floors upward from one above the fixed base. <span>count, index</span></dd></div><div class="key-entry"><dt><span data-tex="h"></span></dt><dd>Mode index starting at zero for the fundamental mode. <span>index</span></dd></div><div class="key-entry"><dt><span data-tex="k,\ m"></span></dt><dd>Common story stiffness and floor mass. This model uses unit values. <span>N/m, kg</span></dd></div><div class="key-entry"><dt><span data-tex="\mathbf K,\ \mathbf M"></span></dt><dd>Stiffness and mass matrices for horizontal floor motion. <span>N/m, kg</span></dd></div><div class="key-entry"><dt><span data-tex="\boldsymbol{\phi},\ \phi_{ih}"></span></dt><dd>Selected mode shape and the component on floor i in mode h. The largest absolute component is one. <span>unitless</span></dd></div><div class="key-entry"><dt><span data-tex="\theta_h"></span></dt><dd>Spatial angle per story in the shape formula. <span>rad</span></dd></div></dl></div><div class="key-block"><h3>Motion in time</h3><dl><div class="key-entry"><dt><span data-tex="\omega,\ \omega_h"></span></dt><dd>Angular natural frequency of the selected mode and of mode h. <span>rad/s</span></dd></div><div class="key-entry"><dt><span data-tex="f,\ f_0,\ f/f_0"></span></dt><dd>Mode frequency, fundamental frequency of this building and their dimensionless ratio. <span>Hz, Hz, ratio</span></dd></div><div class="key-entry"><dt><span data-tex="t,\ \omega t"></span></dt><dd>Elapsed time and phase in a cycle. The slider gives the angle in degrees. <span>s, rad</span></dd></div><div class="key-entry"><dt><span data-tex="\mathbf u(t)"></span></dt><dd>Relative horizontal motion of the floors at the chosen phase. <span>normalized</span></dd></div><div class="key-entry"><dt><span data-tex="\propto,\ \pi"></span></dt><dd>Proportional to, and the circle constant.</dd></div></dl></div></div></div></main><script>/* Uniform fixed-base shear building: one horizontal translation per floor.
  * Exact eigenpairs for equal floor masses and equal story stiffnesses.
  * Frequencies are dimensionless, in units of sqrt(k/m).
  */
@@ -157,5 +179,22 @@ SOFTWARE.
   document.addEventListener('visibilitychange',()=>{if(document.hidden)pause();});window.addEventListener('resize',()=>{drawSelected();postHeight();});
   document.querySelectorAll('details').forEach(el=>el.addEventListener('toggle',postHeight));if(typeof ResizeObserver!=='undefined')new ResizeObserver(postHeight).observe(document.body);
   render();
+})();
+</script><script>
+(() => {
+  const link = document.getElementById("key-top");
+  function visit(el) {
+    el.focus({preventScroll:true});
+    el.scrollIntoView({block:"start",behavior:"instant"});
+  }
+  link.addEventListener("click", e => {
+    e.preventDefault();
+    const current = Array.from(document.querySelectorAll(".symbol-guide")).find(item => item.getClientRects().length);
+    if (current) visit(current);
+  });
+  document.querySelectorAll(".key-return").forEach(back => back.addEventListener("click", e => {
+    e.preventDefault();
+    visit(link);
+  }));
 })();
 </script></body></html>

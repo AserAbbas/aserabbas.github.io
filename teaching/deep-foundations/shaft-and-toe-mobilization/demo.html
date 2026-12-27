@@ -318,11 +318,33 @@ footer,.foot{color:var(--muted);font-size:.875rem}
 }
 @media print{.lab-intro,.interactive-author{display:none!important}}
 @media screen{#rate figure.graph{margin:0}#rate .experiment>*{min-width:0}.calcs{padding-top:.85rem}#rate,#compare{scroll-margin-top:12px}}
-@media print{header{color:#173746!important;background:white!important;border-bottom:1px solid #cbdadf!important}.mast .brand{font:600 .84rem Arial,sans-serif;letter-spacing:.09em;text-transform:uppercase;color:#994c26}.mast h1{font-family:Georgia,serif;font-weight:400;color:#173746}.mast h1::after{display:none}}</style></head>
+@media print{header{color:#173746!important;background:white!important;border-bottom:1px solid #cbdadf!important}.mast .brand{font:600 .84rem Arial,sans-serif;letter-spacing:.09em;text-transform:uppercase;color:#994c26}.mast h1{font-family:Georgia,serif;font-weight:400;color:#173746}.mast h1::after{display:none}}</style><style id="symbol-style">
+.symbol-guide{box-sizing:border-box;grid-column:1/-1;clear:both;min-width:0;margin:1.3rem 0 .5rem;padding:1.1rem 1.3rem;background:white;color:#18394b;border:1px solid #c9dbe2;border-top:3px solid #246a84;font:normal 1rem/1.45 'Segoe UI',Arial,sans-serif;text-align:left;scroll-margin-top:6rem;color-scheme:light}
+.symbol-guide .key-title{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.45rem;margin:0 0 .85rem}
+.symbol-guide h2{margin:0;color:#173746;font:normal 1.65rem/1.22 Georgia,serif;letter-spacing:normal;text-transform:none}
+.symbol-guide h3{margin:0 0 .5rem;color:#995027;font:bold 1rem/1.35 'Segoe UI',Arial,sans-serif;text-transform:none;letter-spacing:normal}
+.symbol-guide .key-sections{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.1rem 2rem}
+.symbol-guide .key-block:only-child{grid-column:1/-1}
+.symbol-guide dl{display:block;margin:0;padding:0}
+.symbol-guide .key-block:only-child dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:2rem}
+.symbol-guide .key-entry{display:grid;grid-template-columns:minmax(5.6rem,26%) minmax(0,1fr);align-items:baseline;border-top:1px solid #dae6eb;gap:.5rem;padding:.46rem 0;break-inside:avoid}
+.symbol-guide dt,.symbol-guide dd{margin:0;padding:0;line-height:1.42;min-width:0;font-size:.96rem;color:#28485a;text-align:left;font-weight:400}
+.symbol-guide dt{color:#143849;font-weight:600;overflow-wrap:anywhere}
+.symbol-guide dd span{color:#17627d;font-size:.91em;font-weight:600;display:inline-block}
+.symbol-guide dd span::before{content:'·';color:#839ca7;margin:0 .38em 0 .18em}
+.symbol-guide dt math{font-size:1.12em}
+a.key-jump,.symbol-guide a.key-return{font:600 .91rem/1.5 'Segoe UI',Arial,sans-serif;display:inline-block;color:#146079;text-decoration:underline;text-underline-offset:.16em;letter-spacing:normal;white-space:nowrap;text-transform:none}
+a.key-jump{margin-left:.75rem;scroll-margin-top:6rem}
+.key-jump:focus-visible,.key-return:focus-visible,.symbol-guide:focus-visible{outline:3px solid #ad5528;outline-offset:.22rem}
+@media screen and (max-width:910px){.symbol-guide .key-sections,.symbol-guide .key-block:only-child dl{grid-template-columns:1fr}.symbol-guide{padding:1rem}.symbol-guide h2{font-size:1.4rem}}
+@media screen and (max-width:480px){.symbol-guide .key-entry{grid-template-columns:1fr;gap:.13rem}.symbol-guide{padding:.8rem}a.key-jump{margin-left:0;display:block}}
+@media print{a.key-jump,.symbol-guide .key-return{display:none!important}.symbol-guide{margin:.65rem 0;padding:.5rem;border:0;border-top:1px solid #9aabb6}.symbol-guide .key-sections,.symbol-guide .key-block:only-child dl{display:block}.symbol-guide .key-entry{grid-template-columns:8rem 1fr;padding:.2rem 0}.symbol-guide dt,.symbol-guide dd{font-size:9pt}.symbol-guide h3{margin:.4rem 0 .15rem;font-size:10pt;break-after:avoid}.symbol-guide h2{font-size:14pt}.symbol-guide .key-title{break-after:avoid;margin:0}.symbol-guide .key-block{break-inside:avoid}}
+</style>
+</head>
 <body>
 <header><div class="mast">
 <div><div class="brand">Pile behavior · Load transfer</div>
-<h1>Shaft and toe mobilization</h1><p class="interactive-author">Developed by Aser Abbas, Ph.D., P.E. · University of Rhode Island</p></div>
+<h1>Shaft and toe mobilization</h1><p class="interactive-author">Developed by Aser Abbas, Ph.D., P.E. · University of Rhode Island<a id="key-top" class="key-jump" href="#symbol-key">Symbols and units</a></p></div>
 <div class="tools">
 <div class="units" role="group" aria-label="Display units">
 <button type="button" data-units="si" aria-pressed="true" title="SI units">SI</button>
@@ -439,7 +461,7 @@ footer,.foot{color:var(--muted);font-size:.875rem}
 </details>
 <strong>Illustrative model only. Do not use for design.</strong>
 </div>
-</main>
+<div class="symbol-guide" tabindex="-1" id="symbol-key" role="region" aria-label="Symbols and units"><div class="key-title"><h2>Symbols and units</h2><a href="#key-top" class="key-return">Back to controls ↑</a></div><div class="key-sections"><div class="key-block"><h3>Reading the comparison</h3><dl><div class="key-entry"><dt><span data-tex="\mathrm{mm},\ \mathrm{in}"></span></dt><dd>Millimeters and inches of imposed downward pile movement. <span>length</span></dd></div><div class="key-entry"><dt><span data-tex="\mathrm{kN},\ \mathrm{kip}"></span></dt><dd>Kilonewtons and kips of force. Each kip is one thousand pounds-force. <span>force</span></dd></div><div class="key-entry"><dt><span data-tex="\%"></span></dt><dd>Share of the reference force mobilized at this settlement. The shaft and toe have different reference forces. <span>percent</span></dd></div><div class="key-entry"><dt><span data-tex="+"></span></dt><dd>Add the shaft and toe forces at the same settlement to get the total. <span>force</span></dd></div><div class="key-entry"><dt><span data-tex="\approx"></span></dt><dd>The displayed calculation is approximate because the converted values are rounded.</dd></div><div class="key-entry"><dt><span data-tex="\mathrm{PCHIP}"></span></dt><dd>Piecewise cubic Hermite interpolation. The shaft curve passes through the tabulated points without overshoot.</dd></div></dl></div></div></div></main>
 <script>
 'use strict';
 // Keep the physical state and model in SI. Only input/output uses the selected units.
@@ -626,5 +648,22 @@ el('print').onclick=()=>window.print();
 el('reset').onclick();
 refreshUnits();
 </script>
-<script>(()=>{const control=document.getElementById('fullscreen');if(!document.fullscreenEnabled)control.hidden=true;control.onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch{control.textContent='Use browser full screen'}};document.addEventListener('fullscreenchange',()=>control.textContent=document.fullscreenElement?'Exit full screen':'Full screen')})();</script></body>
+<script>(()=>{const control=document.getElementById('fullscreen');if(!document.fullscreenEnabled)control.hidden=true;control.onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch{control.textContent='Use browser full screen'}};document.addEventListener('fullscreenchange',()=>control.textContent=document.fullscreenElement?'Exit full screen':'Full screen')})();</script><script>
+(() => {
+  const link = document.getElementById("key-top");
+  function visit(el) {
+    el.focus({preventScroll:true});
+    el.scrollIntoView({block:"start",behavior:"instant"});
+  }
+  link.addEventListener("click", e => {
+    e.preventDefault();
+    const current = Array.from(document.querySelectorAll(".symbol-guide")).find(item => item.getClientRects().length);
+    if (current) visit(current);
+  });
+  document.querySelectorAll(".key-return").forEach(back => back.addEventListener("click", e => {
+    e.preventDefault();
+    visit(link);
+  }));
+})();
+</script></body>
 </html>

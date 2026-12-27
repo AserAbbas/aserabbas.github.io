@@ -56,13 +56,35 @@ SOFTWARE.
   new MutationObserver(records=>{for(const r of records)for(const node of r.addedNodes)if(node.nodeType===1&&!node.closest('math,.course-math'))renderAll(node);}).observe(document.body,{childList:true,subtree:true});
  });
 })();
-</script><meta name="author" content="Aser Abbas, Ph.D., P.E."><style>.interactive-author{font:400 .875rem/1.5 system-ui,sans-serif;color:inherit;opacity:.85;margin:.5rem 0 1rem;max-width:70ch}</style></head><body><main class="app" id="app">
-<header class="top"><div><p class="eyebrow">CVE 687 · Interactive teaching tool</p><h1>Amplitude, frequency, phase & attenuation</h1><p class="interactive-author">Developed by Aser Abbas, Ph.D., P.E. · University of Rhode Island</p><p>Change amplitude to make the wave taller, frequency to change the number of cycles, and phase to shift it in time. Then explore exponential amplitude decay.</p></div><div class="small-actions"><button id="reset" type="button">Reset</button><button id="fullscreen" type="button">Full screen</button></div></header>
+</script><meta name="author" content="Aser Abbas, Ph.D., P.E."><style>.interactive-author{font:400 .875rem/1.5 system-ui,sans-serif;color:inherit;opacity:.85;margin:.5rem 0 1rem;max-width:70ch}</style><style id="symbol-style">
+.symbol-guide{box-sizing:border-box;grid-column:1/-1;clear:both;min-width:0;margin:1.3rem 0 .5rem;padding:1.1rem 1.3rem;background:white;color:#18394b;border:1px solid #c9dbe2;border-top:3px solid #246a84;font:normal 1rem/1.45 'Segoe UI',Arial,sans-serif;text-align:left;scroll-margin-top:6rem;color-scheme:light}
+.symbol-guide .key-title{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.45rem;margin:0 0 .85rem}
+.symbol-guide h2{margin:0;color:#173746;font:normal 1.65rem/1.22 Georgia,serif;letter-spacing:normal;text-transform:none}
+.symbol-guide h3{margin:0 0 .5rem;color:#995027;font:bold 1rem/1.35 'Segoe UI',Arial,sans-serif;text-transform:none;letter-spacing:normal}
+.symbol-guide .key-sections{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.1rem 2rem}
+.symbol-guide .key-block:only-child{grid-column:1/-1}
+.symbol-guide dl{display:block;margin:0;padding:0}
+.symbol-guide .key-block:only-child dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:2rem}
+.symbol-guide .key-entry{display:grid;grid-template-columns:minmax(5.6rem,26%) minmax(0,1fr);align-items:baseline;border-top:1px solid #dae6eb;gap:.5rem;padding:.46rem 0;break-inside:avoid}
+.symbol-guide dt,.symbol-guide dd{margin:0;padding:0;line-height:1.42;min-width:0;font-size:.96rem;color:#28485a;text-align:left;font-weight:400}
+.symbol-guide dt{color:#143849;font-weight:600;overflow-wrap:anywhere}
+.symbol-guide dd span{color:#17627d;font-size:.91em;font-weight:600;display:inline-block}
+.symbol-guide dd span::before{content:'·';color:#839ca7;margin:0 .38em 0 .18em}
+.symbol-guide dt math{font-size:1.12em}
+a.key-jump,.symbol-guide a.key-return{font:600 .91rem/1.5 'Segoe UI',Arial,sans-serif;display:inline-block;color:#146079;text-decoration:underline;text-underline-offset:.16em;letter-spacing:normal;white-space:nowrap;text-transform:none}
+a.key-jump{margin-left:.75rem;scroll-margin-top:6rem}
+.key-jump:focus-visible,.key-return:focus-visible,.symbol-guide:focus-visible{outline:3px solid #ad5528;outline-offset:.22rem}
+@media screen and (max-width:910px){.symbol-guide .key-sections,.symbol-guide .key-block:only-child dl{grid-template-columns:1fr}.symbol-guide{padding:1rem}.symbol-guide h2{font-size:1.4rem}}
+@media screen and (max-width:480px){.symbol-guide .key-entry{grid-template-columns:1fr;gap:.13rem}.symbol-guide{padding:.8rem}a.key-jump{margin-left:0;display:block}}
+@media print{a.key-jump,.symbol-guide .key-return{display:none!important}.symbol-guide{margin:.65rem 0;padding:.5rem;border:0;border-top:1px solid #9aabb6}.symbol-guide .key-sections,.symbol-guide .key-block:only-child dl{display:block}.symbol-guide .key-entry{grid-template-columns:8rem 1fr;padding:.2rem 0}.symbol-guide dt,.symbol-guide dd{font-size:9pt}.symbol-guide h3{margin:.4rem 0 .15rem;font-size:10pt;break-after:avoid}.symbol-guide h2{font-size:14pt}.symbol-guide .key-title{break-after:avoid;margin:0}.symbol-guide .key-block{break-inside:avoid}}
+</style>
+</head><body><main class="app" id="app">
+<header class="top"><div><p class="eyebrow">CVE 687 · Interactive teaching tool</p><h1>Amplitude, frequency, phase & attenuation</h1><p class="interactive-author">Developed by Aser Abbas, Ph.D., P.E. · University of Rhode Island<a id="key-top" class="key-jump" href="#symbol-key">Symbols and units</a></p><p>Change amplitude to make the wave taller, frequency to change the number of cycles, and phase to shift it in time. Then explore exponential amplitude decay.</p></div><div class="small-actions"><button id="reset" type="button">Reset</button><button id="fullscreen" type="button">Full screen</button></div></header>
 <div class="tabs" role="group" aria-label="Choose a demonstration"><button type="button" data-mode="compare" aria-pressed="true">Compare waves</button><button type="button" data-mode="decay" aria-pressed="false">Attenuation</button><button type="button" data-mode="components" aria-pressed="false">Sine + cosine</button></div>
 <div class="layout"><aside class="controls" aria-label="Wave parameters"><h2 id="control-title">Wave parameters</h2><div class="options"><label for="phase-unit">Phase units<select id="phase-unit"><option value="pi">Multiples of π</option><option value="rad">Radians</option><option value="deg">Degrees</option></select></label><label for="freq-unit">Frequency units<select id="freq-unit"><option value="hz">Hz</option><option value="angular">rad/s</option></select></label></div><div id="fields" class="fields"></div><div id="visibility"></div><p id="control-summary" class="control-summary"></p></aside>
 <section class="graph-wrap" aria-label="Wave plot and equations"><div class="legend" id="legend"></div><svg id="plot" class="plot" role="img" aria-labelledby="plot-title plot-desc" viewBox="0 0 900 440"><title id="plot-title">Harmonic displacement versus time</title><desc id="plot-desc">The plot updates as the amplitude, frequency, phase, or decay rate changes.</desc></svg><div class="readout" id="readout">Move over the plot to inspect a time and displacement.</div><div class="plot-tools"><label for="span">Time window (s)<input id="span" type="number" min=".25" max="60" step=".25" value="7.35"></label><label for="ylim">Vertical limit (µm)<input id="ylim" type="number" min=".1" max="20" step=".1" value="6"></label><button type="button" id="fit">Fit axes</button></div><p class="hint">The axes stay fixed while you change the wave. Use the view controls above to adjust the plot range.</p><p id="clipped" class="warning" hidden>A curve exceeds the fixed vertical range. Increase the vertical limit or choose Fit axes to see the full amplitude.</p><div class="animation-controls"><button id="animate" type="button" aria-pressed="false">Animate phase</button><label for="speed">Animation speed<input id="speed" type="range" min=".1" max="2" step=".1" value=".5" aria-label="Animation speed"></label></div><div class="equations" id="equations" aria-label="Current equations"></div><div class="metrics" id="metrics" aria-live="polite"></div><p id="hint" class="hint"></p></section></div>
 <footer class="footer">Adapted from the <a href="https://www.desmos.com/calculator/0a13ee7b30" target="_blank" rel="noopener">Desmos graph used in class</a>. Time is in seconds and displacement is in micrometers. The attenuation view uses exponential decay in time, with α in s⁻¹.</footer>
-</main><script>
+<div class="symbol-guide" tabindex="-1" id="symbol-key" role="region" aria-label="Symbols and units"><div class="key-title"><h2>Symbols and units</h2><a href="#key-top" class="key-return">Back to controls ↑</a></div><div class="key-sections"><div class="key-block"><h3>Time and phase</h3><dl><div class="key-entry"><dt><span data-tex="t,\ f,\ 2\pi f"></span></dt><dd>Time, frequency and angular frequency. <span>s, Hz, rad/s</span></dd></div><div class="key-entry"><dt><span data-tex="\phi,\ \phi_1,\ \phi_2"></span></dt><dd>Starting phase and the starting phases of the two waves. The equations use radians. <span>rad or degrees</span></dd></div><div class="key-entry"><dt><span data-tex="\Delta\phi"></span></dt><dd>Phase increase. At fixed frequency, a positive increase shifts the sine to earlier times. <span>rad</span></dd></div></dl></div><div class="key-block"><h3>Comparing waves</h3><dl><div class="key-entry"><dt><span data-tex="U(t),\ G(t)"></span></dt><dd>Displacements of waves one and two at the selected time. <span>µm</span></dd></div><div class="key-entry"><dt><span data-tex="a,\ A"></span></dt><dd>Amplitudes of waves one and two. Their ratio is dimensionless. <span>µm</span></dd></div></dl></div><div class="key-block"><h3>Attenuation</h3><dl><div class="key-entry"><dt><span data-tex="L(t),\ A"></span></dt><dd>Decaying displacement and the initial amplitude of its envelope. <span>µm</span></dd></div><div class="key-entry"><dt><span data-tex="\alpha,\ e,\ \ln"></span></dt><dd>Temporal amplitude decay rate, natural exponential base and natural logarithm. <span>s⁻¹ for the rate</span></dd></div><div class="key-entry"><dt><span data-tex="1/\alpha,\ \ln(2)/\alpha"></span></dt><dd>Times to reach about 37% and half the initial envelope. Neither is finite at zero decay. <span>s</span></dd></div></dl></div><div class="key-block"><h3>Adding sine and cosine</h3><dl><div class="key-entry"><dt><span data-tex="U(t),\ c,\ b"></span></dt><dd>Combined displacement and the signed sine and cosine coefficients. <span>µm</span></dd></div><div class="key-entry"><dt><span data-tex="a,\ \phi"></span></dt><dd>Resulting amplitude and phase. Phase is undefined when both coefficients vanish. <span>µm, rad</span></dd></div><div class="key-entry"><dt><span data-tex="\operatorname{atan2}(b,c)"></span></dt><dd>Angle from the two coefficients, accounting for their signs and quadrant. <span>rad</span></dd></div></dl></div></div></div></main><script>
 'use strict';
 const WaveMath=Object.freeze({
  harmonic:(t,a,f,phase)=>a*Math.sin(2*Math.PI*f*t+phase),
@@ -176,4 +198,21 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()});
 $('plot').addEventListener('pointermove',e=>{if(state.playing&&state.mode==='decay')return;const r=$('plot').getBoundingClientRect(),g=plotGeometry,x=(e.clientX-r.left)*g.w/r.width;if(x<g.pad.l||x>g.w-g.pad.r)return;state.cursor=(x-g.pad.l)/g.pw*state.span;drawPlot()});
 new ResizeObserver(()=>drawPlot()).observe($('plot'));buildControls();render();
 if(window.parent!==window){const notify=()=>window.parent.postMessage({type:'wave-demo-height',height:Math.ceil($('app').getBoundingClientRect().height)},'*');new ResizeObserver(notify).observe($('app'));notify()}
+</script><script>
+(() => {
+  const link = document.getElementById("key-top");
+  function visit(el) {
+    el.focus({preventScroll:true});
+    el.scrollIntoView({block:"start",behavior:"instant"});
+  }
+  link.addEventListener("click", e => {
+    e.preventDefault();
+    const current = Array.from(document.querySelectorAll(".symbol-guide")).find(item => item.getClientRects().length);
+    if (current) visit(current);
+  });
+  document.querySelectorAll(".key-return").forEach(back => back.addEventListener("click", e => {
+    e.preventDefault();
+    visit(link);
+  }));
+})();
 </script></body></html>

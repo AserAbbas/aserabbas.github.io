@@ -54,8 +54,30 @@ SOFTWARE.
   new MutationObserver(records=>{for(const r of records)for(const node of r.addedNodes)if(node.nodeType===1&&!node.closest('math,.course-math'))renderAll(node);}).observe(document.body,{childList:true,subtree:true});
  });
 })();
-</script><meta name="author" content="Aser Abbas, Ph.D., P.E."><style>.interactive-author{font:400 .875rem/1.5 system-ui,sans-serif;color:inherit;opacity:.85;margin:.5rem 0 1rem;max-width:70ch}</style></head><body><main class="app">
-<header><p class="eyebrow">CVE/OCE 585 · Surface-wave testing</p><h1>Rayleigh waves beneath the surface.</h1><p class="interactive-author">Developed by Aser Abbas, Ph.D., P.E. · University of Rhode Island</p><p class="intro">Change the wavelength and watch how the particle motion extends with depth. Inspect a particle to see its horizontal and vertical components and its elliptical orbit in a homogeneous elastic half-space.</p></header>
+</script><meta name="author" content="Aser Abbas, Ph.D., P.E."><style>.interactive-author{font:400 .875rem/1.5 system-ui,sans-serif;color:inherit;opacity:.85;margin:.5rem 0 1rem;max-width:70ch}</style><style id="symbol-style">
+.symbol-guide{box-sizing:border-box;grid-column:1/-1;clear:both;min-width:0;margin:1.3rem 0 .5rem;padding:1.1rem 1.3rem;background:white;color:#18394b;border:1px solid #c9dbe2;border-top:3px solid #246a84;font:normal 1rem/1.45 'Segoe UI',Arial,sans-serif;text-align:left;scroll-margin-top:6rem;color-scheme:light}
+.symbol-guide .key-title{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.45rem;margin:0 0 .85rem}
+.symbol-guide h2{margin:0;color:#173746;font:normal 1.65rem/1.22 Georgia,serif;letter-spacing:normal;text-transform:none}
+.symbol-guide h3{margin:0 0 .5rem;color:#995027;font:bold 1rem/1.35 'Segoe UI',Arial,sans-serif;text-transform:none;letter-spacing:normal}
+.symbol-guide .key-sections{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.1rem 2rem}
+.symbol-guide .key-block:only-child{grid-column:1/-1}
+.symbol-guide dl{display:block;margin:0;padding:0}
+.symbol-guide .key-block:only-child dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:2rem}
+.symbol-guide .key-entry{display:grid;grid-template-columns:minmax(5.6rem,26%) minmax(0,1fr);align-items:baseline;border-top:1px solid #dae6eb;gap:.5rem;padding:.46rem 0;break-inside:avoid}
+.symbol-guide dt,.symbol-guide dd{margin:0;padding:0;line-height:1.42;min-width:0;font-size:.96rem;color:#28485a;text-align:left;font-weight:400}
+.symbol-guide dt{color:#143849;font-weight:600;overflow-wrap:anywhere}
+.symbol-guide dd span{color:#17627d;font-size:.91em;font-weight:600;display:inline-block}
+.symbol-guide dd span::before{content:'·';color:#839ca7;margin:0 .38em 0 .18em}
+.symbol-guide dt math{font-size:1.12em}
+a.key-jump,.symbol-guide a.key-return{font:600 .91rem/1.5 'Segoe UI',Arial,sans-serif;display:inline-block;color:#146079;text-decoration:underline;text-underline-offset:.16em;letter-spacing:normal;white-space:nowrap;text-transform:none}
+a.key-jump{margin-left:.75rem;scroll-margin-top:6rem}
+.key-jump:focus-visible,.key-return:focus-visible,.symbol-guide:focus-visible{outline:3px solid #ad5528;outline-offset:.22rem}
+@media screen and (max-width:910px){.symbol-guide .key-sections,.symbol-guide .key-block:only-child dl{grid-template-columns:1fr}.symbol-guide{padding:1rem}.symbol-guide h2{font-size:1.4rem}}
+@media screen and (max-width:480px){.symbol-guide .key-entry{grid-template-columns:1fr;gap:.13rem}.symbol-guide{padding:.8rem}a.key-jump{margin-left:0;display:block}}
+@media print{a.key-jump,.symbol-guide .key-return{display:none!important}.symbol-guide{margin:.65rem 0;padding:.5rem;border:0;border-top:1px solid #9aabb6}.symbol-guide .key-sections,.symbol-guide .key-block:only-child dl{display:block}.symbol-guide .key-entry{grid-template-columns:8rem 1fr;padding:.2rem 0}.symbol-guide dt,.symbol-guide dd{font-size:9pt}.symbol-guide h3{margin:.4rem 0 .15rem;font-size:10pt;break-after:avoid}.symbol-guide h2{font-size:14pt}.symbol-guide .key-title{break-after:avoid;margin:0}.symbol-guide .key-block{break-inside:avoid}}
+</style>
+</head><body><main class="app">
+<header><p class="eyebrow">CVE/OCE 585 · Surface-wave testing</p><h1>Rayleigh waves beneath the surface.</h1><p class="interactive-author">Developed by Aser Abbas, Ph.D., P.E. · University of Rhode Island<a id="key-top" class="key-jump" href="#symbol-key">Symbols and units</a></p><p class="intro">Change the wavelength and watch how the particle motion extends with depth. Inspect a particle to see its horizontal and vertical components and its elliptical orbit in a homogeneous elastic half-space.</p></header>
 <section class="controls" aria-label="Wave controls"><div class="slider-row"><label for="wavelength">Wavelength λ</label><input id="wavelength" type="range" min="5" max="40" step="1" value="20"><output id="wavelength-value" for="wavelength">20 m</output></div><div class="buttons"><button type="button" id="play" class="primary">Animate wave</button><button type="button" id="reset">Reset</button><button type="button" id="fullscreen">Full screen</button><p class="small">Playback is slowed 60 times. Displacements are magnified.</p></div></section>
 <p class="error" id="error" role="alert" hidden></p>
 <div class="stats"><span>Vs <strong id="vs-value">200 m/s</strong></span><span>ν <strong id="nu-value">0.30</strong></span><span>Rayleigh speed <strong id="speed"></strong></span><span>Frequency <span data-tex="f=c_R/\lambda"></span> <strong id="frequency"></strong></span></div>
@@ -65,7 +87,7 @@ SOFTWARE.
 <p class="insight"><strong>Longer wavelengths extend the motion deeper.</strong> The depth scale stays fixed while λ changes. The <span data-tex="\lambda/2"></span> and <span data-tex="\lambda"></span> lines are guides, not boundaries: motion continues below them, and they do not define an exact investigation depth.</p>
 <details class="material"><summary>Half-space properties</summary><div class="material-fields"><label for="vs">Vs (m/s) <input id="vs" type="number" min="50" max="600" step="10" value="200"></label><label for="nu">Poisson’s ratio ν <input id="nu" type="number" min="0.10" max="0.49" step="0.01" value="0.30"></label></div><p class="small" id="vp-value"></p><p class="small">At fixed ν and λ, changing Vs changes wave speed and frequency, while these normalized depth shapes stay the same.</p></details>
 <details class="notes"><summary>Explore further, assumptions &amp; references</summary><div class="notes-grid"><div><h3>What to try</h3><p>Keep the inspected depth at a fixed number of meters and compare short and long wavelengths. Then find the depth where horizontal motion vanishes: the ellipse becomes a vertical line. Above that depth motion is retrograde; below it, prograde.</p><p>“Retrograde” means that at the top of its orbit a particle moves against the rightward propagation direction. The vertical component can increase slightly just below the surface before it decays. Depth shapes depend on <span data-tex="z/\lambda"></span> and Poisson’s ratio.</p><h3>What is held fixed</h3><p>The medium is an isotropic, linear-elastic, homogeneous solid half-space with a traction-free surface. This is a single plane Rayleigh wave, without material damping, geometric spreading, a source or finite layers. Particle paths represent relative displacements, not soil grains being transported with the wave.</p></div><div><h3>What this does not measure</h3><p>The loss of motion with depth is evanescence of the surface-wave eigenfunction, not material attenuation with propagation distance. The half-space has no lower boundary and its Rayleigh speed is independent of frequency. In a layered ground model, dispersion and depth shapes can be different.</p><p>A displacement-versus-depth curve is not a parameter-sensitivity kernel or an inversion-resolution estimate. There is no unique mapping from a wavelength to one sampling depth or an exact maximum depth of investigation.</p><h3>Analytic model</h3><p class="equation"><span data-tex="s=\frac{2\pi z}{\lambda},\quad p=\sqrt{1-\left(\frac{c_R}{V_p}\right)^2}" data-display="true"></span><span data-tex="q=\sqrt{1-\left(\frac{c_R}{V_s}\right)^2},\quad b=\frac{2p}{1+q^2}" data-display="true"></span><span data-tex="H(z)=\frac{\exp(-ps)-qb\exp(-qs)}{b-p}" data-display="true"></span><span data-tex="V(z)=\frac{-p\exp(-ps)+b\exp(-qs)}{b-p}" data-display="true"></span><span data-tex="\frac{u_x}{a_0}=-H\sin(kx-\omega t)" data-display="true"></span><span data-tex="\frac{u_z}{a_0}=V\cos(kx-\omega t)" data-display="true"></span>Depth <span data-tex="z"></span> is positive downward.</p></div></div><p class="small">Reading: Foti et al. (2014), <cite>Surface Wave Methods for Near-Surface Site Characterization</cite>, Section 2.2; and <a href="https://web.ics.purdue.edu/~nowack/geos557/lecture15b-dir/lecture15b.htm" target="_blank" rel="noopener">R. L. Nowack, Purdue EAS 557, Lecture 15B</a>. The drawings here are original; cR is solved from the elastic Rayleigh equation.</p></details>
-</main><script>/* Original analytic elastic half-space Rayleigh-wave teaching model.
+<div class="symbol-guide" tabindex="-1" id="symbol-key" role="region" aria-label="Symbols and units"><div class="key-title"><h2>Symbols and units</h2><a href="#key-top" class="key-return">Back to controls ↑</a></div><div class="key-sections"><div class="key-block"><h3>The passing wave</h3><dl><div class="key-entry"><dt><span data-tex="V_p,\ V_s"></span></dt><dd>Compressional and shear wave speeds in the material. <span>m/s</span></dd></div><div class="key-entry"><dt><span data-tex="c_R"></span></dt><dd>Rayleigh-wave phase speed along the surface. <span>m/s</span></dd></div><div class="key-entry"><dt><span data-tex="\nu"></span></dt><dd>Poisson’s ratio of the material. <span>unitless</span></dd></div><div class="key-entry"><dt><span data-tex="\lambda,\ f"></span></dt><dd>Wavelength along the surface and cycles per second. <span>m, Hz</span></dd></div><div class="key-entry"><dt><span data-tex="k,\ \omega"></span></dt><dd>Angular wavenumber and angular frequency. <span>rad/m, rad/s</span></dd></div><div class="key-entry"><dt><span data-tex="x,\ z,\ t"></span></dt><dd>Horizontal position to the right, depth positive downward and time. <span>m, m, s</span></dd></div></dl></div><div class="key-block"><h3>Depth and particle motion</h3><dl><div class="key-entry"><dt><span data-tex="z/\lambda,\ s"></span></dt><dd>Depth in wavelengths and depth scaled by angular wavenumber, respectively. <span>unitless</span></dd></div><div class="key-entry"><dt><span data-tex="p,\ q"></span></dt><dd>Factors controlling the decay of the P and S contributions with depth. <span>unitless</span></dd></div><div class="key-entry"><dt><span data-tex="b"></span></dt><dd>Coefficient that combines the two contributions. <span>unitless</span></dd></div><div class="key-entry"><dt><span data-tex="H(z),\ V(z)"></span></dt><dd>Signed horizontal and vertical shapes at depth. Vertical bars denote their magnitudes. <span>unitless</span></dd></div><div class="key-entry"><dt><span data-tex="a_0"></span></dt><dd>Vertical displacement amplitude at the surface, used as the reference. <span>length</span></dd></div><div class="key-entry"><dt><span data-tex="u_x,\ u_z"></span></dt><dd>Rightward and downward displacements. Dividing by the surface reference gives relative motion. <span>length</span></dd></div><div class="key-entry"><dt><span data-tex="\exp"></span></dt><dd>Natural exponential. The negative arguments describe decay with depth. <span>unitless</span></dd></div></dl></div></div></div></main><script>/* Original analytic elastic half-space Rayleigh-wave teaching model.
  * x is rightward, z is downward, time convention exp(i*k*x-i*omega*t).
  * Both displacement components share the surface vertical normalization.
  */
@@ -164,7 +186,7 @@ SOFTWARE.
     $('wavelength-value').textContent=wavelength.toFixed(0)+' m';$('depth-value').textContent=depth.toFixed(2)+' m';$('vs-value').textContent=medium.vs.toFixed(0)+' m/s';$('nu-value').textContent=medium.nu.toFixed(2);$('speed').textContent=medium.cr.toFixed(1)+' m/s';$('frequency').textContent=(medium.cr/wavelength).toFixed(2)+' Hz';$('vp-value').textContent='Derived Vp: '+medium.vp.toFixed(1)+' m/s. No finite layers or water layer.';
     $('guides').innerHTML=CourseMath.inline(String.raw`\lambda/2=${(wavelength/2).toFixed(1)}\,\mathrm{m}`)+' · '+CourseMath.inline(String.raw`\lambda=${wavelength.toFixed(1)}\,\mathrm{m}`)+'. The half-space continues below the drawing.';
     const a=M.shape(medium,wavelength,depth),vertical=Math.abs(depth-medium.reversalRatio*wavelength)<1e-7;
-    $('depth-ratio').textContent=(depth/wavelength).toFixed(3)+' λ';$('horizontal-value').textContent=vertical?'0 (horizontal node)':number(a.h);$('vertical-value').textContent=number(a.v);
+    $('depth-ratio').textContent=(depth/wavelength).toFixed(3);$('horizontal-value').textContent=vertical?'0 (horizontal node)':number(a.h);$('vertical-value').textContent=number(a.v);
     $('probe-sense').textContent=vertical?'Vertical-only motion at the horizontal node':(a.h>0?'Retrograde orbit':'Prograde orbit')+(Math.hypot(a.h,a.v)<.001?' · very small motion at this depth':'');
   }
   function phaseView(){$('phase').value=String(phase*180/Math.PI);$('phase-value').textContent=Math.round(phase*180/Math.PI)+'°';drawField();drawOrbit();}
@@ -187,5 +209,22 @@ SOFTWARE.
   document.querySelectorAll('details').forEach(el=>el.addEventListener('toggle',postHeight));
   if(typeof ResizeObserver!=='undefined'){new ResizeObserver(()=>{if(valid)render();}).observe($('wavefield'));new ResizeObserver(postHeight).observe(document.body);}
   update();
+})();
+</script><script>
+(() => {
+  const link = document.getElementById("key-top");
+  function visit(el) {
+    el.focus({preventScroll:true});
+    el.scrollIntoView({block:"start",behavior:"instant"});
+  }
+  link.addEventListener("click", e => {
+    e.preventDefault();
+    const current = Array.from(document.querySelectorAll(".symbol-guide")).find(item => item.getClientRects().length);
+    if (current) visit(current);
+  });
+  document.querySelectorAll(".key-return").forEach(back => back.addEventListener("click", e => {
+    e.preventDefault();
+    visit(link);
+  }));
 })();
 </script></body></html>

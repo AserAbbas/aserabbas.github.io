@@ -1,0 +1,1058 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Hammer impact and pile stress | Aser Abbas</title>
+<style>
+:root{--navy:#173746;--muted:#496574;--line:#cbdadf;--copper:#9f512a;--blue:#246987;--soft:#edf3f5;--paper:#f5f8f9;--a:#1e6989;--b:#a44e22}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--navy);font:16px/1.44 Arial,Helvetica,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1440px;margin:auto;padding:1.3rem 2rem 2rem}h1,h2,h3,p,figure,fieldset{margin:0}h1,h2,h3{font-family:Georgia,'Times New Roman',serif;font-weight:400;line-height:1.16}h1{font-size:clamp(1.85rem,3vw,2.35rem);margin:.2rem 0 .3rem}h2{font-size:1.56rem}h3{font-size:1.3rem}
+p{color:var(--muted)}.kicker{font-size:.77rem;letter-spacing:.12em;color:var(--copper);text-transform:uppercase;font-weight:600}
+.author,.caption,small,figcaption{font-size:.86rem;color:var(--muted)}button,select,input,summary{color:inherit;font:inherit;font-variant-numeric:tabular-nums}button,select,input[type=range],summary{cursor:pointer}
+button,select{border:1px solid #a4b9c4;background:white;min-height:2.34rem;padding:.42rem .74rem;line-height:1.22;white-space:nowrap;border-radius:0;font-size:.94rem}
+button:hover{background:var(--soft);border-color:var(--navy)}
+button[aria-pressed=true],.primary{background:var(--navy);color:white;border-color:var(--navy)}button.primary:hover,button[aria-pressed=true]:hover{background:#285d76}
+:focus-visible{outline:3px solid #ba5e20;outline-offset:3px;position:relative;z-index:2}
+.row,.group{display:flex;align-items:center}.row{gap:.74rem;flex-wrap:wrap}.spread{justify-content:space-between}.group button+button{margin-left:-1px}header.row{align-items:flex-start}.utilities{gap:.5rem}
+#lead{margin:.72rem 0 .89rem}.panel,details{border:1px solid var(--line);background:white}.settings{display:grid;grid-template-columns:auto 1fr 1fr;align-items:center;gap:1.4rem;padding:.88rem 1.05rem}
+.setting{min-width:0}.setting>label,.setting>span{display:block;font-weight:bold;margin-bottom:.38rem;font-size:.94rem}
+.setting select{width:100%;max-width:100%;white-space:normal}.inline{display:flex;align-items:center;justify-content:space-between;gap:.48rem;min-height:37px}
+input[type=range]{appearance:auto;accent-color:var(--copper);min-width:0;flex:1;width:100%;margin:0;height:26px}
+#control{font-size:.95rem;font-weight:bold;color:var(--b);width:9.1ch;text-align:right;border:1px solid #a4b9c4;padding:.32rem .3rem;min-height:36px}
+#unit{width:3.1ch;color:var(--muted);font-size:.93rem}.error{color:#952c19;padding:.6rem 1rem;background:#fff4eb}.error:empty{display:none}
+#predict{padding:.63rem 1.05rem;border-top:1px solid var(--line);background:#fbfcfd}
+.stage{display:grid;grid-template-columns:1.08fr 1fr;gap:1.12rem;margin-top:1rem}
+.stage>.panel{min-width:0;padding:.9rem 1rem .65rem}.rigs{display:flex;flex-direction:column;justify-content:space-between}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:1rem}.ram{min-width:0;border-top:3px solid var(--a);padding-top:.46rem}.ram+.ram{border-color:var(--b)}
+.ram h2{color:var(--a)}.ram+.ram h2{color:var(--b)}.ram b{font-size:1rem}.ram .row{gap:.2rem}.ram p{font-size:.92rem;margin-top:.1rem}
+svg{display:block;max-width:100%;font-family:Arial,Helvetica,sans-serif;overflow:visible;font-variant-numeric:tabular-nums}
+#rig{width:100%;height:auto;max-height:365px;margin:.22rem 0}.diagramLegend{justify-content:center;font-size:.83rem;gap:.95rem;color:var(--muted)}
+.swatch{display:inline-block;width:19px;height:11px;background:#386a7f;vertical-align:middle;margin-right:6px}.swatch.neg{background:repeating-linear-gradient(-45deg,#fff,#fff 2px,#476574 2px,#476574 3px);border:1px solid #476574}
+.chartblock{display:flex;flex-direction:column;justify-content:space-between}.tabbar button{font-size:.9rem;min-height:34px;padding:.37rem .67rem}
+#graph{width:100%;max-height:238px;margin:.42rem 0 .23rem}.legendA,.legendB{display:inline-block;width:21px;vertical-align:middle;margin-right:6px;border-top:3px solid var(--a)}.legendB{border-color:var(--b);border-top-style:dashed}
+table{width:100%;border-collapse:collapse;text-align:right;table-layout:fixed;font-size:.92rem}th,td{border-top:1px solid #dce6eb;padding:.34rem .14rem;vertical-align:middle;line-height:1.23}th:first-child{text-align:left;font-weight:normal;color:var(--muted);width:42%}th:nth-child(2),td:nth-child(2){color:var(--a)}th:nth-child(3),td:nth-child(3){color:var(--b)}
+tfoot td,tbody td{font-weight:bold;white-space:nowrap}th[scope=col]{border-top:0}tr.focus{background:#eef5f7}tr.focus th{font-weight:bold;color:var(--navy)}
+.playback{margin-top:.86rem;padding:.65rem 1rem .58rem;display:grid;grid-template-columns:auto minmax(180px,1fr) auto;gap:1rem;align-items:center}
+#play{min-width:8rem}.time{min-width:10.9ch;text-align:right;font-weight:600}.rail{display:grid;grid-template-columns:30fr 35fr 35fr;position:relative;align-content:center}.rail input{grid-column:1/4;width:100%;min-height:28px}.rail small{color:var(--muted);font-size:.75rem}.rail small:nth-of-type(2),.rail small:nth-of-type(3){transform:translateX(-50%);text-align:center}.rail small:last-child{position:absolute;right:0;bottom:0}
+.note{margin:.8rem 0 .45rem;border-left:4px solid var(--copper);padding:.12rem 0 .12rem 1rem;line-height:1.42}.note b{display:block;margin-bottom:2px}
+.explain{margin:.9rem 0 0;padding-top:.85rem;border-top:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:1.25rem;align-items:center}.explain p{font-size:.92rem}
+#toeRow{display:flex;gap:.48rem;align-items:center;flex-wrap:wrap}#toeRow label{font-size:.93rem;font-weight:bold}#tip{font-size:.92rem;margin-top:.35rem;line-height:1.5}
+details{margin-top:1rem}summary{font:1.32rem Georgia,serif;padding:.87rem 1rem}.inside{padding:0 1rem 1rem}
+.mathGrid{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:.9rem}.mathGrid>div{min-width:0;border-top:2px solid var(--line);padding-top:.7rem}.mathGrid h3{margin-bottom:.42rem}.eq{display:flex;gap:.28rem 1.6rem;flex-wrap:wrap;align-items:center;margin:.6rem 0 .82rem;color:var(--navy)}
+math{font-family:"Cambria Math","STIX Two Math",math;font-size:1.15rem;max-width:100%}
+#worked h3{margin:.86rem 0 .54rem}#worked .eq{margin:.52rem 0}.calcs{border-top:1px solid var(--line);margin-top:.95rem}
+#transfer{margin-top:1rem;padding:1rem}#transfer p{margin:.36rem 0 .6rem}#answer:empty{display:none}#answer{border-left:3px solid var(--copper);padding-left:.92rem}#answer b{color:var(--navy)}
+footer{font-size:.86rem;margin-top:.96rem;color:var(--muted)}footer b{color:var(--navy)}.printOnly{display:none}
+@media(min-width:1150px) and (max-height:820px){main{padding:.78rem 1.5rem}h1{font-size:2rem}.stage{margin-top:.65rem}.stage>.panel{padding:.58rem .8rem}#lead{margin:.5rem 0}.settings{padding:.57rem .85rem}.setting>label,.setting>span{margin-bottom:.2rem}#predict{padding:.4rem .85rem}#rig{max-height:301px}#graph{max-height:183px}td,th{padding:.23rem .1rem}.playback{margin-top:.58rem;padding:.36rem .75rem}}
+@media(max-width:1100px){main{padding:1rem 1.2rem}.settings{gap:.8rem;grid-template-columns:auto 1fr 1fr}.stage{gap:.75rem}.stage>.panel{padding:.65rem .78rem}.tabbar button{padding:.37rem .48rem}.ram p{font-size:.85rem}.playback{grid-template-columns:auto 1fr;gap:.65rem}.jumps{grid-column:1/3;justify-content:center}table{font-size:.88rem}.legendA,.legendB{width:15px}.utilities{flex-wrap:wrap}}
+@media(max-width:900px){.settings{grid-template-columns:1fr 1fr}.setting:last-child{grid-column:1/3}.stage{grid-template-columns:1fr}.explain{grid-template-columns:1fr;gap:.7rem}.stage .panel{padding:.9rem 1rem}.mathGrid{grid-template-columns:1fr}.tabbar{justify-content:flex-start}.tabbar button{flex:1}.settings .group button{flex:1}#predict{gap:.6rem}.headerActions{width:100%}#rig{max-height:none}#graph{max-height:none}.jumps{grid-column:auto}.playback{grid-template-columns:1fr}.rail{margin:.1rem 0}.timegroup{justify-content:space-between}.timegroup #play{min-width:9rem}.jumps button{flex:1}}
+@media(max-width:600px){main{padding:.9rem .7rem}.settings{grid-template-columns:1fr;gap:.68rem;padding:.75rem}.setting:last-child{grid-column:auto}.stage .panel{padding:.75rem .6rem}.pair{gap:.72rem}.ram p{font-size:.78rem}.ram h2{font-size:1.25rem}.ram b{font-size:.86rem}#predict{padding:.7rem}.utilities{gap:.42rem}button,select{font-size:.86rem;padding:.45rem .59rem}.playback{padding:.76rem .62rem}.tabbar button{font-size:.85rem;padding-inline:.28rem}table{font-size:.81rem}th:first-child{width:39%}.caption,.author{font-size:.8rem}.diagramLegend{font-size:.76rem;gap:.5rem}.jumps button{padding:.45rem .36rem}.rail small{font-size:.71rem}.eq math{font-size:1.01rem}.group{max-width:100%}#transfer .group{flex-wrap:wrap;gap:.3rem}#predict .group button{flex:auto}#predict .group{width:100%}#transfer{padding:.8rem}.inside{padding:0 .75rem .75rem}}
+@media(max-width:370px){.ram .row{flex-direction:column;align-items:start}.tabbar button{font-size:.78rem}table{font-size:.74rem}.jumps button{font-size:.78rem}.pair{gap:.5rem}.diagramLegend{font-size:.7rem}.eq math{font-size:.94rem}.ram p{font-size:.74rem}}
+@page{size:letter;margin:10.5mm 12mm}
+@media print{body{background:white;font-size:10pt;print-color-adjust:exact;-webkit-print-color-adjust:exact}main{padding:0}.utilities,.settings,#predict,.playback,.tabbar,#toeRow,summary,#transfer button,.error,.hidePrint{display:none!important}.printOnly{display:block}h1{font-size:21pt}.stage{grid-template-columns:1.08fr 1fr;gap:8px;margin-top:10px}.stage>.panel{padding:7px}.pair{gap:6px}.ram h2{font-size:14pt}.ram b,.ram p,table{font-size:8pt}.ram .row{flex-direction:row}.diagramLegend{font-size:8pt}.swatch{width:12px}#rig{max-height:300px}#graph{max-height:200px}th,td{padding:4px 1px}.legendA,.legendB{width:10px}.explain{grid-template-columns:1fr;gap:0}.explain p,#tip,.caption{font-size:9pt}.note{font-size:10pt}details{break-before:page;border:none;padding:0;margin:0}.inside{padding:0}.mathGrid{grid-template-columns:1fr 1fr;gap:10px}.eq{gap:.27rem .65rem}math{font-size:12pt}#transfer{margin-top:.65rem}footer,.author{font-size:9pt}.calcs,.note,.stage,#transfer{break-inside:avoid}}
+
+#time{width:11ch}.timegroup{flex-wrap:nowrap}
+#predict .group{flex-shrink:0}.stage table{font-variant-numeric:tabular-nums}
+@media(min-width:1101px) and (max-height:900px){main{padding-top:.76rem}.stage,.playback{margin-top:.55rem}.stage>.panel{padding:.56rem .83rem}.settings{padding:.5rem .95rem}.setting>label,.setting>span{margin-bottom:.15rem}#predict{padding:.42rem .9rem}#lead{margin:.45rem 0 .63rem}#rig{max-height:315px}#graph{max-height:205px}td,th{padding:.23rem .1rem}.playback{padding:.38rem .72rem}}
+@media(min-width:1000px) and (max-height:800px){.stage,.playback{margin-top:.41rem}h1{margin:.12rem 0;font-size:1.89rem}.stage>.panel{padding:.45rem .75rem}#rig{max-height:285px}#graph{max-height:182px}.settings{padding:.32rem .76rem}#lead{margin:.4rem 0;font-size:.94rem}.note{margin-top:.5rem}.playback{padding:.25rem .62rem;grid-template-columns:auto minmax(170px,1fr) auto}.jumps{grid-column:auto}}
+@media(max-width:900px){.stage{grid-template-areas:"rigs" "graph"}.playback{position:sticky;bottom:0;z-index:3;border-color:#a4b9c4;box-shadow:0 -3px 9px #1637470b;padding:.45rem .7rem;gap:.3rem}.rail small{font-size:.74rem}.jumps button{min-height:2rem}.timegroup #play{min-height:2.1rem}.timegroup{gap:.24rem}.timegroup #play{min-width:7.1rem}.diagramLegend{flex-wrap:wrap}.rail input{height:22px;min-height:22px}}
+@media(max-height:460px){.playback{position:static}}
+@media print{
+ .playback,#plotname{display:none!important}#transfer,footer{font-size:9pt}.inside{font-size:9.2pt;line-height:1.28}.mathGrid{margin-top:.36rem;gap:.45rem .9rem}.eq,#worked .eq{margin:.23rem 0;gap:.18rem .6rem}math{font-size:11.6pt}.mathGrid h3,#worked h3,.calcs h3,#transfer h3{font-size:13pt;margin:0 0 .3rem!important}.calcs{padding-top:.54rem;margin-top:.54rem}.mathGrid>div{padding-top:.38rem}#math .inside p{margin:.24rem 0}#math .inside{line-height:1.21}
+ #transfer{padding:.5rem .7rem;margin-top:.48rem}#transfer p{margin:.2rem 0}footer{margin-top:.54rem}
+ #lead{margin:.46rem 0}.stage{grid-template-areas:none}.stage>.panel{padding:8px}.printOnly{font-size:10pt}.inside h2{font-size:16pt}
+}
+.challengeRow{border-top:1px solid var(--line);padding:.78rem 0 0;margin-top:.83rem}.challengeRow p{font-size:.92rem}.challengeRow button{min-width:8.5rem}
+#target{padding:.58rem 1rem;border-top:1px solid var(--line);background:#f4f8fa}#target b{display:block}#target[hidden],#predict[hidden],.challengeRow[hidden]{display:none}#target p{font-size:.91rem}
+@media print{.challengeRow{display:none}#labPrompt{display:block;margin-top:.68rem}#transfer{padding:.43rem .66rem}#transfer p{margin:.24rem 0}#answer{display:none}#transfer .row{display:none}.inside{font-size:9.1pt}}
+#zoom .inside{display:grid;grid-template-columns:minmax(280px,1.06fr) 1fr;align-items:center;gap:1.5rem}#zoom p{margin:.45rem 0}
+#strainView{width:100%;max-height:222px}#zoom .eq{margin:.46rem 0}#zhead{font-size:1rem}
+@media(max-width:830px){#zoom .inside{display:block}#zoom summary{font-size:1.12rem}}
+@media print{#zoom{break-before:auto;break-inside:avoid;border-top:1px solid var(--line);padding-top:.42rem;margin:.62rem 0}#zoom .inside{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;font-size:9pt}#zoom .eq{margin:.14rem 0}#zoom small{font-size:8.5pt}#zoom p{margin:.22rem 0}#zhead{font-size:10pt}#zoom .printOnly{font-size:13pt;margin-bottom:.24rem}#labPrompt{margin-top:.42rem}#labPrompt h3{font-size:12pt}#tip{margin-top:.2rem}}
+#pulseRead{margin:.63rem 0 0;color:var(--muted);font-size:.92rem}#pulseRead b{color:var(--navy)}
+.jumps button[aria-pressed=true]{color:white;background:var(--navy)}
+#rig{max-height:clamp(370px,calc(100vh - 440px),570px)}.diagramLegend{min-height:1.3rem}
+#results tr:last-child th{font-weight:bold;color:var(--navy)}
+@media screen and (min-width:901px){.stage{grid-template-columns:1.01fr 1fr}.stage .rigs{align-items:stretch}.rigs .pair{width:100%;max-width:clamp(420px,calc((100vh - 440px)*1.18),100%);align-self:center}.playback{position:sticky;bottom:0;z-index:2;box-shadow:0 -3px 8px #16374706}}
+@media screen and (max-width:1150px){.jumps button{padding-inline:.55rem}.playback{column-gap:.56rem}}
+@media screen and (max-width:900px){#rig{max-height:570px}.stage .rigs{margin:0}#pulseRead{margin-top:.5rem}.jumps button{padding-inline:.4rem}}
+@media screen and (max-width:520px){.jumps{display:grid;grid-template-columns:1fr 1fr 1.47fr 1fr .65fr}.jumps button{padding-inline:.15rem;font-size:clamp(.70rem,3.25vw,.88rem)}.playback{padding-inline:.35rem}.diagramLegend{gap:.5rem;font-size:.72rem}.stage .rigs{padding-inline:.45rem}.swatch{width:12px;margin-right:3px}#rig{max-height:none}}
+@media print{#rig{max-height:282px}#pulseRead{font-size:8.7pt;line-height:1.21;margin:.25rem 0}.diagramLegend{font-size:7pt}.stage{grid-template-columns:1fr 1.04fr}.note{font-size:9pt;line-height:1.22;margin:.35rem 0}.explain{padding-top:.24rem;margin-top:.4rem}#tip,.explain p, .caption{font-size:8.4pt;line-height:1.23}.stage>.panel{padding:.3rem}}
+@media print{#target{display:none!important}#labPrompt{border-top:1px solid var(--line);padding-top:.45rem}#labPrompt p{margin:.2rem 0}.explain h3{font-size:13pt;margin:0}#tip,#depthInfo{margin:.2rem 0}#zoom{margin:.42rem 0}}
+@media screen and (max-width:900px) and (min-height:461px){#rig{max-height:clamp(255px,calc(100dvh - 286px),570px)}}
+
+/* Two identical blows, separate component profiles and one comparison clock. */
+.labNav{margin-left:.55rem;color:var(--blue);text-underline-offset:3px;white-space:nowrap}
+#layerLab,#symbolPanel{margin-top:1rem;padding:1.1rem 1.22rem;scroll-margin-top:.6rem}
+#layerTitle{margin-top:.24rem}.labHeader{gap:.7rem}#sameBlow{margin:.45rem 0 .2rem}
+.labPrompt{font-weight:600;color:var(--navy);margin-bottom:.75rem}
+#layerCases,#symbolGrid{display:grid;grid-template-columns:1fr 1fr;gap:1.1rem}
+#layerCases article{border-top:3px solid var(--tone);min-width:0;padding-top:.5rem}
+.caseSoft{--tone:#a04b22}.caseHard{--tone:#1e6989}
+.layerHeading{display:flex;align-items:baseline;justify-content:space-between;gap:.3rem;flex-wrap:wrap}
+.layerHeading h3{color:var(--tone);font-size:1.44rem}.layerHeading span{color:var(--muted);font-size:.89rem}
+.layerBody{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.13fr);align-items:center;gap:.85rem;padding-top:.45rem}
+.layerBody>svg{width:100%;max-height:316px}.layerBody p{font-size:.94rem;line-height:1.37}
+.layerSign{display:flex;gap:.62rem;align-items:center;margin-bottom:.48rem;color:var(--tone);font-size:1.1rem;line-height:1.18}
+.layerSign svg{width:36px;height:58px;flex-shrink:0}.layerFacts{margin:.75rem 0 0;border-top:1px solid var(--line);font-size:.91rem}
+.layerFacts div{display:flex;justify-content:space-between;align-items:baseline;gap:.1rem .5rem;flex-wrap:wrap;margin:.34rem 0}
+.layerFacts dt{color:var(--muted)}.layerFacts dd{margin:0;font-weight:bold;white-space:nowrap}
+.layerFacts div:nth-child(2) dd,.layerFacts div:last-child dd{color:var(--tone)}.layerFacts dd math{font-size:1em}.layerFacts .factLabel{font-weight:bold;font-size:.82rem;color:var(--navy);margin-top:.5rem}
+.waveControls{display:grid;gap:1rem;grid-template-columns:auto minmax(100px,1fr) auto;align-items:center;border-block:1px solid var(--line);margin:.52rem 0;padding:.5rem 0}
+#layerPlay{min-width:7.55rem}.waveRail .row{position:relative}.waveRail small:nth-child(2){position:absolute;left:50%;transform:translateX(-50%)}
+.waveRail input{display:block}#layerTime{min-width:9ch}#waveStage{font-size:.95rem;color:var(--navy);margin:.5rem 0}
+#reflectionMath{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:1rem;border-left:3px solid var(--copper);padding:.3rem .9rem;background:#f6f9fa;margin:.75rem 0}
+#reflectionMath .eq{justify-content:space-around;gap:.4rem .9rem;margin:.4rem 0}#reflectionMath p{font-size:.9rem}
+.checkLayer{font-size:.95rem;margin-top:.58rem}#layerAnswer:not(:empty){margin-top:.4rem}
+#symbolGrid{margin:.72rem 0;gap:0 1.5rem}#symbolGrid dl{margin:0;min-width:0}
+.defn{display:grid;grid-template-columns:4.8rem 1fr auto;gap:.4rem;align-items:center;min-height:2.05rem;border-top:1px solid #e0e9ed;line-height:1.22;padding:.24rem 0;font-size:.91rem}
+.defn dt{font-weight:normal;color:var(--navy)}.defn dd{margin:0;color:var(--muted)}.defn dd:last-child{text-align:right;color:var(--blue);white-space:nowrap}.defn math{font-size:1.1rem}
+#unitNote{font-size:.9rem}.defn dt math{vertical-align:middle}
+@media screen and (max-width:1110px){.layerBody{gap:.5rem}.layerFacts{font-size:.84rem}.layerFacts div{gap:.12rem .35rem}.layerSign{font-size:1rem}.layerBody p{font-size:.88rem}.defn{grid-template-columns:4rem 1fr auto;font-size:.85rem}}
+@media screen and (max-width:950px){.layerBody{grid-template-columns:1fr}.layerBody>svg{max-height:276px}.layerHeading{display:block}.layerSign svg{height:45px}.waveControls{grid-template-columns:auto minmax(80px,1fr);gap:.35rem .8rem}#layerEvents{grid-column:1/-1;justify-content:center}#reflectionMath,#symbolGrid{grid-template-columns:1fr;gap:0}#reflectionMath{padding:.5rem .7rem}#layerLab,#symbolPanel{padding:.9rem}.layerFacts{font-size:.9rem}}
+@media screen and (max-width:600px){#layerLab,#symbolPanel{padding:.75rem .58rem}#layerCases{gap:.7rem}#layerTitle,#symbolHead{font-size:1.27rem}#sameBlow,.labPrompt,.checkLayer,#waveStage,#reflectionMath p{font-size:.87rem}.layerHeading h3{font-size:1.18rem}.layerHeading span{font-size:.78rem}.layerSign{font-size:.91rem;gap:.25rem}.layerSign svg{width:25px}.layerFacts div{display:block;margin:.3rem 0}.layerFacts dt,.layerFacts .factLabel{font-size:.78rem}.layerBody p{font-size:.81rem}.waveControls{grid-template-columns:1fr}.waveControls>.row{justify-content:space-between}.waveControls button,#layerGuess button{flex:1;padding-inline:.25rem;font-size:.8rem}#layerGuess{width:100%}.defn{grid-template-columns:3.32rem 1fr auto;font-size:.81rem}.defn math{font-size:.97rem}#unitNote{font-size:.82rem}.labNav{margin:0 .6rem 0 0}#reflectionMath .eq{font-size:.9rem;gap:.58rem}#layerEvents,.waveRail{min-width:0}#toeRow{gap:.35rem}#toeRow label{flex-basis:100%}}
+@media print{
+ #layerLab{break-before:page}#layerLab,#symbolPanel{margin:0;padding:0;border:0}
+ .labHeader h2,#symbolHead{font-size:15pt;margin:.1rem 0}.labHeader .kicker{display:none}
+ #sameBlow,.labPrompt,#waveStage,#reflectionMath p,#unitNote,#layerLab .printOnly{font-size:8.8pt;line-height:1.2;margin:.25rem 0}
+ .layerHeading span{font-size:8pt}.layerHeading h3{font-size:12.5pt}.layerBody{gap:.35rem;padding:0;grid-template-columns:.86fr 1.14fr}
+ .layerBody>svg{max-height:196px}.layerBody p,.layerFacts,.layerFacts .factLabel{font-size:8.2pt;line-height:1.14}
+ .layerFacts div,.layerFacts .factLabel{margin:.21rem 0}.layerFacts{margin:.25rem 0 0}.layerSign{font-size:9.3pt;gap:.25rem;margin-bottom:.2rem}
+ .layerSign svg{height:36px;width:22px}#layerAnswer{display:none}#layerCases{gap:.88rem}
+ #reflectionMath{margin:.35rem 0;gap:.45rem;padding:.1rem .4rem;grid-template-columns:.92fr 1.08fr}#reflectionMath math{font-size:10.6pt}
+ #reflectionMath .eq{margin:.15rem 0;gap:.24rem .52rem}
+ #symbolPanel{margin-top:.65rem;border-top:1px solid var(--line);padding-top:.45rem}#symbolGrid{gap:.88rem;margin:.35rem 0}
+ .defn{grid-template-columns:3.45rem 1fr auto;gap:.25rem;min-height:1.5rem;font-size:8.55pt;padding:.19rem 0}
+ .defn math{font-size:10.6pt}.labNav{display:none}
+}
+
+/* Compare identical blows on a common scale. */
+#endPair{margin-right:.15rem}
+#layerLab .labHeader{align-items:flex-start}
+#layerLab .labHeader>.row{gap:.58rem}
+#layerLab .labPrompt{margin:0 0 .44rem}
+#layerTitle{font-size:clamp(1.3rem,2vw,1.58rem)}
+#layerLab .layerBody{grid-template-columns: minmax(0,.95fr) minmax(0,1.08fr);gap:1rem}
+#layerLab .layerBody>svg{max-height:330px}
+.readFirst{min-width:0}.atArrival{font-size:.79rem;color:var(--muted);border-top:1px solid var(--line);padding-top:.38rem;margin:.46rem 0 .24rem}
+#layerLab .layerSign{margin:.18rem 0 .34rem}
+#layerLab .layerSign svg{width:29px;height:49px}
+.returnTag{margin-top:.23rem;font-size:.87rem;color:var(--tone)}
+.balance{max-width:365px}.balance+.balance{border-top:1px solid #dae5e9;padding-top:.4rem;margin-top:.22rem}
+.balanceLabel{display:flex;gap:.2rem;align-items:baseline;justify-content:space-between;flex-wrap:wrap;font-size:.96rem}
+.balanceLabel strong{font-size:1.06em;color:var(--tone)}
+.balance svg{width:100%;max-height:74px}
+#layerLab .question{display:none}#layerLab.awaiting .question{display:block}
+#layerLab.awaiting .revealed{display:none}
+#layerLab.awaiting .layerSign svg{visibility:hidden}
+#layerLab.awaiting .layerSign{color:var(--navy)}
+#layerLab.awaiting .layerSign .question{margin-bottom:1rem}
+#layerLab .cause{font-size:.91rem;line-height:1.3;min-height:2.6em}
+#layerLab .layerSign b{font-size:1.13rem}
+#layerLab .causal{color:var(--navy)}
+.srOnly{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden;white-space:nowrap}
+#layerLab .readKey{font-size:.9rem;color:var(--muted);margin:.55rem 0 .16rem;padding:.42rem .62rem;background:#f4f8fa}
+#layerLab .readKey b{color:var(--navy)}
+#layerLab #waveStage{margin:.39rem 0 0;min-height:1.42em}
+#layerLab .equationExtra{border:0;border-top:1px solid var(--line);margin:.67rem 0 0}
+#layerLab .equationExtra summary{font:600 .93rem Arial,sans-serif;color:var(--blue);padding:.68rem 0}
+#layerLab #reflectionMath{margin:.12rem 0 .6rem}
+#results tr:nth-child(6) th,#results tr:last-child th{font-weight:bold;color:var(--navy)}
+#results.toeHit tr:last-child{background:#fff1dd;box-shadow:inset 3px 0 #c38944}
+#results.toeHit tr:last-child th{padding-left:.5rem}
+#toeRow{gap:.35rem}
+@media screen and (max-width:1150px){
+ #layerLab .layerBody{gap:.51rem}#layerLab .layerSign b{font-size:1.04rem}
+ .balanceLabel{font-size:.9rem}#layerLab .cause{font-size:.85rem}
+ #layerLab .layerSign{gap:.35rem}
+}
+@media screen and (max-width:950px){
+ #layerLab .layerBody{grid-template-columns:1fr;align-items:start;gap:.3rem}
+ #layerLab .layerBody>svg{max-height:227px}
+ #layerLab .labHeader{gap:.6rem}
+ #layerLab .layerSign{min-height:3.3rem}
+ #layerLab .cause{min-height:3.75em}
+}
+@media screen and (max-width:600px){
+ #layerLab .labHeader>.row{gap:.48rem}
+ #endPair{width:100%}#endPair button{flex:1}
+ #layerLab .layerHeading{min-height:2.75rem}
+ #layerLab .layerBody>svg{max-height:185px}
+ #layerLab .layerSign b{font-size:.9rem}
+ #layerLab .layerSign svg{width:21px}
+ #layerLab .layerSign{min-height:4rem;gap:.2rem}
+ #layerLab .returnTag{font-size:.77rem}
+ #layerLab .cause{font-size:.8rem;min-height:5.1em}
+ #layerLab .readKey{font-size:.82rem}
+ #layerLab .readFirst{display:flex;flex-direction:column}
+ #layerLab .cause{order:4;margin-top:.55rem}
+ .balanceLabel{display:block;font-size:.83rem}
+ .balanceLabel strong{display:block}
+ .atArrival{font-size:.74rem;margin:.12rem 0 .2rem}
+ #layerLab .balance svg{margin-top:.2rem}
+ #layerLab .balance svg text{font-size:19px}#layerLab .layerSign .question{margin:0}
+ #layerLab .labHeader>.row>div:not(#endPair){flex:1}
+ #layerLab .labHeader button{flex:1}
+ #toeRow button{padding-inline:.46rem}
+}
+@media screen and (max-width:370px){#layerLab .labHeader button{font-size:.78rem;padding-inline:.35rem}
+ #layerLab .layerSign{min-height:4.55rem}
+ #layerLab .returnTag{font-size:.75rem}
+ #layerLab .cause{min-height:6.4em}
+}
+@media print{
+ #layerLab .layerBody{grid-template-columns:.94fr 1.16fr;gap:.6rem}
+ #layerLab .layerBody>svg{max-height:218px}
+ #layerLab .layerSign b{font-size:10pt}
+ #layerLab .layerSign{margin:.1rem 0;gap:.25rem}
+ #layerLab .layerSign svg{width:18px;height:33px}
+ #layerLab .returnTag,#layerLab .cause,.balanceLabel,.atArrival{font-size:8.2pt}
+ .atArrival{margin:.12rem 0;padding-top:.17rem}
+ .balance+.balance{margin-top:.1rem;padding-top:.16rem}
+ #layerLab .readKey,#layerLab #waveStage{font-size:8.5pt;margin:.25rem 0;padding:.12rem 0;line-height:1.25}
+ #layerLab .equationExtra{break-before:auto;margin:.18rem 0;padding-top:.14rem}
+ #layerLab #reflectionMath{margin:.15rem 0}
+ #layerLab .layerHeading h3{font-size:13pt}#layerTitle{font-size:15pt}
+ #layerLab .layerBody p{line-height:1.16;min-height:2.4em}
+ #layerLab .labPrompt{margin-bottom:.24rem}
+ #symbolPanel{margin-top:.5rem;padding-top:.4rem}
+ #layerLab .labHeader{display:block}
+}
+
+.returnTag span{display:inline-block;white-space:nowrap}.returnTag{line-height:1.2}
+@media screen and (max-width:600px){.waveControls #layerEvents button{font-size:clamp(.67rem,3.2vw,.83rem);padding-inline:.11rem}#layerLab .returnTag span{display:block}#layerLab .layerSign{min-height:4.3rem}}
+@media print{#layerLab .cause{min-height:3.45em}#layerLab .layerBody{align-items:stretch}#layerLab .layerBody>svg{align-self:center}#layerLab .labHeader{gap:0}#layerLab .layerSign{min-height:2.6rem}.defn{min-height:1.42rem}}
+.waveQuestion{gap:.45rem}.waveQuestion #waveView button{min-height:2.08rem;padding:.3rem .72rem;font-size:.9rem}
+#layerLab .waveQuestion #layerPrompt{margin:0;font-size:.94rem}
+#layerLab .waveQuestion{margin:.25rem 0 .35rem}
+#layerLab .layerBody>svg{max-height:365px}
+#layerLab .readFirst{align-self:center}
+#layerLab .layerBody{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+@media screen and (max-width:950px){#layerLab .layerBody{grid-template-columns:1fr}#layerLab .layerBody>svg{max-height:256px}}
+@media screen and (max-width:600px){#waveView{width:100%}#waveView button{flex:1}#layerLab .waveQuestion #layerPrompt{font-size:.84rem}#layerLab .layerBody>svg{max-height:228px}}
+@media print{#layerLab .waveQuestion #layerPrompt{font-size:8.65pt}#layerLab .layerBody>svg{max-height:228px}#layerLab .layerBody{grid-template-columns:.92fr 1.08fr}}
+</style></head><body><main>
+<header class="row spread"><div><div class="kicker">Pile driving · Hammer impact</div>
+<h1>Does equal energy mean equal pile stress?</h1>
+<div class="author">Developed by Aser Abbas, Ph.D., P.E. · University of Rhode Island</div></div>
+<div class="row utilities"><div class="group" role="group" aria-label="Display units"><button id="si" aria-pressed="true">SI</button><button id="us" aria-pressed="false" title="U.S. customary units">English</button></div><button id="reset">Reset</button><button id="print">Print</button><button id="full">Full screen</button></div></header>
+<p id="lead">Drop two rams onto identical steel piles. Make one ram heavier and shorten its stroke to keep the same drop energy.</p>
+<div class="panel hidePrint">
+<div class="settings"><div class="setting"><span>Set a new pair</span><div class="group"><button id="pairSI">60 kJ each</button><button id="pairUS">40 kip·ft each</button></div></div>
+<div class="setting"><label for="lock">What stays the same?</label><select id="lock"><option value="energy">Drop energy</option><option value="stroke">Stroke</option><option value="weight">Ram weight</option></select></div>
+<div class="setting"><label for="control" id="driver">Ram B weight</label><div class="inline"><input id="variable" aria-labelledby="driver" type="range" min="50" max="250" value="150" step="any"><input id="control" inputmode="decimal" autocomplete="off" aria-describedby="unit error"><span id="unit">kN</span></div></div></div>
+<div id="error" class="error" role="alert"></div>
+<div id="predict" class="row spread"><strong>Which ram will cause the higher peak stress at the pile head?</strong><div class="group" id="guesses" role="group" aria-label="Make a prediction"><button data-guess="A">Ram A</button><button data-guess="B">Ram B</button><button data-guess="tie">Same peak</button></div></div>
+<div id="target" class="row spread" hidden><div role="status"><b id="goal"></b><p id="outcome"></p></div><button id="quit">End challenge</button></div>
+</div>
+<div class="printOnly" id="caseprint"></div>
+<div class="stage">
+<section class="panel rigs" aria-label="Pile sections at the same time relative to impact">
+<div class="pair"><div class="ram"><div class="row spread"><h2>Ram A</h2><b id="eA"></b></div><p id="whA"></p></div><div class="ram"><div class="row spread"><h2>Ram B</h2><b id="eB"></b></div><p id="whB"></p></div></div>
+<svg id="rig" role="img" aria-label="Two rams, their drop heights and stress profiles with depth" viewBox="0 0 604 540"></svg>
+<div class="row diagramLegend"><span><i class="swatch"></i>Compression</span><span><i class="swatch neg"></i>Tension</span><span id="front"></span></div>
+</section>
+<section class="panel chartblock" aria-label="Compare calculated values">
+<div class="group tabbar" id="tabs" role="group" aria-label="Plot quantity"><button data-plot="fall">Fall speed</button><button data-plot="stress">Stress</button><button data-plot="force">Force</button><button data-plot="work">Energy</button></div>
+<div class="printOnly" id="plotname"></div>
+<svg id="graph" viewBox="0 0 560 241" role="img" aria-label="Comparison graph"></svg>
+<table><thead><tr><th scope="col" id="when">At release</th><th scope="col"><span class="legendA"></span>Ram A</th><th scope="col"><span class="legendB"></span>Ram B</th></tr></thead>
+<tbody id="results"></tbody></table>
+</section></div>
+<div class="panel playback">
+<div class="row timegroup"><button id="play" class="primary">Drop both</button><output class="time" id="time" aria-live="off"></output></div>
+<div class="rail"><input type="range" min="0" max="1000" step="1" value="0" id="clock" aria-label="Slow motion, from release through impact to just before the return wave reaches the pile head"><small>Start</small><small>Contact</small><small>Toe</small><small>End</small></div>
+<div class="group jumps"><button id="rewind">Rewind</button><button id="contact">Contact</button><button id="whole" title="Pause with the front and 5% tail of both pulses inside the piles">Whole pulse</button><button id="toeJump">At toe</button><button id="end">End</button></div></div>
+<p id="pulseRead"><b>Front to tail.</b> The solid dot marks the front. The open circle marks 5% of the peak. At a fixed toe, two blue segments show how the stresses add.</p>
+<div class="note" role="status" id="insight"></div>
+<p class="caption" id="timelineNote">Ram size exaggerates weight differences. The drops are timed to hit together at zero. The drawing holds the rams at the head after impact. Stroke and pile length use different scales. <a class="labNav" href="#layerLab">Compare reflections at the toe</a><a class="labNav" href="#symbolPanel">Symbols and units</a></p>
+<details id="zoom"><summary>Why does a faster impact create more stress?</summary>
+<h3 class="printOnly">What the steel does in the first 0.10 ms</h3>
+<div class="inside"><svg id="strainView" viewBox="0 0 590 188" role="img" aria-label="The initial shortening of two identical segments of steel"></svg>
+<div><b id="zhead"></b><p id="zexplain"></p><div id="strainEq"></div>
+<small>Elapsed time here stays at 0.10 ms. Only the shortening is magnified, by 200 times. The strain and stress equations describe the leading edge.</small></div></div></details>
+<section class="explain"><div><h3>What happens at the toe?</h3><p id="depthInfo"></p></div>
+<div id="toeRow"><label for="toe">Toe condition</label><select id="toe"><option value="matched">No reflection</option><option value="soft">Soft layer</option><option value="hard">Hard layer</option><option value="free">Free end</option><option value="fixed">Fixed end</option></select><button id="arrival">At toe</button><button id="return">See return</button></div></section>
+<p id="tip"></p>
+<div class="row spread challengeRow" id="challengeRow"><div><h3>Keep the energy. Lower the peak.</h3><p>Can you reduce Ram B’s peak head stress by at least 25% relative to Ram A?</p></div><button id="challenge" class="primary">Start challenge</button></div>
+<section id="layerLab" class="panel" aria-labelledby="layerTitle">
+ <div class="row spread labHeader">
+  <div><div class="kicker">Pile toe · wave reflection</div><h2 id="layerTitle">Why does stress double at a fixed toe?</h2></div>
+  <div class="row hidePrint">
+   <div class="group" id="endPair" role="group" aria-label="Compare toe supports"><button data-ends="limits">Free vs fixed</button><button data-ends="layers">Soft vs hard</button></div>
+   <div class="group" id="layerRam" role="group" aria-label="Use this ram on both layers"><button data-ram="0">Ram A</button><button data-ram="1">Ram B</button></div>
+   <div class="group" id="layerUnits" role="group" aria-label="Display units throughout"><button data-system="si">SI</button><button data-system="us">English</button></div>
+  </div>
+ </div>
+ <p id="sameBlow"></p>
+ <div class="row spread waveQuestion"><p class="labPrompt" id="layerPrompt"></p>
+ <div id="waveView" role="group" class="group hidePrint" aria-label="Stress shown along each pile"><button data-view="total">Total stress</button><button data-view="parts">Separate waves</button></div></div>
+ <div class="waveControls hidePrint">
+  <div class="row"><button id="layerPlay" class="primary">Play wave</button><output id="layerTime" class="time"></output></div>
+  <div class="waveRail"><input id="layerClock" type="range" min="0" max="1000" step="1" value="500" aria-label="Time after impact for both toe supports"><div class="row spread"><small>Impact</small><small>At toe</small><small>Back at head</small></div></div>
+  <div class="group" id="layerEvents" role="group" aria-label="Compare wave positions"><button data-step="400">Incoming</button><button data-step="500">At toe</button><button data-step="540">Just after</button><button data-step="900">Returning</button></div>
+ </div>
+ <div id="layerCases">
+  <article class="caseSoft" id="softCase"></article>
+  <article class="caseHard" id="hardCase"></article>
+ </div>
+ <p id="waveStage"></p>
+ <p class="readKey"><b>Watch the steel.</b> The bands track the steel. Motion is magnified 250 times. The dashed line marks the original toe level.<br><b>Read the arrows.</b> The upper arrow shows the incoming wave’s contribution. The lower one adds the reflection. The dot marks the total. Right means compression or downward motion.</p>
+ <details class="equationExtra" id="whySigns"><summary>Why does the reflection change sign?</summary><div id="reflectionMath"></div></details>
+ <div class="row spread hidePrint checkLayer"><strong>If the toe and pile have the same impedance, what comes back?</strong>
+  <div class="group" id="layerGuess" role="group" aria-label="Predict the matched return"><button data-result="minus">Tension</button><button data-result="zero">No reflection</button><button data-result="plus">Compression</button></div>
+ </div>
+ <p id="layerAnswer" role="status"></p>
+ <p class="printOnly">What comes back if the pile and toe impedances match?</p>
+</section>
+<section id="symbolPanel" class="panel" aria-labelledby="symbolHead"><div class="row spread">
+ <h2 id="symbolHead">Symbols and units</h2><div class="group hidePrint" id="keyUnits" role="group" aria-label="Display units throughout"><button data-system="si">SI</button><button data-system="us">English</button></div></div>
+ <div id="symbolGrid"></div><p id="unitNote"></p>
+</section>
+<details id="math"><summary>Equations and calculations from drop height to pile stress</summary>
+<div class="inside"><h2 class="printOnly">From drop height to pile stress</h2><div id="theory"></div><div id="worked"></div><div class="printOnly" id="labPrompt"><h3>Keep the energy. Lower the peak.</h3><p>How could you change Ram B’s weight and stroke to cut peak stress by at least 25% relative to A at the same energy?</p></div>
+</div></details>
+<section class="panel" id="transfer"><h3>Change just the weight</h3><p>If you double the ram weight and keep the original stroke, what happens to the peak stress in this model?</p>
+<div class="row"><div class="group" id="check"><button data-check="down">It drops</button><button data-check="same">It stays the same</button><button data-check="up">It rises</button></div><button id="try">Try double weight</button></div>
+<p id="answer" role="status"></p></section>
+<footer><b>Scope of the experiment.</b> Each rigid ram falls from rest and strikes a uniform elastic pile directly. The model ignores the cushion, helmet, shaft resistance, damping and ram weight during the short impact. The toe has idealized constant impedance. This model cannot predict field driving stress, pile damage, permanent set or blow count.</footer>
+</main><script>
+'use strict';
+
+const $=id=>document.getElementById(id);
+const g=9.80665,E=200e9,rho=7850,A=.04,L=150,c=Math.sqrt(E/rho),Z=E*A/c,T=L/c,ft=.3048,kip=4448.2216152605,inch=ft/12,ksi=kip/(inch*inch);
+const prefs={si:{weight:[1000,'kN'],h:[1,'m'],v:[1,'m/s'],e:[1000,'kJ'],s:[1e6,'MPa'],f:[1000,'kN'],mass:[1,'kg'],area:[1,'m²'],mod:[1e9,'GPa'],z:[1000,'kN·s/m'],density:[1,'kg/m³']},
+us:{weight:[kip,'kip'],h:[ft,'ft'],v:[ft,'ft/s'],e:[kip*ft,'kip·ft'],s:[ksi,'ksi'],f:[kip,'kip'],mass:[kip/1000/ft,'slug'],area:[inch*inch,'in²'],mod:[ksi,'ksi'],z:[kip/ft,'kip·s/ft'],density:[kip/1000/ft**4,'slug/ft³']}};
+const color=['#1e6989','#a44e22'],label=['A','B'],navy='#173746',muted='#496574';
+function drop(W,h){
+ const m=W/g,v=Math.sqrt(2*g*h),tau=m/Z,F=Z*v,S=F/A,U=W*h;
+ return {W,h,m,v,tau,F,S,U,fall:v/g,
+  gap:t=>t<0?Math.max(0,h-.5*g*Math.max(0,v/g+t)**2):0,
+  incident:t=>t<0?0:S*Math.exp(-t/tau),
+  stress:(t,x,r)=>S*((t>=x*T?Math.exp((x*T-t)/tau):0)+(r&&t>=(2-x)*T?r*Math.exp(((2-x)*T-t)/tau):0)),
+  energy:t=>t<=0?0:-U*Math.expm1(-2*t/tau)};
+}
+function pair(base,lock,r){
+ let W=base==='si'?40000:10*kip,h=base==='si'?1.5:4*ft;
+ return [drop(W,h),drop(lock==='weight'?W:W*r,lock==='energy'?h/r:lock==='weight'?h*r:h)]
+}
+const defaults=b=>({base:b,u:b,lock:'energy',ratio:b==='si'?1.5:2,toe:'fixed',pos:0,plot:'fall',guess:null,trial:null,goal:false,source:0,ends:'limits',view:'total',step:500,preview:true,layerGuess:null});
+let whyOpen=false;
+let s=defaults('si'),ram,units,r,fallTime,playing=false,frame=0,wasOpen=false,printBackup=null,zoomOpen=false;
+const clamp=(v,l,h)=>Math.min(h,Math.max(l,v)),num=(x,n=2)=>x.toFixed(n),show=(x,k,n=2)=>num(x/units[k][0],n)+' '+units[k][1];
+const at=p=>p<300?(p/300-1)*fallTime:p===1000?(2-1e-9)*T:(p-300)/350*T;
+const leader=()=>Math.abs(s.ratio-1)<1e-9||s.lock==='stroke'?'tie':ram[0].S>ram[1].S?'A':'B';
+const lockname=()=>({energy:'Drop energy',stroke:'Stroke',weight:'Ram weight'})[s.lock];
+const phase=()=>s.pos===0?'Before release':s.pos<300?'Free fall':s.pos===300?'At contact':s.pos===FULL?'Whole pulse':s.pos<650?'Downward wave':s.pos===650?'At the toe':r?'Reflected wave':'Front past toe';
+const pick=(parent,k,v)=>$(parent).querySelectorAll('button').forEach(el=>el.setAttribute('aria-pressed',el.dataset[k]===v));
+function axes(){
+ let d=s.lock==='weight',kind=d?'h':'weight',unit=units[kind],scale=(d?ram[0].h:ram[0].W)/unit[0];
+ return {kind,unit:unit[1],scale,min:d?.25:.5,max:d?2:2.5};
+}
+function readInputs(){
+ const f=axes();$('driver').textContent=s.lock==='weight'?'Ram B stroke':'Ram B weight';
+ const k=$('variable');k.min=f.min*100;k.max=f.max*100;k.value=s.ratio*100;
+ let n=num(s.ratio*f.scale,2);$('control').value=n;$('control').dataset.last=n;
+ $('unit').textContent=f.unit;k.setAttribute('aria-valuetext',n+' '+f.unit);
+ $('control').title='Range '+num(f.min*f.scale,4)+' to '+num(f.max*f.scale,4)+' '+f.unit;
+ $('lock').value=s.lock;$('toe').value=s.toe;$('si').setAttribute('aria-pressed',s.u==='si');$('us').setAttribute('aria-pressed',s.u==='us');
+ $('lead').textContent={energy:'Drop two rams onto identical steel piles. Make one ram heavier and shorten its stroke to keep the same drop energy.',stroke:'Drop two rams through the same distance. Change the weight of Ram B and compare the peaks and the widths of the pulses.',weight:'Keep both ram weights equal. Change the stroke of Ram B and watch how far each ram falls before impact.'}[s.lock];
+ $('caseprint').textContent=lockname()+' held constant · '+$('toe').selectedOptions[0].textContent+' · '+phase()+' · '+num(at(s.pos)*1000,2)+' ms from contact';
+ for(let i=0;i<2;i++){const b=ram[i];$('e'+label[i]).textContent=show(b.U,'e');$('wh'+label[i]).textContent=show(b.W,'weight')+'  ·  '+show(b.h,'h')+' stroke'}
+ pick('guesses','guess',s.guess);pick('check','check',s.trial);
+}
+const xy=x=>Math.round(x*100)/100, M=(x,y)=>xy(x)+' '+xy(y);
+const txt=(x,y,t,fill=muted,font=14,anchor='middle',bold=false)=>'<text x="'+x+'" y="'+y+'" text-anchor="'+anchor+'" fill="'+fill+'" font-size="'+font+'" font-weight="'+(bold?'bold':'normal')+'">'+t+'</text>';
+const path=(d,stroke,width=1,fill='none',extras='')=>'<path d="'+d+'" stroke="'+stroke+'" stroke-width="'+width+'" fill="'+fill+'" '+extras+'/>';
+const line=(x,y,x1,y1,stroke,width=1,extras='')=>path('M'+M(x,y)+'L'+M(x1,y1),stroke,width,'none',extras);
+const box=(x,y,w,h,fill,stroke='none',th=1)=>'<rect x="'+xy(x)+'" y="'+xy(y)+'" width="'+w+'" height="'+xy(h)+'" fill="'+fill+'" stroke="'+stroke+'" stroke-width="'+th+'"/>';
+const dot=(x,y,z,col,stroke='#fff',sw=2)=>'<circle cx="'+xy(x)+'" cy="'+xy(y)+'" r="'+z+'" fill="'+col+'" stroke="'+stroke+'" stroke-width="'+sw+'"/>';
+const dash='stroke-dasharray="6 5"',gradient=(name,cols)=>'<linearGradient id="'+name+'">'+cols.map((x,i)=>'<stop offset="'+i/(cols.length-1)+'" stop-color="'+x+'"/>').join('')+'</linearGradient>';
+// The 5% mark is a visual reference. The actual pulse is never truncated there.
+const Y=156,H=350,center=i=>73+304*i,TAIL=.05,FULL=580;
+const rigEvents=[['rewind',0],['contact',300],['whole',FULL],['toeJump',650],['end',1000]];
+const tailTime=b=>-Math.log(TAIL)*b.tau;
+let stressScale,fallScale;
+function blockSize(q){
+ // Keep the ram's lower face at the physical drop height. Only the body is exaggerated.
+ const k=Math.tanh(2.25*Math.log(q));
+ return {w:48+k*(k>0?44:17),h:34+k*(k>0?39:13)}
+}
+
+// Zt is a force/velocity impedance seen by the pile. These ratios are examples.
+const boundaries={free:0,soft:1/3,matched:1,hard:3,fixed:Infinity};
+const layerName={free:'Free end',soft:'Soft layer',matched:'No reflection',hard:'Hard layer',fixed:'Fixed end'};
+function reflect(name){
+ const ratio=boundaries[name];
+ return ratio===Infinity?1:(ratio-1)/(ratio+1);
+}
+function firstArrival(b,name){
+ const coefficient=reflect(name);
+ return {incoming:b.S,back:coefficient*b.S,total:(1+coefficient)*b.S,speed:(1-coefficient)*b.v};
+}
+function bed(i,x,y,w,height,soft){
+ const id='soil'+i;
+ const texture=soft?
+  '<pattern id="'+id+'" width="29" height="16" patternUnits="userSpaceOnUse">'+box(0,0,29,16,'#f1e1cb')+
+  path('M-2 4Q5 1 13 4T30 4M-3 12Q5 15 13 12T31 12','#bf9260',1.15)+dot(5,8,1.2,'#986538','none')+dot(22,15,1.15,'#986538','none')+'</pattern>':
+  '<pattern id="'+id+'" width="39" height="22" patternUnits="userSpaceOnUse">'+box(0,0,39,22,'#c6d5dc')+
+  path('M-1 8L9 10L21 4L39 8M9 10L6 22M21 4L23 0M33 7L27 16L23 22M6 0L10 10M27 16L39 20M0 20L6 22','#79919e',1.25)+'</pattern>';
+ return '<defs>'+texture+'</defs>'+box(x,y,w,height,'url(#'+id+')')+line(x,y,x+w,y,soft?'#a46c37':'#415d6a',2);
+}
+
+function rigFrame(){
+ // Fixed across all toe conditions. Reserve room for a twofold stress at a rigid toe.
+ stressScale=96/(ram[0].S*(s.lock==='stroke'?1:Math.SQRT2));
+ fallScale=(s.lock==='stroke'?59:49)/ram[0].h;
+ let out='<defs>'+gradient('steel',['#597582','#acc2cc','#eff5f7','#bdd0d8','#5e7f8e'])+gradient('metal0',['#124762','#2d809f','#1e6989','#164963'])+gradient('metal1',['#703419','#cc7442','#aa5229','#703419'])+
+ '<pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse"><path d="M-1 6L6 -1M0 12L12 0" stroke="#385d6f" stroke-width="2"/></pattern></defs>';
+ for(let i=0;i<2;i++){
+  const x=center(i),b=ram[i],col=color[i],{h:hh,w}=blockSize(b.W/ram[0].W),rise=fallScale*b.h,bar=x+66;
+  const weight=show(b.W,'weight'),other=ram[1-i],same=Math.abs(other.W-b.W)<1e-7;
+  const desc=same?'Equal weight':b.W>other.W?'Heavier ram':'Lighter ram';
+  const left=x-w/2,right=x+w/2;
+  out+='<g>'+box(x-54,6,5,Y-15,'url(#steel)')+box(x+49,6,5,Y-15,'url(#steel)')+box(x-59,3,118,7,'url(#steel)','#63808c')+
+  box(left,Y-9-rise-hh,w,hh,'none',col,1.3).replace('<rect ','<rect stroke-dasharray="4 4" ')+
+  path('M'+M(bar,Y-9-rise)+'h14m-7 0v'+xy(rise)+'m-7 0h14',col,1.7)+txt(bar+23,Y-3-rise/2,show(b.h,'h'),col,18,'start',true)+
+  txt(x+65,24,desc,col,19,'start',true)+
+  '<g id="mass'+i+'">'+box(left,-hh,w,hh,'url(#metal'+i+')',col)+
+  line(left+1,2-hh,right-1,2-hh,'#ffffff',1.5)+line(left,-2,right,-2,'#0005',3)+
+  (hh>43?line(left,-hh+8,right,-hh+8,'#fff9',1.5)+line(left,-9,right,-9,'#fff9',1.5):'')+
+  txt(x,-hh/2+6,label[i],'white',Math.min(25,hh*.73),'middle',true)+'</g>'+
+  box(x-48,Y-9,96,9,'url(#steel)',muted)+box(x-12,Y,24,H,'url(#steel)',muted)+
+  line(x+21,Y,x+21,Y+H,'#afc0c9',1)+line(x+21,Y+H,x+216,Y+H,'#c0ced5')+
+  '<g id="headMark'+i+'">'+txt(x-21,Y+14,'Head',muted,16,'end',true)+'</g>'+
+  (s.toe==='soft'||s.toe==='hard'?bed('Rig'+i,x-47,Y+H,94,12,s.toe==='soft'):r===1?box(x-29,Y+H,58,9,'url(#hatch)')+line(x-30,Y+H,x+30,Y+H,navy,3):r===0?box(x-12,Y+H,24,11,'url(#steel)').replace('<rect ','<rect opacity=".37" '):line(x-12,Y+H,x+12,Y+H,navy,2))+
+  '<g id="wave'+i+'"></g>'+txt(x-40,Y+H-3,'Toe',muted,16,'end',true)+
+  txt(x+78,Y+H+27,show(L,'h',s.u==='si'?0:1)+'   ·   '+layerName[s.toe],muted,17,'middle',true)+'</g>';
+ }
+ $('rig').innerHTML=out;
+}
+function drawPulse(b,i,t){
+ const x=center(i),col=color[i],mass=$('mass'+i),origin=x+21;
+ mass.setAttribute('transform','translate(0,'+xy(Y-9-b.gap(t)*fallScale)+')');
+ let wave='',u=t/T,turn=u>1&&r!==0,nearHead=false;
+ if(t>=0){
+  // Preserve the exact jumps at both fronts. Saturation in the shaft tracks local magnitude.
+  function band(lo,hi,reflected,negative=false){
+    if(hi-lo<=1e-10)return '';
+    const neg=negative,tone=neg?navy:col,fill=neg?'url(#hatch)':col;
+    const value=q=>Math.abs(Math.exp((q-u)*T/b.tau)+(reflected?r*Math.exp((2-q-u)*T/b.tau):0));
+    const id='fade'+i+(reflected?(neg?'tension':'up'):'down'),y0=Y+lo*H,y1=Y+hi*H;
+    let d='M'+M(origin,y0),n=Math.max(2,Math.ceil(380*(hi-lo))),stops='';
+    for(let k=0;k<=n;k++){
+      let q=lo+(hi-lo)*k/n;
+      d+='L'+M(origin+value(q)*b.S*stressScale,Y+q*H)
+    }
+    d+='L'+M(origin,y1)+'Z';
+    for(let k=0;k<=64;k++){
+      let q=lo+(hi-lo)*k/64,fade=clamp(Math.pow(value(q),.66)*1.35,0,1);
+      stops+='<stop offset="'+k/64+'" stop-color="white" stop-opacity="'+num(fade,4)+'"/>'
+    }
+    const defs='<defs><linearGradient gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="'+y0+'" y2="'+y1+'" id="'+id+'">'+stops+'</linearGradient><mask id="clip'+id+'" maskUnits="userSpaceOnUse" x="'+(x-13)+'" y="'+(y0-1)+'" width="27" height="'+(y1-y0+2)+'">'+box(x-12,y0,24,y1-y0,'url(#'+id+')')+'</mask></defs>';
+    return defs+path(d,tone,1.35,fill,neg?'':'fill-opacity=".38"')+
+      '<g mask="url(#clip'+id+')">'+box(x-11,y0,22,y1-y0,fill)+'</g>';
+  }
+  if(turn){
+   // A partial tensile reflection can coexist with net compression at the toe.
+   const start=2-u,neutral=r<0?clamp(1+b.tau*Math.log(-r)/(2*T),start,1):start;
+   wave+=band(0,start,false)+band(start,neutral,true,true)+band(neutral,1,true);
+  }else wave+=band(0,Math.min(1,u),false);
+  let f=turn?2-u:u,tail=f+(turn?1:-1)*tailTime(b)/T,hasFront=f>=0&&f<=1,hasTail=tail>=0&&tail<=1;
+  let yf=Y+f*H,yt=Y+tail*H;
+  // Component labels follow the direction of travel. The adjacent curves show net stress.
+  function mark(y,first){
+    const yc=clamp(y,Y+13,Y+H-8),v=first?'Front':'Tail 5%',colorLine=turn&&r<0&&(y-Y)/H<1+b.tau*Math.log(-r)/(2*T)?navy:col;
+    let lead=first?origin+b.S*stressScale:origin+TAIL*b.S*stressScale;
+    if(turn&&first)lead=origin+b.S*stressScale*Math.abs(Math.exp((f-u)*T/b.tau)+r);
+    if(turn&&!first)lead=origin+b.S*stressScale*Math.abs(Math.exp((tail-u)*T/b.tau)+r*TAIL);
+    if(r&&u===1&&first)lead=origin+b.S*stressScale*Math.abs(1+r);
+    const wide=lead>x+129;
+    if(first&&u===1&&r!==0){
+     const fctr=r===1?'2×':r===-1?'0':r>0?'1.5×':'0.5×';
+     const bx=r>0?Math.min(x+192,lead+12):x+128;
+     return '<g data-part="front" data-depth="'+num(L,6)+'">'+
+      path('M'+M(lead,y-6)+'L'+M(bx,y-34),col,2,'none',dash)+box(bx-25,y-62,50,28,col)+txt(bx,y-41,fctr,'white',20,'middle',true)+'</g>';
+    }
+    return '<g data-part="'+(first?'front':'tail')+'" data-depth="'+num((y-Y)*L/H,6)+'">'+
+      line(x-12,y,lead,y,colorLine,first?2.7:1.55,first?'':dash)+
+      (wide?path('M'+M(lead,y)+'V'+xy(y-20),colorLine,1.5):path('M'+M(lead,y)+'H'+(x+130)+'L'+M(x+141,yc),colorLine,1.5,'none',first?'':dash))+
+      dot(lead,y,first?4.8:4.3,first?colorLine:'white',colorLine,1.8)+
+      (wide?txt(Math.min(x+185,lead+18),y-26,v,colorLine,17,'middle',true):txt(x+147,yc+5,v,colorLine,17,'start',true))+'</g>';
+  }
+  if(hasFront&&hasTail){
+    nearHead=Math.min(yt,yf)<Y+18;
+    wave+=path('M'+M(x-22,yt)+'h-10V'+xy(yf)+'h10',col,2.3);
+    const cy=(yf+yt)/2,dir=turn?-1:1;
+    wave+=path('M'+M(x-39,cy-4*dir)+'h14l-7 '+dir*10+'Z',col,1,col)
+  }
+  if(hasTail)wave+=mark(yt,false);
+  if(hasFront)wave+=mark(yf,true);
+  if(r!==0&&u>=1&&u<1.55){
+    const cur=stressAtToe(b,u,r);
+    wave+=toeStroke(origin,Y+H,b.S*stressScale,cur.incoming,cur.net,'rigToe'+i);
+  }
+  if(u===1){
+    const title={free:'Stress cancels',soft:'Half the stress',matched:'No reflection',hard:'50% more stress',fixed:'Stress doubles'}[s.toe];
+    wave+=txt(x+123,Y+74,title,navy,17,'middle',true)+txt(x+123,Y+104,show(b.stress(t,1,r),'s'),col,21,'middle',true);
+  }
+ }
+ $('headMark'+i).style.visibility=nearHead?'hidden':'visible';
+ $('wave'+i).innerHTML=wave;
+}
+function steps(x){const n=10**Math.floor(Math.log10(x));return [1,1.25,1.5,1.75,2,2.5,3,3.2,3.6,4,4.5,5,6,7.5,8,10].find(z=>z>=x/n)*n}
+let chart;
+function chartFrame(){
+ const fall=s.plot==='fall',kind={fall:'v',stress:'s',force:'f',work:'e'}[s.plot],
+ names={fall:'Speed during free fall',stress:'Compressive stress at the head',force:'Force at the head',work:'Energy through the pile head'},
+ title=names[s.plot]+' ('+units[kind][1]+')',
+ magnitude=(b,t)=>({fall:Math.sqrt(2*g*Math.max(0,t)),stress:b.incident(t),force:A*b.incident(t),work:b.energy(t)})[s.plot]/units[kind][0],
+ maxY=steps((s.plot==='work'?ram[0].U*(s.lock==='energy'?1:s.lock==='stroke'?2.5:2)/units.e[0]:magnitude(ram[0],fall?ram[0].h:0)*(s.lock==='stroke'?1:Math.SQRT2))*1.025),
+ endX=fall?ram[0].h*(s.lock==='stroke'?1:2):2*T,
+ X=a=>68+466*a/endX,Y1=a=>198-159*a/maxY;
+ chart={X,Y1,magnitude,fall};
+ let out=txt(6,17,title,navy,18,'start',true),xp=fall?endX/units.h[0]:endX*1000;
+ for(let j=0;j<=4;j++){
+  const y=Y1(maxY*j/4),x=X(endX*j/4);
+  out+=line(68,y,534,y,'#dce6eb')+txt(59,y+5,String(+num(maxY*j/4,2)),muted,14,'end')+
+    line(x,198,x,202,muted)+txt(x,218,j?num(xp*j/4,fall?2:1):'0',muted,14)
+ }
+ out+=path('M68 39V198H534',muted,1.2)+txt(301,239,fall?'Distance fallen ('+units.h[1]+')':'Time after impact (ms)',navy,15);
+ if(s.goal&&s.plot==='stress'){
+   const y=Y1(.75*ram[0].S/units.s[0]);
+   out+=line(68,y,534,y,'#4b646f',1.5,'stroke-dasharray="3 4"')+txt(534,y-7,'25% lower',navy,15,'end',true);
+ }
+ for(let i=0;i<2;i++){
+  let b=ram[i],d='';
+  for(let k=0;k<=360;k++){
+   let t=fall?b.h*(k/360)**2:endX*k/360;
+   d+=(k?'L':'M')+M(X(t),Y1(magnitude(b,t)))
+  }
+  out+=path(d,color[i],3.2,'none',i?'stroke-dasharray="8 6"':'')
+ }
+ out+='<g id="marks"></g>';
+ $('graph').innerHTML=out;$('graph').setAttribute('aria-label',title+'. Ram A is solid and Ram B is dashed. Values are listed below.');$('plotname').textContent=title;pick('tabs','plot',s.plot);
+}
+function prepareTable(){
+ const names=['Impact speed','Peak head stress','Peak head force','Head stress now','Energy into pile','Pulse length','Toe stress now'];
+ $('results').innerHTML=names.map((n,j)=>'<tr class="'+(j==={fall:0,stress:1,force:2,work:4}[s.plot]?'focus':'')+'"><th scope="row">'+n+'</th><td id="a'+j+'"></td><td id="b'+j+'"></td></tr>').join('');
+}
+function displayTime(){
+ let t=at(s.pos),after=t>=0,showPeak=s.goal||after||s.guess!==null||s.plot!=='fall',marks='';
+ const {X,Y1,magnitude,fall}=chart;
+ if(!fall&&after)marks+=line(X(t),36,X(t),198,'#596f7b',1.5,dash);
+ for(let i=0;i<2;i++){
+  const b=ram[i],id=i?'b':'a',q=fall?b.h-b.gap(t):Math.max(t,0);
+  drawPulse(b,i,t);
+  let end=fall?b.h:s.plot==='work'?2*T:0;
+  if(fall)marks+=line(X(end),Y1(magnitude(b,end)),X(end),198,color[i],1.5,dash);
+  marks+=dot(X(end),Y1(magnitude(b,end)),i?3.4:5.8,'#fff',color[i],2);
+  if(fall||after)marks+=dot(X(q),Y1(magnitude(b,q)),i?4.3:6.6,color[i],'#fff',1.4);
+  const values=[show(b.v,'v'),showPeak?show(b.S,'s'):'Predict',showPeak?show(b.F,'f',1):'—',show(b.incident(t),'s'),show(b.energy(t),'e'),show(c*tailTime(b),'h',1),show(b.stress(t,1,r),'s')];
+  values.forEach((v,j)=>{let el=$(id+j);if(el.textContent!==v)el.textContent=v});
+ }
+ $('results').classList.toggle('toeHit',s.pos===650);
+ $('marks').innerHTML=marks;
+ let time=after?num(t*1000,2)+' ms':'−'+num(-t,3)+' s';
+ $('clock').value=Math.round(s.pos);$('clock').setAttribute('aria-valuetext',phase()+', '+time+' relative to impact');
+ $('time').textContent=time;$('when').textContent=phase();
+ $('front').textContent=!after?'Pile length '+show(L,'h',s.u==='si'?0:1):t<=T?'Front at '+show(t*c,'h',1):r?'Return at '+show(2*L-c*t,'h',1):'Front has passed';
+ $('rig').setAttribute('aria-label',phase()+'. '+$('front').textContent+'. At the head, A carries '+$('a3').textContent+' and B carries '+$('b3').textContent+'. At the toe, A carries '+$('a6').textContent+' and B carries '+$('b6').textContent+'.');
+ for(const [id,at] of rigEvents)$(id).setAttribute('aria-pressed',s.pos===at);
+ $('play').textContent=playing?'Pause':s.pos===0?'Drop both':s.pos>=1000?'Replay':'Play';
+}
+
+// Native MathML keeps the full derivation available offline.
+const v=a=>'<mi>'+a+'</mi>',o=a=>'<mo>'+a+'</mo>',n=a=>'<mn>'+a+'</mn>',unit=a=>'<mtext> '+a+'</mtext>',row=a=>'<mrow>'+a+'</mrow>',sub=(a,b)=>'<msub>'+v(a)+v(b)+'</msub>',root=a=>'<msqrt>'+a+'</msqrt>',frac=(a,b)=>'<mfrac>'+row(a)+row(b)+'</mfrac>',power=(a,b)=>'<msup>'+row(a)+row(b)+'</msup>',br=a=>row(o('(')+a+o(')')),sq=a=>power(a,n(2)),math=a=>'<math xmlns="http://www.w3.org/1998/Math/MathML">'+row(a)+'</math>',formula=(...arr)=>'<div class="eq">'+arr.map(math).join('')+'</div>';
+const eq=o('='),ap=o('≈'),mul=o('×'),W=v('W'),h=v('h'),m=v('m'),G=v('g'),V=sub('v','r'),P=sub('v','p'),C=v('c'),J=v('Z'),S=v('σ'),F=v('F'),U=v('U'),D=v('A'),mod=v('E'),R=v('ρ'),t=v('t'),zero=n(0),tau=v('τ'),peak='<msub>'+S+'<mn>0</mn></msub>';
+function closeUp(){
+ const dt=.0001,length=c*dt,scale=200,x0=110,x1=555,span=x1-x0;
+ const abbr=s.u==='si'?'mm':'in',scaleUnit=s.u==='si'?1000:1/inch;
+ const displacement=b=>-b.v*b.tau*Math.expm1(-dt/b.tau);
+ const actual=ram.map(displacement),vals=actual.map(w=>num(w*scaleUnit,s.u==='si'?3:4)+' '+abbr);
+ const start='<defs>'+gradient('zsteel',['#cbdbe3','#edf3f7','#cbdbe3'])+'</defs>';
+ let svg=start+txt(x0,18,'Initial head',navy,15,'middle',true)+txt(x1,18,'Wave front',navy,15,'end',true)+
+    line(x0,26,x0,176,muted,1.5,dash)+line(x1,26,x1,176,muted,1.5,dash);
+ for(let i=0;i<2;i++){
+   const b=ram[i],col=color[i],y=58+76*i;
+   let move=x=>x0+span*(x+scale*(-b.v*b.tau*Math.expm1(-dt*(1-x)/b.tau))/length);
+   const left=move(0);
+   svg+=txt(8,y+7,'Ram '+label[i],col,18,'start',true)+box(x0,y-16,span,32,'none','#9fb6c1').replace('<rect ','<rect stroke-dasharray="5 3" ')+
+   box(left,y-16,x1-left,32,'url(#zsteel)',col,1.5)+line(left,y-16,left,y+16,col,5);
+   for(let j=1;j<10;j++)svg+=line(move(j/10),y-15,move(j/10),y+15,col,1.6);
+   svg+=line(x0,y,left-7,y,col,3)+path('M'+M(left-16,y-6)+'l12 6 -12 6Z',col,1,col)+
+   txt(x0+3,y+38,vals[i]+' shorter',col,16,'start',true);
+ }
+ $('strainView').innerHTML=svg;
+ $('strainView').setAttribute('aria-label','After 0.10 milliseconds the heads have moved '+vals[0]+' for A and '+vals[1]+' for B. Their wave fronts have traveled equally far.');
+ const faster=leader(),d=show(length,'h',3);
+ $('zhead').textContent='The first 0.10 ms of each blow';
+ $('zexplain').textContent='Both waves reach '+d+' into the steel.'+(faster==='tie'?' The rams have equal impact speeds, so the pile heads move the same distance at first.':' Ram '+faster+' hits faster and pushes its pile head farther into that same length of steel.')+' More shortening per unit length means more compressive strain and higher stress.';
+ if(faster==='tie')$('zexplain').textContent='Both waves reach '+d+' into the steel. The impact speeds match, so the initial strains match. '+(ram[0].W===ram[1].W?'The shortening also matches.':'The heavier ram slows more gradually. Its pile head can move a little farther during this interval.');
+ const eps='<msub>'+v('ε')+zero+'</msub>';
+ $('strainEq').innerHTML=formula(eps+eq+frac(V,C),peak+eq+mod+eps,sub('F','max')+eq+peak+D);
+}
+
+const zToe=sub('Z','t'),coeff=sub('R','σ'),incSym=sub('σ','i'),backSym=sub('σ','r'),toeSym=sub('σ','t');
+function symbols(){
+ const un=k=>units[k][1],si=s.u==='si',aUnit=un('h')+'/s²',no='unitless';
+ const data=[
+ [W,'Ram weight (force)',un('weight')],[m,'Ram mass',un('mass')],[h,'Stroke or drop height',un('h')],[G,'Acceleration due to gravity',aUnit],
+ [V,'Ram speed just before impact',un('v')],[P,'Pile particle velocity, downward positive',un('v')],[C,'Wave speed along the pile',un('v')],
+ [v('L'),'Pile length',un('h')],[D,'Net cross-sectional area of steel',un('area')],[mod,'Young’s modulus of steel',un('mod')],[R,'Mass density of steel',un('density')],
+ [J,'Pile impedance for an axial wave',un('z')],[zToe,'Toe impedance (force per unit velocity)',un('z')],[coeff,'Ratio of reflected to incident stress',no],
+ [t,'Time since impact', 's or ms'],[tau,'Time for stress to fall to about 37% of peak','s or ms'],['<mi mathvariant="normal">e</mi>','Base of natural logarithms',no],
+ [frac(v('d')+P,v('d')+t),'Pile particle acceleration',aUnit],
+ [F+o(',')+sub('F','max'),'Axial force and peak head force',un('f')],[S+o(',')+peak,'Axial stress and initial head stress',un('s')],
+ ['<msub>'+v('ε')+zero+'</msub>','Compressive strain at the wave front',no],
+ [incSym,'Incident stress at the toe',un('s')],[backSym,'Reflected stress at the toe',un('s')],[toeSym,'Total stress in the pile at the toe',un('s')],
+ [U,'Available drop energy',un('e')],[sub('U','in')+br(t),'Work through the head by time '+math(t),un('e')],[v('P')+br(t),'Power entering the pile head',si?'kW':'kip·ft/s']
+ ];
+ const block=entries=>'<dl>'+entries.map(([symbol,meaning,u])=>'<div class="defn"><dt>'+math(symbol)+'</dt><dd>'+meaning+'</dd><dd>'+u+'</dd></div>').join('')+'</dl>';
+ $('symbolGrid').innerHTML=block(data.slice(0,14))+block(data.slice(14));
+ $('unitNote').textContent='Compression is positive and tension is negative. A zero subscript means the instant of impact at the head. Use consistent units in calculations. '+(si?'Use N with kg, m and s. Convert GPa and MPa to Pa when working in N and m².':'Use lbf with slugs, feet and seconds. Convert kip to lbf and in² to ft² before using those units together.');
+ const ratio=coeff+eq+frac(zToe+o('−')+J,zToe+o('+')+J);
+ $('reflectionMath').innerHTML='<p><b>Why the sign changes.</b> Compression is positive. Tension is negative. Impedance measures the force needed for a given velocity. Free and fixed ends give full reflections. The soft and hard examples have one third and three times the pile impedance, respectively. Field conditions vary.</p>'+
+  formula(ratio,backSym+eq+coeff+incSym,toeSym+eq+incSym+o('+')+backSym);
+}
+
+
+// This replay uses one selected ram twice and a separate, common clock for both layers.
+let layerRunning=false,layerFrame=0;
+function layerLabel(){return layerRunning?'Pause':s.step===1000?'Replay':s.preview||!s.step?'Play wave':'Continue'}
+const layerTypes=['soft','hard'],layerColor=['#a04b22','#1e6989'];
+const layerT=step=>step===1000?(2-1e-9)*T:step*T/500;
+function arrow(x,y,to,col,w=2.8){
+ const d=Math.sign(to-y);
+ return line(x,y,x,to-d*5,col,w)+path('M'+M(x-5,to-d*7)+'h10L'+M(x,to)+'Z',col,1,col)
+}
+function signSketch(i){
+ const col=layerColor[i];
+ return '<svg viewBox="0 0 40 72" role="img" aria-label="'+(i?'Axial arrows push together':'Axial arrows pull apart')+'">'+
+  box(9,25,22,22,'#eff4f6',col,1.8)+line(10,31,30,31,col,1)+line(10,41,30,41,col,1)+
+  (i?arrow(20,1,23,col)+arrow(20,71,49,col):arrow(20,24,2,col)+arrow(20,48,70,col))+'</svg>'
+}
+
+// The two arrow tracks share their origin and one-unit tick. The reflected
+// increment starts at the incoming tip. A negative increment runs back to zero.
+function balanceTrack(i,kind,contribution,value){
+ const x0=27,x1=150,x2=273,end=x1+(x1-x0)*contribution;
+ const out=layerColor[i],up=kind==='motion',title=up?'Toe velocity':'Toe stress';
+ const result=1+contribution;
+ const label=result===0?'Zero':result===2?'Double':result<1?'Half':'One and a half times';
+ const arrowH=(a,b,y,tone)=>line(a,y,b-7*Math.sign(b-a),y,tone,5)+
+  path('M'+M(b,y)+'l'+(-11*Math.sign(b-a))+' -7v14Z',tone,1,tone);
+ const guide=[x0,x1,x2].map(x=>line(x,3,x,47,'#b5c9d1',1.3,'stroke-dasharray="3 3"')).join('');
+ const ticks=txt(x0,66,'0',muted,15)+txt(x1,66,'Incoming',muted,15)+txt(x2,66,'2×',muted,15);
+ return '<div class="balance"><div class="balanceLabel"><b>'+title+'</b><strong class="revealed">'+value+'</strong><span class="question">?</span></div>'+
+  '<svg viewBox="0 0 300 70" role="img" aria-label="'+title+' in multiples of the incoming value" data-result="'+num(result,3)+'">'+
+  guide+line(x0,46,x2,46,'#9bb0ba',1)+arrowH(x0,x1,11,'#477c91')+
+  '<g class="revealed"><path d="M150 13V31" stroke="#708794" stroke-width="1.6" stroke-dasharray="2 2"/>'+
+  arrowH(x1,end,31,out)+line(end,31,end,46,out,1.5)+
+  line(x0,46,end,46,navy,4)+dot(end,46,5.6,navy,'#fff',1.4)+'</g>'+ticks+'</svg>'+
+  '<small class="revealed srOnly">'+(result===0?'The contributions cancel.':label+' the incoming '+(up?'speed':'stress')+'.')+'</small></div>';
+}
+function caseNames(){return s.ends==='limits'?['free','fixed']:['soft','hard']}
+
+// Both scenes use the same peak-width rule. At the sharp wave front the
+// boundary value changes discontinuously, so the toe section gets its own stroke.
+function stressAtToe(b,u,rc){
+ const incoming=u<1?0:Math.exp((1-u)*T/b.tau);
+ return {incoming,net:incoming*(1+rc),peakRatio:1+rc}
+}
+function toeStroke(x,y,width,base,net,id){
+ const xi=x+base*width,xt=x+net*width,add=net>base;
+ const end=add?'#074967':net===0?'#a04b22':'#236c87';
+ return '<g id="'+id+'" data-width="'+xy(width)+'" data-total="'+xy(net*width)+'">'+
+  line(x,y,Math.max(xi,xt),y,'white',12)+
+  (base>net?line(xt,y,xi,y,'#be6b39',4,'stroke-dasharray="4 3"'):'')+
+  line(x,y,Math.min(xt,xi),y,'#2586a7',9)+
+  (add?line(xi,y,xt,y,end,9)+line(xi,y-5,xi,y+5,'white',2):'')+
+  dot(xt,y,5.7,end,'white',1.6)+'</g>';
+}
+function totalProfile(i,b,u,rc,coord){
+ const x=60,w=80,first=u===1,returning=u>1,qf=returning?2-u:u;
+ const y0=coord(0),yt=coord(1),yf=coord(qf),atToe=stressAtToe(b,u,rc);
+ const inc=q=>Math.exp((q-u)*T/b.tau);
+ const net=q=>inc(q)+rc*Math.exp((2-q-u)*T/b.tau);
+ // Keep each side of the returning front and every physical sign change exact.
+ function area(lo,hi,amplitude,base,fill,edge){
+  if(hi-lo<1e-10)return '';
+  const xp=(q,fn)=>x+w*Math.abs(fn(q));
+  const count=Math.max(3,Math.ceil(260*(hi-lo)));
+  let d='M'+M(xp(lo,base),coord(lo));
+  for(let k=0;k<=count;k++){
+   const q=lo+(hi-lo)*k/count;
+   d+='L'+M(xp(q,amplitude),coord(q));
+  }
+  if(base===inc){
+   for(let k=count;k>=0;k--){
+    const q=lo+(hi-lo)*k/count;
+    d+='L'+M(xp(q,base),coord(q));
+   }
+  }else d+='L'+M(x,coord(hi));
+  return path(d+'Z',edge,1.25,fill);
+ }
+ const zero=()=>0;
+ let out=line(x,y0,x,yt,'#98acb6',1);
+ for(let j=1;j<=2;j++)out+=line(x+w*j,27,x+w*j,yt,'#aec6d1',1.25,'stroke-dasharray="4 4"');
+ // Before first arrival, the front is one incoming peak wide.
+ out+=area(0,qf,inc,zero,'#93cfe0','#217693');
+ if(returning){
+  if(rc>0){
+   out+=area(qf,1,inc,zero,'#93cfe0','#217693');
+   out+=area(qf,1,net,inc,'#216986','#0b4862');
+  }else{
+   const split=clamp(1+b.tau*Math.log(-rc)/(2*T),qf,1);
+   out+=area(qf,split,net,zero,'url(#tensile'+i+')','#a04b22');
+   out+=area(split,1,net,zero,'#93cfe0','#217693');
+  }
+ }
+ const val=returning?net(qf):1,tip=x+w*Math.abs(val);
+ const tone=val<0?'#a04b22':'#135575';
+ if(!first){
+  out+=line(x,yf,tip,yf,tone,3)+dot(tip,yf,4.1,tone,'white',1.4);
+  const tail=qf+(returning?1:-1)*tailTime(b)/T;
+  if(tail>=0&&tail<=1){
+   const y=coord(tail),q=returning?net(tail):inc(tail);
+   out+=dot(x+w*Math.abs(q),y,3.3,'white',q<0?'#a04b22':'#135575',1.5);
+  }
+ }
+ let yy=clamp(yf,y0+17,yt-18);
+ out+=arrow(11,yy+(returning?15:-15),yy+(returning?-15:15),tone,3.4);
+ if(first){
+  const tx=x+w*atToe.peakRatio;
+  // Leader and badges label the measured cross section, not a wide region.
+  const caption=rc===1?'2×':rc===-1?'0':rc>0?'1.5×':'0.5×';
+  const bx=rc===1?194:rc===-1?112:rc>0?172:130;
+  out+=path('M'+M(tx,yt-7)+'L'+M(bx,yt-45),layerColor[i],1.8,'none','stroke-dasharray="4 3"')+
+   box(bx-29,yt-77,58,32,layerColor[i])+txt(bx,yt-53,caption,'white',23,'middle',true);
+ }
+ if(u>=1)out+=toeStroke(x,yt,w,atToe.incoming,atToe.net,'liveToe'+i);
+ const v=show(atToe.net*b.S,'s');
+ out+=txt(6,306,'Toe now',muted,16,'start')+txt(234,306,v,navy,19,'end',true);
+ return out;
+}
+
+function foot(i){
+ if(s.ends==='layers')return bed('Compare'+i,4,248,232,16,i===0);
+ if(!i)return '';
+ let out=box(5,248,230,27,'#d9e4e9')+line(5,248,235,248,navy,4);
+ for(let k=0;k<15;k++)out+=line(8+k*15,272,21+k*15,251,'#647b87',1.8);
+ return out;
+}
+function buildLayers(){
+ const b=ram[s.source],limits=s.ends==='limits',total=s.view==='total';
+ pick('waveView','view',s.view);
+ pick('layerRam','ram',String(s.source));pick('layerUnits','system',s.u);pick('keyUnits','system',s.u);pick('layerGuess','result',s.layerGuess);pick('endPair','ends',s.ends);
+ $('layerAnswer').textContent=s.layerGuess?(s.layerGuess==='zero'?'Yes. ':'Try matching the impedances. ')+'The layer accepts the incoming wave with no return. The pile toe still carries the incident stress.':'';
+ $('sameBlow').textContent='Ram '+label[s.source]+' sends the same pulse down both piles. At the front, compression is '+show(b.S,'s')+' and the steel moves down at '+show(b.v,'v')+'.';
+ $('layerTitle').textContent=limits?'Why does stress double at a fixed toe?':'How much comes back from each layer?';
+ $('layerPrompt').textContent=total?'Width shows total stress. The 1× line marks the incoming peak. Hatching means tension.':'Incoming stress is on the left. The reflection is on the right. Hatching means tension.';
+ for(let i=0;i<2;i++){
+  const name=caseNames()[i],hit=firstArrival(b,name),col=layerColor[i],rc=reflect(name);
+  const pic='<svg viewBox="0 0 240 312" id="section'+i+'" role="img" aria-label="'+layerName[name]+'">'+
+   '<defs>'+gradient('toeSteel'+i,['#72909e','#cad9e0','#f8fafb','#bccedb','#627f90'])+
+   '<pattern id="tensile'+i+'" width="7" height="7" patternUnits="userSpaceOnUse">'+box(0,0,7,7,'#fff3e9')+path('M-2 2L2 -2M0 7L7 0M5 9L9 5',col,1.7)+'</pattern></defs>'+
+   (total?txt(60,18,'0',muted,16)+txt(140,18,'1×',navy,17,'middle',true)+txt(220,18,'2×',navy,17,'middle',true):
+    txt(54,18,'Incoming',color[0],16,'middle',true)+txt(186,18,'Return',col,16,'middle',true))+
+   '<g id="foot'+i+'">'+foot(i)+'</g>'+line(total?7:65,248,total?76:174,248,'#6c8391',1.3,'stroke-dasharray="4 3"')+
+   '<g id="component'+i+'"></g></svg>';
+  const line1=limits?(i?'Stress doubles':'Stress cancels'):(i?'More compression':'Less compression');
+  const line2=limits?(i?'An equal compression must return to stop the steel at the fixed end.':'Nothing pushes back. Equal tension releases the compression.'):(i?'The return adds half the incoming compression.':'The return cancels half the incoming compression.');
+  const response=(i?'+':'−')+show(Math.abs(hit.back),'s');
+  $(layerTypes[i]+'Case').innerHTML='<div class="layerHeading"><h3>'+layerName[name]+'</h3><span>'+(limits?(i?'Held still':'Unsupported'):(i?'Higher impedance':'Lower impedance'))+'</span></div>'+
+    '<div class="layerBody">'+pic+'<div class="readFirst">'+
+    '<div class="layerSign">'+signSketch(i)+'<div><b class="revealed">'+line1+'</b><b class="question">Predict the result</b><div class="returnTag revealed">'+(i?'Compression':'Tension')+' <span>'+response+'</span></div></div></div>'+
+    '<p class="cause revealed">'+line2+'</p><p class="cause question">Will the return increase or relieve the compression?</p>'+
+    '<div class="atArrival">At first arrival</div>'+
+    balanceTrack(i,'stress',rc,show(hit.total,'s'))+balanceTrack(i,'motion',-rc,show(hit.speed,'v'))+'</div></div>';
+ }
+ drawLayers();
+}
+// Integrate the downward and upward particle velocities at each material mark.
+// Only displacement is magnified. The same factor applies to every ram and toe.
+const magnify=250;
+function displacement(b,when,q,rc){
+ const travel=a=>a>0?-Math.expm1(-a/b.tau):0;
+ return b.v*b.tau*(travel(when-q*T)-rc*travel(when-(2-q)*T));
+}
+function movingSteel(i,coord){
+ const high=coord(0),low=coord(1);
+ let steel=box(108,high,24,low-high,'url(#toeSteel'+i+')',muted,1.4)+box(99,high-6,42,6,'#577380');
+ for(let k=1;k<28;k++){
+  const y=coord(k/28);
+  steel+=line(109,y,131,y,k%4?'#4b697c':'#173746',k%4?1.1:2.4);
+ }
+ return '<g id="steelMotion'+i+'" data-toe="'+xy(low)+'">'+steel+
+  line(105,low,135,low,layerColor[i],3.6)+'</g>';
+}
+function drawLayers(){
+ const b=ram[s.source],u=s.step===500?1:layerT(s.step)/T,arrived=u>=1,front=arrived?2-u:u,elapsed=num(layerT(s.step)*1000,2)+' ms';
+ $('layerLab').classList.toggle('awaiting',!arrived);
+ const names=caseNames();
+ const status=u===1?'At the toe':arrived?'Returning':'Incoming';
+ $('layerClock').value=Math.round(s.step);$('layerTime').textContent=elapsed;
+ $('layerClock').setAttribute('aria-valuetext',status+', '+elapsed+' after impact');
+ $('layerPlay').textContent=layerLabel();
+ pick('layerEvents','step',String(s.step));
+ for(let i=0;i<2;i++){
+  const rc=reflect(names[i]),col=layerColor[i];
+  const coord=q=>34+214*(q+magnify*displacement(b,u*T,q,rc)/L);
+  const yToe=coord(1),yHead=coord(0);
+  $('foot'+i).setAttribute('transform','translate(0 '+xy(yToe-248)+')');
+  // The two sides are separate traveling components with a common width scale.
+  function component(up){
+   const x=up?139:101,dir=up?1:-1,start=up?2-u:0,end=up?1:Math.min(u,1);
+   const amp=q=>(up?Math.abs(rc):1)*Math.exp((up?2-q-u:q-u)*T/b.tau);
+   const tone=up?col:color[0],fill=up&&!i?'url(#tensile0)':up?'#64a8bf':'#98c7d7';
+   const fy=coord(up?start:end),extent=x+dir*75*amp(up?start:end);
+   let d='M'+M(x,coord(start));
+   const count=Math.max(2,Math.ceil((end-start)*230));
+   for(let j=0;j<=count;j++){
+    const q=start+(end-start)*j/count;
+    d+='L'+M(x+dir*75*amp(q),coord(q));
+   }
+   d+='L'+M(x,coord(end))+'Z';
+   let a=path(d,tone,1.45,fill);
+   if(up||u<=1){
+    a+=line(x,fy,extent,fy,tone,2.7)+dot(extent,fy,3.3,tone,tone,1);
+    const yy=clamp(fy,yHead+17,yToe-18),xx=up?229:11;
+    a+=arrow(xx,yy+(up?16:-16),yy+(up?-16:16),tone,3.4);
+    const qTail=(up?start:end)+(up?1:-1)*tailTime(b)/T;
+    if(qTail>=0&&qTail<=1){
+     const y=coord(qTail);
+     a+=line(x,y,x+dir*52,y,tone,1.4,dash)+dot(x+dir*75*amp(qTail),y,3.2,'white',tone,1.5);
+    }
+   }
+   return a;
+  }
+  const total=s.view==='total';
+  const live=show(stressAtToe(b,u,rc).net*b.S,'s');
+  const steel=movingSteel(i,coord);
+  $('component'+i).innerHTML=total?'<g transform="translate(-84 0)">'+steel+'</g>'+totalProfile(i,b,u,rc,coord):
+   line(101,yHead,101,yToe,'#a4bac5')+line(139,yHead,139,yToe,'#a4bac5')+
+   component(false)+(arrived?component(true):'')+steel+txt(6,306,'Toe now',muted,16,'start')+txt(234,306,live,navy,19,'end',true);
+  $('section'+i).setAttribute('aria-label',layerName[names[i]]+'. '+(total?'Total stress. ':'Separate waves. ')+'Toe stress now '+live+'. '+status+' wave at '+show(front*L,'h',1)+' below the head. '+(arrived?(i?'Compression returns.':'Tension returns.'):'Compression travels downward.'));
+ }
+ const mode=s.ends==='limits';
+ $('waveStage').textContent=!arrived?'The fronts are '+show(front*L,'h',1)+' below the heads. Both toes are still at rest.':
+ u===1?(mode?'At the toe, equal tension cancels the compression on the left. Two equal compressions add on the right.':'At the soft toe, half the compression remains. At the hard toe, the return adds another half.'):
+ u<1.32?(mode?'Watch the bands near the toe. The steel moves down at the free end and bunches up against the fixed end.':'Both toes move below the dashed line. The softer support lets the steel move farther.'):
+ 'Both reflections travel up. Their fronts are '+show(front*L,'h',1)+' below the heads. The arrows compare the instant of first arrival.';
+}
+function stopLayer(){
+ layerRunning=false;cancelAnimationFrame(layerFrame);
+ $('layerPlay').textContent=layerLabel();
+}
+function layerJump(to){
+ stopLayer();if(playing)pause();s.step=to;s.preview=false;drawLayers()
+}
+function playLayers(){
+ if(layerRunning){stopLayer();return}
+ if(playing)pause();
+ if(s.step===1000||s.preview)s.step=0;
+ s.preview=false;
+ const view=$('layerCases').getBoundingClientRect(),controls=document.querySelector('.waveControls').getBoundingClientRect();
+ if(controls.top<0||view.bottom>innerHeight)window.scrollBy({top:Math.round(controls.top-10),behavior:'instant'});
+ layerRunning=true;let last=performance.now(),hold=0;drawLayers();
+ function tick(now){
+  if(!layerRunning)return;
+  let dt=Math.min(66,now-last);last=now;
+  if(now>=hold){
+   let next=s.step+dt/(s.step>=500&&s.step<540?65:8);
+   if(s.step<485&&next>=485){next=485;hold=now+650}
+   if(s.step<500&&next>=500){next=500;hold=now+3200}
+   if(s.step<540&&next>=540){next=540;hold=now+1600}
+   if(s.step<900&&next>=900){next=900;hold=now+1450}
+   s.step=Math.min(1000,next);drawLayers();
+   if(s.step===1000){stopLayer();return}
+  }
+  layerFrame=requestAnimationFrame(tick)
+ }
+ layerFrame=requestAnimationFrame(tick)
+}
+
+function equations(){
+ const val=(a,k,d=2)=>n(num(a/units[k][0],d))+unit(units[k][1]),kg=s.u==='si',
+  grav=n(num(g/units.h[0],kg?5:3))+unit(units.h[1]+'/s²'),
+  column=(title,body)=>'<div><h3>'+title+'</h3>'+body+'</div>',
+  exp=j=>power('<mi mathvariant="normal">e</mi>',o('−')+frac((j===1?'':n(j))+t,tau));
+ $('theory').innerHTML='<div class="mathGrid">'+
+ column('1. The falling ram','<p>Weight is a force. Divide it by gravity to get mass. A longer stroke gives gravity more time to accelerate the ram.</p>'+
+ formula(W+eq+m+G,G+(kg?eq:ap)+grav)+formula(U+eq+W+h+eq+frac(n(1),n(2))+m+sq(V),V+eq+root(n(2)+G+h))+
+ '<p>At the same energy, doubling the weight halves the stroke. Impact speed falls to about 71% of its original value.</p>'+
+ formula(V+eq+root(frac(n(2)+G+U,W))))+
+ column('2. Three different speeds','<p>The ram arrives at '+math(V)+'. A pile particle moves at '+math(P)+'. The wave travels through the steel at '+math(C)+'. For a single downward wave, compression and downward velocity are positive.</p>'+
+ formula(C+eq+root(frac(mod,R)),J+eq+frac(mod+D,C),F+eq+J+P)+formula(S+eq+frac(F,D)+eq+mod+frac(P,C))+
+ '<p>At impact the head takes on the ram’s speed in this model. A real cushion can change that relation.</p>'+
+ formula(P+br(zero)+eq+V,peak+eq+frac(mod,C)+V))+
+ column('3. Why the pulse lasts longer','<p>The moving ram slows as it pushes on the pile. Greater mass gives the ram more time to slow. The decay time is the time for stress to fall to about 37% of its peak.</p>'+
+ formula(m+frac(v('d')+P,v('d')+t)+eq+o('−')+J+P,tau+eq+frac(m,J))+
+ formula(S+br(t)+eq+peak+exp(1),F+br(t)+eq+D+S+br(t))+
+ '<p>The formulas describe the head before a reflected wave returns. At depth, the incident pulse arrives later by the travel time through the steel.</p>')+
+ column('4. Where the energy goes','<p>Power entering the pile is force times particle velocity. Integrate power over time to get energy. The area under a force history gives impulse.</p>'+
+ formula(v('P')+br(t)+eq+F+br(t)+P+br(t),sub('U','in')+br(t)+eq+U+br(n(1)+o('−')+exp(2)))+
+ '<p>Some kinetic energy remains in the ram when this view ends. In an indefinitely long pile with no returning wave, both equal-energy blows ultimately transfer the same total energy.</p>')+
+ '</div><div class="calcs"><h3 style="margin-top:.8rem">Steel section and wave speed</h3>'+
+ formula(mod+(kg?eq:ap)+val(E,'mod',kg?0:1),R+(kg?eq:ap)+val(rho,'density',kg?0:3),D+(kg?eq:ap)+val(A,'area',kg?3:2),v('L')+(kg?eq:ap)+val(L,'h',kg?0:2))+
+ formula(C+ap+val(c,'v',1),J+ap+val(Z,'z',1),frac(v('L'),C)+ap+n(num(T*1000,3))+unit('ms'))+
+ '<p>Both piles have the same elastic modulus, density, net area and length. Calculations use full precision. The displayed substitutions use rounded values.</p></div>';
+ $('worked').innerHTML='<div class="mathGrid">'+ram.map((b,i)=>column('Ram '+label[i]+' at impact',
+ formula(m+eq+frac(W,G)+ap+val(b.m,'mass',1))+
+ formula(U+ap+val(b.W,'weight')+mul+val(b.h,'h')+ap+val(b.U,'e'))+
+ formula(V+ap+root(n(2)+mul+n(num(g/units.h[0],kg?5:3))+mul+n(num(b.h/units.h[0],3)))+ap+val(b.v,'v',3))+
+ formula(peak+ap+frac(n(num(E/units.s[0],0))+unit(units.s[1]),n(num(c/units.v[0],1))+unit(units.v[1]))+mul+val(b.v,'v',3))+
+ formula(peak+ap+val(b.S,'s'),sub('F','max')+ap+val(b.F,'f',1),tau+ap+n(num(b.tau*1000,2))+unit('ms'))
+ )).join('')+'</div>';
+}
+function explain(){
+ const visible=s.pos>=300||s.guess||s.plot!=='fall',best=leader(),i=best==='A'?0:1;
+ let title='Predict the peak, then drop both rams.',msg='The stroke is the gap below each ram. Compare how far the two rams fall. The open circles show their speeds at contact.';
+ if(visible||s.goal){
+   title=(s.guess?(best===s.guess?'Correct. ':'Check the two speeds. '):'')+(best==='tie'?'The peak stresses match.':'Ram '+best+' gives the higher peak stress.');
+   if(Math.abs(s.ratio-1)<1e-9)msg='Both rams have the same weight and stroke. Move the Ram B slider to separate the two histories.';
+   else if(s.lock==='energy'){
+    const diff=(ram[i].S/ram[1-i].S-1)*100;
+    msg='The lighter ram falls farther and hits faster. Its peak is '+(diff<.1?'less than 0.1':num(diff,1))+'% higher. The heavier ram pushes for longer. Compare the stress and energy curves.';
+   }else if(s.lock==='stroke')msg='The same stroke gives both rams the same impact speed. The heavier ram carries more energy and slows more gradually, so its stress pulse lasts longer.';
+   else msg='The longer drop raises impact speed and peak stress. The ram weights match, so each pulse takes the same time to fall to half its own peak.';
+   if(crossed()&&s.plot==='stress')msg='The heavier ram slows more gradually. Its pulse extends farther back from the front, even though the lighter ram produced the higher peak.';
+   if(s.plot==='work')msg+=' The energy curve counts work entering the pile. Its slope is power.';
+   if(s.plot==='fall')msg+=s.pos<300?' Watch what happens to the pile as each ram hits.':' Select Stress to compare the pulses.';
+ }
+ if(visible&&best!=='tie'&&show(ram[0].S,'s')===show(ram[1].S,'s')){
+   title='The two peak stresses round to the same value.';
+   msg='Ram '+best+' has a slightly higher peak before rounding. Make a larger change to see a clear difference.';
+ }
+ $('predict').hidden=s.goal;$('target').hidden=!s.goal;$('challengeRow').hidden=s.goal;$('lock').disabled=s.goal;
+ if(s.goal){
+   const frac=ram[1].S/ram[0].S,win=frac<=.75+1e-12;
+   $('goal').textContent='Cut peak head stress by 25% or more at '+show(ram[0].U,'e')+' per blow.';
+   let change=Math.abs(frac-1)*100;
+   let status=change<1e-8?'Both peaks match.': 'B is '+(change<.1?'less than 0.1':num(change,1))+'% '+(frac>1?'higher':'lower')+' than A.';
+   if(frac<1&&num(change,1)==='25.0'&&Math.abs(change-25)>1e-9)status=win?'B is just over 25% lower than A.':'B is just under 25% lower than A.';
+   $('outcome').textContent=(win?'Target met. ':'')+status+(win?' Explain where the extra time comes from.':' Adjust Ram B’s weight. The stroke follows.');
+   if(win){title='Same energy, lower peak.';msg='A heavier ram needs a shorter drop. It starts the blow more slowly and transfers its energy over a longer time. Try to meet the target with the smallest weight change.'}
+   else if(change<1e-8){title='Start with two identical rams.';msg='Use Ram B’s weight control. Watch the gap, impact speed and peak stress change together.'}
+ }
+ if(s.pos===FULL&&!s.goal){
+    title='Both fronts have traveled '+show(.8*L,'h',s.u==='si'?0:1)+'.';
+    msg=Math.abs(ram[0].W-ram[1].W)<1e-7?'Equal ram weights give the same pulse length, even when the peaks differ. Compare the vertical brackets.':'The heavier ram gives a longer pulse. Compare the vertical brackets from the front to the 5% tail. The sideways width shows stress magnitude.';
+ }
+ if(s.pos===650&&!s.goal){
+  title={free:'Stress cancels at the free toe.',fixed:'Stress doubles at the fixed toe.',matched:'The full wave passes through.',soft:'Half the incoming stress remains at the toe.',hard:'Toe stress rises by half.'}[s.toe];
+  msg='Compare the peak at the head with the toe reading now. '+({fixed:'The reflected compression keeps the toe still.',free:'The tensile return leaves no force on the free end.',soft:'A tensile wave returns.',hard:'A compressive wave returns.',matched:'Matching impedances give no reflection.'})[s.toe];
+ }
+ $('insight').innerHTML='<b>'+title+'</b><p>'+msg+'</p>';
+ $('depthInfo').textContent='Both fronts travel at '+show(c,'v',0)+' and reach the toe at '+num(T*1000,2)+' ms. On return, the markers track the reflected pulse. The shaded width shows the combined stress magnitude.';
+ $('tip').textContent=({
+  matched:'A matched toe passes the incident wave onward. Select a soft or hard layer to see a partial reflection.',
+  soft:'The softer support sends back tension. It cancels half the incoming compression at the toe. Hatching appears higher up where the return outweighs the incoming wave.',
+  hard:'The harder support sends back compression. At the toe the two waves add, giving 1.5 times the incoming stress.',
+  free:'A free end returns the full pulse in tension. The toe stress cancels to zero. Hatching shows net tension.',
+  fixed:'A fixed end returns the full pulse in compression. Stress doubles at the toe and the toe stays still.'
+ })[s.toe]+' Playback ends just before the return could change the head response.';
+ $('arrival').hidden=!r;$('return').textContent=r?'See return':'At toe';
+}
+function update(){
+ ram=pair(s.base,s.lock,s.ratio);units=prefs[s.u];r=reflect(s.toe);fallTime=Math.max(...ram.map(b=>b.fall));
+ readInputs();rigFrame();chartFrame();prepareTable();displayTime();explain();equations();closeUp();symbols();buildLayers();
+}
+function crossed(){return s.lock==="energy"&&leader()!=="tie"&&at(s.pos)>Math.log(ram[0].S/ram[1].S)/(1/ram[0].tau-1/ram[1].tau)}
+$('challenge').onclick=()=>{pause();s.lock='energy';s.goal=true;s.ratio=1;s.pos=300;s.plot='stress';clearPrediction();update();$('variable').focus();$('variable').scrollIntoView({block:'center'})};
+$('quit').onclick=()=>{pause();s.goal=false;clearPrediction();update();$('lock').focus({preventScroll:true})};
+function pause(){playing=false;cancelAnimationFrame(frame);displayTime()}
+function advance(pos,auto=true){
+ let old=s.pos,oldPhase=phase(),beforeCross=crossed();s.pos=clamp(pos,0,1000);
+ if(auto&&((old>=300&&s.pos<300&&s.plot==='stress'&&!s.goal)||(old<300&&s.pos>=300&&s.plot==='fall'))){
+  s.plot=s.pos>=300?'stress':'fall';chartFrame();prepareTable()
+ }
+ displayTime();if(phase()!==oldPhase||crossed()!==beforeCross)explain()
+}
+function showRigs(){
+ const rigs=document.querySelector('.rigs').getBoundingClientRect(),bar=document.querySelector('.playback');
+ const room=innerHeight-(getComputedStyle(bar).position==='sticky'?bar.offsetHeight:0)-8;
+ if(rigs.top>=6&&rigs.bottom<=room)return;
+ // Fit the comparison above the controls while keeping nearby inputs in view.
+ const offset=rigs.top<6||rigs.height>room-8?rigs.top-8:rigs.bottom-room;
+ window.scrollBy({top:Math.round(offset),behavior:'instant'});
+}
+function jump(p){pause();advance(p);if(p===0){s.guess=null;s.plot=s.goal?'stress':'fall';update()}}
+function run(){
+ stopLayer();
+ if(playing){pause();return}if(s.pos>=1000)jump(0);showRigs();
+ playing=true;let last=performance.now(),holdUntil=0;displayTime();
+ function tick(now){
+  if(!playing)return;
+  let dt=Math.min(66,now-last);last=now;
+  if(now<holdUntil){frame=requestAnimationFrame(tick);return}
+  let f=s.pos+dt*(s.pos<300?300/2900:s.pos<650?350/5600:r?350/5000:350/3100);
+  if(s.pos>=650&&s.pos<678&&r)f=s.pos+dt/90;
+  if(s.pos<300&&f>=300)f=300;if(s.pos<FULL&&f>=FULL){f=FULL;holdUntil=now+1800}if(s.pos<650&&f>=650){f=650;if(r)holdUntil=now+3100}
+  advance(f);if(f>=1000){pause();return}frame=requestAnimationFrame(tick)
+ }frame=requestAnimationFrame(tick);
+}
+function clearPrediction(){s.guess=null;$('error').textContent=''}
+function loadCase(b){
+ stopLayer();pause();s=defaults(b);$('answer').textContent='';$('error').textContent='';update()
+}
+function changeRatio(a){
+ pause();clearPrediction();s.ratio=a;update()
+}
+function commit(){
+ let f=axes(),el=$('control'),raw=el.value.trim(),q=Number(raw);
+ if(raw===el.dataset.last)return;
+ const lo=f.scale*f.min,hi=f.scale*f.max;
+ if(!/^(?:[0-9]+(?:[.][0-9]*)?|[.][0-9]+)$/.test(raw)||!Number.isFinite(q)||q<lo-1e-9&&q!==+num(lo)||q>hi+1e-9&&q!==+num(hi)){
+   $('error').textContent='Enter a value from '+num(lo,2)+' to '+num(hi,2)+' '+f.unit+'. The last value has been restored.';el.value=el.dataset.last;return
+ }
+ changeRatio(clamp(q/f.scale,f.min,f.max))
+}
+$('control').addEventListener('change',commit);
+$('control').addEventListener('keydown',e=>{if(e.key==='Enter'){commit();e.target.select()}if(e.key==='Escape'){e.target.value=e.target.dataset.last;$('error').textContent=''}});
+$('variable').oninput=e=>changeRatio(+e.target.value/100);
+$('variable').addEventListener('keydown',e=>{
+ let f=axes(),d={ArrowRight:1,ArrowUp:1,ArrowDown:-1,ArrowLeft:-1,Home:-500,End:500,PageUp:10,PageDown:-10}[e.key];
+ if(d){e.preventDefault();changeRatio(clamp(Math.round((s.ratio+d*.01)*1e8)/1e8,f.min,f.max))}
+});
+$('lock').onchange=e=>{
+ pause();clearPrediction();let old=s.lock;s.lock=e.target.value;
+ if((old==='weight')!==(s.lock==='weight'))s.ratio=s.lock==='weight'?1.5:s.base==='si'?1.5:2;
+ update()
+};
+$('toe').onchange=e=>{pause();s.toe=e.target.value;update()};
+$('arrival').onclick=()=>{jump(650);showRigs()};
+$('return').onclick=()=>{jump(r?930:650);showRigs()};
+for(let u of ['si','us'])$(u).onclick=()=>{s.u=u;$('error').textContent='';update()};
+$('pairSI').onclick=()=>loadCase('si');$('pairUS').onclick=()=>loadCase('us');$('reset').onclick=()=>loadCase('si');
+$('clock').oninput=e=>{let p=+e.target.value;pause();advance(p)};
+$('play').onclick=run;
+for(const [id,p] of rigEvents)$(id).onclick=()=>{jump(p);showRigs()};
+function groupClick(id,key,func){$(id).onclick=e=>{let x=e.target.closest('button');if(x)func(x.dataset[key])}}
+$('layerClock').oninput=e=>layerJump(+e.target.value);
+$('layerPlay').onclick=playLayers;
+groupClick('waveView','view',view=>{s.view=view;buildLayers()});
+groupClick('endPair','ends',name=>{s.ends=name;buildLayers()});
+groupClick('layerEvents','step',v=>layerJump(+v));
+groupClick('layerRam','ram',v=>{s.source=+v;buildLayers()});
+for(let id of ['layerUnits','keyUnits'])groupClick(id,'system',unit=>{s.u=unit;$('error').textContent='';update()});
+groupClick('layerGuess','result',v=>{s.layerGuess=v;buildLayers()});
+groupClick('guesses','guess',v=>{pause();s.guess=v;update()});
+groupClick('tabs','plot',v=>{s.plot=v;chartFrame();prepareTable();displayTime();explain()});
+groupClick('check','check',v=>{
+ s.trial=v;pick('check','check',v);
+ $('answer').innerHTML='<b>'+(v==='same'?'Exactly.':'Think about the drop height.')+'</b> At a fixed stroke both rams hit at the same speed. Double the mass and the initial stress stays the same, while the energy and decay time both double.'
+});
+$('try').onclick=()=>{pause();s.goal=false;s.lock='stroke';s.ratio=2;s.pos=FULL;s.plot='stress';clearPrediction();update();$('lock').focus({preventScroll:true});showRigs()};
+$('full').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch{$('error').textContent='Use the browser’s full-screen command in this view.'}};
+document.addEventListener('fullscreenchange',()=>{$('full').textContent=document.fullscreenElement?'Exit full screen':'Full screen';$('full').focus({preventScroll:true})});
+$('print').onclick=()=>window.print();
+window.addEventListener('beforeprint',()=>{
+ if(printBackup)return;stopLayer();pause();printBackup={...s};whyOpen=$('whySigns').open;$('whySigns').open=true;wasOpen=$('math').open;$('math').open=true;zoomOpen=$('zoom').open;$('zoom').open=true;
+ if(s.pos<300){s.pos=FULL;s.plot='stress'}if(s.step<500)s.step=500;update()
+});
+window.addEventListener('afterprint',()=>{if(!printBackup)return;s=printBackup;printBackup=null;$('whySigns').open=whyOpen;$('math').open=wasOpen;$('zoom').open=zoomOpen;update()});
+document.addEventListener('visibilitychange',()=>{if(document.hidden){if(playing)pause();stopLayer()}});
+update();
+</script></body></html>

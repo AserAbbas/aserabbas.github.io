@@ -57,8 +57,30 @@ SOFTWARE.
   new MutationObserver(records=>{for(const r of records)for(const node of r.addedNodes)if(node.nodeType===1&&!node.closest('math,.course-math'))renderAll(node);}).observe(document.body,{childList:true,subtree:true});
  });
 })();
-</script><meta name="author" content="Aser Abbas, Ph.D., P.E."><style>.interactive-author{font:400 .875rem/1.5 system-ui,sans-serif;color:inherit;opacity:.85;margin:.5rem 0 1rem;max-width:70ch}</style></head><body><main class="app" id="app">
-<header class="top"><div><p class="eyebrow">CVE/OCE 585 · Surface-wave testing</p><h1>Layers &amp; Rayleigh-wave dispersion</h1><p class="interactive-author">Developed by Aser Abbas, Ph.D., P.E. · University of Rhode Island</p><p class="intro">Change the shear-wave velocity or thickness of a layer and watch its modal dispersion curves change. Density and Poisson’s ratio start at 1800 kg/m³ and 0.30 and can be edited for each material.</p></div><div class="actions"><button id="reset" type="button">Reset</button><button id="fullscreen" type="button">Full screen</button></div></header>
+</script><meta name="author" content="Aser Abbas, Ph.D., P.E."><style>.interactive-author{font:400 .875rem/1.5 system-ui,sans-serif;color:inherit;opacity:.85;margin:.5rem 0 1rem;max-width:70ch}</style><style id="symbol-style">
+.symbol-guide{box-sizing:border-box;grid-column:1/-1;clear:both;min-width:0;margin:1.3rem 0 .5rem;padding:1.1rem 1.3rem;background:white;color:#18394b;border:1px solid #c9dbe2;border-top:3px solid #246a84;font:normal 1rem/1.45 'Segoe UI',Arial,sans-serif;text-align:left;scroll-margin-top:6rem;color-scheme:light}
+.symbol-guide .key-title{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.45rem;margin:0 0 .85rem}
+.symbol-guide h2{margin:0;color:#173746;font:normal 1.65rem/1.22 Georgia,serif;letter-spacing:normal;text-transform:none}
+.symbol-guide h3{margin:0 0 .5rem;color:#995027;font:bold 1rem/1.35 'Segoe UI',Arial,sans-serif;text-transform:none;letter-spacing:normal}
+.symbol-guide .key-sections{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.1rem 2rem}
+.symbol-guide .key-block:only-child{grid-column:1/-1}
+.symbol-guide dl{display:block;margin:0;padding:0}
+.symbol-guide .key-block:only-child dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:2rem}
+.symbol-guide .key-entry{display:grid;grid-template-columns:minmax(5.6rem,26%) minmax(0,1fr);align-items:baseline;border-top:1px solid #dae6eb;gap:.5rem;padding:.46rem 0;break-inside:avoid}
+.symbol-guide dt,.symbol-guide dd{margin:0;padding:0;line-height:1.42;min-width:0;font-size:.96rem;color:#28485a;text-align:left;font-weight:400}
+.symbol-guide dt{color:#143849;font-weight:600;overflow-wrap:anywhere}
+.symbol-guide dd span{color:#17627d;font-size:.91em;font-weight:600;display:inline-block}
+.symbol-guide dd span::before{content:'·';color:#839ca7;margin:0 .38em 0 .18em}
+.symbol-guide dt math{font-size:1.12em}
+a.key-jump,.symbol-guide a.key-return{font:600 .91rem/1.5 'Segoe UI',Arial,sans-serif;display:inline-block;color:#146079;text-decoration:underline;text-underline-offset:.16em;letter-spacing:normal;white-space:nowrap;text-transform:none}
+a.key-jump{margin-left:.75rem;scroll-margin-top:6rem}
+.key-jump:focus-visible,.key-return:focus-visible,.symbol-guide:focus-visible{outline:3px solid #ad5528;outline-offset:.22rem}
+@media screen and (max-width:910px){.symbol-guide .key-sections,.symbol-guide .key-block:only-child dl{grid-template-columns:1fr}.symbol-guide{padding:1rem}.symbol-guide h2{font-size:1.4rem}}
+@media screen and (max-width:480px){.symbol-guide .key-entry{grid-template-columns:1fr;gap:.13rem}.symbol-guide{padding:.8rem}a.key-jump{margin-left:0;display:block}}
+@media print{a.key-jump,.symbol-guide .key-return{display:none!important}.symbol-guide{margin:.65rem 0;padding:.5rem;border:0;border-top:1px solid #9aabb6}.symbol-guide .key-sections,.symbol-guide .key-block:only-child dl{display:block}.symbol-guide .key-entry{grid-template-columns:8rem 1fr;padding:.2rem 0}.symbol-guide dt,.symbol-guide dd{font-size:9pt}.symbol-guide h3{margin:.4rem 0 .15rem;font-size:10pt;break-after:avoid}.symbol-guide h2{font-size:14pt}.symbol-guide .key-title{break-after:avoid;margin:0}.symbol-guide .key-block{break-inside:avoid}}
+</style>
+</head><body><main class="app" id="app">
+<header class="top"><div><p class="eyebrow">CVE/OCE 585 · Surface-wave testing</p><h1>Layers &amp; Rayleigh-wave dispersion</h1><p class="interactive-author">Developed by Aser Abbas, Ph.D., P.E. · University of Rhode Island<a id="key-top" class="key-jump" href="#symbol-key">Symbols and units</a></p><p class="intro">Change the shear-wave velocity or thickness of a layer and watch its modal dispersion curves change. Density and Poisson’s ratio start at 1800 kg/m³ and 0.30 and can be edited for each material.</p></div><div class="actions"><button id="reset" type="button">Reset</button><button id="fullscreen" type="button">Full screen</button></div></header>
 <div class="toolbar"><label for="layer-count">Finite layers <select id="layer-count" aria-describedby="halfspace-note"><option value="0">0</option><option value="1">1</option><option value="2" selected>2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option></select></label><label for="mode-count">Modes <select id="mode-count" aria-describedby="mode-help"><option value="1" selected>1 · Fundamental only</option><option value="2">2 · Fundamental + 1 higher</option><option value="3">3 · Fundamental + 2 higher</option><option value="4">4 · Fundamental + 3 higher</option><option value="5">5 · Fundamental + 4 higher</option></select></label><label for="preset">Example <select id="preset"><option value="default">Two layers over a half-space</option><option value="uniform">Homogeneous half-space</option><option value="soft">Soft surface layer</option><option value="reversal">Buried low-velocity layer</option><option value="custom" disabled>Custom model</option></select></label></div>
 <p class="small" id="halfspace-note">The bottom material is an infinite half-space. The layer count excludes it. <span id="mode-help">One mode means the fundamental mode, R0.</span></p>
 <div id="error" class="error" role="alert" hidden></div>
@@ -100,7 +122,7 @@ OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
 OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 </pre></details></details>
 <footer>This forward-model demonstration is intended for teaching. It does not perform inversion or determine a unique Vs profile from observations.</footer>
-</main><script id="dispersion-solver">/*
+<div class="symbol-guide" tabindex="-1" id="symbol-key" role="region" aria-label="Symbols and units"><div class="key-title"><h2>Symbols and units</h2><a href="#key-top" class="key-return">Back to controls ↑</a></div><div class="key-sections"><div class="key-block"><h3>Ground profile</h3><dl><div class="key-entry"><dt><span data-tex="h"></span></dt><dd>Layer thickness in the exported profile. Depth is measured downward from the surface. <span>m</span></dd></div><div class="key-entry"><dt><span data-tex="\infty"></span></dt><dd>The bottom layer extends indefinitely below its top. It has no finite thickness.</dd></div><div class="key-entry"><dt><span data-tex="V_s,\ V_p"></span></dt><dd>Shear and compressional wave speeds in each layer. <span>m/s</span></dd></div><div class="key-entry"><dt><span data-tex="\rho"></span></dt><dd>Mass density of the layer. <span>kg/m³</span></dd></div><div class="key-entry"><dt><span data-tex="\nu"></span></dt><dd>Poisson’s ratio of the layer. <span>unitless</span></dd></div></dl></div><div class="key-block"><h3>Dispersion curves</h3><dl><div class="key-entry"><dt><span data-tex="f"></span></dt><dd>Frequency, or cycles per second. <span>Hz</span></dd></div><div class="key-entry"><dt><span data-tex="c"></span></dt><dd>Rayleigh-wave phase speed at the selected frequency and mode. <span>m/s</span></dd></div><div class="key-entry"><dt><span data-tex="\lambda"></span></dt><dd>Wavelength along the surface. <span>m</span></dd></div><div class="key-entry"><dt><span data-tex="R_0"></span></dt><dd>Fundamental Rayleigh mode. <span>mode label</span></dd></div><div class="key-entry"><dt><span data-tex="R_1,\ldots,R_4"></span></dt><dd>Successive higher Rayleigh modes, numbered from the first higher mode. <span>mode labels</span></dd></div></dl></div></div></div></main><script id="dispersion-solver">/*
 BSD 3-Clause License
 
 Copyright (c) 2020, Keurfon Luu
@@ -337,7 +359,7 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
     $('legend').innerHTML=Array.from({length:s.modes},(_,i)=>`<span><i class="swatch" style="border-color:${modeColors[i]}"></i>${i===0?'R0 · Fundamental':'R'+i+' · Higher mode '+i}</span>`).join('')+(reference?'<span><i class="swatch reference" style="border-color:#768792"></i>Pinned reference</span>':'');
   }
   function renderPlots(){renderProfile();renderDispersion();const s=settings(),tooFast=layers.some(l=>l.vs>s.vmax)||(result&&result.curves.some(c=>c.some(p=>p.c>s.vmax))),tooDeep=layers.slice(0,-1).reduce((a,l)=>a+l.h,0)>s.zmax;const messages=[];if(tooFast)messages.push('Some velocities extend beyond the fixed velocity ceiling.');if(tooDeep)messages.push('Some layer boundaries lie below the plotted depth.');$('range-warning').hidden=!messages.length;$('range-warning').textContent=messages.join(' ')+' Use Fit plot axes or edit the axis limits.';}
-  function postHeight(){if(window.parent!==window)window.parent.postMessage({type:'wave-demo-height',height:Math.ceil(document.documentElement.scrollHeight)},location.origin);}
+  function postHeight(){if(window.parent!==window)window.parent.postMessage({type:'wave-demo-height',height:Math.ceil(document.getElementById('app').getBoundingClientRect().height)},location.origin);}
   $('layers').addEventListener('input',e=>{const f=e.target;if(!f.dataset.property)return;const i=Number(f.dataset.layer),key=f.dataset.property,value=Number(f.value);layers[i][key]=value;document.querySelectorAll(`[data-layer="${i}"][data-property="${key}"]`).forEach(other=>{if(other!==f){if(other.type==='range'&&value>Number(other.max))other.max=String(key==='vs'?Math.min(3000,Math.ceil(value/500)*500):Math.min(100,Math.ceil(value/25)*25));other.value=f.value;}});updateVp();$('preset').value='custom';schedule(false);});
   $('layers').addEventListener('change',e=>{if(e.target.dataset.property)schedule(true);});
   $('layer-count').addEventListener('change',()=>{const n=Number($('layer-count').value),half=clone(layers.at(-1)),finite=layers.slice(0,-1);while(finite.length<n){const previous=finite.at(-1);finite.push({h:10,vs:previous?Math.round((previous.vs+half.vs)/2):Math.round(half.vs*.55),rho:1800,nu:.3});}layers=finite.slice(0,n).concat({...half,h:0});$('preset').value='custom';renderControls();schedule(true);postHeight();});
@@ -357,5 +379,22 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
   if(typeof ResizeObserver!=='undefined'){new ResizeObserver(()=>{renderPlots();postHeight();}).observe($('plot-cards'));new ResizeObserver(postHeight).observe(document.body);}
   document.querySelectorAll('details').forEach(d=>d.addEventListener('toggle',postHeight));
   renderControls();renderPlots();schedule(true);postHeight();
+})();
+</script><script>
+(() => {
+  const link = document.getElementById("key-top");
+  function visit(el) {
+    el.focus({preventScroll:true});
+    el.scrollIntoView({block:"start",behavior:"instant"});
+  }
+  link.addEventListener("click", e => {
+    e.preventDefault();
+    const current = Array.from(document.querySelectorAll(".symbol-guide")).find(item => item.getClientRects().length);
+    if (current) visit(current);
+  });
+  document.querySelectorAll(".key-return").forEach(back => back.addEventListener("click", e => {
+    e.preventDefault();
+    visit(link);
+  }));
 })();
 </script></body></html>

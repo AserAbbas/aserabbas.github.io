@@ -56,7 +56,29 @@ SOFTWARE.
   new MutationObserver(records=>{for(const r of records)for(const node of r.addedNodes)if(node.nodeType===1&&!node.closest('math,.course-math'))renderAll(node);}).observe(document.body,{childList:true,subtree:true});
  });
 })();
-</script><meta name="author" content="Aser Abbas, Ph.D., P.E."><style>.interactive-author{font:400 .875rem/1.5 system-ui,sans-serif;color:inherit;opacity:.85;margin:.5rem 0 1rem;max-width:70ch}</style></head><body><main class="app" id="app"><header class="top"><div><p class="eyebrow">CVE/OCE 585 · Start here</p><h1>How can surface waves reveal the ground?</h1><p class="interactive-author">Developed by Aser Abbas, Ph.D., P.E. · University of Rhode Island</p><p class="intro">A material’s response to a disturbance carries information about its properties. Surface-wave testing measures that response and compares it with wave-propagation models to learn about the ground below.</p></div><div class="actions"><button id="reset" type="button">Reset lesson</button><button id="fullscreen" type="button">Full screen</button></div></header>
+</script><meta name="author" content="Aser Abbas, Ph.D., P.E."><style>.interactive-author{font:400 .875rem/1.5 system-ui,sans-serif;color:inherit;opacity:.85;margin:.5rem 0 1rem;max-width:70ch}</style><style id="symbol-style">
+.symbol-guide{box-sizing:border-box;grid-column:1/-1;clear:both;min-width:0;margin:1.3rem 0 .5rem;padding:1.1rem 1.3rem;background:white;color:#18394b;border:1px solid #c9dbe2;border-top:3px solid #246a84;font:normal 1rem/1.45 'Segoe UI',Arial,sans-serif;text-align:left;scroll-margin-top:6rem;color-scheme:light}
+.symbol-guide .key-title{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.45rem;margin:0 0 .85rem}
+.symbol-guide h2{margin:0;color:#173746;font:normal 1.65rem/1.22 Georgia,serif;letter-spacing:normal;text-transform:none}
+.symbol-guide h3{margin:0 0 .5rem;color:#995027;font:bold 1rem/1.35 'Segoe UI',Arial,sans-serif;text-transform:none;letter-spacing:normal}
+.symbol-guide .key-sections{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.1rem 2rem}
+.symbol-guide .key-block:only-child{grid-column:1/-1}
+.symbol-guide dl{display:block;margin:0;padding:0}
+.symbol-guide .key-block:only-child dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:2rem}
+.symbol-guide .key-entry{display:grid;grid-template-columns:minmax(5.6rem,26%) minmax(0,1fr);align-items:baseline;border-top:1px solid #dae6eb;gap:.5rem;padding:.46rem 0;break-inside:avoid}
+.symbol-guide dt,.symbol-guide dd{margin:0;padding:0;line-height:1.42;min-width:0;font-size:.96rem;color:#28485a;text-align:left;font-weight:400}
+.symbol-guide dt{color:#143849;font-weight:600;overflow-wrap:anywhere}
+.symbol-guide dd span{color:#17627d;font-size:.91em;font-weight:600;display:inline-block}
+.symbol-guide dd span::before{content:'·';color:#839ca7;margin:0 .38em 0 .18em}
+.symbol-guide dt math{font-size:1.12em}
+a.key-jump,.symbol-guide a.key-return{font:600 .91rem/1.5 'Segoe UI',Arial,sans-serif;display:inline-block;color:#146079;text-decoration:underline;text-underline-offset:.16em;letter-spacing:normal;white-space:nowrap;text-transform:none}
+a.key-jump{margin-left:.75rem;scroll-margin-top:6rem}
+.key-jump:focus-visible,.key-return:focus-visible,.symbol-guide:focus-visible{outline:3px solid #ad5528;outline-offset:.22rem}
+@media screen and (max-width:910px){.symbol-guide .key-sections,.symbol-guide .key-block:only-child dl{grid-template-columns:1fr}.symbol-guide{padding:1rem}.symbol-guide h2{font-size:1.4rem}}
+@media screen and (max-width:480px){.symbol-guide .key-entry{grid-template-columns:1fr;gap:.13rem}.symbol-guide{padding:.8rem}a.key-jump{margin-left:0;display:block}}
+@media print{a.key-jump,.symbol-guide .key-return{display:none!important}.symbol-guide{margin:.65rem 0;padding:.5rem;border:0;border-top:1px solid #9aabb6}.symbol-guide .key-sections,.symbol-guide .key-block:only-child dl{display:block}.symbol-guide .key-entry{grid-template-columns:8rem 1fr;padding:.2rem 0}.symbol-guide dt,.symbol-guide dd{font-size:9pt}.symbol-guide h3{margin:.4rem 0 .15rem;font-size:10pt;break-after:avoid}.symbol-guide h2{font-size:14pt}.symbol-guide .key-title{break-after:avoid;margin:0}.symbol-guide .key-block{break-inside:avoid}}
+</style>
+</head><body><main class="app" id="app"><header class="top"><div><p class="eyebrow">CVE/OCE 585 · Start here</p><h1>How can surface waves reveal the ground?</h1><p class="interactive-author">Developed by Aser Abbas, Ph.D., P.E. · University of Rhode Island<a id="key-top" class="key-jump" href="#symbol-key">Symbols and units</a></p><p class="intro">A material’s response to a disturbance carries information about its properties. Surface-wave testing measures that response and compares it with wave-propagation models to learn about the ground below.</p></div><div class="actions"><button id="reset" type="button">Reset lesson</button><button id="fullscreen" type="button">Full screen</button></div></header>
 <div class="steps" role="group" aria-label="Choose a lesson step"><button type="button" data-stage="0" aria-pressed="true">One material</button><button type="button" data-stage="1" aria-pressed="false">Measure the speed</button><button type="button" data-stage="2" aria-pressed="false">Add layers</button><button type="button" data-stage="3" aria-pressed="false">Read the clues</button></div>
 <section id="lesson" aria-label="Current lesson step"><div class="headline"><div><p class="eyebrow" id="step-label"></p><h2 id="step-title"></h2><p class="message" id="step-intro"></p></div><aside class="question"><p class="label">Think about it</p><p id="question"></p><details><summary>Reveal the key idea</summary><p id="answer" class="answer"></p></details></aside></div><div id="stage-body"></div><details id="teacher-notes"><summary>Connecting the ideas</summary><p id="narration"></p></details></section>
 <nav class="footer-nav" aria-label="Move through the lesson"><button id="previous" type="button">Previous step</button><span id="progress"></span><button id="next" type="button" class="primary">Next step</button></nav>
@@ -90,7 +112,7 @@ CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY,
 OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
 OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 </pre></details></details>
-</main><script>/* Original analytic elastic half-space Rayleigh-wave teaching model.
+<div class="symbol-guide" tabindex="-1" id="symbol-key" role="region" aria-label="Symbols and units"><div class="key-title"><h2>Symbols and units</h2><a href="#key-top" class="key-return">Back to controls ↑</a></div><div class="key-sections"><div class="key-block"><h3>Soil and wave speeds</h3><dl><div class="key-entry"><dt><span data-tex="G_0"></span></dt><dd>Small-strain shear modulus. Convert MPa to Pa when using SI density. <span>MPa</span></dd></div><div class="key-entry"><dt><span data-tex="\rho"></span></dt><dd>Mass per unit volume of soil. <span>kg/m³</span></dd></div><div class="key-entry"><dt><span data-tex="V_s"></span></dt><dd>Speed of a shear wave in the soil. <span>m/s</span></dd></div><div class="key-entry"><dt><span data-tex="\nu"></span></dt><dd>Poisson’s ratio of the material. <span>unitless</span></dd></div><div class="key-entry"><dt><span data-tex="c_R"></span></dt><dd>Rayleigh-wave speed in uniform ground. <span>m/s</span></dd></div><div class="key-entry"><dt><span data-tex="c,\ c(f)"></span></dt><dd>Phase speed of the fundamental Rayleigh wave at the chosen frequency. <span>m/s</span></dd></div></dl></div><div class="key-block"><h3>Travel and wavelength</h3><dl><div class="key-entry"><dt><span data-tex="\Delta x"></span></dt><dd>Distance between the receivers. <span>m</span></dd></div><div class="key-entry"><dt><span data-tex="\Delta t"></span></dt><dd>Arrival time at the farther receiver minus the time at the nearer one. Use seconds for speed. <span>ms or s</span></dd></div><div class="key-entry"><dt><span data-tex="f"></span></dt><dd>Number of cycles per second. <span>Hz</span></dd></div><div class="key-entry"><dt><span data-tex="\lambda"></span></dt><dd>Distance between successive crests at this frequency. <span>m</span></dd></div></dl></div></div></div></main><script>/* Original analytic elastic half-space Rayleigh-wave teaching model.
  * x is rightward, z is downward, time convention exp(i*k*x-i*omega*t).
  * Both displacement components share the surface vertical normalization.
  */
@@ -389,5 +411,22 @@ function tick(now){if(!playing)return;const dt=last?Math.min(.1,(now-last)/1000)
 document.querySelectorAll('[data-stage]').forEach(e=>e.addEventListener('click',()=>{stage=+e.dataset.stage;setup()}));$('next').addEventListener('click',()=>{stage=Math.min(3,stage+1);setup()});$('previous').addEventListener('click',()=>{stage=Math.max(0,stage-1);setup()});$('reset').addEventListener('click',()=>{s={...defaults};stage=0;setup()});
 $('fullscreen').addEventListener('click',async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await $('app').requestFullscreen()}catch{$('fullscreen').textContent='Use browser full screen'}});document.addEventListener('fullscreenchange',()=>{$('fullscreen').textContent=document.fullscreenElement?'Exit full screen':'Full screen';draw()});document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()});window.addEventListener('pagehide',stop);let width=0;new ResizeObserver(entries=>{const w=entries[0].contentRect.width;if(Math.abs(w-width)>1){width=w;draw()}}).observe($('app'));setup();
 if(window.parent!==window){const send=()=>parent.postMessage({type:'wave-demo-height',height:Math.ceil($('app').getBoundingClientRect().height)},'*');new ResizeObserver(send).observe($('app'));send()}
+})();
+</script><script>
+(() => {
+  const link = document.getElementById("key-top");
+  function visit(el) {
+    el.focus({preventScroll:true});
+    el.scrollIntoView({block:"start",behavior:"instant"});
+  }
+  link.addEventListener("click", e => {
+    e.preventDefault();
+    const current = Array.from(document.querySelectorAll(".symbol-guide")).find(item => item.getClientRects().length);
+    if (current) visit(current);
+  });
+  document.querySelectorAll(".key-return").forEach(back => back.addEventListener("click", e => {
+    e.preventDefault();
+    visit(link);
+  }));
 })();
 </script></body></html>

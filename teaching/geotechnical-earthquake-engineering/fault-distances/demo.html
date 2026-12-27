@@ -60,7 +60,28 @@ SOFTWARE.
   new MutationObserver(records=>{for(const r of records)for(const node of r.addedNodes)if(node.nodeType===1&&!node.closest('math,.course-math'))renderAll(node);}).observe(document.body,{childList:true,subtree:true});
  });
 })();
-</script><meta name="author" content="Aser Abbas, Ph.D., P.E."><style>.interactive-author{font:400 .875rem/1.5 system-ui,sans-serif;color:inherit;opacity:.85;margin:.5rem 0 1rem;max-width:70ch}</style></head>
+</script><meta name="author" content="Aser Abbas, Ph.D., P.E."><style>.interactive-author{font:400 .875rem/1.5 system-ui,sans-serif;color:inherit;opacity:.85;margin:.5rem 0 1rem;max-width:70ch}</style><style id="symbol-style">
+.symbol-guide{box-sizing:border-box;grid-column:1/-1;clear:both;min-width:0;margin:1.3rem 0 .5rem;padding:1.1rem 1.3rem;background:white;color:#18394b;border:1px solid #c9dbe2;border-top:3px solid #246a84;font:normal 1rem/1.45 'Segoe UI',Arial,sans-serif;text-align:left;scroll-margin-top:6rem;color-scheme:light}
+.symbol-guide .key-title{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.45rem;margin:0 0 .85rem}
+.symbol-guide h2{margin:0;color:#173746;font:normal 1.65rem/1.22 Georgia,serif;letter-spacing:normal;text-transform:none}
+.symbol-guide h3{margin:0 0 .5rem;color:#995027;font:bold 1rem/1.35 'Segoe UI',Arial,sans-serif;text-transform:none;letter-spacing:normal}
+.symbol-guide .key-sections{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.1rem 2rem}
+.symbol-guide .key-block:only-child{grid-column:1/-1}
+.symbol-guide dl{display:block;margin:0;padding:0}
+.symbol-guide .key-block:only-child dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:2rem}
+.symbol-guide .key-entry{display:grid;grid-template-columns:minmax(5.6rem,26%) minmax(0,1fr);align-items:baseline;border-top:1px solid #dae6eb;gap:.5rem;padding:.46rem 0;break-inside:avoid}
+.symbol-guide dt,.symbol-guide dd{margin:0;padding:0;line-height:1.42;min-width:0;font-size:.96rem;color:#28485a;text-align:left;font-weight:400}
+.symbol-guide dt{color:#143849;font-weight:600;overflow-wrap:anywhere}
+.symbol-guide dd span{color:#17627d;font-size:.91em;font-weight:600;display:inline-block}
+.symbol-guide dd span::before{content:'·';color:#839ca7;margin:0 .38em 0 .18em}
+.symbol-guide dt math{font-size:1.12em}
+a.key-jump,.symbol-guide a.key-return{font:600 .91rem/1.5 'Segoe UI',Arial,sans-serif;display:inline-block;color:#146079;text-decoration:underline;text-underline-offset:.16em;letter-spacing:normal;white-space:nowrap;text-transform:none}
+a.key-jump{margin-left:.75rem;scroll-margin-top:6rem}
+.key-jump:focus-visible,.key-return:focus-visible,.symbol-guide:focus-visible{outline:3px solid #ad5528;outline-offset:.22rem}
+@media screen and (max-width:910px){.symbol-guide .key-sections,.symbol-guide .key-block:only-child dl{grid-template-columns:1fr}.symbol-guide{padding:1rem}.symbol-guide h2{font-size:1.4rem}}
+@media screen and (max-width:480px){.symbol-guide .key-entry{grid-template-columns:1fr;gap:.13rem}.symbol-guide{padding:.8rem}a.key-jump{margin-left:0;display:block}}
+@media print{a.key-jump,.symbol-guide .key-return{display:none!important}.symbol-guide{margin:.65rem 0;padding:.5rem;border:0;border-top:1px solid #9aabb6}.symbol-guide .key-sections,.symbol-guide .key-block:only-child dl{display:block}.symbol-guide .key-entry{grid-template-columns:8rem 1fr;padding:.2rem 0}.symbol-guide dt,.symbol-guide dd{font-size:9pt}.symbol-guide h3{margin:.4rem 0 .15rem;font-size:10pt;break-after:avoid}.symbol-guide h2{font-size:14pt}.symbol-guide .key-title{break-after:avoid;margin:0}.symbol-guide .key-block{break-inside:avoid}}
+</style><style>.print-key{display:none}@media print{.print-key{display:block;break-before:page}iframe{height:9.2in}body{padding:0}}</style></head>
 <body><p class="interactive-author">Developed by Aser Abbas, Ph.D., P.E. · University of Rhode Island</p>
 <iframe sandbox="allow-scripts" referrerpolicy="no-referrer" title="Fault Distances" srcdoc="&lt;!doctype html&gt;
 &lt;html lang=&quot;en&quot; data-visualize-standalone&gt;
@@ -1139,10 +1160,32 @@ SOFTWARE.
   new MutationObserver(records=&gt;{for(const r of records)for(const node of r.addedNodes)if(node.nodeType===1&amp;&amp;!node.closest(&#x27;math,.course-math&#x27;))renderAll(node);}).observe(document.body,{childList:true,subtree:true});
  });
 })();
-&lt;/script&gt;&lt;/head&gt;
+&lt;/script&gt;&lt;style id=&quot;symbol-style&quot;&gt;
+.symbol-guide{box-sizing:border-box;grid-column:1/-1;clear:both;min-width:0;margin:1.3rem 0 .5rem;padding:1.1rem 1.3rem;background:white;color:#18394b;border:1px solid #c9dbe2;border-top:3px solid #246a84;font:normal 1rem/1.45 &#x27;Segoe UI&#x27;,Arial,sans-serif;text-align:left;scroll-margin-top:6rem;color-scheme:light}
+.symbol-guide .key-title{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.45rem;margin:0 0 .85rem}
+.symbol-guide h2{margin:0;color:#173746;font:normal 1.65rem/1.22 Georgia,serif;letter-spacing:normal;text-transform:none}
+.symbol-guide h3{margin:0 0 .5rem;color:#995027;font:bold 1rem/1.35 &#x27;Segoe UI&#x27;,Arial,sans-serif;text-transform:none;letter-spacing:normal}
+.symbol-guide .key-sections{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.1rem 2rem}
+.symbol-guide .key-block:only-child{grid-column:1/-1}
+.symbol-guide dl{display:block;margin:0;padding:0}
+.symbol-guide .key-block:only-child dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:2rem}
+.symbol-guide .key-entry{display:grid;grid-template-columns:minmax(5.6rem,26%) minmax(0,1fr);align-items:baseline;border-top:1px solid #dae6eb;gap:.5rem;padding:.46rem 0;break-inside:avoid}
+.symbol-guide dt,.symbol-guide dd{margin:0;padding:0;line-height:1.42;min-width:0;font-size:.96rem;color:#28485a;text-align:left;font-weight:400}
+.symbol-guide dt{color:#143849;font-weight:600;overflow-wrap:anywhere}
+.symbol-guide dd span{color:#17627d;font-size:.91em;font-weight:600;display:inline-block}
+.symbol-guide dd span::before{content:&#x27;·&#x27;;color:#839ca7;margin:0 .38em 0 .18em}
+.symbol-guide dt math{font-size:1.12em}
+a.key-jump,.symbol-guide a.key-return{font:600 .91rem/1.5 &#x27;Segoe UI&#x27;,Arial,sans-serif;display:inline-block;color:#146079;text-decoration:underline;text-underline-offset:.16em;letter-spacing:normal;white-space:nowrap;text-transform:none}
+a.key-jump{margin-left:.75rem;scroll-margin-top:6rem}
+.key-jump:focus-visible,.key-return:focus-visible,.symbol-guide:focus-visible{outline:3px solid #ad5528;outline-offset:.22rem}
+@media screen and (max-width:910px){.symbol-guide .key-sections,.symbol-guide .key-block:only-child dl{grid-template-columns:1fr}.symbol-guide{padding:1rem}.symbol-guide h2{font-size:1.4rem}}
+@media screen and (max-width:480px){.symbol-guide .key-entry{grid-template-columns:1fr;gap:.13rem}.symbol-guide{padding:.8rem}a.key-jump{margin-left:0;display:block}}
+@media print{a.key-jump,.symbol-guide .key-return{display:none!important}.symbol-guide{margin:.65rem 0;padding:.5rem;border:0;border-top:1px solid #9aabb6}.symbol-guide .key-sections,.symbol-guide .key-block:only-child dl{display:block}.symbol-guide .key-entry{grid-template-columns:8rem 1fr;padding:.2rem 0}.symbol-guide dt,.symbol-guide dd{font-size:9pt}.symbol-guide h3{margin:.4rem 0 .15rem;font-size:10pt;break-after:avoid}.symbol-guide h2{font-size:14pt}.symbol-guide .key-title{break-after:avoid;margin:0}.symbol-guide .key-block{break-inside:avoid}}
+&lt;/style&gt;
+&lt;style&gt;@media print{#symbol-key{display:none}}&lt;/style&gt;&lt;/head&gt;
 &lt;body&gt;
 &lt;div id=&quot;fault-distance-demo&quot;&gt;
-&lt;h3&gt;Distances to a dipping rupture&lt;/h3&gt;
+&lt;h3&gt;Distances to a dipping rupture&lt;/h3&gt;&lt;a id=&quot;key-top&quot; class=&quot;key-jump&quot; href=&quot;#symbol-key&quot;&gt;Symbols and units&lt;/a&gt;
 &lt;div class=&quot;viz-controls&quot;&gt;
 &lt;label class=&quot;form-label&quot;&gt;Site position: &lt;span data-value=&quot;site&quot;&gt;&lt;/span&gt;&lt;input class=&quot;form-range&quot; data-input=&quot;site&quot; type=&quot;range&quot; min=&quot;-15&quot; max=&quot;40&quot; value=&quot;10&quot; step=&quot;0.5&quot;&gt;&lt;/label&gt;
 &lt;label class=&quot;form-label&quot;&gt;Fault dip: &lt;span data-value=&quot;dip&quot;&gt;&lt;/span&gt;&lt;input class=&quot;form-range&quot; data-input=&quot;dip&quot; type=&quot;range&quot; min=&quot;10&quot; max=&quot;90&quot; value=&quot;45&quot;&gt;&lt;/label&gt;
@@ -1152,7 +1195,7 @@ SOFTWARE.
 &lt;label class=&quot;form-label&quot;&gt;Highlight distance&lt;select class=&quot;form-select&quot; data-select&gt;&lt;option value=&quot;rup&quot;&gt;Rrup — closest point on rupture&lt;/option&gt;&lt;option value=&quot;jb&quot;&gt;Rjb — closest point on surface projection&lt;/option&gt;&lt;option value=&quot;hyp&quot;&gt;Rhyp — hypocenter (focus)&lt;/option&gt;&lt;option value=&quot;epi&quot;&gt;Repi — epicenter&lt;/option&gt;&lt;/select&gt;&lt;/label&gt;
 &lt;svg data-diagram role=&quot;img&quot; aria-label=&quot;Cross-section of a dipping rupture with a surface site, focus, epicenter, and selected distance&quot; style=&quot;width:100%;display:block&quot;&gt;&lt;/svg&gt;
 &lt;div data-results aria-live=&quot;polite&quot; class=&quot;viz-row tabular-nums&quot;&gt;&lt;/div&gt;
-&lt;div class=&quot;text-small&quot;&gt;Perpendicular-to-strike section · rupture width 25 km · site and focus at the same along-strike position&lt;/div&gt;
+&lt;div class=&quot;text-small&quot;&gt;Perpendicular-to-strike section · rupture width 25 km · site and focus at the same along-strike position&lt;/div&gt;&lt;div class=&quot;symbol-guide&quot; tabindex=&quot;-1&quot; id=&quot;symbol-key&quot; role=&quot;region&quot; aria-label=&quot;Symbols and units&quot;&gt;&lt;div class=&quot;key-title&quot;&gt;&lt;h2&gt;Symbols and units&lt;/h2&gt;&lt;a href=&quot;#key-top&quot; class=&quot;key-return&quot;&gt;Back to controls ↑&lt;/a&gt;&lt;/div&gt;&lt;div class=&quot;key-sections&quot;&gt;&lt;div class=&quot;key-block&quot;&gt;&lt;h3&gt;Four distances from the site&lt;/h3&gt;&lt;dl&gt;&lt;div class=&quot;key-entry&quot;&gt;&lt;dt&gt;&lt;span data-tex=&quot;R_{\mathrm{rup}}&quot;&gt;&lt;/span&gt;&lt;/dt&gt;&lt;dd&gt;Shortest straight-line distance to any point on the finite rupture. &lt;span&gt;km&lt;/span&gt;&lt;/dd&gt;&lt;/div&gt;&lt;div class=&quot;key-entry&quot;&gt;&lt;dt&gt;&lt;span data-tex=&quot;R_{\mathrm{JB}}&quot;&gt;&lt;/span&gt;&lt;/dt&gt;&lt;dd&gt;Joyner–Boore distance to the rupture’s surface projection, measured horizontally. It vanishes on and inside that projection. &lt;span&gt;km&lt;/span&gt;&lt;/dd&gt;&lt;/div&gt;&lt;div class=&quot;key-entry&quot;&gt;&lt;dt&gt;&lt;span data-tex=&quot;R_{\mathrm{hyp}}&quot;&gt;&lt;/span&gt;&lt;/dt&gt;&lt;dd&gt;Straight-line distance to the hypocenter, also called the focus. &lt;span&gt;km&lt;/span&gt;&lt;/dd&gt;&lt;/div&gt;&lt;div class=&quot;key-entry&quot;&gt;&lt;dt&gt;&lt;span data-tex=&quot;R_{\mathrm{epi}}&quot;&gt;&lt;/span&gt;&lt;/dt&gt;&lt;dd&gt;Horizontal distance to the epicenter directly above the focus. &lt;span&gt;km&lt;/span&gt;&lt;/dd&gt;&lt;/div&gt;&lt;/dl&gt;&lt;/div&gt;&lt;div class=&quot;key-block&quot;&gt;&lt;h3&gt;Position and geometry&lt;/h3&gt;&lt;dl&gt;&lt;div class=&quot;key-entry&quot;&gt;&lt;dt&gt;Site position&lt;/dt&gt;&lt;dd&gt;Horizontal offset from the point above the upper rupture edge. Right is positive. &lt;span&gt;km&lt;/span&gt;&lt;/dd&gt;&lt;/div&gt;&lt;div class=&quot;key-entry&quot;&gt;&lt;dt&gt;Dip&lt;/dt&gt;&lt;dd&gt;Inclination of the rupture below horizontal. &lt;span&gt;degrees&lt;/span&gt;&lt;/dd&gt;&lt;/div&gt;&lt;div class=&quot;key-entry&quot;&gt;&lt;dt&gt;Top depth&lt;/dt&gt;&lt;dd&gt;Depth of the upper edge below the ground surface. Down is positive. &lt;span&gt;km&lt;/span&gt;&lt;/dd&gt;&lt;/div&gt;&lt;div class=&quot;key-entry&quot;&gt;&lt;dt&gt;Focus&lt;/dt&gt;&lt;dd&gt;Distance down the rupture from its upper edge as a share of its 25 km width. &lt;span&gt;%&lt;/span&gt;&lt;/dd&gt;&lt;/div&gt;&lt;/dl&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;
 &lt;/div&gt;
 &lt;script&gt;
 (()=&gt;{
@@ -1545,8 +1588,25 @@ Object.values(controls).forEach(e=&gt;e.addEventListener(&#x27;input&#x27;,draw)
 })();
 &lt;/script&gt;
 
-&lt;/body&gt;
+&lt;script&gt;
+(() =&gt; {
+  const link = document.getElementById(&quot;key-top&quot;);
+  function visit(el) {
+    el.focus({preventScroll:true});
+    el.scrollIntoView({block:&quot;start&quot;,behavior:&quot;instant&quot;});
+  }
+  link.addEventListener(&quot;click&quot;, e =&gt; {
+    e.preventDefault();
+    const current = Array.from(document.querySelectorAll(&quot;.symbol-guide&quot;)).find(item =&gt; item.getClientRects().length);
+    if (current) visit(current);
+  });
+  document.querySelectorAll(&quot;.key-return&quot;).forEach(back =&gt; back.addEventListener(&quot;click&quot;, e =&gt; {
+    e.preventDefault();
+    visit(link);
+  }));
+})();
+&lt;/script&gt;&lt;/body&gt;
 &lt;/html&gt;
-"></iframe>
+"></iframe><div class="print-key"><div class="symbol-guide" tabindex="-1" id="symbol-key" role="region" aria-label="Symbols and units"><div class="key-title"><h2>Symbols and units</h2></div><div class="key-sections"><div class="key-block"><h3>Four distances from the site</h3><dl><div class="key-entry"><dt><span data-tex="R_{\mathrm{rup}}"></span></dt><dd>Shortest straight-line distance to any point on the finite rupture. <span>km</span></dd></div><div class="key-entry"><dt><span data-tex="R_{\mathrm{JB}}"></span></dt><dd>Joyner–Boore distance to the rupture’s surface projection, measured horizontally. It vanishes on and inside that projection. <span>km</span></dd></div><div class="key-entry"><dt><span data-tex="R_{\mathrm{hyp}}"></span></dt><dd>Straight-line distance to the hypocenter, also called the focus. <span>km</span></dd></div><div class="key-entry"><dt><span data-tex="R_{\mathrm{epi}}"></span></dt><dd>Horizontal distance to the epicenter directly above the focus. <span>km</span></dd></div></dl></div><div class="key-block"><h3>Position and geometry</h3><dl><div class="key-entry"><dt>Site position</dt><dd>Horizontal offset from the point above the upper rupture edge. Right is positive. <span>km</span></dd></div><div class="key-entry"><dt>Dip</dt><dd>Inclination of the rupture below horizontal. <span>degrees</span></dd></div><div class="key-entry"><dt>Top depth</dt><dd>Depth of the upper edge below the ground surface. Down is positive. <span>km</span></dd></div><div class="key-entry"><dt>Focus</dt><dd>Distance down the rupture from its upper edge as a share of its 25 km width. <span>%</span></dd></div></dl></div></div></div></div>
 </body>
 </html>
