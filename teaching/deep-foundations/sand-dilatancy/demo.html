@@ -527,6 +527,57 @@ a.key-jump{margin-left:.75rem;scroll-margin-top:6rem}
  #water #plot .plotgrid{grid-template-columns:.86fr 1.14fr}
  #water #notes details:not(:first-of-type) p{line-height:1.2;font-size:.855rem}
 }
+</style><style id="volume-style">
+#water #volumeLab{border-top:1px solid var(--line);padding:1rem 0 .88rem;margin-top:1rem;font-variant-numeric:tabular-nums}
+#water #volumeHeading{font-size:1.58rem}
+#water #volumeLab .vheading{min-height:2.3rem}
+#water #volumeLab .vlegend{font-size:.89rem;color:var(--muted);margin:.52rem 0 .65rem}
+#water #volumeLab .keys .open{color:#0962ac}
+#water #volumeLab .keys .closed{color:#a55026}
+#water #volumeLab .keys .closed:before{border-top-style:dashed}
+#water #volumeLab h4{margin:0 0 .38rem;font:normal 1.25rem/1.3 Georgia,serif;color:var(--navy)}
+#water #volumeSamples h4{display:flex;gap:.12rem .7rem;align-items:baseline;justify-content:space-between;flex-wrap:wrap}
+#water #volumeSamples h4 span{font:600 .96rem/1.5 Arial,sans-serif}
+#water #vOpen{color:#0962ac}
+#water #vClosed{color:#a55026}
+#water #volumeSamples canvas{cursor:default;max-width:640px;margin:auto}
+#water #volumeLab .vSliders{display:grid;grid-template-columns:1fr 1fr;gap:1.4rem;padding:1rem 1rem .5rem}
+#water #volumeLab #vTip{margin-top:.45rem}
+#water #volumeLab .buttons{flex-wrap:wrap}
+#water #volumeLab #vPlay{min-width:8.8rem}
+#water #volumePlots figcaption{min-height:2.84em}
+#water #circleNote .locator{display:flex;flex-wrap:wrap;gap:.15rem .95rem;color:var(--navy);font-weight:600;margin:.15rem 0 .18rem}
+#water #circleNote .locator b:before{display:inline-block;content:"";border-radius:50%;width:8px;height:8px;background:#173746;margin-right:.3rem}
+#water #circleNote .locator b+b:before{content:"+";background:none;width:auto;height:auto;line-height:.6;font-size:1.08rem;vertical-align:middle}
+#water #stressLab .pair figure{min-width:0}
+@media screen and (max-width:770px){
+ #water #volumeLab .buttons{width:100%}
+ #water #volumeLab .buttons .seg{flex:1 1 auto}
+ #water #volumeLab .vSliders{grid-template-columns:1fr;gap:.5rem;padding:.62rem .2rem}
+ #water #volumeLab .vheading{gap:.5rem}
+ #water #volumeLab #vPlay{min-width:0}
+ #water #volumePlots figcaption{min-height:0}
+ #water #volumeHeading{font-size:1.37rem}
+}
+@media print{
+ #water #stressLab{display:flex;flex-direction:column}
+ #water #volumeLab{order:5;break-before:page;page-break-before:always;margin:0;padding:0;border:0}
+ #water #volumeLab .buttons,#water #volumeLab .vSliders{display:none}
+ #water #volumeLab #volumePlots,#water #volumeLab #volumeSamples{display:grid!important;break-inside:avoid}
+ #water #volumeLab #volumeSamples{margin-top:.7rem}
+ #water #volumeLab #volumeSamples canvas{max-width:28rem}
+ #water #volumeLab .pair svg{max-width:30.5rem}
+ #water #volumeLab figcaption{font-size:.85rem;min-height:0}
+ #water #volumeLab .print{margin:.48rem 0;color:var(--navy)}
+ #water #stressLab .pair svg{max-width:25rem}
+ #water #stressLab details p{margin:.15rem 0}
+ #water #stressLab .pair figcaption{font-size:.82rem}
+ #water #stressLab details p{line-height:1.25;font-size:.84rem}
+ #water #stressLab details .math-line{font-size:.9rem;margin:.16rem 0}
+ #water #stressLab .labHead h2{font-size:1.35rem}
+ #water #stressLab .response{padding:.31rem .5rem;margin-bottom:.2rem}
+ #water #stressLab .response p{font-size:.86rem}
+}
 </style></head><body><main class="app">
 <header class="top"><div><p class="eyebrow">Soil behavior · Particle rearrangement</p><h1>Same grains. Different packing.</h1><p class="interactive-author">Developed by Aser Abbas, Ph.D., P.E. · University of Rhode Island<a id="key-top" class="key-jump" href="#symbol-key">Symbols and units</a></p><p class="intro">Shear both arrangements to the right. Watch closely packed grains climb past their neighbors and a loose arrangement settle into the gaps. The grains keep the same size; the space between them changes.</p></div><div class="top-actions"><button id="fullscreen" type="button">Full screen</button></div></header>
 <nav class="lesson-nav" aria-label="Sand dilatancy experiments">
@@ -591,8 +642,28 @@ a.key-jump{margin-left:.75rem;scroll-margin-top:6rem}
 </div>
 <div class="response"><div><div class="kicker" id="pressureHeading">Pore pressure</div><div id="pressureMath"></div></div>
 <div><p id="pressureStory"></p><p id="balanceAlert" hidden></p></div></div>
-<details><summary>How are the circles constructed?</summary>
-<p>In <b>Compare limits</b>, the two circles represent separate samples under increasing shear. Each circle stops at its own limit. The model does not predict motion after sliding. Choose a single sample to see its total and effective circles. These illustrative circles use equal axis scales. A shear box gives the stresses on one plane. Several circles can pass through that point. For this illustration we choose the plane with the largest ratio of shear stress to effective normal stress. The line from the origin through the effective point is then tangent to its circle. Only at full travel does this line reach the strength limit.</p>
+<section id="volumeLab" aria-labelledby="volumeHeading">
+<div class="row vheading"><h3 id="volumeHeading">Soil volume change</h3>
+<div class="buttons"><div class="seg" role="group" aria-label="Sand in volume plots"><button id="vLoose">Loose</button><button id="vDense">Dense</button></div><div class="seg" role="group" aria-label="Volume display"><button id="vCurves">Curves</button><button id="vCells">Sample motion</button></div>
+<button id="vSequence" class="primary"></button><button id="vPlay"></button></div></div>
+<div class="row vlegend"><div class="keys"><span class="open">Drained</span><span class="closed">Undrained</span></div><span id="vDatum">Shear starts at zero using the volume after loading.</span></div>
+<div id="volumePlots" class="pair">
+<figure><h4>Normal loading</h4><div id="vLoading"></div><figcaption id="vBefore"></figcaption></figure>
+<figure><h4>Shear alone</h4><div id="vShearing"></div><figcaption id="vAfter"></figcaption></figure>
+</div>
+<div class="pair" id="volumeSamples" hidden>
+<figure><h4>Drained <span id="vOpen"></span></h4><canvas id="motion0" role="img" width="1204" height="526"></canvas><figcaption id="motionTag0"></figcaption></figure>
+<figure><h4>Undrained <span id="vClosed"></span></h4><canvas id="motion1" role="img" width="1204" height="526"></canvas><figcaption id="motionTag1"></figcaption></figure>
+</div>
+<div class="vSliders">
+<div><label for="vLoad">Added normal stress <output id="vAdded" for="vLoad"></output></label><input id="vLoad" type="range" min="0" max="100" step="0.1" value="0"></div>
+<div><label for="vTravel"><span id="vMode">Plate travel</span><output id="vApplied" for="vTravel"></output></label><input id="vTravel" type="range" min="0" max="100" step="0.1" value="0"></div>
+</div>
+<p class="fine" id="vTip">Filled dots show the current settings. Faint lines show the rest of the test. The sealed sample stays at its original volume.</p>
+<p class="print" id="vPrint"></p>
+</section>
+<details><summary>Why does the center move during shear?</summary><p>The total circle stays centered at <span data-tex="C=\frac{\sigma_v+\sigma_h}{2}"></span> when both normal stresses are fixed. Here only vertical stress is fixed. We infer horizontal stress from the tangent condition below.</p><div class="math-line" id="centerMath"></div>
+<p>One plane alone cannot determine the circle. Here the shear plane has the largest ratio of shear to effective normal stress. The ray from the origin through its effective stress point is tangent to the circle. It reaches the strength line at full travel. <b>Compare limits</b> shows each sample’s effective circle up to its own limit. Motion after sliding is outside the model.</p>
 <div class="math-line"><span data-tex="C'=\sigma'_n+\frac{\tau^2}{\sigma'_n}"></span><span data-tex="C=C'+u"></span><span data-tex="R=\sqrt{(C'-\sigma'_n)^2+\tau^2}"></span></div>
 <p>Choose <b>Circle tops</b> to trace the center and radius of each circle. The effective strength line in those coordinates is <span data-tex="R=\frac{0.60}{\sqrt{1+0.60^2}}\,C'"></span>. On the shear plane it is <span data-tex="\tau=0.60\,\sigma'_n"></span>.</p></details>
 <div class="row strip"><a href="#samples">Back to the samples ↑</a><a href="#plot">Compare shear resistance ↓</a></div>
@@ -623,7 +694,7 @@ a.key-jump{margin-left:.75rem;scroll-margin-top:6rem}
 <p>At the travel mark, <span data-tex="m=1"></span>. In the push test the plate stops where resistance balances the imposed stress. Above the maximum resistance there is no equilibrium on this path. The animation ends at the mark. It cannot predict subsequent motion. The push slider advances by 0.1 kPa (about 0.00209 ksf), or 0.01 kPa (about 0.00021 ksf) in Compare limits.</p>
 <p>Grain paths and rotations illustrate rearrangement. Plate height changes are magnified about threefold. Grain sizes and motion do not determine the numbers. This example omits transient drainage and post-peak behavior. It is a teaching model, unsuitable for design.</p>
 </details></section><div class="return"><button id="back-packing">← Return to grain rearrangement</button></div><footer>The curves, parameters and numerical cases are illustrative. &nbsp; <span data-tex="1\,\mathrm{ksf}\approx47.88026\,\mathrm{kPa}"></span></footer>
-<div class="symbol-guide" tabindex="-1" id="shear-key" role="region" aria-label="Symbols and units"><div class="key-title"><h2>Symbols and units</h2><a href="#key-top" class="key-return">Back to controls ↑</a></div><div class="key-sections"><div class="key-block"><h3>Motion and volume</h3><dl><div class="key-entry"><dt><span data-tex="V_i"></span></dt><dd>Sample volume before any added load. <span>same volume units as the other volumes</span></dd></div><div class="key-entry"><dt><span data-tex="M"></span></dt><dd>Illustrative stiffness relating the drained loading increment to fractional volume loss. <span>kPa or ksf</span></dd></div><div class="key-entry"><dt><span data-tex="x"></span></dt><dd>Fraction of the distance to the travel mark. <span>unitless</span></dd></div><div class="key-entry"><dt><span data-tex="m"></span></dt><dd>Fraction of the available friction mobilized at this travel. <span>unitless</span></dd></div><div class="key-entry"><dt><span data-tex="V_0,\ \Delta V"></span></dt><dd>Volume just before shear and the change due to shear alone. Expansion is positive. <span>same volume units</span></dd></div><div class="key-entry"><dt><span data-tex="\Delta V/V_0"></span></dt><dd>Relative volume change. The drained value describes what the sand would do if water could flow. <span>fraction or %</span></dd></div><div class="key-entry"><dt><span data-tex="K"></span></dt><dd>Model factor that converts restrained volume change into a pressure change. <span>kPa or ksf</span></dd></div></dl></div><div class="key-block"><h3>Pressure and shear</h3><dl><div class="key-entry"><dt><span data-tex="\sigma_v,\ \sigma'_v"></span></dt><dd>Total and effective vertical stresses. Compression is positive. On this horizontal plane <span data-tex="\sigma_v=\sigma_n"></span> and <span data-tex="\sigma'_v=\sigma'_n"></span>. <span>kPa or ksf</span></dd></div><div class="key-entry"><dt><span data-tex="\sigma_n,\ \sigma'_n"></span></dt><dd>Total and effective stresses normal to the sliding surface. The prime marks stress carried by the grains. <span>kPa or ksf</span></dd></div><div class="key-entry"><dt><span data-tex="u_0,\ u,\ \Delta u"></span></dt><dd>Initial and current gauge pore pressures and the change from the initial value. Here <span data-tex="u_0=0"></span>, so <span data-tex="u=\Delta u"></span>. A negative value is below atmospheric pressure. <span>kPa or ksf</span></dd></div><div class="key-entry"><dt><span data-tex="\tau"></span></dt><dd>Shear stress along the sliding surface. Compare the applied push with the resistance. <span>kPa or ksf</span></dd></div><div class="key-entry"><dt><span data-tex="\phi'"></span></dt><dd>Effective friction angle at full mobilization for both sand states. <span>degrees</span></dd></div><div class="key-entry"><dt><span data-tex="\tan\phi'=0.60"></span></dt><dd>Illustrative friction coefficient at full mobilization. <span>unitless</span></dd></div></dl></div><div class="key-block"><h3>Loading and circles</h3><dl><div class="key-entry"><dt><span data-tex="\Delta\sigma_n"></span></dt><dd>Increase in all-around pressure before shearing. Compression is positive. <span>kPa or ksf</span></dd></div><div class="key-entry"><dt><span data-tex="\Delta u_L,\ \Delta u_S"></span></dt><dd>Pore pressure changes from loading and from shear. A drop is negative. <span>kPa or ksf</span></dd></div><div class="key-entry"><dt><span data-tex="C,\ C'"></span></dt><dd>Total and effective circle centers on the normal stress axis. <span>kPa or ksf</span></dd></div><div class="key-entry"><dt><span data-tex="R"></span></dt><dd>Common circle radius and maximum shear stress across planes. Positive shear plots upward. <span>kPa or ksf</span></dd></div></dl></div><div class="key-block"><h3>Strength notation</h3><dl><div class="key-entry"><dt><span data-tex="\phi_u,\ \phi_T"></span></dt><dd>Undrained friction angle in the total-stress clay example, using two common subscripts. <span>degrees</span></dd></div><div class="key-entry"><dt><span data-tex="c_T,\ s_u"></span></dt><dd>Total-stress intercept and undrained shear strength. They coincide for the horizontal strength line shown. <span>kPa or ksf</span></dd></div><div class="key-entry"><dt><span data-tex="c'"></span></dt><dd>Cohesion intercept in effective stresses. <span>kPa or ksf</span></dd></div></dl></div></div></div></section></main><script>/* Original, purely kinematic 2-D teaching construction; not a DEM or soil law. */
+<div class="symbol-guide" tabindex="-1" id="shear-key" role="region" aria-label="Symbols and units"><div class="key-title"><h2>Symbols and units</h2><a href="#key-top" class="key-return">Back to controls ↑</a></div><div class="key-sections"><div class="key-block"><h3>Motion and volume</h3><dl><div class="key-entry"><dt><span data-tex="V_i"></span></dt><dd>Sample volume before any added load. <span>same volume units as the other volumes</span></dd></div><div class="key-entry"><dt><span data-tex="M"></span></dt><dd>Illustrative stiffness relating the drained loading increment to fractional volume loss. <span>kPa or ksf</span></dd></div><div class="key-entry"><dt><span data-tex="x"></span></dt><dd>Fraction of the distance to the travel mark. <span>unitless</span></dd></div><div class="key-entry"><dt><span data-tex="m"></span></dt><dd>Fraction of the available friction mobilized at this travel. <span>unitless</span></dd></div><div class="key-entry"><dt><span data-tex="V_0,\ \Delta V"></span></dt><dd>Volume just before shear and the change due to shear alone. Expansion is positive. <span>same volume units</span></dd></div><div class="key-entry"><dt><span data-tex="\Delta V/V_0"></span></dt><dd>Relative volume change. The drained value describes what the sand would do if water could flow. <span>fraction or %</span></dd></div><div class="key-entry"><dt><span data-tex="K"></span></dt><dd>Model factor that converts restrained volume change into a pressure change. <span>kPa or ksf</span></dd></div></dl></div><div class="key-block"><h3>Pressure and shear</h3><dl><div class="key-entry"><dt><span data-tex="\sigma_v,\ \sigma'_v"></span></dt><dd>Total and effective vertical stresses. Compression is positive. On this horizontal plane <span data-tex="\sigma_v=\sigma_n"></span> and <span data-tex="\sigma'_v=\sigma'_n"></span>. <span>kPa or ksf</span></dd></div><div class="key-entry"><dt><span data-tex="\sigma_n,\ \sigma'_n"></span></dt><dd>Total and effective stresses normal to the sliding surface. The prime marks stress carried by the grains. <span>kPa or ksf</span></dd></div><div class="key-entry"><dt><span data-tex="u_0,\ u,\ \Delta u"></span></dt><dd>Initial and current gauge pore pressures and the change from the initial value. Here <span data-tex="u_0=0"></span>, so <span data-tex="u=\Delta u"></span>. A negative value is below atmospheric pressure. <span>kPa or ksf</span></dd></div><div class="key-entry"><dt><span data-tex="\tau"></span></dt><dd>Shear stress along the sliding surface. Compare the applied push with the resistance. <span>kPa or ksf</span></dd></div><div class="key-entry"><dt><span data-tex="\phi'"></span></dt><dd>Effective friction angle at full mobilization for both sand states. <span>degrees</span></dd></div><div class="key-entry"><dt><span data-tex="\tan\phi'=0.60"></span></dt><dd>Illustrative friction coefficient at full mobilization. <span>unitless</span></dd></div></dl></div><div class="key-block"><h3>Loading and circles</h3><dl><div class="key-entry"><dt><span data-tex="\sigma_h"></span></dt><dd>Horizontal total normal stress in the direction of shearing. Its value is inferred from the illustrated circle. <span>kPa or ksf</span></dd></div><div class="key-entry"><dt><span data-tex="\Delta\sigma_n"></span></dt><dd>Increase in all-around pressure before shearing. Compression is positive. <span>kPa or ksf</span></dd></div><div class="key-entry"><dt><span data-tex="\Delta u_L,\ \Delta u_S"></span></dt><dd>Pore pressure changes from loading and from shear. A drop is negative. <span>kPa or ksf</span></dd></div><div class="key-entry"><dt><span data-tex="C,\ C'"></span></dt><dd>Total and effective circle centers on the normal stress axis. <span>kPa or ksf</span></dd></div><div class="key-entry"><dt><span data-tex="R"></span></dt><dd>Common circle radius and maximum shear stress across planes. Positive shear plots upward. <span>kPa or ksf</span></dd></div></dl></div><div class="key-block"><h3>Strength notation</h3><dl><div class="key-entry"><dt><span data-tex="\phi_u,\ \phi_T"></span></dt><dd>Undrained friction angle in the total-stress clay example, using two common subscripts. <span>degrees</span></dd></div><div class="key-entry"><dt><span data-tex="c_T,\ s_u"></span></dt><dd>Total-stress intercept and undrained shear strength. They coincide for the horizontal strength line shown. <span>kPa or ksf</span></dd></div><div class="key-entry"><dt><span data-tex="c'"></span></dt><dd>Cohesion intercept in effective stresses. <span>kPa or ksf</span></dd></div></dl></div></div></div></section></main><script>/* Original, purely kinematic 2-D teaching construction; not a DEM or soil law. */
 (function(global){
   'use strict';
   const ROWS=4,COLUMNS=8,RADIUS=25;
@@ -978,8 +1049,8 @@ function stressGraph(s,path,pair=null){
   for(let [c,color,dash] of [[s.ce,a,'none'],[s.ct,b,'8 5']]){
    if(s.r>.001){
     d+='<circle cx="'+X(c)+'" cy="'+zero+'" r="'+(sx*s.r)+'" stroke="'+color+'" fill="'+color+'" fill-opacity=".04" stroke-dasharray="'+dash+'" stroke-width="3"/>';
-    line(X(c)-4,zero,X(c)+4,zero,color,1.8);
-    line(X(c),zero-4,X(c),zero+4,color,1.8);
+    line(X(c)-5,zero,X(c)+5,zero,color,2.5);
+    line(X(c),zero-5,X(c),zero+5,color,2.5);
     if(tops)line(X(c),zero,X(c),Y(s.r),color,1.4,'3 4');
    }
   }
@@ -1005,6 +1076,7 @@ function stressGraph(s,path,pair=null){
   line(l,y,l,y-offset,p,1.3);line(r,y,r,y-offset,p,1.3);
   line(l,y-offset,r,y-offset,p,2.6);
  }else line(l,y,r,y,p,3);
+ if(!path&&y<zero-6){line(r,y+6,r,zero,b,1.4,"2 3");line(r-2,zero,r+2,zero,b,2.8)}
  const close=Math.abs(r-l)<11;
  dot(ef,h,a,false,close?8:6.3);dot(tot,h,b,false,close?4.5:6.3);
  line(360,11,384,11,p,3);
@@ -1022,7 +1094,7 @@ function showLimits(a,b){
  const weak=a.cap<b.cap?'drained':'undrained',strong=a.cap>b.cap?'drained':'undrained';
  const gain=Math.abs(a.tau-b.tau);
  put('whichTest',(dense?'Dense':'Loose')+' sand · Effective stress in both samples');
- put('circleNote','The filled dots show shear on the sliding plane. A ring marks the point where a circle touches the green strength line.');
+ Eq.write('circleNote','The filled dots show shear on the sliding plane. A ring marks the point where a circle touches the green strength line.');
  put('pathNote',tops?'The paths trace each effective circle’s center and radius. Switch to Shear plane to compare the shear resistance directly.':'Watch the shear stresses rise together. A green bracket shows any extra resistance after one circle reaches the line.');
  for(const [id,z] of [['open',a],['closed',b]]){
   put(id+'Tau',capValue(z.tau));
@@ -1040,6 +1112,102 @@ function showLimits(a,b){
  if(over(push,high))story='The push exceeds both limits. Both circles show the last attainable states.';
  put('gainStory',story);
 }
+let useMotion=false;
+const cRound=x=>x.toFixed(3);
+function volumePlot(a,b,shear){
+ const left=58,wide=478,base=shear?118:48,Y=f=>base-(shear?2110:7420)*f,X=x=>left+wide*x;
+ const current=shear?a.v:a.loadingV;
+ const axis=shear?'Plate travel to the mark (%)':'Added normal stress ('+unit()+')';
+ const description=(shear?'Shear only, measured from the start of shear':'Normal loading from the original state')+'. Drained soil volume change '+netPercent(current)+', undrained 0.00%.';
+ let svg='<svg role="img" aria-label="'+description+'" viewBox="0 0 560 265"><g font-family="Arial,sans-serif" font-size="15" fill="#405d6c">';
+ const line=(l,t,r,h,color,width,dash)=>{svg+='<path d="M'+l+' '+t+'L'+r+' '+h+'" stroke="'+color+'" stroke-width="'+width+'" stroke-dasharray="'+(dash||'none')+'" fill="none"/>'};
+ const text=(x,y,label,align='middle',color='#405d6c',weight=400)=>{svg+='<text x="'+x+'" y="'+y+'" text-anchor="'+align+'" fill="'+color+'" font-weight="'+weight+'">'+label+'</text>'};
+ text(left,17,shear?'From start of shear (%)':'Change from initial volume (%)','start','#405d6c',600);
+ text(left+wide,17,'Drained '+netPercent(current),'end','#0962ac',600);
+ text(left+wide/2,259,axis,'middle','#405d6c',600);
+ if(shear)svg+='<rect x="58" y="30" width="478" height="88" fill="#e8f5ef"/><rect x="58" y="118" width="478" height="93" fill="#fcf0e7"/>';
+ for(let j=0;j<=4;j++){
+  const q=j*.25;
+  line(X(q),30,X(q),211,j?'#dce7eb':'#405d6c',j?1:1.5);
+  text(X(q),231,shear||!us?j*25:fmt(j*25));
+ }
+ for(const j of shear?[-4,-2,0,2,4]:[-2,-1.5,-1,-.5,0]){
+  line(left,Y(j/100),left+wide,Y(j/100),j?'#dce7eb':'#9eb5bc',1);
+  text(left-10,Y(j/100)+5,(j>0?'+':'')+j,'end');
+ }
+ line(left,211,left+wide,211,'#405d6c',1.5);
+ if(shear){
+  text(left+10,56,'Dense · dilation','start','#1b6b52',600);
+  text(left+10,194,'Loose · contraction','start','#92441d',600);
+  let reference='';
+  for(let j=0;j<=100;j++){
+   const x=j/100;
+   reference+=(j?'L':'M')+cRound(X(x))+' '+cRound(Y((dense?-.04:.03)*m(x)));
+  }
+  svg+='<path data-run="other" d="'+reference+'" fill="none" stroke="#627b85" stroke-width="2.4" stroke-dasharray="3 5"/>';
+  if(a.x>.05){
+   line(X(a.x),Y(a.v),X(a.x),base,'#0962ac',1.65,'3 3');
+  }
+ }
+ const values=[];
+ for(const z of [a,b]){
+  const color=z.sealed?'#a55026':'#0962ac',dash=z.sealed?'8 5':'none';
+  const fraction=shear?z.x:preload/100;
+  const ordinate=f=>z.sealed?0:shear?(dense?.03:-.04)*m(f):-100*f/loadingStiffness;
+  const trace=(end,opacity)=>{
+   let path='';
+   const steps=shear&&!z.sealed?100:1;
+   for(let j=0;j<=steps;j++){const f=j/steps*end;path+=(j?'L':'M')+cRound(X(f))+' '+cRound(Y(ordinate(f)))}
+   svg+='<path data-run="'+(opacity===1?'actual':'preview')+'" d="'+path+'" fill="none" stroke="'+color+'" stroke-linecap="round" opacity="'+opacity+'" stroke-width="3.5" stroke-dasharray="'+dash+'"/>';
+  };
+  trace(1,.22);trace(fraction,1);
+  values.push([X(fraction),Y(ordinate(fraction)),color]);
+ }
+ const same=Math.hypot(values[0][0]-values[1][0],values[0][1]-values[1][1])<12;
+ for(let i=0;i<values.length;i++){
+  const [x,y,color]=values[i];
+  svg+='<circle data-sample="'+(i?'undrained':'drained')+'" cx="'+x+'" cy="'+y+'" r="'+(same?(i?4:8.4):6.2)+'" fill="'+color+'" stroke="white" stroke-width="2"/>';
+ }
+ return svg+'</g></svg>';
+}
+function displayVolume(a,b){
+ $('volumePlots').hidden=useMotion;$('volumeSamples').hidden=!useMotion;
+ press('vLoose',!dense);press('vDense',dense);
+ press('vCells',useMotion);press('vCurves',!useMotion);
+ if(!useMotion||printingVolumes){
+  $('vLoading').innerHTML=volumePlot(a,b,false);
+  $('vShearing').innerHTML=volumePlot(a,b,true);
+ }
+ put('vBefore',preload?'Water leaves the drained sample as the load increases. Its volume falls by '+(100*Math.abs(a.loadingV)).toFixed(2)+'% before shear.':'Both samples start at their original volume. Add normal stress to see the drained sample settle.');
+ put('vAfter',(a.x?(dense?'The drained sand dilates and draws water in.':'The drained sand contracts and expels water.'):(dense?'Watch for dilation as the dense sand shears.':'Watch for contraction as the loose sand shears.'))+' Net change including loading is '+netPercent(a.totalV)+'.');
+ put('vDatum',useMotion&&!printingVolumes?'The copper mark shows the water level just before shear.':'The shear plot starts at zero using the volume after loading.');
+ for(const z of [a,b])put(z.sealed?'vClosed':'vOpen','Shear '+netPercent(z.v)+'  ·  Net '+netPercent(z.totalV));
+ if(useMotion||printingVolumes){
+  for(let i=0;i<=1;i++){
+   const source=$('cell'+i),dest=$('motion'+i);
+   if(dest.width!==source.width||dest.height!==source.height){dest.width=source.width;dest.height=source.height}
+   let ctx=dest.getContext('2d');ctx.clearRect(0,0,dest.width,dest.height);ctx.drawImage(source,0,0);
+   dest.setAttribute('aria-label',source.getAttribute('aria-label'));
+  }
+ }
+ put('motionTag0','The dotted line marks the initial water level. The copper line marks the level before shear, when the soil volume change was '+netPercent(a.loadingV)+'.');
+ put('motionTag1','The sealed sample can change shape. Its water level, height and volume stay fixed.');
+ put('vPrint',(dense?'Dense':'Loose')+' sand · Added normal stress '+stress(preload)+' · Drained travel '+pct(a.x)+' · Undrained travel '+pct(b.x)+'.');
+ put('vAdded',change(preload));put('vApplied',$('value').textContent);put('vMode',force?'Applied shear':'Plate travel');
+ for(const [dest,src] of [['vLoad','preload'],['vTravel','slider']]){
+  for(const key of ['max','step','value'])$(dest)[key]=$(src)[key];
+  $(dest).setAttribute('aria-valuetext',$(src).getAttribute('aria-valuetext'));
+ }
+ $('vSequence').hidden=force;$('vSequence').disabled=$('playStages').disabled;
+ put('vSequence',$('playStages').textContent);put('vPlay',$('play').textContent);
+ $('vPlay').disabled=$('play').disabled;
+ put('vTip',useMotion&&!printingVolumes?'The blue water surface follows the current state. The percentages show changes in soil volume.':'Blue shows the selected sand. Pale lines show the rest of the test. The dotted curve shows the other drained sand at equal travel. Both sealed samples stay at zero.');
+}
+function locateCenter(s){
+ Eq.write('circleNote','<span class="locator"><b>On plane '+stress(s.n)+'</b><b>Center '+stress(s.ct)+'</b></span>The dark dot stays above the applied normal stress during shear. The cross marks the total circle’s center, which depends on the assumed horizontal stress.');
+ Eq.write('centerMath',Eq.math("C=C'+u=\\sigma_n+\\frac{\\tau^2}{\\sigma'_n}")+Eq.math("C"+'\\approx '+fmt(s.n)+"+\\frac{"+fmt(s.tau)+"^2}{"+fmt(s.ef)+"}\\approx "+Eq.val(stress(s.ct))));
+}
+let printingVolumes=false;
 function showStress(a,b){
  const s=closedPlot?b:a;
  for(let [k,v] of Object.entries({chartOpen:!comparing&&!closedPlot,chartClosed:!comparing&&closedPlot,chartLoose:!dense,chartDense:dense,chartSI:!us,chartUS:us,pathTop:tops,pathPlane:!tops}))press(k,v);
@@ -1089,10 +1257,11 @@ function showStress(a,b){
  press('compareLimits',comparing);
  $('strengthReadout').hidden=$('compareKeys').hidden=!comparing;
  put('labTitle',comparing?'Which sample resists more shear?':'How does water shift the circle?');
+ $('centerMath').hidden=comparing;
  if(comparing){
   showLimits(a,b);
  }else{
-  put('circleNote','The green angle marks the effective friction angle. With zero pore pressure the circles coincide. Positive pressure moves the effective circle left. Negative pressure moves it right.');
+  locateCenter(s);
  }
  $('plotShear').step=$('slider').step;
  $('animateLoad').hidden=force&&!comparing;
@@ -1130,7 +1299,7 @@ function render(now=performance.now()){
  }
  Eq.write('boundary','On this horizontal plane, '+Eq.math("\\sigma'_v=\\sigma'_n=\\sigma_v-u")+'. The bar tick marks total stress. Blue stripes show negative gauge pressure. The reservoir measures water exchange at constant pressure.');
  Eq.write('constants','Both samples start at '+Eq.math("\\sigma_v=\\sigma'_v="+Eq.val(stress(initialStress,0)))+' and '+Eq.math('u_0='+Eq.val(stress(0,0)))+'. Gauge pressure is measured relative to the atmosphere. Negative values assume the sample stays saturated. The illustrative loading stiffness is '+Eq.math('M='+Eq.val(stress(loadingStiffness,0)))+' and the shear coupling is '+Eq.math('K='+Eq.val(stress(1000,0)))+'.');
- put('next',force?'Try equal movement':'Try the same push');plot(a,b);showStress(a,b)
+ put('next',force?'Try equal movement':'Try the same push');plot(a,b);showStress(a,b);displayVolume(a,b)
 }
 let chosen=-1,answerFor='';
 function updateForce(){
@@ -1268,7 +1437,7 @@ $('dense').onclick=()=>choose(true);$('loose').onclick=()=>choose(false);
 $('move').onclick=()=>switchMode(false);$('push').onclick=()=>switchMode(true);
 $('next').onclick=()=>{switchMode(!force);$(force?'push':'move').focus({preventScroll:true});window.scrollTo(0,0)};
 for(let id of ['si','us'])$(id).onclick=()=>{us=id==='us';render()};
-$('reset').onclick=()=>{leaveLimits();stop();dense=force=false;move=preload=0;closedPlot=true;tops=false;push=45;render();question()};
+$('reset').onclick=()=>{leaveLimits();stop();dense=force=false;move=preload=0;closedPlot=true;tops=useMotion=false;push=45;render();question()};
 $('left').onclick=()=>{stop();set(force?45:0)};$('right').onclick=()=>{stop();set(force?70:1)};
 $('play').onclick=()=>play();$('slider').oninput=$('plotShear').oninput=e=>{stop();set(+e.target.value/(force?1:100))};
 $('slider').onkeydown=$('plotShear').onkeydown=e=>{
@@ -1282,9 +1451,13 @@ for(let i of [0,1]){
  c.onpointermove=e=>{if(drag&&drag.c===c&&e.pointerId===drag.id&&!force)set(drag.p+(e.clientX-drag.left)*602/(68*c.getBoundingClientRect().width))};
  c.onpointercancel=c.onlostpointercapture=c.onpointerup=()=>{drag=null;document.body.classList.remove('dragging')};
 }
+$('vLoose').onclick=()=>choose(false);$('vDense').onclick=()=>choose(true);
 let flags=[];
-$('print').onclick=()=>window.print();window.addEventListener('beforeprint',()=>{if($('water').hidden)return;stop();render();flags=[...document.querySelectorAll('#water details')].map(d=>d.open);document.querySelectorAll('#water details').forEach(d=>d.open=true)});
-window.addEventListener('afterprint',()=>{if($('water').hidden)return;document.querySelectorAll('#water details').forEach((d,i)=>d.open=flags[i]);render()});
+$('vLoad').oninput=$('preload').oninput;$('vTravel').oninput=$('slider').oninput;$('vTravel').onkeydown=$('slider').onkeydown;
+$('vCurves').onclick=()=>{useMotion=false;render()};$('vCells').onclick=()=>{useMotion=true;render()};
+$('vSequence').onclick=()=>play(true);$('vPlay').onclick=()=>play();
+$('print').onclick=()=>window.print();window.addEventListener('beforeprint',()=>{if($('water').hidden)return;printingVolumes=true;stop();render();flags=[...document.querySelectorAll('#water details')].map(d=>d.open);document.querySelectorAll('#water details').forEach(d=>d.open=true)});
+window.addEventListener('afterprint',()=>{printingVolumes=false;if($('water').hidden)return;document.querySelectorAll('#water details').forEach((d,i)=>d.open=flags[i]);render()});
 const packing=$('packing'), water=$('water'), title=document.querySelector('.top h1'), intro=document.querySelector('.top .intro'), label=document.querySelector('.top .eyebrow');
 const original={title:title.textContent,intro:intro.textContent,label:label.textContent};
 function show(second, user=false){
