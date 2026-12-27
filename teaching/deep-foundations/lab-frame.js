@@ -21,7 +21,7 @@
       const open = document.getElementById('open-sand');
       const reveal = () => frame.scrollIntoView({block:'start',behavior:'instant'});
       doc.addEventListener('sand-part', ({detail: second}) => {
-        if (open) open.href = second ? 'demo.html#drainage' : 'demo.html';
+        if (open) open.href = frame.src.split('#')[0] + (second ? '#drainage' : '');
         history.replaceState(null, '', location.pathname + location.search + (second ? '#drainage' : ''));
         fit();
         reveal();
@@ -34,7 +34,15 @@
         if (doc.fullscreenElement) el.scrollIntoView();
         else window.scrollBy({top: frame.getBoundingClientRect().top + el.getBoundingClientRect().top - 95, behavior:'instant'});
       });
-      if (location.hash === '#drainage') step.click();
+      function syncPart() {
+        if (current !== doc) return;
+        if (location.hash === '#drainage') step.click();
+        else if (location.hash === '' && step.getAttribute('aria-pressed') === 'true') {
+          doc.getElementById('step-packing').click();
+        }
+      }
+      window.addEventListener('hashchange', syncPart);
+      syncPart();
     }
     // When the shear lab returns to the controls, bring the frame back into view.
     const back = doc.querySelector('#next');
