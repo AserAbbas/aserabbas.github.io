@@ -7,8 +7,8 @@
 <style>
 *{box-sizing:border-box}
 :root{
- --ink:#16253E;--shaft:#00766F;--toe:#B54C21;--ochre:#D29A4B;--sky:#BBD4ED;
- --muted:#465D73;--rule:#CBD6E1;--mist:#F0F5F8;--paper:#FFF;
+ --ink:#173746;--shaft:#286b88;--toe:#ad5d34;--ochre:#D29A4B;--sky:#BBD4ED;
+ --muted:#536d7a;--rule:#CBD6E1;--mist:#F0F5F8;--paper:#FFF;
  font:clamp(16px,1.2vw,21px)/1.4 "Segoe UI",Arial,sans-serif;font-variant-numeric:tabular-nums;
  color:var(--ink);background:var(--paper)
 }
@@ -223,19 +223,56 @@ footer{border-top:1px solid var(--rule)}footer p+p{margin-top:.3rem}
 }
 </style>
 <noscript><style>.tools,.predict,.controls,.view,.work,#limits,.line{display:none}</style></noscript>
-</head>
+<meta name="author" content="Aser Abbas, Ph.D., P.E."><style>@media screen{
+:root{--navy:#173746;--ink:#173746;--muted:#536d7a;--rule:#cbdadf;--line:#cbdadf;--sub:#536d7a;--shaft:#286b88;--teal:#286b88;--blue:#286b88;--toe:#ad5d34;--rust:#ad5d34;--ochre:#ad5d34;--mist:#edf3f5;--paper:#fff;--copper:#ad5d34;color:var(--navy);background:#f5f8f9;font:16px/1.5 Arial,Helvetica,sans-serif;font-variant-numeric:tabular-nums}
+body{background:#f5f8f9;color:var(--navy);max-width:1450px;margin:auto;padding:1.7rem 2rem}
+main,.mast,header>div,footer{width:100%;max-width:none;margin:0}
+header{color:var(--navy);background:none;border:0}
+header>div.mast{display:flex;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;gap:1rem;padding:0;margin:0 0 1rem}
+.mast .brand,.eyebrow,header .small{font:600 .875rem/1.5 Arial,Helvetica,sans-serif;color:var(--copper);text-transform:uppercase;letter-spacing:.13em;margin:0 0 .7rem}
+.mast .brand span{margin:0 .55rem;color:inherit}
+h1,h2,h3,.case h3{font-family:Georgia,'Times New Roman',serif;font-weight:400;letter-spacing:0;line-height:1.2}
+h1{font-size:2.25rem;margin:0 0 .45rem}h1::after{display:none}h2{font-size:1.55rem}.case h3{font-size:1.35rem}
+.interactive-author{font:400 .875rem/1.5 system-ui,sans-serif;opacity:.85;margin:.5rem 0 0;color:inherit;max-width:70ch}
+.lab-intro{color:var(--muted);max-width:66rem;line-height:1.6;margin:0 0 1.1rem}
+button,.mode label,.mast .tools button,.units button,.tools .switch button,#rate .switch button,.seg button,.mode label:first-of-type,.mode label:last-of-type{font-family:Arial,Helvetica,sans-serif;font-weight:400;border-radius:0}
+button:not(.ticks button):not(#valve),.mode label,.mast .tools button{border:1px solid #aebfc7;color:var(--navy);background:white;padding:.5rem .85rem;min-height:43px;font-size:.95rem}
+button:hover:not(.ticks button):not(#valve),.mode label:hover,.mast .tools button:hover{border-color:var(--copper);color:var(--navy);background:#f6fafa}
+button[aria-pressed=true]:not(#valve),.mast .tools button[aria-pressed=true],#rate .switch button[aria-pressed=true],input[type=radio]:checked+label,button.primary:not(#valve),button.primary:hover:not(#valve){background:#173746;color:white;border-color:#173746}
+button:focus-visible,input:focus-visible,summary:focus-visible,a:focus-visible{outline-color:var(--copper);outline-offset:2px}
+input[type=range],input[type=radio]{accent-color:var(--copper)}
+.mast .tools{display:flex;flex-wrap:wrap;max-width:100%;gap:.6rem;margin:0;align-items:center}.tools svg{display:none}.mast .tools .switch,#rate .switch{border:none;border-radius:0}.tools .units button+button,.switch button+button{margin-left:-1px}
+#compare .controls,.live>.bar,main>.controls{background:white;border:1px solid var(--line);padding:1rem 1.25rem;margin:1.15rem 0}
+.predict,.question{background:#edf3f5;border:0;border-left:3px solid var(--copper);padding:.78rem 1rem;margin:.5rem 0 1.1rem}.predict .tag{border:0;padding:0}
+.live .art{gap:1.15rem}.live .art>figure,.view,#compare article,#rate figure.graph{background:#fff;border:1px solid var(--line);border-top:3px solid var(--blue);padding:1rem;min-width:0}
+.live .art>figure:nth-child(2),#compare article:last-child{border-top-color:var(--copper)}
+.fhead{font:400 1.2rem/1.3 Georgia,serif;border:0;padding:0 0 .7rem}.letter{font-family:Arial,sans-serif;color:var(--copper)}
+#compare .split{gap:1.3rem}#compare .case{border:0;padding:0 0 .4rem}
+#compare article .take{color:var(--muted);margin-bottom:.4rem}
+#compare .actions{margin:.8rem 0;padding:.9rem 0}.case .num{font-weight:400}
+#rate{border-top:1px solid var(--rule)}#rate .small,.tag{color:var(--copper)}
+#rate .rateval{font-weight:400}.carddata strong,.reading .value,.reading:last-child .value{font-family:Arial,sans-serif;font-weight:500}
+footer,.foot{color:var(--muted);font-size:.875rem}
+@media(max-width:950px){body{padding:1.3rem}.mast .tools{gap:.5rem}.live .art>figure,.view,#compare article,#rate figure.graph{padding:.82rem}}
+@media(max-width:750px){#compare .split{grid-template-columns:1fr}.live .art{grid-template-columns:1fr}.live .art .section{grid-column:1/-1}.mast .brand{font-size:.77rem}.mast .tools{gap:.4rem}.mast .tools button,button:not(.ticks button):not(#valve){font-size:.87rem;padding:.42rem .57rem}.readout h2{font-size:1.25rem}}
+@media(max-width:670px){body{padding:1rem}h1{font-size:1.88rem}.mast .brand span{margin:0 .32rem}.mast .brand{letter-spacing:.09em}.live>.bar,main>.controls,#compare .controls{padding:.7rem}.tools .wide{display:none}.live .art>figure,.view,#compare article,#rate figure.graph{padding:.6rem}.mast .tools button{min-height:39px}.lab-intro{font-size:.95rem}.fhead{font-size:1.18rem}.view{gap:.6rem}.tools .units button,.tools .switch button{padding-inline:.55rem}.predict .cluster{flex-wrap:wrap}.controls .cluster{flex-wrap:wrap}.predict,.question{padding:.65rem}.mode label{padding:.42rem .58rem;font-size:.88rem}}
+@media(max-width:425px){.mast .tools button,button:not(.ticks button):not(#valve){font-size:.82rem;padding-inline:.43rem}.mast .tools{column-gap:.32rem}.mast .tools .wide{display:none}header>div.mast{gap:.7rem}.interactive-author{font-size:.79rem}.case h3{font-size:1.23rem}.live .art>figure,.view,#compare article,#rate figure.graph{padding:.5rem}}
+}
+@media print{.lab-intro,.interactive-author{display:none!important}}
+@media screen{#rate figure.graph{margin:0}#rate .experiment>*{min-width:0}.calcs{padding-top:.85rem}#rate,#compare{scroll-margin-top:12px}}
+@media print{header{color:#173746!important;background:white!important;border-bottom:1px solid #cbdadf!important}.mast .brand{font:600 .84rem Arial,sans-serif;letter-spacing:.09em;text-transform:uppercase;color:#994c26}.mast h1{font-family:Georgia,serif;font-weight:400;color:#173746}.mast h1::after{display:none}}</style></head>
 <body class="layer">
 <header><div class="mast">
-<div><div class="brand">CVE/OCE 583<span>/</span>Deep Foundations<span>/</span>Lab 02</div>
-<h1>Pile resistance by depth</h1></div>
+<div><div class="brand">CVE/OCE 583 · Deep Foundations · Lab 02</div>
+<h1>Pile resistance by depth</h1><p class="interactive-author">Developed by Aser Abbas, Ph.D., P.E. · University of Rhode Island</p></div>
 <div class="tools">
 <div class="units" role="group" aria-label="Display units">
 <button type="button" data-units="si" aria-pressed="true" title="SI units">SI</button>
 <button type="button" data-units="us" aria-pressed="false" title="English units (US customary)">English</button>
 </div>
-<button id="reset"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 4v7h7 M3 11a9 9 0 1 1 2 7"/></svg>Reset</button>
-<button id="print"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M6 9V3h12v6 M6 17H2V9h20v8h-4 M6 14h12v8H6z M17 11.5h2"/></svg>Print<span class="wide"> sheet</span></button>
-</div></div></header>
+<button type="button" id="fullscreen">Full screen</button><button id="reset"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 4v7h7 M3 11a9 9 0 1 1 2 7"/></svg>Reset</button>
+<button id="print"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M6 9V3h12v6 M6 17H2V9h20v8h-4 M6 14h12v8H6z M17 11.5h2"/></svg>Print</button>
+</div></div></header><p class="lab-intro">Change the pile length and watch the toe cross from sand into clay. Compare the change at the toe with the gain along the shaft.</p>
 <main>
 <noscript>Open this offline file in a browser with JavaScript enabled to use the model.</noscript>
 <section class="predict" aria-label="Prediction">
@@ -335,7 +372,7 @@ function model(d){
   const toe = layer.qp*Ap;
   return {d,layer,parts,shaft,toe,total:shaft+toe};
 }
-const ink='#16253E', teal='#00766F', orange='#B54C21';
+const ink='#173746', teal='#286b88', orange='#ad5d34';
 const y = d=>73+17*d;
 const x = r => (english?70:52) + (english?480:498)*r/5000;
 const label=(a,b,t,anchor='start',attrs='')=>`<text x="${a}" y="${b}" text-anchor="${anchor}" ${attrs}>${t}</text>`;
@@ -471,5 +508,5 @@ $('reset').addEventListener('click',()=>{
 $('print').addEventListener('click',()=>window.print());
 refreshUnits();
 </script>
-</body>
+<script>(()=>{const control=document.getElementById('fullscreen');if(!document.fullscreenEnabled)control.hidden=true;control.onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch{control.textContent='Use browser full screen'}};document.addEventListener('fullscreenchange',()=>control.textContent=document.fullscreenElement?'Exit full screen':'Full screen')})();</script></body>
 </html>
