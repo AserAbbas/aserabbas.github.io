@@ -469,6 +469,7 @@ function drawPulse(b,i,t){
     if(r&&u===1&&first)lead=origin+b.S*stressScale*Math.abs(1+r);
     const wide=lead>x+129;
     if(first&&u===1&&r!==0){
+     if(playing)return ''; // The live toe stroke already marks the front during playback.
      const fctr=r===1?'2×':r===-1?'0':r>0?'1.5×':'0.5×';
      const bx=r>0?Math.min(x+192,lead+12):x+128;
      return '<g data-part="front" data-depth="'+num(L,6)+'">'+
@@ -492,9 +493,11 @@ function drawPulse(b,i,t){
     const cur=stressAtToe(b,u,r);
     wave+=toeStroke(origin,Y+H,b.S*stressScale,cur.incoming,cur.net,'rigToe'+i);
   }
-  if(u===1){
-    const title={free:'Stress cancels',soft:'Half the stress',matched:'No reflection',hard:'50% more stress',fixed:'Stress doubles'}[s.toe];
-    wave+=txt(x+123,Y+74,title,navy,17,'middle',true)+txt(x+123,Y+104,show(b.stress(t,1,r),'s'),col,21,'middle',true);
+  if(u>=1&&u<1.4){
+    // Remember the peak while the current stress and returning front keep moving.
+    const factor={free:'0',soft:'0.5×',matched:'1×',hard:'1.5×',fixed:'2×'}[s.toe];
+    wave+=txt(x+123,Y+74,'Toe peak · '+factor,navy,17,'middle',true)+
+      txt(x+123,Y+104,show(b.stress(T,1,r),'s'),col,21,'middle',true);
   }
  }
  $('headMark'+i).style.visibility=nearHead?'hidden':'visible';
@@ -551,7 +554,7 @@ function displayTime(){
   const values=[show(b.v,'v'),showPeak?show(b.S,'s'):'Predict',showPeak?show(b.F,'f',1):'—',show(b.incident(t),'s'),show(b.energy(t),'e'),show(c*tailTime(b),'h',1),show(b.stress(t,1,r),'s')];
   values.forEach((v,j)=>{let el=$(id+j);if(el.textContent!==v)el.textContent=v});
  }
- $('results').classList.toggle('toeHit',s.pos===650);
+ $('results').classList.toggle('toeHit',s.pos>=650&&s.pos<790);
  $('marks').innerHTML=marks;
  let time=after?num(t*1000,2)+' ms':'−'+num(-t,3)+' s';
  $('clock').value=Math.round(s.pos);$('clock').setAttribute('aria-valuetext',phase()+', '+time+' relative to impact');
@@ -720,7 +723,7 @@ function totalProfile(i,b,u,rc,coord){
  }
  let yy=clamp(yf,y0+17,yt-18);
  out+=arrow(11,yy+(returning?15:-15),yy+(returning?-15:15),tone,3.4);
- if(first){
+ if(first&&!layerRunning){
   const tx=x+w*atToe.peakRatio;
   // Leader and badges label the measured cross section, not a wide region.
   const caption=rc===1?'2×':rc===-1?'0':rc>0?'1.5×':'0.5×';
@@ -848,6 +851,14 @@ function stopLayer(){
 function layerJump(to){
  stopLayer();if(playing)pause();s.step=to;s.preview=false;drawLayers()
 }
+// Both views use the same constant time scale for the entire round trip.
+// Sample first arrival once so a frame boundary never hides the exact peak.
+const oneWayMs=5600;
+function nextWavePosition(position,dt,impact){
+ const leg=(1000-impact)/2,toe=impact+leg;
+ const next=position+leg*dt/oneWayMs;
+ return position<toe&&next>=toe?toe:Math.min(1000,next);
+}
 function playLayers(){
  if(layerRunning){stopLayer();return}
  if(playing)pause();
@@ -855,19 +866,12 @@ function playLayers(){
  s.preview=false;
  const view=$('layerCases').getBoundingClientRect(),controls=document.querySelector('.waveControls').getBoundingClientRect();
  if(controls.top<0||view.bottom>innerHeight)window.scrollBy({top:Math.round(controls.top-10),behavior:'instant'});
- layerRunning=true;let last=performance.now(),hold=0;drawLayers();
+ layerRunning=true;let last=performance.now();drawLayers();
  function tick(now){
   if(!layerRunning)return;
-  let dt=Math.min(66,now-last);last=now;
-  if(now>=hold){
-   let next=s.step+dt/(s.step>=500&&s.step<540?65:8);
-   if(s.step<485&&next>=485){next=485;hold=now+650}
-   if(s.step<500&&next>=500){next=500;hold=now+3200}
-   if(s.step<540&&next>=540){next=540;hold=now+1600}
-   if(s.step<900&&next>=900){next=900;hold=now+1450}
-   s.step=Math.min(1000,next);drawLayers();
-   if(s.step===1000){stopLayer();return}
-  }
+  const dt=clamp(now-last,0,66);last=now;
+  s.step=nextWavePosition(s.step,dt,0);drawLayers();
+  if(s.step===1000){stopLayer();return}
   layerFrame=requestAnimationFrame(tick)
  }
  layerFrame=requestAnimationFrame(tick)
@@ -940,9 +944,9 @@ function explain(){
     title='Both fronts have traveled '+show(.8*L,'h',s.u==='si'?0:1)+'.';
     msg=Math.abs(ram[0].W-ram[1].W)<1e-7?'Equal ram weights give the same pulse length, even when the peaks differ. Compare the vertical brackets.':'The heavier ram gives a longer pulse. Compare the vertical brackets from the front to the 5% tail. The sideways width shows stress magnitude.';
  }
- if(s.pos===650&&!s.goal){
+ if(s.pos>=650&&!s.goal){
   title={free:'Stress cancels at the free toe.',fixed:'Stress doubles at the fixed toe.',matched:'The full wave passes through.',soft:'Half the incoming stress remains at the toe.',hard:'Toe stress rises by half.'}[s.toe];
-  msg='Compare the peak at the head with the toe reading now. '+({fixed:'The reflected compression keeps the toe still.',free:'The tensile return leaves no force on the free end.',soft:'A tensile wave returns.',hard:'A compressive wave returns.',matched:'Matching impedances give no reflection.'})[s.toe];
+  msg='Select At toe to compare the first arrival with the peak at the head. '+({fixed:'The reflected compression keeps the toe still.',free:'The tensile return leaves no force on the free end.',soft:'A tensile wave returns.',hard:'A compressive wave returns.',matched:'Matching impedances give no reflection.'})[s.toe];
  }
  $('insight').innerHTML='<b>'+title+'</b><p>'+msg+'</p>';
  $('depthInfo').textContent='Both fronts travel at '+show(c,'v',0)+' and reach the toe at '+num(T*1000,2)+' ms. On return, the markers track the reflected pulse. The shaded width shows the combined stress magnitude.';
@@ -982,16 +986,16 @@ function jump(p){pause();advance(p);if(p===0){s.guess=null;s.plot=s.goal?'stress
 function run(){
  stopLayer();
  if(playing){pause();return}if(s.pos>=1000)jump(0);showRigs();
- playing=true;let last=performance.now(),holdUntil=0;displayTime();
+ playing=true;let last=performance.now();displayTime();
  function tick(now){
   if(!playing)return;
-  let dt=Math.min(66,now-last);last=now;
-  if(now<holdUntil){frame=requestAnimationFrame(tick);return}
-  let f=s.pos+dt*(s.pos<300?300/2900:s.pos<650?350/5600:r?350/5000:350/3100);
-  if(s.pos>=650&&s.pos<678&&r)f=s.pos+dt/90;
-  if(s.pos<300&&f>=300)f=300;if(s.pos<FULL&&f>=FULL){f=FULL;holdUntil=now+1800}if(s.pos<650&&f>=650){f=650;if(r)holdUntil=now+3100}
-  advance(f);if(f>=1000){pause();return}frame=requestAnimationFrame(tick)
- }frame=requestAnimationFrame(tick);
+  const dt=clamp(now-last,0,66);last=now;
+  const next=s.pos<300?Math.min(300,s.pos+dt*300/2900):nextWavePosition(s.pos,dt,300);
+  advance(next);
+  if(next>=1000){pause();return}
+  frame=requestAnimationFrame(tick)
+ }
+ frame=requestAnimationFrame(tick);
 }
 function clearPrediction(){s.guess=null;$('error').textContent=''}
 function loadCase(b){
