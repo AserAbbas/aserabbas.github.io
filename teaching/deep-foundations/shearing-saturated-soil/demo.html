@@ -578,11 +578,202 @@ a.key-jump{margin-left:.75rem;scroll-margin-top:6rem}
  #water #stressLab .response{padding:.31rem .5rem;margin-bottom:.2rem}
  #water #stressLab .response p{font-size:.86rem}
 }
-</style></head><body><main class="app">
+</style><style id="classroom-style">
+#water .boardLaunch,.lesson-nav #bLaunch{color:#173746;display:inline-flex;align-items:center;gap:.5em;font-weight:600}
+.lesson-nav #bLaunch{margin-left:auto}
+#water .boardLaunch:before,.lesson-nav #bLaunch:before{content:"";display:inline-block;width:.41em;height:.41em;color:#ad5d34;background:currentColor;box-shadow:.56em 0,0 .56em,.56em .56em;margin:0 .56em .56em 0}
+#water .boardLaunch{padding:.42em .72em;font-size:.94em;border:1px solid #a7bdc7;white-space:nowrap}
+#water .boardLaunch:hover,.lesson-nav #bLaunch:hover{color:#964516}
+@media(max-width:740px){.lesson-nav{flex-wrap:wrap}.lesson-nav #bLaunch{flex:1 1 100%;padding:.35rem 0 .55rem}.lesson-nav #step-water,.lesson-nav #step-packing{flex:1 1 44%}}
+@media print{#water .boardLaunch,.lesson-nav #bLaunch{display:none!important}}
+html.boardOn,html.boardOn body{overflow:hidden;background:#f2f6f7}
+.boardOn main.app{display:none!important}
+#classroom{--u:min(1vw,1.85vh);--pad:clamp(5px,calc(.85 * var(--u)),19px);--bsmall:clamp(11px,calc(1.01 * var(--u)),24px);--head:clamp(46px,calc(4.25 * var(--u)),100px);height:100vh;height:100dvh;width:100%;background:#eff4f5;font:var(--bsmall)/1.16 Arial,Helvetica,sans-serif;font-variant-numeric:tabular-nums;color:#153745;display:grid;grid-template-rows:var(--head) minmax(0,1fr);outline:0}
+#bHelp{width:1px;height:1px;overflow:hidden;position:absolute;clip-path:inset(50%)}
+#classroom .bHead{position:relative;color:white;background:#173746;display:grid;padding:0 var(--pad) 2px}
+#classroom .bProgress{position:absolute;bottom:0;left:0;right:0;background:#315564;height:3px}
+#classroom .bProgress:before{content:"";display:block;width:100%;height:100%;background:#eda956;transform-origin:0 50%;transform:scaleX(var(--through,0))}
+#bControls,#bLive{display:flex;align-items:center;justify-content:space-between;gap:.76em;white-space:nowrap}
+#classroom button{background:none;border:1px solid #86a5b3;color:#f8fcff;font:600 1em/1.1 Arial,Helvetica,sans-serif;min-height:0;padding:.62em .77em;min-width:0}
+#classroom button:hover{background:#325666}
+#classroom button:focus-visible{outline-color:#ffcd81;outline-offset:1px}
+#classroom button[aria-pressed=true],#classroom #bGo{background:white;color:#13374a;border-color:white}
+#classroom #bGo{min-width:8.65em}
+#classroom button:disabled{opacity:.54;cursor:default}
+#classroom .bSeg,#classroom .bActions{display:flex;align-items:center}
+#classroom .bSeg button+button{margin-left:-1px}
+#classroom .bActions{gap:.6em}
+#classroom #bFull{display:grid;place-items:center;padding:.49em;border:0}
+#classroom #bFull svg{height:1.44em;width:1.44em}
+#classroom .bLoad{display:grid;flex:1 0 13em;max-width:22vw;gap:0}
+#classroom .bLoad span{display:flex;align-items:center;justify-content:space-between;gap:.35em;font-size:.95em;line-height:1.15}
+#bLoadValue{color:#ffce90;font-weight:bold}
+#classroom #bLoad{width:100%;margin:0;height:1.3em;accent-color:#efad5d;min-width:0;cursor:pointer}
+#bLive{font-size:1.17em;padding:.1em .45em 0}
+#bLive strong{font:1.36em Georgia,serif;line-height:1.1}
+#bLive #bPhase{color:#ffd196;font-weight:bold}
+#bLive span{min-width:10em;text-align:right}
+#bLive #bSand{min-width:6.8em}
+#classroom.isPlaying{cursor:pointer}
+#classroom .bGrid{box-sizing:border-box;display:grid;padding:var(--pad);gap:var(--pad);grid-template-columns:repeat(2,minmax(0,1.04fr)) minmax(0,.92fr);grid-template-rows:minmax(0,.895fr) minmax(0,1.105fr);grid-template-areas:"dr ud res" "mo path vol";min-height:0}
+#classroom figure{margin:0;background:white;box-shadow:0 0 0 1px #cddade;display:flex;flex-direction:column;padding:.58em .9em .65em;min-width:0;min-height:0;overflow:hidden;border:0;gap:.3em}
+#classroom .bCell0{grid-area:dr;border-top:3px solid #146a9c}
+#classroom .bCell1{grid-area:ud;border-top:3px solid #a55026}
+#classroom .bMohr{grid-area:mo}
+#classroom .bPath{grid-area:path}
+#classroom .bVolumes{grid-area:vol}
+#classroom .bRes{grid-area:res;border-top:3px solid #173746}
+#classroom .bTitle,#classroom .bStats,#classroom .bKeys{display:flex;align-items:baseline;justify-content:space-between;gap:.4em;white-space:nowrap}
+#classroom h2{margin:0;font:normal 1.5em/1.12 Georgia,serif;color:#173746}
+#classroom .bTitle>span{font-size:1em;color:#415d6a;font-weight:600}
+#classroom .bCell0 .bTitle span,#classroom .bDr{color:#0962ac}
+#classroom .bCell1 .bTitle span,#classroom .bUd{color:#9b461e}
+#classroom .bArt{flex:1 1 0;min-height:0;min-width:0;display:grid;grid-template-rows:minmax(0,1fr);grid-template-columns:minmax(0,1fr);align-items:center;justify-items:center;pointer-events:none}
+#classroom .bArt>div,#classroom .bArt svg,#classroom canvas{height:100%;width:100%;max-width:none;display:block;margin:0;padding:0;object-fit:contain;pointer-events:none}
+#classroom .bArt svg text{font-family:Arial,Helvetica,sans-serif;font-size:17.25px}
+#classroom .bRes .bArt svg text{font-size:18px}
+#classroom .bArt svg [text-anchor="end"][font-size="15"][font-weight="600"]{font-size:15px}
+#classroom [data-art="circles"] text[x="390"],#classroom [data-art="paths"] text[x="390"]{font-size:15.3px}
+#classroom .bVolumes .bArt svg text{font-size:18px}
+#classroom .bVolumes .bArt svg text[font-size="13.5"]{font-size:13.5px}
+#classroom .bVolumes [data-art="vShearing"]{border-top:1px solid #e1e9eb;padding-top:.35em}
+#classroom .bStats{font-size:1em;flex-shrink:0}
+#classroom .bStats b{font-weight:600}
+#classroom .bStats span:nth-child(2),#classroom .bEff{color:#91471f}
+#classroom .bStats span:nth-child(3),#classroom .bWater{color:#0962ac}
+#classroom .bTrack{height:.58em;background:#edf2f3;position:relative;margin:.06em 0 .04em}
+#classroom .bTrack i{position:absolute;top:0;bottom:0;left:0;background:#ad5d34}
+#classroom .bTrack i+i{background:#2686c3}
+#classroom .bTrack.suction i+i{background:repeating-linear-gradient(135deg,#175c8a 0 3px,#dfeff8 3px 6px)}
+#classroom .bTrack:after{content:"";position:absolute;left:var(--total);height:calc(100% + 5px);top:-2px;border-left:2px solid #173746;box-shadow:1px 0 #fff;transform:translateX(-1px)}
+#classroom .bKeys{font-size:.99em;gap:.95em;justify-content:center}
+#classroom .bKeys span:before{content:"";display:inline-block;width:1.25em;vertical-align:middle;margin-right:.36em;border-top:.2em solid currentColor}
+#classroom .bKeys .bUd:before,#classroom .bKeys .bTot:before{border-top-style:dashed}
+#classroom .bKeys .bBound{color:#347664}
+#classroom .bKeys .bBound:before{border-top-style:dotted}
+#classroom .bTitle .bKeys{font-size:.93em;gap:.8em}
+#classroom .bTitle .bKeys span:before{width:.95em}
+#classroom .bKeys .bNum:before{display:none}
+#classroom .bKeys .bNum{font-weight:600}
+#classroom .bRes .bKeys{justify-content:space-around;font-weight:bold}
+@media(max-width:1130px),(max-aspect-ratio:6/5){
+#classroom{--bsmall:clamp(10px,1.08vw,15px)}
+#classroom button{padding:.54em .6em}
+#classroom .bLoad{flex-basis:12.4em}
+#classroom figure{padding:.55em .6em}
+#bControls{gap:.45em}
+#classroom .bKeys{gap:.65em}
+#classroom .bTitle .bKeys{font-size:.9em}
+}
+@media(max-width:940px){
+#classroom{--head:76px}
+#bControls{display:grid;grid-template-columns:auto auto 1fr auto;gap:.3em .5em;justify-items:stretch;align-content:center}
+#classroom .bLoad{max-width:none;grid-column:1/3}
+#classroom .bActions{grid-column:3/5;justify-content:flex-end}
+#classroom #bFull{grid-column:4;grid-row:1}
+#classroom .bSeg button{flex:1}
+#bLive{flex-wrap:wrap;justify-content:space-around;align-content:center}
+}
+@media(max-aspect-ratio:6/5){
+#classroom .bGrid{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-areas:"dr ud" "mo path" "res vol";grid-template-rows:minmax(0,.95fr) minmax(0,1.05fr) minmax(0,1.25fr)}
+#classroom{--bsmall:clamp(10px,1.4vw,20px)}
+#classroom .bTitle .bKeys{font-size:.9em}
+}
+@media(max-width:680px) and (orientation:portrait){
+ #classroom{--head:clamp(93px,13.2vh,112px);--bsmall:clamp(8px,2.35vw,12px)}
+ #classroom .bHead{font-size:clamp(9px,2.83vw,13px)}
+ #bControls{grid-template-columns:auto auto 1fr auto;gap:.35em}
+ #classroom .bSeg:nth-child(3){grid-row:2;grid-column:1/5}
+ #classroom .bLoad{grid-row:3;grid-column:1/3}
+ #classroom .bActions{grid-row:3;grid-column:3/5;font-size:.9em}
+ #classroom .bActions button{padding:.61em .43em;min-width:0!important}
+ #bLive{font-size:1.06em;display:grid;grid-template-columns:1fr 1fr;justify-items:center}
+ #bLive strong{grid-column:1/3;text-align:center}
+ #bLive span,#bLive #bSand{min-width:0}
+ #classroom .bGrid{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:minmax(0,1fr) minmax(0,1fr) minmax(0,.85fr) minmax(0,1.04fr);grid-template-areas:"dr dr" "ud ud" "mo path" "res vol"}
+ #classroom figure{padding:.4em .5em;gap:.15em}
+ #classroom .bCell{font-size:1.05em;gap:.32em}
+ #classroom figure:not(.bCell) .bTitle{flex-direction:column;align-items:center;gap:0}
+ #classroom figure:not(.bCell) h2{font-size:1.3em}
+ #classroom figure:not(.bCell) .bKeys{font-size:.9em;flex-wrap:wrap;gap:.12em .65em}
+ #classroom .bMohr .bKeys span:last-child{width:100%;text-align:center}
+ #classroom .bPath .bKeys,#classroom .bRes .bKeys{flex-direction:column;align-items:center}
+ #classroom .bTrack{height:.43em;margin-top:.15em}
+}
+@media(max-width:940px) and (orientation:landscape){
+ #classroom .bSeg button{flex:1 0 auto}
+}
+@media(orientation:landscape) and (max-height:540px){
+ #classroom{--bsmall:clamp(6px,1vw,11px);--head:9vh}
+ #bControls{display:flex;gap:.35em}
+ #classroom button{padding:.4em}
+ #classroom .bLoad{max-width:19vw}
+ #classroom #bLoad{height:1.65em}
+ #classroom #bControls .bSeg button{flex:auto}
+ #classroom #bControls .bSeg{flex-shrink:0}
+ #classroom #bLive{font-size:1.24em}
+ #classroom figure{padding:.28em .55em}
+ #bLive{flex-wrap:nowrap}
+}
+@media print{
+ .boardOn #classroom{height:7.3in;width:100%;grid-template-rows:var(--head) minmax(0,1fr) .21in;--bsmall:10px;--head:.43in;--pad:.09in;break-inside:avoid}
+ .boardOn #classroom:after{content:"Aser Abbas, Ph.D., P.E.   ·   University of Rhode Island";display:block;text-align:right;font-size:9pt;padding:0 .12in;color:#435c67}
+ .boardOn #bLive[hidden]{display:flex!important}.boardOn #bControls{display:none!important}
+ .boardOn #classroom .bGrid{display:grid;grid-template-columns:1fr 1fr .9fr;grid-template-rows:.9fr 1.1fr;grid-template-areas:"dr ud res" "mo path vol"}
+}
+</style></head><body><section id="classroom" aria-label="Drainage and shear, all figures" aria-describedby="bHelp" tabindex="-1" hidden>
+<p id="bHelp">Use Space to play or pause. During play, click anywhere to pause. Escape returns to the notebook. F toggles full screen.</p>
+<div class="bHead">
+ <div id="bControls">
+  <button id="bBack" title="Return to notebook (Esc)">← Notebook</button>
+  <div class="bSeg" role="group" aria-label="Sand state"><button id="bLoose">Loose</button><button id="bDense">Dense</button></div>
+  <div class="bSeg" role="group" aria-label="Stress plots"><button id="bDrained">Drained</button><button id="bSealed">Undrained</button><button id="bCompare" title="Compare the two effective stress circles">Compare limits</button></div>
+  <label class="bLoad" for="bLoad"><span>Added load <output for="bLoad" id="bLoadValue"></output></span><input id="bLoad" aria-label="Added normal stress" type="range" min="0" max="100" step="0.1"></label>
+  <div class="bActions"><button id="bBoth">Load &amp; shear</button><button id="bGo" title="Play or pause (Space)"></button></div>
+  <button id="bFull" aria-label="Full screen" title="Full screen (F)"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 8V2H8M12 2H18V8M18 12V18H12M8 18H2V12"/></svg></button>
+ </div>
+ <div id="bLive" hidden><strong>Drainage and shear</strong><span id="bSand"></span><span id="bPhase"></span><span id="bLoadNow"></span><span id="bTravel"></span></div>
+ <div class="bProgress"></div>
+</div>
+<div class="bGrid">
+ <figure class="bCell bCell0">
+ <div class="bTitle"><h2>Drained</h2><span id="bV0"></span></div>
+ <div class="bArt" data-art="cell0"></div>
+ <div class="bStats"><span>Total <b id="bT0"></b></span><span>Effective <b id="bE0"></b></span><span>Water <b id="bU0"></b></span></div>
+ <div class="bTrack" id="bTrack0" aria-hidden="true"><i></i><i></i></div>
+ </figure>
+<figure class="bCell bCell1">
+ <div class="bTitle"><h2>Undrained</h2><span id="bV1"></span></div>
+ <div class="bArt" data-art="cell1"></div>
+ <div class="bStats"><span>Total <b id="bT1"></b></span><span>Effective <b id="bE1"></b></span><span>Water <b id="bU1"></b></span></div>
+ <div class="bTrack" id="bTrack1" aria-hidden="true"><i></i><i></i></div>
+ </figure>
+ <figure class="bRes">
+ <div class="bTitle"><h2>Shear resistance</h2><span id="bForce"></span></div>
+ <div class="bArt" data-art="shear-chart"></div>
+ <div class="bKeys"><span class="bDr" id="bTau0"></span><span class="bUd" id="bTau1"></span></div>
+ </figure>
+ <figure class="bMohr">
+ <div class="bTitle"><h2>Mohr circles</h2><span id="bCase"></span></div>
+ <div class="bArt" data-art="circles"></div>
+ <div class="bKeys"><span class="bEff" id="bEff">Effective</span><span class="bTot" id="bTot">Total</span><span class="bBound">Strength limit · 31.0°</span></div>
+ </figure>
+ <figure class="bPath">
+ <div class="bTitle"><h2>Stress paths</h2><span id="bPlane"></span></div>
+ <div class="bArt" data-art="paths"></div>
+ <div class="bKeys" id="bPathKeys"></div>
+ </figure>
+ <figure class="bVolumes">
+  <div class="bTitle"><h2>Volume change</h2><div class="bKeys"><span class="bDr">Drained</span><span class="bUd">Undrained</span></div></div>
+  <div class="bArt" data-art="vLoading"></div>
+  <div class="bArt" data-art="vShearing"></div>
+ </figure>
+</div>
+</section><main class="app">
 <header class="top"><div><p class="eyebrow">Soil behavior · Particle rearrangement</p><h1>Same grains. Different packing.</h1><p class="interactive-author">Developed by Aser Abbas, Ph.D., P.E. · University of Rhode Island<a id="key-top" class="key-jump" href="#symbol-key">Symbols and units</a></p><p class="intro">Shear both arrangements to the right. Watch closely packed grains climb past their neighbors and a loose arrangement settle into the gaps. The grains keep the same size; the space between them changes.</p></div><div class="top-actions"><button id="fullscreen" type="button">Full screen</button></div></header>
 <nav class="lesson-nav" aria-label="Sand dilatancy experiments">
  <button type="button" id="step-packing" aria-controls="packing" aria-pressed="true"><span>01</span> Grain rearrangement</button>
- <button type="button" id="step-water" aria-controls="water" aria-pressed="false"><span>02</span> Drainage and shear</button></nav><section id="packing"><section class="controls" aria-label="Shear controls"><div class="slider-row"><label for="shear">Shear progress</label><input id="shear" type="range" min="0" max="100" step="0.5" value="0" aria-describedby="shear-help"><output id="progress" for="shear">0.0%</output></div><div class="controls-bottom"><div class="buttons"><button type="button" id="play" class="primary">Play shear</button><button type="button" id="reset">Reset</button></div><p class="small" id="shear-help">One idealized rearrangement, from 0 to half a grain diameter of slip per row.</p></div><div class="options"><label><input type="checkbox" id="contacts" checked>Highlight a grain and its supporting contact</label><label><input type="checkbox" id="initial" checked>Show the initial height</label></div></section>
+ <button type="button" id="step-water" aria-controls="water" aria-pressed="false"><span>02</span> Drainage and shear</button><button id="bLaunch" data-classroom type="button" aria-controls="classroom">All figures</button></nav><section id="packing"><section class="controls" aria-label="Shear controls"><div class="slider-row"><label for="shear">Shear progress</label><input id="shear" type="range" min="0" max="100" step="0.5" value="0" aria-describedby="shear-help"><output id="progress" for="shear">0.0%</output></div><div class="controls-bottom"><div class="buttons"><button type="button" id="play" class="primary">Play shear</button><button type="button" id="reset">Reset</button></div><p class="small" id="shear-help">One idealized rearrangement, from 0 to half a grain diameter of slip per row.</p></div><div class="options"><label><input type="checkbox" id="contacts" checked>Highlight a grain and its supporting contact</label><label><input type="checkbox" id="initial" checked>Show the initial height</label></div></section>
 <div class="samples"><section class="sample" style="--accent:#ad5d34"><p class="eyebrow">Dense arrangement</p><h2>Grains must climb.</h2><svg id="dense" class="diagram" viewBox="0 0 600 410" role="img" aria-label="Dense circular grains shearing right and moving upward as they climb past neighboring grains"></svg><div class="metrics"><div><span class="metric-label">Change in model area</span><output id="dense-change" class="metric-value">0.0%</output><span class="metric-note">Positive means expansion.</span></div><div><span class="metric-label">Void area fraction</span><output id="dense-void" class="metric-value"></output><span class="metric-note">Two-dimensional illustration.</span></div></div><p class="sample-text" id="dense-text"></p></section>
 <section class="sample" style="--accent:#286b88"><p class="eyebrow">Loose arrangement</p><h2>Grains can settle.</h2><svg id="loose" class="diagram" viewBox="0 0 600 410" role="img" aria-label="Loose circular grains shearing right and moving downward as they settle into gaps"></svg><div class="metrics"><div><span class="metric-label">Change in model area</span><output id="loose-change" class="metric-value">0.0%</output><span class="metric-note">Negative means contraction.</span></div><div><span class="metric-label">Void area fraction</span><output id="loose-void" class="metric-value"></output><span class="metric-note">Two-dimensional illustration.</span></div></div><p class="sample-text" id="loose-text"></p></section></div>
 <section class="explanation"><div><p class="eyebrow">What changes?</p><h2>The voids change,<br>not the grain size.</h2><p>In the dense arrangement, neighboring grains obstruct sideways movement. Maintaining contact while moving past them requires upward motion, increasing the height and void space.</p><p>In the loose arrangement, grains can move sideways and down into a more closely packed arrangement. The height and void space decrease.</p><p class="insight"><strong>Vertical movement is allowed.</strong> This illustrates the geometric mechanism behind drained volume change. A fixed width makes the area change follow the height change.</p></div><div class="plot-card"><h2>Compare the area changes</h2><p class="small">Exact geometry of this illustration; expansion is positive.</p><svg id="chart" class="plot" role="img" aria-label="Model area change versus shear progress, with a rising dense-arrangement curve and a falling loose-arrangement curve"></svg><div class="legend"><span><i class="swatch" style="border-color:#ad5d34"></i>Dense arrangement</span><span><i class="swatch" style="border-color:#286b88"></i>Loose arrangement</span></div></div></section>
@@ -612,7 +803,7 @@ a.key-jump{margin-left:.75rem;scroll-margin-top:6rem}
 <div class="buttons labSwitch">
 <div class="seg" role="group" aria-label="Sample to plot"><button id="chartOpen">Drained</button><button id="chartClosed">Undrained</button><button id="compareLimits" title="Compare the two effective circles under increasing shear">▶ Compare limits</button></div>
 <div class="seg" role="group" aria-label="Sand to plot"><button id="chartLoose">Loose</button><button id="chartDense">Dense</button></div>
-<div class="seg" role="group" aria-label="Stress plot units"><button id="chartSI">SI</button><button id="chartUS">English</button></div>
+<div class="seg" role="group" aria-label="Stress plot units"><button id="chartSI">SI</button><button id="chartUS">English</button></div><button id="bFromStress" class="boardLaunch" data-classroom aria-controls="classroom" title="Show all seven figures together. Click the animation or press Space to pause.">All figures</button>
 </div></div>
 <div class="labControls">
 <div><label for="plotLoad">Added normal stress <output id="plotLoadValue" for="plotLoad"></output></label><input id="plotLoad" type="range" min="0" max="100" step="0.1" value="0"></div>
@@ -645,7 +836,7 @@ a.key-jump{margin-left:.75rem;scroll-margin-top:6rem}
 <section id="volumeLab" aria-labelledby="volumeHeading">
 <div class="row vheading"><h3 id="volumeHeading">Soil volume change</h3>
 <div class="buttons"><div class="seg" role="group" aria-label="Sand in volume plots"><button id="vLoose">Loose</button><button id="vDense">Dense</button></div><div class="seg" role="group" aria-label="Volume display"><button id="vCurves">Curves</button><button id="vCells">Sample motion</button></div>
-<button id="minPlot" hidden>Minimum volume</button><button id="vSequence" class="primary"></button><button id="vPlay"></button></div></div>
+<button id="bFromVolume" class="boardLaunch" data-classroom aria-controls="classroom" title="Show all seven figures together. Click the animation or press Space to pause.">All figures</button><button id="minPlot" hidden>Minimum volume</button><button id="vSequence" class="primary"></button><button id="vPlay"></button></div></div>
 <div class="row vlegend"><div class="keys"><span class="open">Drained</span><span class="closed">Undrained</span></div><span id="vDatum">Shear starts at zero using the volume after loading.</span></div>
 <div id="volumePlots" class="pair">
 <figure><h4>Normal loading</h4><div id="vLoading"></div><figcaption id="vBefore"></figcaption></figure>
@@ -1220,7 +1411,7 @@ function displayVolume(a,b){
  $('volumePlots').hidden=useMotion;$('volumeSamples').hidden=!useMotion;
  press('vLoose',!dense);press('vDense',dense);
  press('vCells',useMotion);press('vCurves',!useMotion);
- if(!useMotion||printingVolumes){
+ if(!useMotion||printingVolumes||presenting){
   $('vLoading').innerHTML=volumePlot(a,b,false);
   $('vShearing').innerHTML=volumePlot(a,b,true);
  }
@@ -1228,7 +1419,7 @@ function displayVolume(a,b){
  put('vAfter',(dense?denseMotion(a):a.x?'The drained sand contracts and expels water.':'Watch for contraction as the loose sand shears.')+' Net change including loading is '+netPercent(a.totalV)+'.');
  put('vDatum',useMotion&&!printingVolumes?'The copper mark shows the water level just before shear.':'The shear plot starts at zero using the volume after loading.');
  for(const z of [a,b])put(z.sealed?'vClosed':'vOpen','Shear '+netPercent(z.v)+'  ·  Net '+netPercent(z.totalV));
- if(useMotion||printingVolumes){
+ if((useMotion&&!presenting)||printingVolumes){
   for(let i=0;i<=1;i++){
    const source=$('cell'+i),dest=$('motion'+i);
    if(dest.width!==source.width||dest.height!==source.height){dest.width=source.width;dest.height=source.height}
@@ -1351,7 +1542,7 @@ function render(now=performance.now()){
  }
  Eq.write('boundary','On this horizontal plane, '+Eq.math("\\sigma'_v=\\sigma'_n=\\sigma_v-u")+'. The bar tick marks total stress. Blue stripes show negative gauge pressure. The reservoir measures water exchange at constant pressure.');
  Eq.write('constants','Both samples start at '+Eq.math("\\sigma_v=\\sigma'_v="+Eq.val(stress(initialStress,0)))+' and '+Eq.math('u_0='+Eq.val(stress(0,0)))+'. Gauge pressure is measured relative to the atmosphere. Negative values assume the sample stays saturated. The illustrative loading stiffness is '+Eq.math('M='+Eq.val(stress(loadingStiffness,0)))+' and the shear coupling is '+Eq.math('K='+Eq.val(stress(1000,0)))+'.');
- put('next',force?'Try equal movement':'Try the same push');plot(a,b);showStress(a,b);displayVolume(a,b)
+ put('next',force?'Try equal movement':'Try the same push');plot(a,b);showStress(a,b);displayVolume(a,b);if(presenting)syncBoard(a,b)
 }
 let chosen=-1,answerFor='';
 function updateForce(){
@@ -1562,15 +1753,161 @@ for(let i of [0,1]){
  c.onpointercancel=c.onlostpointercapture=c.onpointerup=()=>{drag=null;document.body.classList.remove('dragging')};
 }
 $('vLoose').onclick=()=>choose(false);$('vDense').onclick=()=>choose(true);
+// Project the same canvases and plot containers. No second simulation or animation clock.
+let presenting=false, restoreView=null, ownFullscreen=false;
+const board=$('classroom');
+const mounts=[...board.querySelectorAll('[data-art]')].map(slot=>({
+ slot,el:$(slot.dataset.art),anchor:document.createComment('notebook '+slot.dataset.art)
+}));
+const bHost=(()=>{try{return window.frameElement?.id==='foundation-lab'&&parent.document.getElementById('open-sand')?parent:window}catch{return window}})();
+function boardRoute(hash){
+ try{bHost.history.replaceState(bHost.history.state,'',bHost.location.pathname+bHost.location.search+hash)}catch{}
+}
+function boardPage(btn){
+ if(presenting)return;
+ const embedded=bHost!==window, frame=embedded?window.frameElement:null;
+ const here=btn||null;
+ restoreView={here,fromPacking:!packing.hidden&&!!here,ownY:window.scrollY,frame};
+ if(water.hidden)show(true,false);
+ if(embedded){
+  const outer=bHost.document;
+  restoreView.fY=frame.getBoundingClientRect().top;
+  restoreView.height=frame.style.height;
+  outer.documentElement.classList.add('project-sand');
+  const link=outer.getElementById('open-sand');
+  if(link)link.href=frame.src.split('#')[0]+'#classroom';
+ }
+ presenting=true;
+ for(const {slot,el,anchor} of mounts){el.before(anchor);slot.append(el)}
+ document.documentElement.classList.add('boardOn');
+ board.hidden=false;
+ boardRoute('#classroom');
+ window.scrollTo(0,0);
+ render();
+ board.focus({preventScroll:true});
+}
+function notebookPage(changeRoute=true){
+ if(!presenting)return;
+ const r=restoreView;
+ presenting=false;
+ if(ownFullscreen&&document.fullscreenElement)document.exitFullscreen().catch(()=>{});
+ ownFullscreen=false;
+ for(const {el,anchor} of mounts)anchor.replaceWith(el);
+ document.documentElement.classList.remove('boardOn');
+ board.hidden=true;
+ const backToPacking=r.fromPacking;
+ if(backToPacking){if(running)pausePlayback();show(false)}
+ else render();
+ if(changeRoute)boardRoute(backToPacking?(bHost===window?'#packing':''):'#drainage');
+ if(r.frame){
+  const outer=bHost.document;
+  outer.documentElement.classList.remove('project-sand');
+  r.frame.style.height=r.height;
+  r.frame.style.height=(Math.ceil(document.body.getBoundingClientRect().bottom)+4)+'px';
+  const link=outer.getElementById('open-sand');
+  if(link)link.href=r.frame.src.split('#')[0]+(backToPacking?'':'#drainage');
+ }
+ const refocus=r.here&&r.here.isConnected?r.here:$('step-water');
+ refocus.focus({preventScroll:true});
+ if(r.frame){
+  const top=r.frame.getBoundingClientRect().top+bHost.scrollY;
+  const where=r.here?top-r.fY:top-86;
+  bHost.scrollTo({top:Math.max(0,where),behavior:'instant'});
+  window.scrollTo(0,0);
+ }else window.scrollTo({top:r.ownY,behavior:'instant'});
+ restoreView=null;
+}
+function syncBoard(a,b){
+ const s=closedPlot?b:a;
+ const both=comparing;
+ board.classList.toggle('isPlaying',running);
+ $('bControls').hidden=running;$('bLive').hidden=!running;
+ board.style.setProperty('--through',clamp(force?push/(both?capBounds().high:130):move));
+ for(const [id,v] of Object.entries({bLoose:!dense,bDense:dense,bDrained:!both&&!closedPlot,bSealed:!both&&closedPlot,bCompare:both}))press(id,v);
+ put('bSand',dense?'Dense sand':'Loose sand');
+ const loading=run&&run.loadTime&&run.time<run.loadTime;
+ put('bPhase',loading?'Normal loading':both?'Comparing limits':force?'Applied shear':!s.x?(preload?'Before shear':'Start of shear'):s.phase==='minimum'?'Minimum volume':s.phase==='dilate'?'Dilation':'Contraction');
+ put('bLoadNow','Added load '+change(preload));put('bLoadValue',change(preload));
+ $('bLoad').value=preload;$('bLoad').setAttribute('aria-valuetext',change(preload));
+ put('bTravel',(force?'Applied shear ':'Plate travel ')+$('value').textContent);
+ $('bBoth').hidden=force;$('bBoth').disabled=$('playStages').disabled;
+ put('bBoth',preload?'Load & shear':'Load +'+stress(50,0)+' & shear');
+ put('bGo',$('play').textContent);$('bGo').disabled=$('play').disabled;
+ for(const [i,z] of [a,b].entries()){
+  put('bV'+i,'Net volume '+netPercent(z.totalV));
+  put('bT'+i,stress(z.n));put('bE'+i,stress(z.ef));put('bU'+i,stress(z.u));
+  put('bTau'+i,(i?'Undrained ':'Drained ')+stress(z.tau));
+  const t=$('bTrack'+i);
+  t.style.setProperty('--total',z.n/2+'%');
+  t.classList.toggle('suction',z.u<0);
+  t.children[0].style.width=z.ef/2+'%';
+  t.children[1].style.left=Math.min(z.n,z.ef)/2+'%';
+  t.children[1].style.width=Math.abs(z.u)/2+'%';
+ }
+ put('bForce',force?'Push '+$('value').textContent:'Travel '+pct(move));
+ put('bCase',both?'Both samples':(closedPlot?'Undrained':'Drained')+(force&&over(push,s.cap)?' · At limit':''));
+ put('bPlane',tops?'Circle tops':'Shear plane');
+ $('bEff').className=both?'bDr':'bEff';$('bTot').className=both?'bUd':'bTot';
+ put('bEff',both?'Drained':'Effective');put('bTot',both?'Undrained':'Total');
+ const keys=$('bPathKeys');
+ const classes=both?['bDr','bUd']:['bEff','bTot'];
+ if(keys.children.length!==2||keys.children[0].className!==classes[0]){
+  keys.replaceChildren(...classes.map(n=>{const el=document.createElement('span');el.className=n;return el}));
+ }
+ const e=tops?s.ce:s.ef,t=tops?s.ct:s.n;
+ keys.children[0].textContent=both?'Drained '+stress(tops?a.r:a.tau):'Effective '+stress(e);
+ keys.children[1].textContent=both?'Undrained '+stress(tops?b.r:b.tau):'Total '+stress(t);
+}
+function boardFullscreen(){
+ if(!document.fullscreenEnabled){$('bFull').hidden=true;return}
+ if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});
+ else document.documentElement.requestFullscreen().then(()=>{ownFullscreen=true}).catch(()=>{$('bFull').hidden=true});
+}
+document.addEventListener('fullscreenchange',()=>{
+ const full=!!document.fullscreenElement;
+ if(!full)ownFullscreen=false;
+ const title=full?'Exit full screen':'Full screen';
+ $('bFull').setAttribute('aria-label',title);$('bFull').title=title+' (F)';
+});
+for(const btn of document.querySelectorAll('[data-classroom]'))btn.onclick=()=>boardPage(btn);
+$('bBack').onclick=()=>notebookPage();
+$('bLoad').oninput=e=>setLoad(+e.target.value);
+$('bDrained').onclick=()=>chooseChart(false);$('bSealed').onclick=()=>chooseChart(true);
+$('bLoose').onclick=()=>choose(false);$('bDense').onclick=()=>choose(true);
+$('bFull').onclick=boardFullscreen;$('bFull').hidden=!document.fullscreenEnabled;
+$('bCompare').onclick=()=>{compareLimits();board.focus({preventScroll:true})};
+$('bBoth').onclick=()=>{play(true);board.focus({preventScroll:true})};
+$('bGo').onclick=()=>{play();board.focus({preventScroll:true})};
+board.addEventListener('click',e=>{
+ if(e.target.closest('#bControls')){
+  if(e.detail>0&&e.target.closest('button')&&presenting)board.focus({preventScroll:true});
+  return;
+ }
+ if(running){pausePlayback();board.focus({preventScroll:true})}
+});
+window.addEventListener('keydown',e=>{
+ if(!presenting||e.altKey||e.ctrlKey||e.metaKey)return;
+ if(e.key==='Escape'){e.preventDefault();notebookPage();return}
+ if(e.target.closest('button')&&(e.key===' '||e.key==='Enter'))return;
+ if(e.key===' '){e.preventDefault();if(!e.repeat&&!$('bGo').disabled){play();board.focus({preventScroll:true})}}
+ if(e.key.toLowerCase()==='f'&&!e.repeat){e.preventDefault();boardFullscreen()}
+});
+function boardHash(){
+ if(bHost.location.hash==='#classroom')boardPage();
+ else if(presenting)notebookPage(false);
+}
+bHost.addEventListener('hashchange',boardHash);
+
 let flags=[];
 $('vLoad').oninput=$('preload').oninput;$('vTravel').oninput=$('slider').oninput;$('vTravel').onkeydown=$('slider').onkeydown;
 $('vCurves').onclick=()=>{useMotion=false;render()};$('vCells').onclick=()=>{useMotion=true;render()};
 $('vSequence').onclick=()=>play(true);$('vPlay').onclick=()=>play();
-$('print').onclick=()=>window.print();window.addEventListener('beforeprint',()=>{if($('water').hidden)return;printingVolumes=true;stop();render();flags=[...document.querySelectorAll('#water details')].map(d=>d.open);document.querySelectorAll('#water details').forEach(d=>d.open=true)});
-window.addEventListener('afterprint',()=>{printingVolumes=false;if($('water').hidden)return;document.querySelectorAll('#water details').forEach((d,i)=>d.open=flags[i]);render()});
+$('print').onclick=()=>window.print();window.addEventListener('beforeprint',()=>{if(presenting){pausePlayback();render();return}if($('water').hidden)return;printingVolumes=true;stop();render();flags=[...document.querySelectorAll('#water details')].map(d=>d.open);document.querySelectorAll('#water details').forEach(d=>d.open=true)});
+window.addEventListener('afterprint',()=>{printingVolumes=false;if(presenting){render();return}if($('water').hidden)return;document.querySelectorAll('#water details').forEach((d,i)=>d.open=flags[i]);render()});
 const packing=$('packing'), water=$('water'), title=document.querySelector('.top h1'), intro=document.querySelector('.top .intro'), label=document.querySelector('.top .eyebrow');
 const original={title:title.textContent,intro:intro.textContent,label:label.textContent};
 function show(second, user=false){
+ if(presenting)notebookPage(false);
  stop();
  packing.hidden=second;water.hidden=!second;
  document.dispatchEvent(new Event('packing-visibility'));
@@ -1598,6 +1935,7 @@ window.addEventListener('resize',()=>{if(!water.hidden)render()});
 window.addEventListener('hashchange',()=>{if(['#drainage','#packing','#plot','#samples'].includes(location.hash))show(location.hash!=='#packing')});
 question();
 show(['#drainage','#plot','#samples'].includes(location.hash)||(location.hash!=='#packing'&&(location.pathname.includes('/shearing-saturated-soil/')||params.get('part')==='drainage'||params.has('mode')||params.has('soil')||params.has('units'))));
+boardHash();
 
 })();</script><script>
 (() => {
