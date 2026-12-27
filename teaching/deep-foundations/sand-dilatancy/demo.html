@@ -590,7 +590,7 @@ a.key-jump{margin-left:.75rem;scroll-margin-top:6rem}
 <footer>The ordered grains make the rearrangement easy to follow. Real sand contains irregular grains and may contract initially before dilating.</footer>
 <div class="symbol-guide" tabindex="-1" id="symbol-key" role="region" aria-label="Symbols and units"><div class="key-title"><h2>Symbols and units</h2><a href="#key-top" class="key-return">Back to controls ↑</a></div><div class="key-sections"><div class="key-block"><h3>Grain rearrangement</h3><dl><div class="key-entry"><dt><span data-tex="A_{\mathrm{void}}"></span></dt><dd>Empty area between the grains in the repeating section. <span>area</span></dd></div><div class="key-entry"><dt><span data-tex="A_{\mathrm{total}}"></span></dt><dd>Area of the whole section, including grains and voids. <span>area</span></dd></div><div class="key-entry"><dt><span data-tex="A_{\mathrm{void}}/A_{\mathrm{total}}"></span></dt><dd>Fraction of the section occupied by voids. Both areas use the same scale. <span>unitless</span></dd></div><div class="key-entry"><dt><span data-tex="\%"></span></dt><dd>Shear progress measures travel. Area change is relative to the initial area. Positive change means expansion. <span>percent</span></dd></div></dl></div></div></div></section><section id="water" hidden><div class="control-box"><div class="stage">
 <div class="act"><div class="kicker">Soil state</div><div class="seg" role="group" aria-label="Choose the soil state">
-<button id="shear-loose">Loose · tends to contract</button><button id="shear-dense">Dense · tends to dilate</button></div></div>
+<button id="shear-loose">Loose · tends to contract</button><button id="shear-dense">Dense · contracts then dilates</button></div></div>
 <div class="act"><div class="kicker">Compare</div><div class="seg" role="group" aria-label="Control the motion or the shear stress">
 <button id="move" class="mode">Same movement</button><button id="push" class="mode">Same push</button></div></div><div class="act"><div class="kicker">Display</div><div class="buttons"><div class="seg" role="group" aria-label="Display units"><button id="si">SI</button><button id="us">English</button></div><button id="shear-reset">Reset</button><button id="print">Print</button></div></div></div>
 <p class="lead" id="guide"></p>
@@ -602,7 +602,7 @@ a.key-jump{margin-left:.75rem;scroll-margin-top:6rem}
 <div class="bar">
 <div class="drive"><label class="kicker" for="slider" id="quantity"></label><output class="big" for="slider" id="value"></output></div>
 <div class="rail"><input type="range" id="slider" min="0" max="100" step="0.1" value="0"><div class="scale"><span id="min">Start</span><span id="max">Travel mark</span></div></div>
-<div class="buttons"><button id="playStages" class="primary">Load &amp; shear</button><button id="shear-play">Play shear</button><button id="left">Start</button><button id="right">To mark</button></div>
+<div class="buttons"><button id="playStages" class="primary">Load &amp; shear</button><button id="shear-play">Play shear</button><button id="left">Start</button><button id="minSample" hidden>Minimum volume</button><button id="right">To mark</button></div>
 </div>
 </div><p class="print" id="report"></p><section class="split" id="samples" aria-label="Side-by-side tests"></section>
 <div class="row strip"><span id="boundary"></span><a href="#plot">Compare shear resistance ↓</a></div>
@@ -645,7 +645,7 @@ a.key-jump{margin-left:.75rem;scroll-margin-top:6rem}
 <section id="volumeLab" aria-labelledby="volumeHeading">
 <div class="row vheading"><h3 id="volumeHeading">Soil volume change</h3>
 <div class="buttons"><div class="seg" role="group" aria-label="Sand in volume plots"><button id="vLoose">Loose</button><button id="vDense">Dense</button></div><div class="seg" role="group" aria-label="Volume display"><button id="vCurves">Curves</button><button id="vCells">Sample motion</button></div>
-<button id="vSequence" class="primary"></button><button id="vPlay"></button></div></div>
+<button id="minPlot" hidden>Minimum volume</button><button id="vSequence" class="primary"></button><button id="vPlay"></button></div></div>
 <div class="row vlegend"><div class="keys"><span class="open">Drained</span><span class="closed">Undrained</span></div><span id="vDatum">Shear starts at zero using the volume after loading.</span></div>
 <div id="volumePlots" class="pair">
 <figure><h4>Normal loading</h4><div id="vLoading"></div><figcaption id="vBefore"></figcaption></figure>
@@ -681,13 +681,13 @@ a.key-jump{margin-left:.75rem;scroll-margin-top:6rem}
 <p>For saturated clay, one total-stress approximation takes <span data-tex="\phi_u=0"></span>. The corresponding horizontal strength line can also be written with <span data-tex="\phi_T=0"></span> and <span data-tex="c_T=s_u"></span>. Here the two sand samples follow the same friction law with <span data-tex="c'=0"></span>. Drainage changes the effective normal stress acting at the contacts.</p></details>
 <details><summary>Why does closing the drain change the result?</summary>
 <p>When grains settle into gaps, pore space shrinks. With drainage, water leaves. When interlocked grains ride up over one another, new pore space opens and water enters. The two drained examples remain saturated. The outlet can exchange water with a reservoir at the initial pressure.</p>
-<p>When no water can cross the boundary, essentially incompressible water and grains keep total volume fixed. Individual pores still grow or shrink. A tendency to contract raises pore pressure. A tendency to dilate lowers it. Loose and dense describe the two chosen states. The sign depends on the soil state, stress level and loading history. Some soils contract before they dilate.</p></details>
+<p>When no water can cross the boundary, essentially incompressible water and grains keep total volume fixed. Individual pores still grow or shrink. A tendency to contract raises pore pressure. A tendency to dilate lowers it. Loose and dense describe the two chosen states. The sign depends on the soil state, stress level and loading history. In this example, dense sand starts dilating at its smallest volume, before it regains its pre-shear height.</p></details>
 <details><summary>Equations, assumptions and limits</summary>
 <p id="constants"></p><p>Both sands use <span data-tex="\tan\phi'=0.60"></span>, so <span data-tex="\phi'=\arctan(0.60)\approx31.0^\circ"></span>. The angle defines the strength limit. The mobilized fraction varies with travel.</p>
 <p>The drained sample settles during loading. Its height represents volume at a fixed drawing area. The reservoir acts as a volume gauge. It gains the water the soil loses. Its marks show the initial and pre-shear levels. The marks report soil volume change relative to the initial volume. The shear-only value uses the volume just before shear.</p>
 <div class="math-line sand-laws"><span>Drained loading &nbsp; <span data-tex="\frac{V_0-V_i}{V_i}=-\frac{\Delta\sigma_n}{M}"></span></span><span>Net change &nbsp; <span data-tex="\frac{V_0+\Delta V-V_i}{V_i}"></span></span></div>
 <p>Let <span data-tex="x"></span> be the fraction of marked travel and <span data-tex="m=x(2-x)"></span> the fraction of friction mobilized. Expansion is positive. The drained volume change due to shear alone is</p>
-<div class="math-line sand-laws"><span>Loose &nbsp; <span data-tex="\frac{\Delta V}{V_0}=-0.04m"></span></span><span>Dense &nbsp; <span data-tex="\frac{\Delta V}{V_0}=+0.03m"></span></span></div>
+<div class="math-line sand-laws"><span>Loose &nbsp; <span data-tex="\frac{\Delta V}{V_0}=-0.04m"></span></span><span>Dense &nbsp; <span data-tex="\frac{\Delta V}{V_0}=-0.04m+0.07m^2"></span></span></div>
 <p>Apply an equal pressure increase in every direction before shear. With drainage, <span data-tex="\Delta u_L=\Delta u_S=0"></span>. With the drain closed, incompressible water and grains give <span data-tex="\Delta u_L=\Delta\sigma_n"></span> and <span data-tex="\Delta V=0"></span>. For the sealed sample we use the drained volume tendency at equal travel to model the additional pressure from shear.</p>
 <div class="math-line sand-laws"><span data-tex="\Delta u_S=-K\left(\frac{\Delta V}{V_0}\right)_{\mathrm{drained}}"></span><span data-tex="\Delta u=\Delta u_L+\Delta u_S"></span><span data-tex="u=u_0+\Delta u"></span><span data-tex="\sigma'_n=\sigma_n-u"></span><span data-tex="\tau=0.60\,m\,\sigma'_n"></span></div>
 <p>Each load setting represents a separate test. Adjusting it during playback keeps the current shear progress. Values are rounded independently.</p>
@@ -809,13 +809,40 @@ const netPercent=q=>(Math.abs(q)<.00005?'':sign(q))+(100*Math.abs(q)).toFixed(2)
 const initialStress=100, friction=.60, phi=Math.atan(friction), angleDeg=(phi*180/Math.PI).toFixed(1);
 const over=(q,cap)=>q>cap+1e-8, equal=(q,cap)=>Math.abs(q-cap)<1e-8;
 const change=v=>(+fmt(Math.abs(v))?sign(v):'')+stress(Math.abs(v));
+// Initial rearrangement compresses both sands. The dense grains then need room to pass.
+// The turning point is defined by the slope, before the curve crosses zero.
+const frictionFractionAtMin=2/7, minTravel=1-Math.sqrt(1-frictionFractionAtMin);
+const shearVolume=(x,isDense=dense)=>{const f=m(x);return isDense?(7*f*f-4*f)/100:-.04*f};
+const minimumV=shearVolume(minTravel,true);
+function shearPhase(x){
+ if(!x)return 'start';
+ if(!dense)return 'contract';
+ if(Math.abs(x-minTravel)<1e-8)return 'minimum';
+ return x<minTravel?'contract':'dilate';
+}
+function denseMotion(s){
+ if(!s.x)return 'Watch the early contraction, then the change to dilation.';
+ if(s.phase==='contract')return 'The grains settle closer together. Water flows out.';
+ if(s.phase==='minimum')return 'The sand has reached minimum volume. Water flow now reverses.';
+ if(s.v<-.00005)return 'The sand is dilating and drawing water in, but is still smaller than before shear.';
+ if(s.v<=.00005)return 'The sand has regained its pre-shear volume and is still dilating.';
+ return 'The grains climb past one another. The sand dilates and draws water in.';
+}
+function densePressure(s){
+ if(!s.x)return 'As shear starts, watch the pressure rise and then fall.';
+ if(s.phase==='contract')return 'The grains try to pack closer. Water cannot escape, so pore pressure rises.';
+ if(s.phase==='minimum')return 'Shear has raised pore pressure by '+stress(s.shearU)+'. This is the peak. The volume stays fixed.';
+ if(+fmt(s.shearU)>0)return 'The grains now need more room. Pore pressure is falling but remains '+stress(s.shearU)+' above its pre-shear value.';
+ if(+fmt(s.shearU)===0)return 'Pore pressure has returned to its pre-shear value and is still falling.';
+ return 'Dilation is restrained. Pore pressure falls and grain contact stress rises.';
+}
 function state(x,sealed){
- const f=m(x),v=(dense?.03:-.04)*f,loadU=sealed?preload:0,shearU=sealed?-1000*v:0;
+ const f=m(x),v=shearVolume(x),loadU=sealed?preload:0,shearU=sealed?-1000*v:0;
  // All pressures are gauge values. Both samples begin at the same total and effective stress.
  const du=loadU+shearU,n=initialStress+preload,u=du,ef=n-u,tau=friction*f*ef,ce=ef+tau*tau/ef;
  const cap=friction*(initialStress+(sealed?(dense?30:-40):preload));
  const loadingV=sealed?0:-preload/loadingStiffness,totalV=sealed?0:loadingV+(1+loadingV)*v;
- return {x,n,loadU,shearU,du,loadingV,totalV,v:sealed?0:v,ef,tau,cap,u,sealed,ce,ct:ce+u,r:Math.hypot(ce-ef,tau)};
+ return {x,phase:shearPhase(x),n,loadU,shearU,du,loadingV,totalV,v:sealed?0:v,ef,tau,cap,u,sealed,ce,ct:ce+u,r:Math.hypot(ce-ef,tau)};
 }
 function sample(sealed){
  if(!force)return state(move,sealed);
@@ -857,7 +884,7 @@ function draw(k,s,now){
  line([X,Y,xt,yt,xtip,yt,X+328,Y],steel,1.3,[],a);
  const initialY=170,levelScale=630,readyY=initialY+levelScale*s.loadingV,liquid=initialY+levelScale*s.totalV;
  const readyTop=86-400*s.loadingV,mark='#aa551b',duringShear=z>1e-8;
- const flow=k?0:duringShear?(dense?1:-1):preload>0?-1:0;
+ const flow=k?0:duringShear?(s.phase==='minimum'?0:s.phase==='dilate'?1:-1):preload>0?-1:0;
  const water=ctx.createLinearGradient(0,liquid,0,214);
  water.addColorStop(0,'#b5def3');water.addColorStop(1,'#56a7d8');
  box(14,liquid,55,214-liquid,water);
@@ -869,7 +896,7 @@ function draw(k,s,now){
  line([1,initialY-4.7,11,initialY,1,initialY+4.7],steel,0,[],steel);
  line([14,readyY,69,readyY],mark,2.1,[8,4]);
  line([83,readyY-5,72,readyY,83,readyY+5],mark,0,[],mark);
- if(!k&&Math.abs(readyY-liquid)>4)arrow(90,readyY,90,liquid,blue,1.9,Math.min(5,Math.abs(readyY-liquid)*.5));
+ if(duringShear&&flow)arrow(90,liquid-7*flow,90,liquid+7*flow,blue,2.1,5);
  const join=X+dx*(Y-201)/height;
  line([70,201,join,201],steel,9);line([70,201,join,201],'#c5effb',5);
  if(flow){
@@ -881,7 +908,7 @@ function draw(k,s,now){
  }
  circ(95,201,10,'#fff',k?ink:sea,2);line(k?[95,193,95,209]:[87,201,103,201],k?ink:sea,3.4);
  write(42,96,k?'Sealed':'Open',k?ink:sea,15,700);
- write(42,114,k?'No flow':!flow?'Reservoir':flow>0?'Water in':'Water out',blue,13.5,600);
+ write(42,114,k?'No flow':s.phase==='minimum'?'No flow':!flow?'Reservoir':flow>0?'Water in':'Water out',blue,13.5,600);
  write(42,246,flow?(duringShear?'Shearing':'Loading'):'Water',dim,13);
  // Positions are precomputed for each state with fixed particle sizes and contact relaxation.
  let xy=p[k?'ud':'dr'],aa=96*z,idx=Math.min(95,Math.floor(aa)),t=aa-idx,N=p.r.length;
@@ -889,11 +916,12 @@ function draw(k,s,now){
  let hues=['#e3c3a7','#debda2','#eed3b7','#dabb9f','#edd8c1','#ecd1b8','#e6c5a8'];
  // Fit the unchanged grain radii inside the settled boundaries. A short position-based
  // contact solve lets grains roll into adjacent gaps instead of flattening the grains.
+ const sourceHeight=136+(k?0:400*(dense?.03:-.04)*m(z));
  const coords=Array.from({length:N},(_,j)=>{
   const f=coord(idx,j),g=coord(idx+1,j);
-  return [f[0]+t*(g[0]-f[0]),(f[1]+t*(g[1]-f[1]))*height/(136+400*s.v)];
+  return [f[0]+t*(g[0]-f[0]),(f[1]+t*(g[1]-f[1]))*height/sourceHeight];
  });
- if(s.loadingV<0){
+ if(height<sourceHeight-1e-8){
   const slope=dx/height,slant=Math.hypot(1,slope),near=[];
   for(let i=0;i<N;i++)for(let j=0;j<i;j++){
    const limit=p.r[i]+p.r[j],a=coords[i],b=coords[j];
@@ -941,10 +969,10 @@ function draw(k,s,now){
   line([522,86,543,86],steel,1.6,[3,2]);
   line([522,readyTop,545,readyTop],mark,2.2,[6,2]);
   if(Math.abs(readyTop-86)>2)arrow(533,86,533,readyTop,mark,2.1,Math.min(4,(readyTop-86)*.55));
-  if(Math.abs(yt-readyTop)>2)arrow(549,readyTop,549,yt,blue,2.2,Math.min(5,Math.abs(yt-readyTop)*.58));
+  if(duringShear&&flow)arrow(550,yt+8*flow,550,yt-8*flow,blue,2.3,5.4);
   line([516,yt,558,yt],blue,1.7);
  }
- write(543,143,k?'Fixed':!z?preload?'Settled':'Initial':dense?'Rising':'Falling',col,14.5,700);
+ write(543,143,k?'Fixed':!z?preload?'Settled':'Initial':s.phase==='minimum'?'Lowest':flow>0?'Rising':'Falling',col,14.5,700);
  write(543,162,'height',dim,13.5,550);
  line([501,177,584,177],'#c6d3df',1);write(543,197,'Travel',dim,13.5);write(543,218,(100*z).toFixed(1)+'%',col,16,700);
  
@@ -964,8 +992,8 @@ function plot(a,b){
  $('chart').innerHTML=curves+'</g></svg>';
  $('values').innerHTML=[a,b].map(s=>'<tr><th scope="row" class="'+(s.sealed?'rust':'teal')+'">'+(s.sealed?'Sealed':'Open')+'</th><td>'+pct(s.x)+'</td><td>'+stress(s.tau)+'</td><td>'+stress(s.cap)+'</td></tr>').join('');
  $('loadKey').hidden=!force;
- put('why',dense?'When grains need more room':'When grains settle into gaps');
- put('meaning',dense?'During shear, sealed sand tries to expand. Pore pressure drops and grain contact stress rises. In the drained sample, the grains already carry the added normal load.':'During shear, sealed sand tries to contract. Pore pressure rises and grain contact stress falls. In the drained sample, water escapes and the grains keep carrying the added load.');
+ put('why',dense?'First contraction, then dilation':'When grains settle into gaps');
+ put('meaning',dense?'Dense grains first settle into gaps, then climb past one another. The drained sample contracts and then dilates. The sealed sample keeps its volume, so pore pressure rises and then falls.':'During shear, sealed sand tries to contract. Pore pressure rises and grain contact stress falls. In the drained sample, water escapes and the grains keep carrying the added load.');
  Eq.write('limit','Both samples use '+Eq.math("\\tan\\phi'=0.60")+' and '+Eq.math("\\phi'\\approx "+angleDeg+"^\\circ")+'. At full travel, '+Eq.math("\\tau=\\sigma'_n\\tan\\phi'")+'. '+(force?'A push above the limit cannot be balanced before the mark. The test ends there.':'Try the same push to find out whether both plates reach the mark.'));
 }
 // The shear-plane point is taken to maximize the current shear / effective normal ratio.
@@ -1118,14 +1146,14 @@ function volumePlot(a,b,shear){
  const left=58,wide=478,base=shear?118:48,Y=f=>base-(shear?2110:7420)*f,X=x=>left+wide*x;
  const current=shear?a.v:a.loadingV;
  const axis=shear?'Plate travel to the mark (%)':'Added normal stress ('+unit()+')';
- const description=(shear?'Shear only, measured from the start of shear':'Normal loading from the original state')+'. Drained soil volume change '+netPercent(current)+', undrained 0.00%.';
+ const description=(shear?'Shear only, measured from the start of shear':'Normal loading from the original state')+'. Drained soil volume change '+netPercent(current)+', undrained 0.00%.'+(shear&&dense?' Minimum volume at '+pct(minTravel)+' of travel. Dilation starts there.':'');
  let svg='<svg role="img" aria-label="'+description+'" viewBox="0 0 560 265"><g font-family="Arial,sans-serif" font-size="15" fill="#405d6c">';
  const line=(l,t,r,h,color,width,dash)=>{svg+='<path d="M'+l+' '+t+'L'+r+' '+h+'" stroke="'+color+'" stroke-width="'+width+'" stroke-dasharray="'+(dash||'none')+'" fill="none"/>'};
  const text=(x,y,label,align='middle',color='#405d6c',weight=400)=>{svg+='<text x="'+x+'" y="'+y+'" text-anchor="'+align+'" fill="'+color+'" font-weight="'+weight+'">'+label+'</text>'};
  text(left,17,shear?'From start of shear (%)':'Change from initial volume (%)','start','#405d6c',600);
  text(left+wide,17,'Drained '+netPercent(current),'end','#0962ac',600);
  text(left+wide/2,259,axis,'middle','#405d6c',600);
- if(shear)svg+='<rect x="58" y="30" width="478" height="88" fill="#e8f5ef"/><rect x="58" y="118" width="478" height="93" fill="#fcf0e7"/>';
+ if(shear&&!dense)svg+='<rect x="58" y="30" width="478" height="88" fill="#e8f5ef"/><rect x="58" y="118" width="478" height="93" fill="#fcf0e7"/>';
  for(let j=0;j<=4;j++){
   const q=j*.25;
   line(X(q),30,X(q),211,j?'#dce7eb':'#405d6c',j?1:1.5);
@@ -1137,12 +1165,23 @@ function volumePlot(a,b,shear){
  }
  line(left,211,left+wide,211,'#405d6c',1.5);
  if(shear){
-  text(left+10,56,'Dense · dilation','start','#1b6b52',600);
-  text(left+10,194,'Loose · contraction','start','#92441d',600);
+  text(left+wide-18,90,'Dense sand','end',dense?'#0962ac':'#536b76',600);
+  text(left+wide-18,178,'Loose sand','end',dense?'#536b76':'#0962ac',600);
+  if(dense){
+   const mx=X(minTravel);
+   svg+='<rect x="59" y="27" width="'+(mx-59)+'" height="22" fill="#fae6d7"/><rect x="'+mx+'" y="27" width="'+(left+wide-mx)+'" height="22" fill="#ddf3e9"/>';
+   svg+='<text x="'+((left+mx)/2)+'" y="43" font-size="13.5" font-weight="600" text-anchor="middle" fill="#873d17">Contracts</text>';
+   text((mx+left+wide)/2,43,'Dilates','middle','#156046',600);
+   line(mx,27,mx,Y(minimumV)-4,'#9a542c',1.35,'3 4');
+  }else{
+   text(left+10,54,'Larger volume','start','#1b6b52',600);
+   text(left+10,194,'Smaller volume','start','#92441d',600);
+  }
+  
   let reference='';
   for(let j=0;j<=100;j++){
    const x=j/100;
-   reference+=(j?'L':'M')+cRound(X(x))+' '+cRound(Y((dense?-.04:.03)*m(x)));
+   reference+=(j?'L':'M')+cRound(X(x))+' '+cRound(Y(shearVolume(x,!dense)));
   }
   svg+='<path data-run="other" d="'+reference+'" fill="none" stroke="#627b85" stroke-width="2.4" stroke-dasharray="3 5"/>';
   if(a.x>.05){
@@ -1153,7 +1192,7 @@ function volumePlot(a,b,shear){
  for(const z of [a,b]){
   const color=z.sealed?'#a55026':'#0962ac',dash=z.sealed?'8 5':'none';
   const fraction=shear?z.x:preload/100;
-  const ordinate=f=>z.sealed?0:shear?(dense?.03:-.04)*m(f):-100*f/loadingStiffness;
+  const ordinate=f=>z.sealed?0:shear?shearVolume(f):-100*f/loadingStiffness;
   const trace=(end,opacity)=>{
    let path='';
    const steps=shear&&!z.sealed?100:1;
@@ -1163,6 +1202,12 @@ function volumePlot(a,b,shear){
   trace(1,.22);trace(fraction,1);
   values.push([X(fraction),Y(ordinate(fraction)),color]);
  }
+ if(shear&&dense){
+  const mx=X(minTravel),my=Y(minimumV);
+  line(mx+4,my+1,201,140,'#75431f',1.45);
+  svg+='<circle data-turn="minimum" cx="'+mx+'" cy="'+my+'" r="4.3" stroke-width="2" stroke="#884519" fill="#fff"/>';
+  text(207,145,'Min '+netPercent(minimumV),'start','#75431f',600);
+ }
  const same=Math.hypot(values[0][0]-values[1][0],values[0][1]-values[1][1])<12;
  for(let i=0;i<values.length;i++){
   const [x,y,color]=values[i];
@@ -1171,6 +1216,7 @@ function volumePlot(a,b,shear){
  return svg+'</g></svg>';
 }
 function displayVolume(a,b){
+ $('minPlot').hidden=$('minSample').hidden=force||!dense;
  $('volumePlots').hidden=useMotion;$('volumeSamples').hidden=!useMotion;
  press('vLoose',!dense);press('vDense',dense);
  press('vCells',useMotion);press('vCurves',!useMotion);
@@ -1179,7 +1225,7 @@ function displayVolume(a,b){
   $('vShearing').innerHTML=volumePlot(a,b,true);
  }
  put('vBefore',preload?'Water leaves the drained sample as the load increases. Its volume falls by '+(100*Math.abs(a.loadingV)).toFixed(2)+'% before shear.':'Both samples start at their original volume. Add normal stress to see the drained sample settle.');
- put('vAfter',(a.x?(dense?'The drained sand dilates and draws water in.':'The drained sand contracts and expels water.'):(dense?'Watch for dilation as the dense sand shears.':'Watch for contraction as the loose sand shears.'))+' Net change including loading is '+netPercent(a.totalV)+'.');
+ put('vAfter',(dense?denseMotion(a):a.x?'The drained sand contracts and expels water.':'Watch for contraction as the loose sand shears.')+' Net change including loading is '+netPercent(a.totalV)+'.');
  put('vDatum',useMotion&&!printingVolumes?'The copper mark shows the water level just before shear.':'The shear plot starts at zero using the volume after loading.');
  for(const z of [a,b])put(z.sealed?'vClosed':'vOpen','Shear '+netPercent(z.v)+'  ·  Net '+netPercent(z.totalV));
  if(useMotion||printingVolumes){
@@ -1190,8 +1236,8 @@ function displayVolume(a,b){
    dest.setAttribute('aria-label',source.getAttribute('aria-label'));
   }
  }
- put('motionTag0','The dotted line marks the initial water level. The copper line marks the level before shear, when the soil volume change was '+netPercent(a.loadingV)+'.');
- put('motionTag1','The sealed sample can change shape. Its water level, height and volume stay fixed.');
+ put('motionTag0',dense?denseMotion(a)+' Copper marks the water level before shear.':'The dotted line marks the initial water level. The copper line marks the level before shear, when the soil volume change was '+netPercent(a.loadingV)+'.');
+ put('motionTag1',dense?densePressure(b)+(b.phase==='minimum'?'':' Volume stays fixed.'):'The sealed sample can change shape. Its water level, height and volume stay fixed.');
  put('vPrint',(dense?'Dense':'Loose')+' sand · Added normal stress '+stress(preload)+' · Drained travel '+pct(a.x)+' · Undrained travel '+pct(b.x)+'.');
  put('vAdded',change(preload));put('vApplied',$('value').textContent);put('vMode',force?'Applied shear':'Plate travel');
  for(const [dest,src] of [['vLoad','preload'],['vTravel','slider']]){
@@ -1201,7 +1247,7 @@ function displayVolume(a,b){
  $('vSequence').hidden=force;$('vSequence').disabled=$('playStages').disabled;
  put('vSequence',$('playStages').textContent);put('vPlay',$('play').textContent);
  $('vPlay').disabled=$('play').disabled;
- put('vTip',useMotion&&!printingVolumes?'The blue water surface follows the current state. The percentages show changes in soil volume.':'Blue shows the selected sand. Pale lines show the rest of the test. The dotted curve shows the other drained sand at equal travel. Both sealed samples stay at zero.');
+ put('vTip',useMotion&&!printingVolumes?'The blue water surface follows the current state. The percentages show changes in soil volume.':'Blue shows the selected sand. The dotted curve shows the other drained sand. Both sealed samples stay at zero. A rising curve means dilation, even below zero.');
 }
 function locateCenter(s){
  Eq.write('circleNote','<span class="locator"><b>On plane '+stress(s.n)+'</b><b>Center '+stress(s.ct)+'</b></span>'+(!s.x?'At zero shear the circles shrink to points. Increase shear to see them grow.':force&&over(push,s.cap)?'This sample has reached its limit. Further push cannot enlarge its circle. Reduce the applied shear to see the circle shrink.':'The dark dot stays above the applied normal stress during shear. The cross marks the total circle’s center, which depends on the assumed horizontal stress.'));
@@ -1228,6 +1274,7 @@ function showStress(a,b){
  else if(!s.sealed)msg='The drain holds gauge pressure at zero. The grains carry the added load. The total and effective circles and paths coincide.';
  else if(!s.x)msg='Water carries the added normal load. The total point moves right while the effective point stays at '+stress(initialStress)+'.';
  else if(!dense)msg='The grains try to pack closer. Shear raises pore pressure by '+stress(s.shearU)+'. The effective point on the shear plane moves left.';
+ else if(s.phase!=='dilate'||+fmt(s.shearU)>=0)msg=densePressure(s);
  else if(+fmt(s.u)<0)msg='The grains try to spread apart. Pore pressure falls below atmospheric pressure. The effective circle moves to the right of the total circle, and the grains carry more than the applied vertical stress.';
  else if(+fmt(s.u)===0)msg='The pressure drop during shear offsets the rise from loading. At zero gauge pressure the circles coincide.';
  else msg='Shear lowers pore pressure by '+stress(-s.shearU)+' as the grains try to spread apart. The gap narrows. The remaining pressure from loading is '+stress(s.u)+'.';
@@ -1280,7 +1327,7 @@ function render(now=performance.now()){
  document.body.classList.toggle('force',force);
  for(const [key,on] of Object.entries({dense,loose:!dense,move:!force,push:force,us,si:!us}))press(key,on);
  if(force)updateForce();
- put('report',(dense?'Dense, dilative':'Loose, contractive')+' soil. Normal stress increase '+change(preload)+'. '+(force?'Applied shear stress '+stress(push):'Prescribed travel '+pct(move))+'.');
+ put('report',(dense?'Dense sand, initial contraction then dilation':'Loose, contractive')+' soil. Normal stress increase '+change(preload)+'. '+(force?'Applied shear stress '+stress(push):'Prescribed travel '+pct(move))+'.');
  Eq.write('guide','<b>First add normal stress, then shear.</b> We squeeze saturated sand equally in all directions. Watch the drained plate settle as water leaves. The copper mark records the water level just before shear. '+(force?'Try a push of '+stress(45,0)+' or '+stress(70,0)+'.':'Drag either plate or play the shear test.'));
  Eq.write('quantity',force?'Applied shear '+Eq.math('\\tau'):'Plate travel');const finePush=comparing||(force&&precisePush);
  put('value',finePush?capValue(push):force?stress(push):pct(move));
@@ -1290,10 +1337,13 @@ function render(now=performance.now()){
  $('play').disabled=!comparing&&force&&push===0&&!running&&!pause;
  put('play',running?'Ⅱ  Pause':pause?'▶  Resume':comparing?'▶  Replay':force?'▶  Apply push':'▶  Play shear');
  for(let [i,s] of [a,b].entries()){
- draw(i,s,now);put('loadVol'+i,netPercent(s.loadingV));put('netVol'+i,netPercent(s.totalV));put('vol'+i,vol(s.v));put('e'+i,stress(s.tau));
+ draw(i,s,now);put('loadVol'+i,netPercent(s.loadingV));put('netVol'+i,netPercent(s.totalV));put('vol'+i,netPercent(s.v));put('e'+i,stress(s.tau));
  let at=over(push,s.cap)?(comparing?'Held at limit':'Push exceeds limit'):equal(push,s.cap)?'At sliding limit':push===0?'At rest':'Stops short';
  put('status'+i,force?at:'Added load '+change(preload));
- let msg=!i?(!s.x?'Normal loading pushes water out. The plate settles and the reservoir rises to the copper mark.':dense?'The grains climb over one another. Water flows in and the level falls below the pre-shear mark.':'Grains settle into gaps. Water leaves and the level rises above the pre-shear mark.'):!s.x?'Water carries all of the added load. The stress at the grain contacts stays at its initial value.':dense?'The sample cannot expand. Pore pressure falls and the grains press together more strongly.':'The sample cannot contract. Pore pressure rises and the grains press together less strongly.';
+ let msg;
+ if(!s.x)msg=i?'Water carries all of the added load. The stress at the grain contacts stays at its initial value.':'Normal loading pushes water out. The plate settles and the reservoir rises to the copper mark.';
+ else if(dense)msg=i?densePressure(s):denseMotion(s);
+ else msg=i?'The sample cannot contract. Pore pressure rises and the grains press together less strongly.':'Grains settle into gaps. Water leaves and the level rises above the pre-shear mark.';
  if(i&&+fmt(s.u)<0)msg='Dilation lowers water pressure below atmospheric pressure. Grain contact stress now exceeds total vertical stress.';
  if(!preload&&!s.x)msg='The grains carry the initial stress. Add normal stress to see whether the water level changes.';
  if(force)msg=push===0?'No shear stress is applied.':(over(push,s.cap)?'The push exceeds the '+(comparing?capValue(s.cap):stress(s.cap))+' limit. No balance by the mark.':equal(push,s.cap)?'The push just reaches the '+stress(s.cap)+' limit. Sliding is imminent.':'The grains resist the push after '+pct(s.x)+' travel. The limit is '+stress(s.cap)+'.');
@@ -1321,15 +1371,15 @@ function updateForce(){
 }
 function question(){
  chosen=-1;answerFor='';put('feedback','');$('answers').replaceChildren();
- if(!force)put('question','If this soil cannot '+(dense?'expand':'contract')+', what happens to pore pressure during shear?');
- let list=force?['Drained only','Undrained only','Both','Neither']:['It rises','It falls','It stays fixed'];
+ if(!force)put('question',dense?'With the drain closed, how does pore pressure change as this dense sand shears?':'If this soil cannot contract, what happens to pore pressure during shear?');
+ let list=force?['Drained only','Undrained only','Both','Neither']:dense?['It only rises','It rises, then falls','It only falls']:['It rises','It falls','It stays fixed'];
  if(force)updateForce();
  list.forEach((choice,i)=>{let btn=document.createElement('button');btn.textContent=choice;btn.onclick=()=>{
  for(let el of $('answers').children)el.setAttribute('aria-pressed',el===btn?'true':'false');
  if(force){chosen=i;updateForce();return}
  const correct=dense?1:0;
  $('feedback').classList.toggle('retry',i!==correct);
- put('feedback',i===correct?(dense?'Yes. The grains try to open new space. With no water entering, pressure falls and grain contact stress rises.':'Yes. The tendency to squeeze water out raises its pressure. The grains carry less of the normal load.'):'Imagine the water could flow. Would the new arrangement draw water in or squeeze water out?');
+ put('feedback',i===correct?(dense?'Yes. Initial contraction is prevented, raising pore pressure. As grains try to climb apart, pressure falls.':'Yes. The tendency to squeeze water out raises its pressure. The grains carry less of the normal load.'):dense?'Look at the drained curve. What would happen if the water could neither leave at first nor enter later?':'Imagine the water could flow. Would the new arrangement draw water in or squeeze water out?');
  };$('answers').append(btn)})
 }
 // One timeline feeds every sample, plot and readout. Only its current ticket may advance.
@@ -1351,7 +1401,7 @@ function set(v){
   const scale=comparing||precisePush?100:10;
   push=Math.round(clamp(v,0,130)*scale)/scale;
  }
- else move=clamp(v);
+ else move=dense&&Math.abs(v-minTravel)<.0005?minTravel:clamp(v);
  render();
 }
 function comparisonRun(from){
@@ -1431,6 +1481,14 @@ function setLoad(v){
  }
  render();
 }
+function showMinimum(){
+ if(!dense||force)return;
+ stop();move=minTravel;
+ // This is an optional inspection point. Ordinary playback passes through uninterrupted.
+ run={loadTime:0,load:preload,target:push,duration:5700,time:5700*move};
+ pause=true;render();
+}
+$('minPlot').onclick=$('minSample').onclick=showMinimum;
 function play(both=false){
  if(running){pausePlayback();return}
  if(!pause){
