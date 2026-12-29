@@ -5,3 +5,4 @@
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 
 .hero-content,.hero-bottom,.research-item,.featured-copy{min-width:0}@media(max-width:600px){.hero h1{font-size:clamp(2.6rem,13.2vw,4.5rem)}}
+.course-list li a{display:block}.course-list li a:hover{color:var(--copper)}
