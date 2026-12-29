@@ -81,8 +81,8 @@ a.key-jump{margin-left:.75rem;scroll-margin-top:6rem}
 @media screen and (max-width:910px){.symbol-guide .key-sections,.symbol-guide .key-block:only-child dl{grid-template-columns:1fr}.symbol-guide{padding:1rem}.symbol-guide h2{font-size:1.4rem}}
 @media screen and (max-width:480px){.symbol-guide .key-entry{grid-template-columns:1fr;gap:.13rem}.symbol-guide{padding:.8rem}a.key-jump{margin-left:0;display:block}}
 @media print{a.key-jump,.symbol-guide .key-return{display:none!important}.symbol-guide{margin:.65rem 0;padding:.5rem;border:0;border-top:1px solid #9aabb6}.symbol-guide .key-sections,.symbol-guide .key-block:only-child dl{display:block}.symbol-guide .key-entry{grid-template-columns:8rem 1fr;padding:.2rem 0}.symbol-guide dt,.symbol-guide dd{font-size:9pt}.symbol-guide h3{margin:.4rem 0 .15rem;font-size:10pt;break-after:avoid}.symbol-guide h2{font-size:14pt}.symbol-guide .key-title{break-after:avoid;margin:0}.symbol-guide .key-block{break-inside:avoid}}
-</style><style>.print-key{display:none}@media print{.print-key{display:block;break-before:page}iframe{height:9.2in}body{padding:0}}</style></head>
-<body><p class="interactive-author">Developed by Aser Abbas, Ph.D., P.E. · University of Rhode Island</p>
+</style><style>.print-key{display:none}@media print{.print-key{display:block;break-before:page}iframe{height:9.2in}body{padding:0}}</style><!-- course-example:start --><style>.course-example-tools{font:14px/1.5 system-ui,sans-serif;display:flex;gap:.65rem 1rem;align-items:center;flex-wrap:wrap;padding:.75rem 0;margin:0 auto 1rem;color:#526d7a;border-bottom:1px solid #d2dfe3;max-width:1800px;width:94%}.app .course-example-tools,main .course-example-tools{width:100%}.course-example-tools button{font:inherit;border:1px solid #b7c9d1;background:#fff;color:#173746;padding:.4rem .7rem;min-height:36px;cursor:pointer}.course-example-tools input{font:inherit;flex:1 1 100%;min-width:0;padding:.5rem;border:1px solid #b7c9d1}.course-example-tools [hidden]{display:none!important}.course-example-tools button:focus-visible,.course-example-tools input:focus-visible{outline:3px solid #ad6945;outline-offset:3px}@media print{.course-example-tools{display:none}}</style><!-- course-example:end --><!-- discoverability:start --><meta name="description" content="Research, teaching and engineering practice by Aser Abbas, University of Rhode Island."><link rel="canonical" href="https://www.aserabbas.com/teaching/geotechnical-earthquake-engineering/fault-distances/demo.html"><meta property="og:type" content="website"><meta property="og:site_name" content="Aser Abbas"><meta property="og:title" content="Fault Distances"><meta property="og:description" content="Research, teaching and engineering practice by Aser Abbas, University of Rhode Island."><meta property="og:url" content="https://www.aserabbas.com/teaching/geotechnical-earthquake-engineering/fault-distances/demo.html"><meta property="og:image" content="https://www.aserabbas.com/assets/formal-portrait.png"><meta property="og:image:alt" content="Aser Abbas"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Fault Distances"><meta name="twitter:description" content="Research, teaching and engineering practice by Aser Abbas, University of Rhode Island."><meta name="twitter:image" content="https://www.aserabbas.com/assets/formal-portrait.png"><meta name="robots" content="noindex,follow"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "@id": "https://www.aserabbas.com/teaching/geotechnical-earthquake-engineering/fault-distances/demo.html#page", "url": "https://www.aserabbas.com/teaching/geotechnical-earthquake-engineering/fault-distances/demo.html", "name": "Fault Distances", "description": "Research, teaching and engineering practice by Aser Abbas, University of Rhode Island.", "isPartOf": {"@type": "WebSite", "@id": "https://www.aserabbas.com/#website", "url": "https://www.aserabbas.com/", "name": "Aser Abbas"}, "about": {"@id": "https://www.aserabbas.com/#aser-abbas"}}</script><!-- discoverability:end --></head>
+<body><!-- course-example:start --><aside class="course-example-tools" aria-label="Share this demonstration"><button type="button" id="course-example-copy">Copy example link</button><span id="course-example-status" role="status" aria-live="polite">Share settings and views. Simulation history is not included.</span><input id="course-example-url" aria-label="Example link" type="url" readonly hidden></aside><!-- course-example:end --><p class="interactive-author">Developed by Aser Abbas, Ph.D., P.E. · University of Rhode Island</p>
 <iframe sandbox="allow-scripts" referrerpolicy="no-referrer" title="Fault Distances" srcdoc="&lt;!doctype html&gt;
 &lt;html lang=&quot;en&quot; data-visualize-standalone&gt;
 &lt;head&gt;
@@ -1605,8 +1605,190 @@ Object.values(controls).forEach(e=&gt;e.addEventListener(&#x27;input&#x27;,draw)
     visit(link);
   }));
 })();
-&lt;/script&gt;&lt;/body&gt;
+&lt;/script&gt;&lt;!-- course-example:start --&gt;&lt;script data-example-url=&quot;https://www.aserabbas.com/teaching/geotechnical-earthquake-engineering/fault-distances/demo.html&quot; data-example-frame=&quot;true&quot;&gt;/* Share teaching controls without changing a tool&#x27;s scientific model. */
+(()=&gt;{&#x27;use strict&#x27;;
+ const MAX_LENGTH=24000,version=1;
+ const object=x=&gt;!!x&amp;&amp;typeof x===&#x27;object&#x27;&amp;&amp;!Array.isArray(x);
+ function encode(state){return btoa(unescape(encodeURIComponent(JSON.stringify(state)))).replace(/\+/g,&#x27;-&#x27;).replace(/\//g,&#x27;_&#x27;).replace(/=+$/,&#x27;&#x27;);}
+ function validate(s,page,depth=0){
+  if(depth&gt;2)throw Error(&#x27;The example has too many nested tools.&#x27;);
+  if(!object(s)||s.v!==version||s.page!==page||!Array.isArray(s.controls)||s.controls.length&gt;220||!Array.isArray(s.buttons)||s.buttons.length&gt;90)throw Error(&#x27;This example link is for a different tool or version.&#x27;);
+  for(const c of s.controls)if(!object(c)||typeof c.id!==&#x27;string&#x27;||c.id.length&gt;100||![&#x27;input&#x27;,&#x27;select&#x27;].includes(c.tag)||![&#x27;string&#x27;,&#x27;boolean&#x27;].includes(typeof c.value)||String(c.value).length&gt;160)throw Error(&#x27;Invalid controls in example link.&#x27;);
+  for(const b of s.buttons)if(!object(b)||!object(b.data)||typeof b.id!==&#x27;string&#x27;||b.id.length&gt;100||typeof b.pressed!==&#x27;boolean&#x27;||Object.keys(b.data).length&gt;4||Object.entries(b.data).some(([k,v])=&gt;!/^(mode|view|stage|candidate|frequency|preset|scenario|case|test|bhView|bhPhase)$/.test(k)||typeof v!==&#x27;string&#x27;||v.length&gt;80))throw Error(&#x27;Invalid view in example link.&#x27;);
+  if(s.children!==undefined){if(!Array.isArray(s.children)||s.children.length&gt;4)throw Error(&#x27;Invalid nested tools in example link.&#x27;);for(const child of s.children){if(!object(child)||typeof child.frame!==&#x27;string&#x27;||child.frame.length&gt;100||!object(child.state)||typeof child.state.page!==&#x27;string&#x27;||!/^\/teaching\/[\w/-]+\/demo\.html$/.test(child.state.page))throw Error(&#x27;Invalid nested example.&#x27;);validate(child.state,child.state.page,depth+1);}}
+  return s;
+ }
+ function decode(value,page){
+  if(typeof value!==&#x27;string&#x27;||value.length&gt;MAX_LENGTH||!/^[\w-]+$/.test(value))throw Error(&#x27;Invalid example link.&#x27;);
+  let s;try{s=JSON.parse(decodeURIComponent(escape(atob(value.replace(/-/g,&#x27;+&#x27;).replace(/_/g,&#x27;/&#x27;)))));}catch{throw Error(&#x27;The example link could not be read.&#x27;);}
+  return validate(s,page);
+ }
+ if(typeof module!==&#x27;undefined&#x27;&amp;&amp;module.exports){module.exports={encode,decode};return;}
+ const script=document.currentScript,canonical=script.dataset.exampleUrl,frameOnly=script.dataset.exampleFrame===&#x27;true&#x27;;
+ const page=new URL(canonical).pathname,excluded=/(^|-)(play|pause|animate|reset|fullscreen|fit|pin|csv|copy)($|-)|^course-example/i;
+ const allowedData=/^(mode|view|stage|candidate|frequency|preset|scenario|case|test|bhView|bhPhase)$/;
+ const status=text=&gt;{const el=document.getElementById(&#x27;course-example-status&#x27;);if(el)el.textContent=text;};
+ function buttons(){return [...document.querySelectorAll(&#x27;button[aria-pressed],button[aria-selected]&#x27;)].filter(e=&gt;!excluded.test(e.id)&amp;&amp;!e.closest(&#x27;.course-example-tools&#x27;)).map(e=&gt;{const data=Object.fromEntries(Object.entries(e.dataset).filter(([k])=&gt;allowedData.test(k)));return {id:e.id||&#x27;&#x27;,data,pressed:(e.getAttribute(&#x27;aria-pressed&#x27;)||e.getAttribute(&#x27;aria-selected&#x27;))===&#x27;true&#x27;};}).filter(b=&gt;b.id||Object.keys(b.data).length);}
+ function ensureIds(){[...document.querySelectorAll(&#x27;input,select&#x27;)].filter(e=&gt;!e.closest(&#x27;.course-example-tools&#x27;)).forEach((e,i)=&gt;{if(!e.id||e.id.startsWith(&#x27;course-example-field-&#x27;))e.id=&#x27;course-example-field-&#x27;+i;});}
+ function controls(){ensureIds();return [...document.querySelectorAll(&#x27;input[id],select[id]&#x27;)].filter(e=&gt;!e.closest(&#x27;.course-example-tools&#x27;)&amp;&amp;!e.disabled&amp;&amp;!e.readOnly&amp;&amp;![&#x27;hidden&#x27;,&#x27;file&#x27;,&#x27;password&#x27;,&#x27;email&#x27;,&#x27;search&#x27;,&#x27;submit&#x27;,&#x27;button&#x27;,&#x27;color&#x27;].includes(e.type)).map(e=&gt;({id:e.id,tag:e.tagName.toLowerCase(),value:[&#x27;checkbox&#x27;,&#x27;radio&#x27;].includes(e.type)?e.checked:e.value}));}
+ function snapshot(){return {v:version,page,buttons:buttons(),controls:controls()};}
+ async function withChildren(){const s=snapshot();s.children=[];for(const [i,el]of [...document.querySelectorAll(&#x27;iframe&#x27;)].entries()){try{const api=el.contentWindow?.CourseExamples;if(api)s.children.push({frame:el.id||String(i),state:await api.read()});}catch{}}return s;}
+ function findButton(b){if(b.id){const e=document.getElementById(b.id);if(e?.tagName===&#x27;BUTTON&#x27;)return e;}return [...document.querySelectorAll(&#x27;button&#x27;)].find(e=&gt;Object.entries(b.data).length&amp;&amp;Object.entries(b.data).every(([k,v])=&gt;e.dataset[k]===v));}
+ function setButton(b){if(excluded.test(b.id))return false;const el=findButton(b);if(!el||el.disabled||excluded.test(el.id))return false;const attr=el.hasAttribute(&#x27;aria-pressed&#x27;)?&#x27;aria-pressed&#x27;:el.hasAttribute(&#x27;aria-selected&#x27;)?&#x27;aria-selected&#x27;:null;if(!attr)return false;if((el.getAttribute(attr)===&#x27;true&#x27;)!==b.pressed)el.click();return true;}
+ function setControl(c){
+  ensureIds();
+  const el=document.getElementById(c.id);if(!el||el.tagName.toLowerCase()!==c.tag||el.disabled||el.readOnly)return false;
+  if(el.tagName===&#x27;SELECT&#x27;&amp;&amp;![...el.options].some(o=&gt;o.value===c.value&amp;&amp;!o.disabled))return false;
+  if([&#x27;checkbox&#x27;,&#x27;radio&#x27;].includes(el.type)){
+   if(typeof c.value!==&#x27;boolean&#x27;)return false;
+   if(el.checked!==c.value){el.checked=c.value;el.dispatchEvent(new Event(&#x27;input&#x27;,{bubbles:true}));el.dispatchEvent(new Event(&#x27;change&#x27;,{bubbles:true}));}return true;
+  }
+  if(typeof c.value!==&#x27;string&#x27;)return false;
+  if([&#x27;number&#x27;,&#x27;range&#x27;].includes(el.type)){
+   const n=Number(c.value);if(c.value===&#x27;&#x27;||!Number.isFinite(n)||(el.min!==&#x27;&#x27;&amp;&amp;n&lt;Number(el.min))||(el.max!==&#x27;&#x27;&amp;&amp;n&gt;Number(el.max)))return false;
+  }
+  if(el.value!==c.value){el.value=c.value;el.dispatchEvent(new Event(&#x27;input&#x27;,{bubbles:true}));el.dispatchEvent(new Event(&#x27;change&#x27;,{bubbles:true}));}return true;
+ }
+ function restore(s){
+  // Counts and unit selectors can rebuild dependent controls. Restore those first,
+  // then the chosen view, then the values. Repeat only to resolve rebuilt fields.
+  const priorities=[&#x27;layer-count&#x27;,&#x27;layers&#x27;,&#x27;stories&#x27;,&#x27;phase-unit&#x27;,&#x27;freq-unit&#x27;,&#x27;mode-count&#x27;,&#x27;modes&#x27;,&#x27;layout&#x27;,&#x27;example&#x27;];
+  for(const id of priorities){const c=s.controls.find(c=&gt;c.id===id);if(c)setControl(c);}
+  for(const b of s.buttons.filter(b=&gt;b.pressed))setButton(b);
+  for(let pass=0;pass&lt;3;pass++){
+   for(const c of s.controls.filter(c=&gt;c.tag===&#x27;select&#x27;))setControl(c);
+   for(const b of s.buttons)setButton(b);
+   for(const c of s.controls.filter(c=&gt;c.tag!==&#x27;select&#x27;))setControl(c);
+  }
+  const missing=s.controls.filter(c=&gt;!document.getElementById(c.id)).length;
+  status(missing?&#x27;Example loaded. Some controls are unavailable in this version.&#x27;:&#x27;Example settings loaded. Simulation history is not included.&#x27;);
+ }
+ async function restoreWithChildren(s){
+  validate(s,page);restore(s);
+  for(const child of s.children||[]){const frames=[...document.querySelectorAll(&#x27;iframe&#x27;)],el=frames.find((e,i)=&gt;(e.id||String(i))===child.frame);if(!el)continue;
+   await new Promise(resolve=&gt;{let finished=false;const finish=()=&gt;{if(finished)return;finished=true;clearTimeout(timer);el.removeEventListener(&#x27;load&#x27;,tryRestore);resolve();};const tryRestore=async()=&gt;{try{const api=el.contentWindow?.CourseExamples;if(api){await api.restore(child.state);finish();}}catch{finish();}};const timer=setTimeout(finish,3500);el.addEventListener(&#x27;load&#x27;,tryRestore);tryRestore();});
+  }
+ }
+ let frame=null,waiting=null;
+ function embeddedRequest(type,state){return new Promise((resolve,reject)=&gt;{const request=String(Date.now())+&#x27;-&#x27;+Math.random();const timer=setTimeout(()=&gt;{if(waiting?.request===request)waiting=null;reject(Error(&#x27;The tool is still loading. Please try again.&#x27;));},3500);waiting={request,resolve:s=&gt;{clearTimeout(timer);waiting=null;resolve(s);}};frame.contentWindow.postMessage({type,request,state},&#x27;*&#x27;);});}
+ async function copy(){
+  try{
+   const s=frame?await embeddedRequest(&#x27;course-example-read&#x27;):await withChildren();
+   const token=encode(s);if(token.length&gt;MAX_LENGTH)throw Error(&#x27;This example has too many settings to share in one link.&#x27;);
+   const url=canonical+&#x27;#example=&#x27;+token;const output=document.getElementById(&#x27;course-example-url&#x27;);output.value=url;output.hidden=false;
+   try{await navigator.clipboard.writeText(url);status(&#x27;Example link copied. It includes settings and views, not simulation history.&#x27;);}catch{status(&#x27;Copy the example link below. It includes settings and views.&#x27;);output.focus();output.select();}
+  }catch(e){status(e.message);}
+ }
+ async function loadHash(){
+  const token=new URLSearchParams(location.hash.slice(1)).get(&#x27;example&#x27;);if(!token)return;
+  try{const s=decode(token,page);if(frame){const result=await embeddedRequest(&#x27;course-example-restore&#x27;,s);if(result!==true)throw Error(&#x27;The nested example could not be restored.&#x27;);status(&#x27;Example settings loaded. Simulation history is not included.&#x27;);}else await restoreWithChildren(s);}catch(e){status(e.message+&#x27; The default example is still available.&#x27;);}
+ }
+ function init(){
+  ensureIds();
+  if(frameOnly){
+   window.addEventListener(&#x27;message&#x27;,e=&gt;{if(e.source!==parent||!object(e.data))return;const {type,request,state}=e.data;if(type===&#x27;course-example-read&#x27;)parent.postMessage({type:&#x27;course-example-result&#x27;,request,state:snapshot()},&#x27;*&#x27;);if(type===&#x27;course-example-restore&#x27;){try{restore(decode(encode(state),page));parent.postMessage({type:&#x27;course-example-result&#x27;,request,state:true},&#x27;*&#x27;);}catch{parent.postMessage({type:&#x27;course-example-result&#x27;,request,state:false},&#x27;*&#x27;);}}});return;
+  }
+  window.CourseExamples=Object.freeze({read:withChildren,restore:restoreWithChildren});
+  document.getElementById(&#x27;course-example-copy&#x27;)?.addEventListener(&#x27;click&#x27;,copy);
+  frame=document.querySelector(&#x27;iframe[srcdoc]&#x27;);
+  if(frame){window.addEventListener(&#x27;message&#x27;,e=&gt;{if(e.source===frame.contentWindow&amp;&amp;e.data?.type===&#x27;course-example-result&#x27;&amp;&amp;waiting?.request===e.data.request)waiting.resolve(e.data.state);});frame.addEventListener(&#x27;load&#x27;,loadHash);}
+  window.addEventListener(&#x27;hashchange&#x27;,loadHash);setTimeout(loadHash,150);
+ }
+ if(document.readyState===&#x27;loading&#x27;)document.addEventListener(&#x27;DOMContentLoaded&#x27;,init,{once:true});else init();
+})();
+&lt;/script&gt;&lt;!-- course-example:end --&gt;&lt;/body&gt;
 &lt;/html&gt;
 "></iframe><div class="print-key"><div class="symbol-guide" tabindex="-1" id="symbol-key" role="region" aria-label="Symbols and units"><div class="key-title"><h2>Symbols and units</h2></div><div class="key-sections"><div class="key-block"><h3>Four distances from the site</h3><dl><div class="key-entry"><dt><span data-tex="R_{\mathrm{rup}}"></span></dt><dd>Shortest straight-line distance to any point on the finite rupture. <span>km</span></dd></div><div class="key-entry"><dt><span data-tex="R_{\mathrm{JB}}"></span></dt><dd>Joyner–Boore distance to the rupture’s surface projection, measured horizontally. It vanishes on and inside that projection. <span>km</span></dd></div><div class="key-entry"><dt><span data-tex="R_{\mathrm{hyp}}"></span></dt><dd>Straight-line distance to the hypocenter, also called the focus. <span>km</span></dd></div><div class="key-entry"><dt><span data-tex="R_{\mathrm{epi}}"></span></dt><dd>Horizontal distance to the epicenter directly above the focus. <span>km</span></dd></div></dl></div><div class="key-block"><h3>Position and geometry</h3><dl><div class="key-entry"><dt>Site position</dt><dd>Horizontal offset from the point above the upper rupture edge. Right is positive. <span>km</span></dd></div><div class="key-entry"><dt>Dip</dt><dd>Inclination of the rupture below horizontal. <span>degrees</span></dd></div><div class="key-entry"><dt>Top depth</dt><dd>Depth of the upper edge below the ground surface. Down is positive. <span>km</span></dd></div><div class="key-entry"><dt>Focus</dt><dd>Distance down the rupture from its upper edge as a share of its 25 km width. <span>%</span></dd></div></dl></div></div></div></div>
-</body>
+<!-- course-example:start --><script data-example-url="https://www.aserabbas.com/teaching/geotechnical-earthquake-engineering/fault-distances/demo.html">/* Share teaching controls without changing a tool's scientific model. */
+(()=>{'use strict';
+ const MAX_LENGTH=24000,version=1;
+ const object=x=>!!x&&typeof x==='object'&&!Array.isArray(x);
+ function encode(state){return btoa(unescape(encodeURIComponent(JSON.stringify(state)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');}
+ function validate(s,page,depth=0){
+  if(depth>2)throw Error('The example has too many nested tools.');
+  if(!object(s)||s.v!==version||s.page!==page||!Array.isArray(s.controls)||s.controls.length>220||!Array.isArray(s.buttons)||s.buttons.length>90)throw Error('This example link is for a different tool or version.');
+  for(const c of s.controls)if(!object(c)||typeof c.id!=='string'||c.id.length>100||!['input','select'].includes(c.tag)||!['string','boolean'].includes(typeof c.value)||String(c.value).length>160)throw Error('Invalid controls in example link.');
+  for(const b of s.buttons)if(!object(b)||!object(b.data)||typeof b.id!=='string'||b.id.length>100||typeof b.pressed!=='boolean'||Object.keys(b.data).length>4||Object.entries(b.data).some(([k,v])=>!/^(mode|view|stage|candidate|frequency|preset|scenario|case|test|bhView|bhPhase)$/.test(k)||typeof v!=='string'||v.length>80))throw Error('Invalid view in example link.');
+  if(s.children!==undefined){if(!Array.isArray(s.children)||s.children.length>4)throw Error('Invalid nested tools in example link.');for(const child of s.children){if(!object(child)||typeof child.frame!=='string'||child.frame.length>100||!object(child.state)||typeof child.state.page!=='string'||!/^\/teaching\/[\w/-]+\/demo\.html$/.test(child.state.page))throw Error('Invalid nested example.');validate(child.state,child.state.page,depth+1);}}
+  return s;
+ }
+ function decode(value,page){
+  if(typeof value!=='string'||value.length>MAX_LENGTH||!/^[\w-]+$/.test(value))throw Error('Invalid example link.');
+  let s;try{s=JSON.parse(decodeURIComponent(escape(atob(value.replace(/-/g,'+').replace(/_/g,'/')))));}catch{throw Error('The example link could not be read.');}
+  return validate(s,page);
+ }
+ if(typeof module!=='undefined'&&module.exports){module.exports={encode,decode};return;}
+ const script=document.currentScript,canonical=script.dataset.exampleUrl,frameOnly=script.dataset.exampleFrame==='true';
+ const page=new URL(canonical).pathname,excluded=/(^|-)(play|pause|animate|reset|fullscreen|fit|pin|csv|copy)($|-)|^course-example/i;
+ const allowedData=/^(mode|view|stage|candidate|frequency|preset|scenario|case|test|bhView|bhPhase)$/;
+ const status=text=>{const el=document.getElementById('course-example-status');if(el)el.textContent=text;};
+ function buttons(){return [...document.querySelectorAll('button[aria-pressed],button[aria-selected]')].filter(e=>!excluded.test(e.id)&&!e.closest('.course-example-tools')).map(e=>{const data=Object.fromEntries(Object.entries(e.dataset).filter(([k])=>allowedData.test(k)));return {id:e.id||'',data,pressed:(e.getAttribute('aria-pressed')||e.getAttribute('aria-selected'))==='true'};}).filter(b=>b.id||Object.keys(b.data).length);}
+ function ensureIds(){[...document.querySelectorAll('input,select')].filter(e=>!e.closest('.course-example-tools')).forEach((e,i)=>{if(!e.id||e.id.startsWith('course-example-field-'))e.id='course-example-field-'+i;});}
+ function controls(){ensureIds();return [...document.querySelectorAll('input[id],select[id]')].filter(e=>!e.closest('.course-example-tools')&&!e.disabled&&!e.readOnly&&!['hidden','file','password','email','search','submit','button','color'].includes(e.type)).map(e=>({id:e.id,tag:e.tagName.toLowerCase(),value:['checkbox','radio'].includes(e.type)?e.checked:e.value}));}
+ function snapshot(){return {v:version,page,buttons:buttons(),controls:controls()};}
+ async function withChildren(){const s=snapshot();s.children=[];for(const [i,el]of [...document.querySelectorAll('iframe')].entries()){try{const api=el.contentWindow?.CourseExamples;if(api)s.children.push({frame:el.id||String(i),state:await api.read()});}catch{}}return s;}
+ function findButton(b){if(b.id){const e=document.getElementById(b.id);if(e?.tagName==='BUTTON')return e;}return [...document.querySelectorAll('button')].find(e=>Object.entries(b.data).length&&Object.entries(b.data).every(([k,v])=>e.dataset[k]===v));}
+ function setButton(b){if(excluded.test(b.id))return false;const el=findButton(b);if(!el||el.disabled||excluded.test(el.id))return false;const attr=el.hasAttribute('aria-pressed')?'aria-pressed':el.hasAttribute('aria-selected')?'aria-selected':null;if(!attr)return false;if((el.getAttribute(attr)==='true')!==b.pressed)el.click();return true;}
+ function setControl(c){
+  ensureIds();
+  const el=document.getElementById(c.id);if(!el||el.tagName.toLowerCase()!==c.tag||el.disabled||el.readOnly)return false;
+  if(el.tagName==='SELECT'&&![...el.options].some(o=>o.value===c.value&&!o.disabled))return false;
+  if(['checkbox','radio'].includes(el.type)){
+   if(typeof c.value!=='boolean')return false;
+   if(el.checked!==c.value){el.checked=c.value;el.dispatchEvent(new Event('input',{bubbles:true}));el.dispatchEvent(new Event('change',{bubbles:true}));}return true;
+  }
+  if(typeof c.value!=='string')return false;
+  if(['number','range'].includes(el.type)){
+   const n=Number(c.value);if(c.value===''||!Number.isFinite(n)||(el.min!==''&&n<Number(el.min))||(el.max!==''&&n>Number(el.max)))return false;
+  }
+  if(el.value!==c.value){el.value=c.value;el.dispatchEvent(new Event('input',{bubbles:true}));el.dispatchEvent(new Event('change',{bubbles:true}));}return true;
+ }
+ function restore(s){
+  // Counts and unit selectors can rebuild dependent controls. Restore those first,
+  // then the chosen view, then the values. Repeat only to resolve rebuilt fields.
+  const priorities=['layer-count','layers','stories','phase-unit','freq-unit','mode-count','modes','layout','example'];
+  for(const id of priorities){const c=s.controls.find(c=>c.id===id);if(c)setControl(c);}
+  for(const b of s.buttons.filter(b=>b.pressed))setButton(b);
+  for(let pass=0;pass<3;pass++){
+   for(const c of s.controls.filter(c=>c.tag==='select'))setControl(c);
+   for(const b of s.buttons)setButton(b);
+   for(const c of s.controls.filter(c=>c.tag!=='select'))setControl(c);
+  }
+  const missing=s.controls.filter(c=>!document.getElementById(c.id)).length;
+  status(missing?'Example loaded. Some controls are unavailable in this version.':'Example settings loaded. Simulation history is not included.');
+ }
+ async function restoreWithChildren(s){
+  validate(s,page);restore(s);
+  for(const child of s.children||[]){const frames=[...document.querySelectorAll('iframe')],el=frames.find((e,i)=>(e.id||String(i))===child.frame);if(!el)continue;
+   await new Promise(resolve=>{let finished=false;const finish=()=>{if(finished)return;finished=true;clearTimeout(timer);el.removeEventListener('load',tryRestore);resolve();};const tryRestore=async()=>{try{const api=el.contentWindow?.CourseExamples;if(api){await api.restore(child.state);finish();}}catch{finish();}};const timer=setTimeout(finish,3500);el.addEventListener('load',tryRestore);tryRestore();});
+  }
+ }
+ let frame=null,waiting=null;
+ function embeddedRequest(type,state){return new Promise((resolve,reject)=>{const request=String(Date.now())+'-'+Math.random();const timer=setTimeout(()=>{if(waiting?.request===request)waiting=null;reject(Error('The tool is still loading. Please try again.'));},3500);waiting={request,resolve:s=>{clearTimeout(timer);waiting=null;resolve(s);}};frame.contentWindow.postMessage({type,request,state},'*');});}
+ async function copy(){
+  try{
+   const s=frame?await embeddedRequest('course-example-read'):await withChildren();
+   const token=encode(s);if(token.length>MAX_LENGTH)throw Error('This example has too many settings to share in one link.');
+   const url=canonical+'#example='+token;const output=document.getElementById('course-example-url');output.value=url;output.hidden=false;
+   try{await navigator.clipboard.writeText(url);status('Example link copied. It includes settings and views, not simulation history.');}catch{status('Copy the example link below. It includes settings and views.');output.focus();output.select();}
+  }catch(e){status(e.message);}
+ }
+ async function loadHash(){
+  const token=new URLSearchParams(location.hash.slice(1)).get('example');if(!token)return;
+  try{const s=decode(token,page);if(frame){const result=await embeddedRequest('course-example-restore',s);if(result!==true)throw Error('The nested example could not be restored.');status('Example settings loaded. Simulation history is not included.');}else await restoreWithChildren(s);}catch(e){status(e.message+' The default example is still available.');}
+ }
+ function init(){
+  ensureIds();
+  if(frameOnly){
+   window.addEventListener('message',e=>{if(e.source!==parent||!object(e.data))return;const {type,request,state}=e.data;if(type==='course-example-read')parent.postMessage({type:'course-example-result',request,state:snapshot()},'*');if(type==='course-example-restore'){try{restore(decode(encode(state),page));parent.postMessage({type:'course-example-result',request,state:true},'*');}catch{parent.postMessage({type:'course-example-result',request,state:false},'*');}}});return;
+  }
+  window.CourseExamples=Object.freeze({read:withChildren,restore:restoreWithChildren});
+  document.getElementById('course-example-copy')?.addEventListener('click',copy);
+  frame=document.querySelector('iframe[srcdoc]');
+  if(frame){window.addEventListener('message',e=>{if(e.source===frame.contentWindow&&e.data?.type==='course-example-result'&&waiting?.request===e.data.request)waiting.resolve(e.data.state);});frame.addEventListener('load',loadHash);}
+  window.addEventListener('hashchange',loadHash);setTimeout(loadHash,150);
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
+})();
+</script><!-- course-example:end --></body>
 </html>
