@@ -372,7 +372,7 @@ a.key-jump{margin-left:.75rem;scroll-margin-top:6rem}
   </div>
   <div class="axial-motion"><div class="axial-motion-label"><label for="axial-motion">Move the pile</label><output for="axial-motion" id="axial-motion-output">Reference position</output></div><input id="axial-motion" type="range" min="0" max="100" step="1" value="0" aria-describedby="axial-motion-help"><div class="axial-motion-ends" id="axial-motion-help"><span>Reference position</span><span>More movement · schematic scale</span></div></div>
   <p class="axial-assumptions">Straight, closed-ended pile in dry granular soil; no toe suction or anchorage. Particle rearrangement is illustrative. The comparison plots below show soil resistance and exclude pile weight.</p>
-  <details class="axial-reading"><summary>Model and further reading</summary>      <div class="axial-balance"><p>For slow loading</p><div id="axial-compression-balance"><span data-tex="P_{\downarrow}+W_p=R_{s,c}+R_b" data-display="true"></span></div><div id="axial-tension-balance" hidden><span data-tex="P_{\uparrow}=R_{s,t}+W_p" data-display="true"></span></div><p class="axial-symbols">P: applied load · W<sub>p</sub>: pile weight · R<sub>s</sub>: shaft resistance · R<sub>b</sub>: toe reaction. Subscripts c and t denote compression and tension. Shaft resistance can differ between these cases.</p></div><p>The grains show local movement near a sliding shaft and a pressing toe. A simplified two-dimensional contact model keeps grains from overlapping and links their rotation to relative movement at contacts. Shaft drag and partial slip are illustrative; this is not a calibrated particle-mechanics model. This view does not calculate resistance, assume equal shaft capacities in compression and tension, or represent cyclic loading. Each loading case follows a new, one-way movement from the reference position. Moving the slider backward replays earlier positions; it does not simulate unloading.</p><p>Forces are shown for slow loading. The toe reaction is the upward soil contact force in this view. The model neglects groundwater and buoyancy.</p><p>Coduto, Kitch &amp; Yeung (2016), <em>Foundation Design</em>, 3rd ed., Section 13.1, pp. 494–497, and Section 15.4, pp. 566–567. Das (2019), <em>Principles of Foundation Engineering</em>, 9th ed., Section 12.7, pp. 458–459.</p></details>
+  <details class="axial-reading"><summary>Model and further reading</summary>      <div class="axial-balance"><p>For slow loading</p><div id="axial-compression-balance"><span data-tex="P_{\downarrow}+W_p=R_{s,c}+R_b" data-display="true"></span></div><div id="axial-tension-balance" hidden><span data-tex="P_{\uparrow}=R_{s,t}+W_p" data-display="true"></span></div><p class="axial-symbols">P: applied load · W<sub>p</sub>: pile weight · R<sub>s</sub>: shaft resistance · R<sub>b</sub>: toe reaction. Subscripts c and t denote compression and tension. Shaft resistance can differ between these cases.</p></div><p>The grains show local movement near a sliding shaft and a pressing toe. A simplified two-dimensional contact model keeps grains from overlapping and links their rotation to relative movement at contacts. Small shaft irregularities create intermittent contact, while most pile movement remains slip past the grains. Shaft drag and partial slip are illustrative; this is not a calibrated particle-mechanics model. This view does not calculate resistance, assume equal shaft capacities in compression and tension, or represent cyclic loading. Each loading case follows a new, one-way movement from the reference position. Moving the slider backward replays earlier positions; it does not simulate unloading.</p><p>Forces are shown for slow loading. The toe reaction is the upward soil contact force in this view. The model neglects groundwater and buoyancy.</p><p>Coduto, Kitch &amp; Yeung (2016), <em>Foundation Design</em>, 3rd ed., Section 13.1, pp. 494–497, and Section 15.4, pp. 566–567. Das (2019), <em>Principles of Foundation Engineering</em>, 9th ed., Section 12.7, pp. 458–459.</p></details>
 </section>
 <div class="axial-comparison-heading"><p class="axial-eyebrow">Compression · Quantitative comparison</p><h2>How shaft and toe resistance mobilize.</h2><p>Use the settlement slider to compare both soil-resistance components at the same pile movement.</p></div>
 <!-- pile-particle-panel:end -->
@@ -692,6 +692,7 @@ refreshUnits();
    Rough-shaft coupling is illustrative; this is not a calibrated force/DEM model. */
 ((global)=>{'use strict';
  const shape=Object.freeze({cx:320,half:16,top:100,toe:415,ground:170,stroke:55});
+ const roughness=Array.from({length:Math.floor((shape.toe-shape.top-20)/15)+1},(_,i)=>({y:shape.top+10+i*15,r:1.2+.65*(1+Math.sin(i*2.13))/2}));
  const clamp=n=>Math.max(0,Math.min(1,Number.isFinite(Number(n))?Number(n):0));
  function stateFor(mode,amount){
   if(!['compression','tension'].includes(mode))throw Error('Choose compression or tension.');
@@ -706,16 +707,17 @@ refreshUnits();
    if(g.x-g.r<108||g.x+g.r>532||g.y-g.r<shape.ground+.15||g.y+g.r>551)return false;
    const x=Math.max(shape.cx-shape.half,Math.min(g.x,shape.cx+shape.half)),y=Math.max(shape.top,Math.min(g.y,shape.toe));
    if(Math.hypot(g.x-x,g.y-y)<g.r+.1)return false;
+   for(const side of [-1,1])for(const b of roughness)if(Math.hypot(g.x-(shape.cx+side*shape.half),g.y-b.y)<g.r+b.r+.1)return false;
    if(packed.some(b=>Math.hypot(g.x-b.x,g.y-b.y)<g.r+b.r+.15))return false;
    g.id=packed.length;g.kind=g.y<shape.toe?'side':'toe';g.side=Math.sign(g.x-shape.cx)||1;
    g.hue=Math.floor(random()*7);g.textureAngle=random()*Math.PI*2;packed.push(g);return true;
   }
   for(const side of [-1,1]){
    let y=shape.ground+.2,row=0;
-   while(y<shape.toe-25){const r=11+random()*7;if(y+2*r>shape.toe-2)break;add({r,x:shape.cx+side*(shape.half+r+.2),y:y+r,highlight:row===4?'shaft':''});y+=2*r+.2;row++;}
+   while(y<shape.toe-25){const r=row%3===1?4.5+random()*3:8+random()*9;if(y+2*r>shape.toe-2)break;const cy=y+r;let clearance=.2;for(const b of roughness){const dy=cy-b.y,d=r+b.r+.15;if(Math.abs(dy)<d)clearance=Math.max(clearance,Math.sqrt(d*d-dy*dy)-r);}add({r,x:shape.cx+side*(shape.half+r+clearance),y:cy,highlight:row===3?'shaft':''});y+=2*r+.2;row++;}
   }
   add({r:15.5,x:shape.cx+3,y:shape.toe+15.5+.15,highlight:'toe'});
-  for(const [min,max,attempts] of [[12,19,2200],[7,12,4500]])for(let i=0;i<attempts;i++){
+  for(const [min,max,attempts] of [[12,19,2200],[7,12,4500],[3.5,6.5,5000]])for(let i=0;i<attempts;i++){
    const r=min+random()*(max-min);add({r,x:108+r+random()*(424-2*r),y:shape.ground+r+.2+random()*(550-shape.ground-2*r),highlight:''});
   }
   // Track a neighboring grain on either side of the toe so rolling is visible.
@@ -743,16 +745,32 @@ refreshUnits();
    }else{dx/=d;dy/=d;move=g.r+.015-d;}
    p.x+=dx*move;p.y+=dy*move;
   }
+  // Small shaft asperities create intermittent contact, rather than attaching grains.
+  if(Math.abs(p.x-shape.cx)<shape.half+g.r+2.1){
+   const side=Math.sign(p.x-shape.cx)||g.side,near=Math.round((p.y-s.dy-shape.top-10)/15);
+   for(let j=Math.max(0,near-2);j<=Math.min(roughness.length-1,near+2);j++){
+    const b=roughness[j],dx=p.x-(shape.cx+side*shape.half),dy=p.y-(b.y+s.dy),d=Math.hypot(dx,dy),over=g.r+b.r+.015-d;
+    if(over>0&&d){p.x+=dx/d*over;p.y+=dy/d*over;move=Math.max(move,over);}
+   }
+  }
   return move;
+ }
+ function shaftContact(p,g,s){
+  if(p.y<s.top+g.r*.5||p.y>s.toe-g.r*.5)return false;
+  const side=Math.sign(p.x-shape.cx)||g.side,distance=Math.abs(p.x-shape.cx)-shape.half;
+  if(distance<g.r+.12)return true;
+  if(distance>g.r+2.1)return false;
+  return roughness.some(b=>Math.hypot(p.x-(shape.cx+side*shape.half),p.y-(b.y+s.dy))<g.r+b.r+.22);
  }
  function bounds(p,g){p.x=Math.max(108+g.r,Math.min(532-g.r,p.x));p.y=Math.min(551-g.r,p.y);}
  function advance(p,previous,s){
   const dp=s.dy-previous.dy,before=p.map(a=>({x:a.x,y:a.y,angle:a.angle})),shaft=[];
   for(let i=0;i<p.length;i++){
-   const a=p[i],g=grains[i],distance=Math.abs(a.x-shape.cx)-shape.half;
-   if(a.y>s.top+g.r*.5&&a.y<s.toe-g.r*.5&&Math.abs(distance-g.r)<.7){
-    // Only grains touching the rough shaft are dragged; neighbors respond by contact.
-    const coupling=.5+.14*Math.sin(g.id*1.7);
+   const a=p[i],g=grains[i];
+   if(shaftContact(a,g,previous)){
+    // Limited tangential slip transfer acts only while contact exists. Most pile
+    // travel is relative slip; normal asperity contacts nudge neighboring grains.
+    const coupling=.08+.04*Math.sin(g.id*1.7);
     a.y+=coupling*dp;shaft.push(i);
    }
   }
@@ -768,7 +786,7 @@ refreshUnits();
    if(worst<.0008)break;
   }
   const angles=new Float64Array(p.length);
-  for(const i of shaft){const g=grains[i],side=Math.sign(before[i].x-shape.cx)||g.side;angles[i]=-side*(dp-(p[i].y-before[i].y))/g.r;}
+  for(const i of shaft){const g=grains[i],side=Math.sign(before[i].x-shape.cx)||g.side;angles[i]=-.45*side*(dp-(p[i].y-before[i].y))/g.r;}
   // Relative tangential travel at a contact sets rolling rotation. Partial slip
   // is allowed, avoiding an impossible all-contacts no-slip constraint.
   for(let pass=0;pass<4;pass++)for(const [i,j] of pairs){
@@ -799,12 +817,12 @@ refreshUnits();
   }
   return Number.isFinite(gap)?Math.max(0,gap):0;
  }
- const api={shape,stateFor,grains,positionsFor,particle,toeClearance};
+ const api={shape,roughness,stateFor,grains,positionsFor,particle,toeClearance};
  if(typeof module!=='undefined'&&module.exports)module.exports=api;else global.PileParticles=api;
 })(typeof window!=='undefined'?window:globalThis);
 </script><script>/* First-lecture particle sketch. Geometry is illustrative; no capacity is inferred. */
 (()=>{'use strict';
- const {shape,stateFor,grains,positionsFor,toeClearance}=window.PileParticles;
+ const {shape,roughness,stateFor,grains,positionsFor,toeClearance}=window.PileParticles;
  const root=document.getElementById('axial-intro');if(!root)return;
  const $=id=>document.getElementById(id),svg=$('axial-particles'),slider=$('axial-motion');
  let mode='compression',frame=0,playing=false,start=0;
@@ -814,6 +832,7 @@ refreshUnits();
   return `<path d="M${x} ${y1}V${y2-sign*head}" fill="none" stroke="white" stroke-width="${width+3}"/><path d="M${x} ${y1}V${y2-sign*head}" fill="none" stroke="${color}" stroke-width="${width}"/><path d="M${x} ${y2}l-5 ${-sign*head}h10z" fill="${color}"/>`;
  }
  const pileRect=`M${shape.cx-shape.half} ${shape.top}H${shape.cx+shape.half}V${shape.toe}H${shape.cx-shape.half}Z`;
+ const shaftTexture=roughness.map(b=>[-1,1].map(side=>`<circle cx="${shape.cx+side*shape.half}" cy="${b.y}" r="${b.r}" fill="#d4e0e8" stroke="#173746" stroke-width=".6"/>`).join('')).join('');
  const pileFill=`M${shape.cx-shape.half+1} ${shape.top+1}H${shape.cx+shape.half-1}V${shape.toe-1}H${shape.cx-shape.half+1}Z`;
  const hues=['#e3c3a7','#debda2','#eed3b7','#dabb9f','#edd8c1','#ecd1b8','#e6c5a8'];
  svg.innerHTML='<title id="axial-svg-title">A long pile and soil particles</title><desc id="axial-svg-desc"></desc><defs><pattern id="axial-concrete" width="12" height="17" patternUnits="userSpaceOnUse"><path d="M2 3h2m5 8l2 2M1 14l2-2" fill="none" stroke="#9daeb8" stroke-width=".7"/></pattern></defs><path d="M108 '+shape.ground+'H532V552H108Z" fill="#f2f1ec"/><path d="M108 '+shape.ground+'H532" stroke="#8a9fa5" stroke-width="1.5"/><text x="115" y="'+(shape.ground-12)+'">Ground surface</text><g id="axial-grains">'+grains.map((g,i)=>{
@@ -822,7 +841,7 @@ refreshUnits();
   if(active){const cs=Math.cos(g.textureAngle),sn=Math.sin(g.textureAngle);texture=`<path d="M${g.x-.6*g.r*cs} ${g.y-.6*g.r*sn}L${g.x+.6*g.r*cs} ${g.y+.6*g.r*sn}" stroke="white" stroke-width="2.2"/><circle cx="${g.x}" cy="${g.y}" r="1.8" fill="white"/>`;}
   else for(let j=0;j<4;j++){const a=g.textureAngle+2.4*j,d=g.r*(.25+.11*j);texture+=`<circle cx="${g.x+d*Math.cos(a)}" cy="${g.y+d*Math.sin(a)}" r="${.48+.3*((g.hue+j)%2)}" fill="#60451e" opacity=".17"/>`;}
   return `<g data-axial-grain="${i}" data-grain-kind="${g.kind}" data-grain-highlight="${g.highlight}"><circle cx="${g.x}" cy="${g.y}" r="${g.r}" fill="${fill}" stroke="${stroke}" stroke-width="${active?1.6:1}"/>${texture}</g>`;
- }).join('')+'</g><path d="'+pileRect+'" fill="none" stroke="#9badb5" stroke-dasharray="4 4"/><path d="M291 415H349" stroke="#9badb5" stroke-dasharray="4 4"/><g id="axial-pile-body"><path d="'+pileRect+'" fill="#d4e0e8" stroke="#173746" stroke-width="2"/><path d="'+pileFill+'" fill="url(#axial-concrete)"/><path d="M298 '+shape.top+'H342" stroke="#173746" stroke-width="4"/></g><g id="axial-gap"/><g id="axial-force-arrows"/><text id="axial-load-label" x="348" y="28" style="fill:#173746;font-weight:600">Push down</text><text id="axial-weight-label" x="355" y="286" style="fill:#58616b">Pile weight</text>';
+ }).join('')+'</g><path d="'+pileRect+'" fill="none" stroke="#9badb5" stroke-dasharray="4 4"/><path d="M291 415H349" stroke="#9badb5" stroke-dasharray="4 4"/><g id="axial-pile-body"><path d="'+pileRect+'" fill="#d4e0e8" stroke="#173746" stroke-width="2"/><path d="'+pileFill+'" fill="url(#axial-concrete)"/>'+shaftTexture+'<path d="M298 '+shape.top+'H342" stroke="#173746" stroke-width="4"/></g><g id="axial-gap"/><g id="axial-force-arrows"/><text id="axial-load-label" x="348" y="28" style="fill:#173746;font-weight:600">Push down</text><text id="axial-weight-label" x="355" y="286" style="fill:#58616b">Pile weight</text>';
  const grainNodes=[...svg.querySelectorAll('[data-axial-grain]')];
  function pause(){if(frame)cancelAnimationFrame(frame);frame=0;playing=false;$('axial-play').textContent='Play '+mode;$('axial-play').setAttribute('aria-pressed','false');}
  function render(){
