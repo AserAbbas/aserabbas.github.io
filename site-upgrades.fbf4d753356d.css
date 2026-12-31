@@ -1,0 +1,89 @@
+.home-jumps{border-bottom:1px solid var(--line);background:#fff}.home-jumps>div{display:flex;gap:1.5rem;flex-wrap:wrap;padding-top:1rem;padding-bottom:1rem}.home-jumps a{font-size:.88rem;color:var(--muted)}.home-jumps a:hover,.home-jumps a:focus-visible{color:var(--copper)}
+.tool-filters{display:grid;grid-template-columns:minmax(220px,2fr) minmax(180px,1fr) minmax(170px,1fr) auto;gap:1rem;align-items:end;margin:1.8rem 0 1rem}.tool-filters label{display:block;font-size:.9rem;font-weight:600}.tool-filters input,.tool-filters select{display:block;box-sizing:border-box;width:100%;min-height:46px;margin:.45rem 0 0;border:1px solid #b7c9d1;border-radius:0;background:#fff;color:var(--ink);font:inherit;padding:.65rem .7rem}.tool-filters select{appearance:none;padding-right:2rem;background-image:linear-gradient(45deg,transparent 50%,#536872 50%),linear-gradient(135deg,#536872 50%,transparent 50%);background-position:calc(100% - 17px) 50%,calc(100% - 12px) 50%;background-size:5px 5px;background-repeat:no-repeat}.tool-filters button,.tool-library-empty button{font:inherit;min-height:46px;border:1px solid #b7c9d1;background:#fff;padding:.6rem 1rem;color:var(--ink);cursor:pointer}.tool-filters button:hover{background:var(--pale)}.tool-results{color:var(--muted);font-size:.9rem;margin:0 0 1.4rem}.tool-library-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 2rem}.tool-library-card{padding:1.6rem 0;border-top:1px solid var(--line);min-width:0}.tool-library-card[hidden],.tool-library-empty[hidden]{display:none!important}.tool-library-card>a{display:grid;grid-template-columns:minmax(0,1fr) 144px;gap:.65rem 1rem;align-items:center;color:inherit;text-decoration:none}.tool-card-heading{min-width:0}.tool-library-card>a>p{grid-column:1/-1}.tool-thumbnail{width:144px;line-height:0}.tool-thumbnail svg{display:block;width:100%;height:auto;aspect-ratio:320/150}.tool-library-card h3{font:400 1.5rem/1.25 var(--serif);margin:.3rem 0 .65rem}.tool-library-card>a:hover h3{color:var(--copper)}.tool-library-card p{font-size:.95rem;line-height:1.65;margin:0;color:var(--muted)}.tool-card-heading .eyebrow{font-size:.75rem;line-height:1.5;letter-spacing:.06em;color:var(--copper)}.tool-tags{display:flex;flex-wrap:wrap;gap:.45rem .9rem;margin-top:.8rem;font-size:.8rem;color:var(--muted)}.tool-library-empty{padding:1.5rem;border:1px solid var(--line);color:var(--muted)}.tool-collection-note{border-top:1px solid var(--line);margin-top:1rem;padding-top:1.1rem;font-size:.88rem;color:var(--muted)}.tool-collection-note a{color:var(--copper);text-decoration:underline;text-underline-offset:.2em}.learning-check{border-top:1px solid var(--line);padding-top:1.5rem;margin-top:2rem}.learning-check h2{font:400 1.7rem/1.2 var(--serif)}.learning-check details{margin:.8rem 0;padding:.9rem 0;border-bottom:1px solid var(--line)}.learning-check summary{cursor:pointer;font-weight:600;line-height:1.6}.learning-check p{max-width:80ch;line-height:1.75}.learning-check .source-note{font-size:.85rem;color:var(--muted)}.not-found-search{margin-top:1rem}.not-found-search input{font:inherit;max-width:100%;padding:.75rem;border:1px solid #b7c9d1}.not-found-links{display:flex;gap:1.5rem;flex-wrap:wrap;margin:1.5rem 0}
+@media(max-width:950px){.tool-filters{grid-template-columns:1fr 1fr}.tool-filters label:first-child{grid-column:1/-1}.tool-filters button{justify-self:start}.home-jumps>div{gap:.6rem 1.1rem}}
+@media(max-width:640px){.tool-library-grid{grid-template-columns:1fr}.tool-filters{grid-template-columns:1fr}.tool-filters label:first-child{grid-column:auto}.tool-library-card>a{grid-template-columns:minmax(0,1fr) 112px;gap:.65rem .75rem}.tool-thumbnail{width:112px}.tool-library-card h3{font-size:1.35rem}.home-jumps a{font-size:.85rem}}
+
+/* Shared interaction feedback. Backgrounds cover full rows; only their contents move. */
+:root{--interaction-time:180ms;--interaction-ease:ease-out;--interaction-tint:#f4f7f7;--interaction-accent:var(--copper)}
+.hero,.featured,footer{--interaction-accent:var(--copper-light)}
+:where(a,button,summary){transition:color var(--interaction-time) var(--interaction-ease),background-color var(--interaction-time) var(--interaction-ease),border-color var(--interaction-time) var(--interaction-ease),box-shadow var(--interaction-time) var(--interaction-ease),transform var(--interaction-time) var(--interaction-ease),opacity var(--interaction-time) var(--interaction-ease)}
+/* Put the row spacing inside its link, including tags and otherwise empty space. */
+.course-list li{padding-top:0;padding-bottom:0}
+.course-list li>a{display:block;padding:12px 0}
+.course-list li>a>span{display:block}
+.course-list-full .course-entry{padding-right:12px}
+.tool-library-card{display:flex;flex-direction:column;padding:0}
+.tool-library-card>a{flex:1;padding:1.6rem 0;align-content:start}
+.tool-library-card>a>.tool-tags{grid-column:1/-1;margin-top:.15rem}
+.news-list article{display:block;padding:0}
+.news-row{display:grid;grid-template-columns:115px minmax(0,1fr);gap:24px;align-items:start;padding:28px 0;color:inherit}
+.project-row,.course-entry,.course-list li>a,.teaching-tool-group li>a,.tool-library-card>a,.news-row{padding-right:12px;transform:none;transition:background-color var(--interaction-time) var(--interaction-ease),color var(--interaction-time) var(--interaction-ease)}
+.project-row>*,.course-entry>*,.course-list li>a>*,.teaching-tool-group li>a>*,.tool-library-card>a>*,.news-row>*{min-width:0;transition:transform var(--interaction-time) var(--interaction-ease),color var(--interaction-time) var(--interaction-ease);transform:translateX(0)}
+/* Neutralize the earlier padding animation so dividers and wrapping remain fixed. */
+.project-row:hover{padding-left:0;padding-right:12px;background:transparent}
+.button:hover{transform:none}
+.project-row:focus-visible,.course-entry:focus-visible,.course-list li>a:focus-visible,.teaching-tool-group li>a:focus-visible,.tool-library-card>a:focus-visible,.news-row:focus-visible{background-color:var(--interaction-tint)}
+.project-row:focus-visible>*,.course-entry:focus-visible>*,.course-list li>a:focus-visible>*,.teaching-tool-group li>a:focus-visible>*,.tool-library-card>a:focus-visible>*,.news-row:focus-visible>*{transform:translateX(6px)}
+.project-row:focus-visible h3,.course-entry:focus-visible .course-entry-title,.tool-library-card>a:focus-visible h3,.teaching-tool-group li>a:focus-visible .teaching-tool-name,.news-row:focus-visible h3{color:var(--copper)}
+.text-link:focus-visible,.site-header nav a:focus-visible,.home-jumps a:focus-visible,.page-jumps a:focus-visible,.software-index a:focus-visible,.video-external:focus-visible,.citation-button:focus-visible,.bibtex-export summary:focus-visible,.footer-bottom a:focus-visible,.footer-address a:focus-visible,.footer-email:focus-visible{color:var(--interaction-accent);border-color:currentColor}
+.news-entry a:focus-visible{color:var(--navy);border-color:var(--copper)}
+summary{cursor:pointer}
+summary:focus-visible{outline:3px solid var(--copper);outline-offset:5px}
+@media(hover:hover) and (pointer:fine){
+ .project-row:hover,.course-entry:hover,.course-list li>a:hover,.teaching-tool-group li>a:hover,.tool-library-card>a:hover,.news-row:hover{background-color:var(--interaction-tint)}
+ .project-row:hover>*,.course-entry:hover>*,.course-list li>a:hover>*,.teaching-tool-group li>a:hover>*,.tool-library-card>a:hover>*,.news-row:hover>*{transform:translateX(6px)}
+ .project-row:hover h3,.course-entry:hover .course-entry-title,.tool-library-card>a:hover h3,.teaching-tool-group li>a:hover .teaching-tool-name,.news-row:hover h3{color:var(--copper)}
+ .text-link:hover,.site-header nav a:hover,.home-jumps a:hover,.page-jumps a:hover,.software-index a:hover,.video-external:hover,.citation-button:hover,.bibtex-export summary:hover,.footer-bottom a:hover,.footer-address a:hover,.footer-email:hover{color:var(--interaction-accent);border-color:currentColor}
+ .news-entry a:hover{color:var(--navy);border-color:var(--copper)}
+ .button:hover{transform:translateY(-2px)}
+ .text-details>summary:hover,.learning-check summary:hover{color:var(--copper);background-color:var(--interaction-tint)}
+ .filter-pills button:not([aria-pressed="true"]):hover,.tool-filters button:hover,.tool-library-empty button:hover{background-color:var(--interaction-tint);border-color:var(--copper)}
+}
+@media(max-width:850px){.news-row{grid-template-columns:minmax(0,1fr);gap:8px;padding:24px 12px 24px 0}}
+@media(prefers-reduced-motion:reduce){
+ .project-row>*,.course-entry>*,.course-list li>a>*,.teaching-tool-group li>a>*,.tool-library-card>a>*,.news-row>*,.button{transform:none!important}
+ .video-launch:hover img{transform:none}
+}
+
+/* Approved visual polish: one copper rule grows without changing link geometry.
+   Curated standalone links only: prose and publication links keep their defaults. */
+:where(.text-link,.video-external,.software-index a,.footer-email,.footer-bottom a,.footer-address a,.home-jumps a,.page-jumps a,.site-header nav a:not(.nav-contact)){
+  position:relative;--polish-rule-color:var(--copper);--polish-rule-start:0;
+}
+:is(.text-link,.video-external,.software-index a,.footer-email){
+  --polish-rule-start:.32;border-bottom-color:transparent!important;
+}
+:is(.hero,.featured,.dark-section,footer) :is(.text-link,.video-external,.footer-email,.footer-bottom a,.footer-address a){--polish-rule-color:var(--copper-light)}
+:is(.text-link,.video-external,.software-index a,.footer-email,.footer-bottom a,.footer-address a,.home-jumps a,.page-jumps a,.site-header nav a:not(.nav-contact))::after{
+  content:'';position:absolute;left:0;right:0;bottom:-1px;height:1px;
+  background:var(--polish-rule-color);transform:scaleX(var(--polish-rule-start));
+  transform-origin:left center;pointer-events:none;transition:transform 180ms ease-out;
+}
+:is(.text-link,.video-external,.software-index a,.footer-email,.footer-bottom a,.footer-address a,.home-jumps a,.page-jumps a,.site-header nav a:not(.nav-contact)):focus-visible::after{transform:scaleX(1)}
+@media(hover:hover) and (pointer:fine){
+ :is(.text-link,.video-external,.software-index a,.footer-email,.footer-bottom a,.footer-address a,.home-jumps a,.page-jumps a,.site-header nav a:not(.nav-contact)):hover::after{transform:scaleX(1)}
+}
+/* The first-slide frame stays fixed during navigation. The presentational
+   outgoing layer and each new full image share that frame and use contain. */
+.photo-gallery-polish .gallery-main .gallery-photo-outgoing{
+  position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none;
+  background:#f5f7f8;
+}
+.image-gallery .gallery-controls .gallery-load-status{flex:1 1 100%;font-size:.75rem;color:var(--muted)}
+.image-gallery .gallery-load-status[hidden]{display:none}
+/* Reserve a quiet status line only for the four polished photo galleries, so
+   loading and completion keep their controls and thumbnails in the same place. */
+.photo-gallery-polish .gallery-controls .gallery-load-status{min-height:1.5em}
+.photo-gallery-polish .gallery-controls .gallery-load-status[hidden]{display:block!important;visibility:hidden}
+@media(prefers-reduced-motion:reduce){
+ :is(.text-link,.video-external,.software-index a,.footer-email,.footer-bottom a,.footer-address a,.home-jumps a,.page-jumps a,.site-header nav a:not(.nav-contact))::after{transition:none}
+}
+.publication-tools{display:grid;grid-template-columns:minmax(240px,1fr) 128px minmax(352px,1.3fr) max-content;align-items:start}
+.publication-tools .search-field,.publication-tools .year-field{width:auto;min-width:0}
+.publication-tools .year-field:has(>#publication-year){width:128px}
+.publication-tools small{display:block;max-width:28em;font-size:.75rem;line-height:1.5;margin-top:7px;color:var(--muted)}
+.publication-tools select:disabled{background:#f0f4f4;color:var(--muted)}
+#publication-clear{align-self:start;white-space:nowrap;margin-top:31px;border:1px solid var(--copper);background:white;color:var(--copper);padding:14px 16px;min-height:54px;font:inherit;cursor:pointer}
+#publication-clear:focus-visible{outline:2px solid var(--copper);outline-offset:3px}
+@media(max-width:1200px){.publication-tools{grid-template-columns:minmax(352px,1fr) max-content}}
+@media(max-width:700px){.publication-tools{grid-template-columns:minmax(0,1fr)}#publication-clear{justify-self:start;margin-top:0}}
