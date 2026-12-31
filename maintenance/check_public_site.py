@@ -32,6 +32,16 @@ class Page(HTMLParser):
 
 def check(root):
     pages={};failures=[];legacy=[];refs=0
+    software=root/'software/index.html'
+    if software.is_file():
+        text=software.read_text(encoding='utf8')
+        required=['/assets/sripple.svg','https://pypi.org/project/sripple/',
+                  'https://github.com/AserAbbas/SRipple',
+                  '/software/sripple/docs/Preview.html',
+                  '/software/sripple/docs/Decomposition-preview.html',
+                  '/software/sripple/METHODS.html','10.5281/zenodo.25410572']
+        for value in required:
+            if value not in text:failures.append('software/index.html: missing SRipple resource '+value)
     for file in sorted(root.rglob('*.html')):
         if any(x in ('.git','node_modules') for x in file.relative_to(root).parts):continue
         html=file.read_text(encoding='utf8');page=Page()
