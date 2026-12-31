@@ -1,0 +1,42 @@
+name: Assemble reviewed release media
+on:
+  push:
+    branches: [release/website-reviewed-20261230]
+    paths: [reviewed-media-1.zip, reviewed-media-2.zip]
+permissions:
+  contents: write
+concurrency:
+  group: reviewed-media-transfer
+  cancel-in-progress: false
+jobs:
+  media:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+      - name: Validate and unpack approved images
+        run: |
+          sha256sum -c <<'CHECKSUMS'
+          b14663d3f89796f768e38c4dabb70aab7fdb19e9985476ab95e0581a4604d062  reviewed-media-1.zip
+          cb9522a9f3b59af637af2c1644ebf686bcfd781e3aadd3639fe4d9b320d7a0ee  reviewed-media-2.zip
+          CHECKSUMS
+          python - <<'PY'
+          from pathlib import Path
+          import zipfile
+          names=set()
+          for name in ['reviewed-media-1.zip','reviewed-media-2.zip']:
+              with zipfile.ZipFile(name) as archive:
+                  for item in archive.infolist():
+                      p=Path(item.filename)
+                      assert len(p.parts)==3 and p.parts[:2]==('assets','responsive') and p.suffix=='.webp'
+                      assert item.filename not in names
+                      names.add(item.filename)
+                      archive.extract(item,'.')
+          assert len(names)==553
+          PY
+      - name: Commit media to the staging branch
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add assets/responsive
+          git commit -m 'Assemble approved responsive media for reviewed release'
+          git push origin HEAD:release/website-reviewed-20261230
