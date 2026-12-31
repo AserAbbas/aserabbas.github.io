@@ -1,0 +1,36 @@
+name: Assemble reviewed release text
+on:
+  push:
+    branches: [release/website-reviewed-20261230]
+    paths: [reviewed-text.zip]
+permissions:
+  contents: write
+jobs:
+  text:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+      - name: Verify and unpack reviewed text
+        run: |
+          echo 'b35d0e7b91e7de5192c2b18febfb65a8f2a499c5593ca54d94b458e0e1c0ac0b  reviewed-text.zip' | sha256sum -c
+          python - <<'PY'
+          from pathlib import Path
+          import zipfile
+          with zipfile.ZipFile('reviewed-text.zip') as archive:
+              names=archive.namelist()
+              assert len(names)==73 and len(set(names))==73
+              for name in names:
+                  path=Path(name)
+                  assert not path.is_absolute() and '..' not in path.parts
+                  if name=='.github/workflows/pages.yml':continue
+                  assert '.github' not in path.parts
+                  archive.extract(name,'.')
+          PY
+      - name: Commit text to staging branch
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git config core.autocrlf false
+          git add -- '404.html' 'CNAME' 'README.md' 'citations/publication-d1.bib' 'citations/publication-d2.bib' 'citations/publication-d3.bib' 'citations/publication-d4.bib' 'citations/publication-j1.bib' 'citations/publication-j10.bib' 'citations/publication-j12.bib' 'citations/publication-j14.bib' 'citations/publication-j3.bib' 'citations/publication-j4.bib' 'citations/publication-j5.bib' 'citations/publication-j6.bib' 'citations/publication-j7.bib' 'citations/publication-j8.bib' 'citations/publication-j9.bib' 'citations/publication-s1.bib' 'contact/index.html' 'courses.css' 'index.html' 'maintenance/check_public_release.py' 'maintenance/check_public_site.py' 'maintenance/public-release-manifest.json' 'maintenance/public-release/check_gallery.cjs' 'maintenance/public-release/check_navigation.cjs' 'maintenance/release_identity.py' 'news/index.html' 'projects/index.html' 'publications/index.html' 'research/index.html' 'script.90715e3cff4e.js' 'script.cd6699593d17.js' 'script.f3845192b6ca.js' 'script.js' 'site-upgrades.ac9ea5aebec2.css' 'site-upgrades.css' 'site-upgrades.fbf4d753356d.css' 'software/index.html' 'software/sripple/LICENSE.txt' 'software/sripple/assets/javascripts/bundle.a5f9d56c.min.js' 'software/sripple/assets/javascripts/workers/search.a7633da7.min.js' 'software/sripple/assets/material-LICENSE.txt' 'software/sripple/assets/stylesheets/main.57a0d79d.min.css' 'software/sripple/assets/stylesheets/palette.fb2fffe2.min.css' 'software/sripple/examples/wavefield_decomposition.ipynb' 'software/sripple/verification/compare_material_laws.py' 'teaching.css' 'teaching/deep-foundations/drained-and-undrained-loading/index.html' 'teaching/deep-foundations/hammer-impact/index.html' 'teaching/deep-foundations/index.html' 'teaching/deep-foundations/lab-frame.js' 'teaching/deep-foundations/pile-resistance-by-depth/index.html' 'teaching/deep-foundations/sand-dilatancy/demo.html' 'teaching/deep-foundations/sand-dilatancy/index.html' 'teaching/deep-foundations/shaft-and-toe-mobilization/index.html' 'teaching/geotechnical-earthquake-engineering/amplitude-phase-attenuation/index.html' 'teaching/geotechnical-earthquake-engineering/building-mode-shapes/index.html' 'teaching/geotechnical-earthquake-engineering/complex-sine-waves/index.html' 'teaching/geotechnical-earthquake-engineering/fault-distances/index.html' 'teaching/geotechnical-earthquake-engineering/index.html' 'teaching/in-situ-site-characterization/bessel-functions/index.html' 'teaching/in-situ-site-characterization/frequency-domain-beamforming/index.html' 'teaching/in-situ-site-characterization/hankel-functions/index.html' 'teaching/in-situ-site-characterization/how-surface-waves-reveal-the-ground/index.html' 'teaching/in-situ-site-characterization/index.html' 'teaching/in-situ-site-characterization/rayleigh-particle-motion/index.html' 'teaching/in-situ-site-characterization/surface-wave-dispersion/index.html' 'teaching/index.html' 'teaching/soil-mechanics-laboratory/index.html' 'wave-demo-frame.js'
+          git commit -m 'Assemble reviewed website text and release safeguards'
+          git push origin HEAD:release/website-reviewed-20261230
